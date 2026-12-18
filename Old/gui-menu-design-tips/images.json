@@ -1,0 +1,62 @@
+[
+  {
+    "index": 1,
+    "file_id": "file-QSJDJHUJYTmRvedg8J4W6k",
+    "filename": "image-01-file-QSJDJHUJYTmRvedg8J4W6k.webp",
+    "width": 1024,
+    "height": 1024,
+    "size_bytes": 454006,
+    "prompt": "A detailed UI mockup of a post-apocalyptic card-based RPG game. The main screen features a background resembling a desolate, ruined cityscape under a cloudy, ash-filled sky. The central area is a clean playing field outlined with a thick, dashed white line, representing the colony's boundary. Cards are laid out within the field, showcasing a rugged design with earthy tones and subtle metallic frames. The top bar displays resources like food, water, and energy in a compact, minimalist style. On the left, there are collapsible tabs for inventory, objectives, and map. The bottom section includes a hero's stat display with icons for Combat, Survival, Leadership, and Engineering, and a few action buttons. The overall color palette includes grays, browns, and muted greens, with a touch of red for active elements.",
+    "gen_id": "QF7UA5A87WQlg3Vk",
+    "seed": 2037600977,
+    "asset_pointer": "file-service://file-QSJDJHUJYTmRvedg8J4W6k?shared_conversation_id=6b244512-a3cc-83ed-b65d-f4d814ef4d44",
+    "downloaded": "image-01-file-QSJDJHUJYTmRvedg8J4W6k.webp",
+    "content_type": "image/webp",
+    "downloaded_bytes": 454006
+  },
+  {
+    "index": 2,
+    "file_id": "file-9WogGTDG4Qvk8owdYnDKUm",
+    "filename": "image-02-file-9WogGTDG4Qvk8owdYnDKUm.webp",
+    "width": 1024,
+    "height": 1024,
+    "size_bytes": 480674,
+    "prompt": "A post-apocalyptic card-based RPG game UI mockup with a comic book-inspired design. The background features a desolate cityscape with bold, graphic lines and exaggerated shading. The playing field is outlined with a thick, dashed white line, resembling comic panel borders, and cards have bold, vibrant frames with speech bubble-style labels for titles and descriptions. The top bar displays resources (food, water, energy) in a comic book font with iconography resembling action bubbles. The left sidebar has collapsible tabs styled like comic panels for inventory, map, and objectives. The bottom section highlights the hero's stats with comic-style visual effects, using icons for Combat, Survival, Leadership, and Engineering, and dramatic action buttons with onomatopoeic labels like \"BAM!\" or \"ZAP!\" The overall color palette is bold, with strong contrasts of black, white, red, and yellow, mixed with muted grays and greens for the background.",
+    "gen_id": "wLiSyubQbsNBIy0A",
+    "seed": 3621979199,
+    "asset_pointer": "file-service://file-9WogGTDG4Qvk8owdYnDKUm?shared_conversation_id=6b244512-a3cc-83ed-b65d-f4d814ef4d44",
+    "downloaded": "image-02-file-9WogGTDG4Qvk8owdYnDKUm.webp",
+    "content_type": "image/webp",
+    "downloaded_bytes": 480674
+  },
+  {
+    "index": 3,
+    "file_id": "file-CrN8FSyWt6o2qUVe5TfDRf",
+    "filename": "image-03-file-CrN8FSyWt6o2qUVe5TfDRf.webp",
+    "width": 1024,
+    "height": 1024,
+    "size_bytes": 526056,
+    "prompt": "A comic book-inspired HUD design for a post-apocalyptic card-based RPG game. The top bar displays resources (food, water, energy) in bold comic-style speech bubbles, with vibrant icons resembling action bubbles. The bottom HUD includes a sleek stat panel for the hero, styled like a comic panel, with icons for Combat, Survival, Leadership, and Engineering, alongside dramatic labels. The corners feature animated comic effects like jagged edges or bold lines framing the HUD. Health and other statuses are shown in dynamic, onomatopoeic bursts like \"POW\" or \"WHAM,\" blending seamlessly into the comic aesthetic. The overall design features bold contrasts with black, white, red, and yellow, while the background subtly hints at a desolate wasteland.",
+    "gen_id": "Gn2EKROlD6VcwjUa",
+    "seed": 3659103867,
+    "asset_pointer": "file-service://file-CrN8FSyWt6o2qUVe5TfDRf?shared_conversation_id=6b244512-a3cc-83ed-b65d-f4d814ef4d44",
+    "downloaded": "image-03-file-CrN8FSyWt6o2qUVe5TfDRf.webp",
+    "content_type": "image/webp",
+    "downloaded_bytes": 526056
+  },
+  {
+    "index": 4,
+    "file_id": "file-ADRHCxtZQ5614apMEY7zzB",
+    "filename": "image-04-file-ADRHCxtZQ5614apMEY7zzB.webp",
+    "width": 1024,
+    "height": 1024,
+    "size_bytes": 419600,
+    "prompt": "A photorealistic HUD design for a post-apocalyptic card-based RPG game. The top bar features detailed metallic panels with glowing indicators for resources like food, water, and energy, with realistic lighting and textures. The bottom section includes a stat panel for the hero, designed with a worn, industrial look, featuring sleek displays for Combat, Survival, Leadership, and Engineering stats. The HUD elements are integrated into the screen with subtle reflections and shadows, giving a tangible, tactile appearance. The background showcases a desolate, realistic wasteland scene, with muted tones and intricate environmental details. The overall aesthetic combines functionality with an immersive, rugged design.",
+    "gen_id": "s3VWC2Edg9Ip8Gek",
+    "seed": 2907296932,
+    "asset_pointer": "file-service://file-ADRHCxtZQ5614apMEY7zzB?shared_conversation_id=6b244512-a3cc-83ed-b65d-f4d814ef4d44",
+    "downloaded": "image-04-file-ADRHCxtZQ5614apMEY7zzB.webp",
+    "content_type": "image/webp",
+    "downloaded_bytes": 419600
+  }
+]

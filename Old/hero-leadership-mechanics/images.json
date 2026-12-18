@@ -1,0 +1,47 @@
+[
+  {
+    "index": 1,
+    "file_id": "file-1sW6ccdgdDfSNtDkTB12Vd",
+    "filename": "image-01-file-1sW6ccdgdDfSNtDkTB12Vd.webp",
+    "width": 1024,
+    "height": 1024,
+    "size_bytes": 532220,
+    "prompt": "A mockup of a hero card for a post-apocalyptic themed game. The card layout includes a top bar with four distinct icons representing attributes: a crossed sword icon for Combat, a backpack icon for Survival, a raised flag icon for Leadership, and a gear icon for Engineering. Each icon is stylized to fit a rugged, post-apocalyptic aesthetic with muted colors and a worn texture. The card's mid-section features an illustration of a rugged survivor hero, and the lower section includes descriptive text and ability buttons. The background is a weathered metal surface with a dystopian theme.",
+    "gen_id": "F4kcTSMnVPbwag2n",
+    "seed": 4185775654,
+    "asset_pointer": "file-service://file-1sW6ccdgdDfSNtDkTB12Vd?shared_conversation_id=6b2444fb-7b58-83eb-8847-ec087372506f",
+    "downloaded": "image-01-file-1sW6ccdgdDfSNtDkTB12Vd.webp",
+    "content_type": "image/webp",
+    "downloaded_bytes": 532220
+  },
+  {
+    "index": 2,
+    "file_id": "file-FNrC74htLWVhXGE3GRG1y1",
+    "filename": "image-02-file-FNrC74htLWVhXGE3GRG1y1.webp",
+    "width": 1024,
+    "height": 1024,
+    "size_bytes": 430014,
+    "prompt": "A mockup of a post-apocalyptic themed hero card with the four attributes represented in the top right corner. The layout includes a compact 2x2 grid of icons: a crossed sword icon for Combat with a value of 10, a backpack icon for Survival with a value of 8, a raised flag icon for Leadership with a value of 7, and a gear icon for Engineering with a value of 9. Each icon is accompanied by a bold number beneath it, styled to fit the rugged, weathered aesthetic of the card. The card features a detailed background with a dystopian metallic texture, and the rest of the card has placeholders for the illustration, descriptive text, and ability buttons.",
+    "gen_id": "Upn77Aya7BnO61sB",
+    "seed": 2454813078,
+    "asset_pointer": "file-service://file-FNrC74htLWVhXGE3GRG1y1?shared_conversation_id=6b2444fb-7b58-83eb-8847-ec087372506f",
+    "downloaded": "image-02-file-FNrC74htLWVhXGE3GRG1y1.webp",
+    "content_type": "image/webp",
+    "downloaded_bytes": 430014
+  },
+  {
+    "index": 3,
+    "file_id": "file-Au98Nqg8yM9m6xEqLkVafJ",
+    "filename": "image-03-file-Au98Nqg8yM9m6xEqLkVafJ.webp",
+    "width": 1024,
+    "height": 1024,
+    "size_bytes": 392472,
+    "prompt": "A mockup of a hero card for a post-apocalyptic themed game. The card layout includes a top bar that prominently features four attributes with icons and numbers. The attributes are displayed horizontally: a crossed sword icon with the number 10 for Combat, a backpack icon with the number 8 for Survival, a raised flag icon with the number 7 for Leadership, and a gear icon with the number 9 for Engineering. The mid-section includes an illustration of a rugged survivor hero in a dystopian world, and the lower section contains placeholder text for the hero’s name, description, and ability buttons. The card has a weathered and metallic design to match the post-apocalyptic theme.",
+    "gen_id": "TIXnnSrkIGBjJ6yU",
+    "seed": 3829876103,
+    "asset_pointer": "file-service://file-Au98Nqg8yM9m6xEqLkVafJ?shared_conversation_id=6b2444fb-7b58-83eb-8847-ec087372506f",
+    "downloaded": "image-03-file-Au98Nqg8yM9m6xEqLkVafJ.webp",
+    "content_type": "image/webp",
+    "downloaded_bytes": 392472
+  }
+]

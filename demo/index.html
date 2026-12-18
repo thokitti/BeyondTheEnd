@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Beyond the End</title>
+    <style>
+      :root {
+        --bg: #141414;
+        --panel: #1e2420;
+        --text: #e8e4d8;
+        --muted: #9a9588;
+        --accent: #c4a574;
+        --accent-dim: #8a7349;
+        --border: #3a433c;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Segoe UI", system-ui, sans-serif;
+      }
+      #app {
+        width: 100%;
+        height: 100%;
+        position: relative;
+      }
+      #game {
+        width: 100%;
+        height: 100%;
+        display: none;
+      }
+      #game.active {
+        display: block;
+      }
+      #game canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+        touch-action: none;
+      }
+      .screen {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background:
+          radial-gradient(ellipse at 50% 20%, #2a332c 0%, transparent 55%),
+          var(--bg);
+      }
+      .screen[hidden] {
+        display: none !important;
+      }
+      .panel {
+        width: min(360px, 92vw);
+        padding: 2rem 1.75rem;
+        background: var(--panel);
+        border: 1px solid var(--border);
+      }
+      .title {
+        font-size: 1.75rem;
+        font-weight: 650;
+        letter-spacing: 0.04em;
+        text-align: center;
+        color: var(--accent);
+        margin-bottom: 0.35rem;
+      }
+      .subtitle {
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.85rem;
+        margin-bottom: 1.75rem;
+      }
+      .menu-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 0.65rem;
+      }
+      button.menu-btn {
+        appearance: none;
+        border: 1px solid var(--border);
+        background: #252c27;
+        color: var(--text);
+        padding: 0.75rem 1rem;
+        font-size: 1rem;
+        cursor: pointer;
+        text-align: left;
+      }
+      button.menu-btn:hover:not(:disabled) {
+        border-color: var(--accent-dim);
+        color: var(--accent);
+      }
+      button.menu-btn:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+      .meta {
+        display: block;
+        margin-top: 0.25rem;
+        font-size: 0.75rem;
+        color: var(--muted);
+        font-weight: 400;
+      }
+      .settings-row {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        margin-bottom: 1.25rem;
+        color: var(--text);
+        font-size: 0.95rem;
+      }
+      #hint {
+        position: absolute;
+        left: 16px;
+        bottom: 16px;
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 13px;
+        pointer-events: none;
+        user-select: none;
+        display: none;
+      }
+      #game.active #hint {
+        display: block;
+      }
+      #btn-menu {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        appearance: none;
+        border: 1px solid var(--border);
+        background: rgba(30, 36, 32, 0.9);
+        color: var(--text);
+        padding: 0.45rem 0.75rem;
+        font-size: 0.85rem;
+        cursor: pointer;
+        z-index: 2;
+      }
+      #btn-menu[hidden] {
+        display: none !important;
+      }
+
+      /* Intro story — massive A3-ish portrait card */
+      .intro-root {
+        position: absolute;
+        inset: 0;
+        z-index: 20;
+        background: #0c0c0c;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+      .intro-stage {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: clamp(8px, 2vh, 24px);
+      }
+      .intro-card {
+        width: min(720px, 92vw);
+        height: min(1018px, 96vh); /* ~A3 portrait ratio 1:√2 */
+        max-height: 96vh;
+        display: flex;
+        flex-direction: column;
+        background: #d8d0c0;
+        color: #1a1612;
+        border: 3px solid #4a4034;
+        box-shadow:
+          0 12px 40px rgba(0, 0, 0, 0.55),
+          inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+        cursor: pointer;
+        transform: translateX(0);
+        opacity: 1;
+        transition:
+          transform 0.45s cubic-bezier(0.4, 0, 0.7, 1),
+          opacity 0.45s ease;
+        user-select: none;
+      }
+      .intro-card:hover,
+      .intro-card:focus-visible {
+        cursor: pointer;
+        outline: none;
+        box-shadow:
+          0 16px 48px rgba(0, 0, 0, 0.65),
+          inset 0 0 0 1px rgba(255, 255, 255, 0.3),
+          0 0 0 2px #c4a574;
+      }
+      .intro-card.is-out {
+        transform: translateX(-120%);
+        opacity: 0;
+        pointer-events: none;
+      }
+      .intro-card.is-enter-ready {
+        transition: none;
+        transform: translateX(110%);
+        opacity: 0;
+      }
+      .intro-card.is-in {
+        transform: translateX(0);
+        opacity: 1;
+      }
+      .intro-card-header {
+        padding: 0.85rem 1.1rem 0.5rem;
+        flex: 0 0 auto;
+      }
+      .intro-card-progress {
+        font-size: 0.75rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #6a5e50;
+        margin-bottom: 0.2rem;
+      }
+      .intro-card-title {
+        font-size: clamp(1.25rem, 2.4vw, 1.75rem);
+        font-weight: 700;
+        line-height: 1.2;
+        color: #2a2218;
+      }
+      .intro-card-image-wrap {
+        flex: 0 0 auto;
+        margin: 0 1rem;
+        aspect-ratio: 16 / 9;
+        max-height: 38%;
+        overflow: hidden;
+        border: 2px solid #5a4e42;
+        background: #2a2a2a;
+      }
+      .intro-card-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        pointer-events: none;
+      }
+      .intro-card-body {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow: auto;
+        padding: 0.9rem 1.15rem 0.4rem;
+      }
+      .intro-card-text {
+        font-size: clamp(0.85rem, 1.35vw, 1.02rem);
+        line-height: 1.45;
+        white-space: pre-wrap;
+        color: #2c261e;
+      }
+      .intro-card-hint {
+        flex: 0 0 auto;
+        text-align: center;
+        font-size: 0.75rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #7a6e60;
+        padding: 0.55rem 1rem 0.85rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <div id="menu" class="screen">
+        <div class="panel">
+          <h1 class="title">Beyond the End</h1>
+          <p class="subtitle">Rebuild after the collapse</p>
+          <div class="menu-actions">
+            <button type="button" class="menu-btn" id="btn-new-game">
+              New game
+            </button>
+            <button type="button" class="menu-btn" id="btn-continue" disabled>
+              Continue
+              <span class="meta" id="continue-meta">No save yet</span>
+            </button>
+            <button type="button" class="menu-btn" id="btn-settings">
+              Settings
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="settings" class="screen" hidden>
+        <div class="panel">
+          <h1 class="title">Settings</h1>
+          <p class="subtitle">Early playtest options</p>
+          <label class="settings-row">
+            <input type="checkbox" id="setting-skip-intro" />
+            Skip intro story
+          </label>
+          <div class="menu-actions">
+            <button type="button" class="menu-btn" id="btn-settings-back">
+              Back
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="game">
+        <p id="hint">Drag to move · Click to flip · Esc / Menu to leave</p>
+      </div>
+      <button type="button" id="btn-menu">Menu</button>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

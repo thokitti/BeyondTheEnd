@@ -1,0 +1,13 @@
+https://chatgpt.com/share/6b2444e6-4810-83ed-b88f-0576298e50bc
+https://chatgpt.com/share/6b2444fb-7b58-83eb-8847-ec087372506f
+https://chatgpt.com/share/6b244512-a3cc-83ed-b65d-f4d814ef4d44
+https://chatgpt.com/share/6b244522-04bc-83ed-9788-58d58107a74e
+https://chatgpt.com/share/6b24452f-805c-83eb-a3ea-8b190a6e41ce
+https://chatgpt.com/share/6b24453e-f31c-83eb-961f-b7aabf560d3e
+https://chatgpt.com/share/6b24454d-e6d8-83ed-a926-e15ecc935ff6
+https://chatgpt.com/share/6b244560-f38c-83ed-b19a-c9c6545ea17c
+https://chatgpt.com/share/6b24456c-7804-83eb-9fd0-81612cb25a9a
+https://chatgpt.com/share/6b244577-1c4c-83eb-b3a3-fe7ea1c32fd2
+https://chatgpt.com/share/6b244581-61b8-83eb-9eb5-5dcdacd8c693
+https://chatgpt.com/share/6b244611-fae8-83eb-a837-dafec69d3cd9
+https://chatgpt.com/share/6b244625-6d10-83ed-b822-ac2543a3f2d7

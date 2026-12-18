@@ -1,0 +1,17 @@
+[
+  {
+    "index": 1,
+    "file_id": "file-KzaqK9wzav1teQk1XTXkW9",
+    "filename": "image-01-file-KzaqK9wzav1teQk1XTXkW9.webp",
+    "width": 1024,
+    "height": 1024,
+    "size_bytes": 626300,
+    "prompt": "A dramatic illustration of a massive meteor hurtling toward Earth, depicted in a dark, gritty comic book style inspired by Spawn. The meteor is surrounded by fire and smoke, leaving a fiery trail as it enters the atmosphere. The Earth below is partially illuminated by the approaching impact, with visible city lights and a darkened sky. The scene has a sense of doom and destruction, with intense lighting and shadow effects.",
+    "gen_id": "TeUnIADW01ApO2Xp",
+    "seed": 653293878,
+    "asset_pointer": "file-service://file-KzaqK9wzav1teQk1XTXkW9?shared_conversation_id=6b244581-61b8-83eb-9eb5-5dcdacd8c693",
+    "downloaded": "image-01-file-KzaqK9wzav1teQk1XTXkW9.webp",
+    "content_type": "image/webp",
+    "downloaded_bytes": 626300
+  }
+]

@@ -1,0 +1,59 @@
+[
+  {
+    "index": 1,
+    "file_id": "file-SDJc9DZ4a6NvzTamJ3di9j",
+    "filename": "image-01-file-SDJc9DZ4a6NvzTamJ3di9j.webp",
+    "width": 1792,
+    "height": 1024,
+    "size_bytes": 512134,
+    "prompt": "A post-apocalyptic scene focused on a pile of scrap metal in a barren, desolate wasteland. The scrap consists of twisted beams, rusted sheets, and broken machinery parts, with a faint orange and gray sky in the background. The environment is arid, with cracked earth and scattered debris, evoking a sense of decay and survival. Include subtle hints of makeshift tools or a workshop nearby, emphasizing resourcefulness in a harsh world.",
+    "gen_id": "IKcdJqhe5HAdXfI8",
+    "seed": 1148943256,
+    "asset_pointer": "file-service://file-SDJc9DZ4a6NvzTamJ3di9j?shared_conversation_id=6b230c71-022c-83eb-9e5e-ffe649872ee3",
+    "downloaded": "image-01-file-SDJc9DZ4a6NvzTamJ3di9j.webp",
+    "downloaded_bytes": 512134
+  },
+  {
+    "index": 2,
+    "file_id": "file-X8SxvzWwQUs1R5xczPrAVc",
+    "filename": "image-02-file-X8SxvzWwQUs1R5xczPrAVc.webp",
+    "width": 1024,
+    "height": 1024,
+    "size_bytes": 321472,
+    "prompt": "A detailed, close-up view of a single piece of scrap metal in a post-apocalyptic style. The metal is twisted and rusted, with jagged edges and signs of wear, such as scratches and dents. The background is minimal and slightly blurred, featuring an arid, barren wasteland with muted tones, emphasizing the focus on the scrap metal. The lighting highlights the textures and rust, creating a gritty and realistic appearance.",
+    "gen_id": "VF7caILjgy9h1jOE",
+    "seed": 2341532556,
+    "asset_pointer": "file-service://file-X8SxvzWwQUs1R5xczPrAVc?shared_conversation_id=6b230c71-022c-83eb-9e5e-ffe649872ee3",
+    "downloaded": "image-02-file-X8SxvzWwQUs1R5xczPrAVc.webp",
+    "downloaded_bytes": 321472
+  },
+  {
+    "index": 3,
+    "file_id": "file-FHeVhFfjUpyNZzhmqH62wi",
+    "filename": "image-03-file-FHeVhFfjUpyNZzhmqH62wi.webp",
+    "width": 1792,
+    "height": 1024,
+    "size_bytes": 482388,
+    "prompt": "A detailed, close-up view of a single piece of scrap metal in a post-apocalyptic style. The metal is twisted and rusted, with jagged edges and signs of wear, such as scratches and dents. The background is minimal and slightly blurred, featuring an arid, barren wasteland with muted tones, emphasizing the focus on the scrap metal. The lighting highlights the textures and rust, creating a gritty and realistic appearance.",
+    "gen_id": "kJk8xB1wLpEvwxB2",
+    "seed": 751594071,
+    "asset_pointer": "file-service://file-FHeVhFfjUpyNZzhmqH62wi?shared_conversation_id=6b230c71-022c-83eb-9e5e-ffe649872ee3",
+    "downloaded": "image-03-file-FHeVhFfjUpyNZzhmqH62wi.webp",
+    "downloaded_bytes": 482388
+  },
+  {
+    "index": 4,
+    "file_id": "file-PJbTpohypYL3NDqbjnCZE9",
+    "filename": "image-04-file-PJbTpohypYL3NDqbjnCZE9.webp",
+    "width": 1792,
+    "height": 1024,
+    "size_bytes": 331986,
+    "prompt": "A medium-distance view of a single piece of scrap metal in a post-apocalyptic style. The metal is visibly rusted, twisted, and jagged, resembling a bent sheet of metal or a broken machinery part. The piece is placed on cracked, arid ground with a barren wasteland in the background. The setting includes faint signs of decay, such as scattered debris and muted tones in the sky, emphasizing a desolate and gritty environment.",
+    "gen_id": "E1nxJwdWWiArpGiG",
+    "seed": 1803243611,
+    "asset_pointer": "file-service://file-PJbTpohypYL3NDqbjnCZE9?shared_conversation_id=6b230c71-022c-83eb-9e5e-ffe649872ee3",
+    "downloaded": "image-04-file-PJbTpohypYL3NDqbjnCZE9.webp",
+    "content_type": "image/webp",
+    "downloaded_bytes": 331986
+  }
+]

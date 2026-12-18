@@ -1,0 +1,47 @@
+[
+  {
+    "index": 1,
+    "file_id": "file-WwYjB9HQZw8gTQUBmmh5Vv",
+    "filename": "image-01-file-WwYjB9HQZw8gTQUBmmh5Vv.webp",
+    "width": 1024,
+    "height": 1024,
+    "size_bytes": 502796,
+    "prompt": "A dramatic scene depicting a massive meteor striking the ocean, creating an enormous wave. The impact shows a fiery explosion with debris flying, and the water erupts into a towering tsunami. The atmosphere is dark and ominous with clouds of ash and smoke, and the lighting is intense, highlighting the chaos of the event. The perspective captures the scale of the destruction, making the meteor and the wave the focal points of the image. The surrounding ocean is turbulent, with waves radiating outward from the impact zone.",
+    "gen_id": "568gi8ngKUGXVEqY",
+    "seed": 2703711602,
+    "asset_pointer": "file-service://file-WwYjB9HQZw8gTQUBmmh5Vv?shared_conversation_id=6b24452f-805c-83eb-a3ea-8b190a6e41ce",
+    "downloaded": "image-01-file-WwYjB9HQZw8gTQUBmmh5Vv.webp",
+    "content_type": "image/webp",
+    "downloaded_bytes": 502796
+  },
+  {
+    "index": 2,
+    "file_id": "file-LYEEGnPNMfymKzpsMZcRFs",
+    "filename": "image-02-file-LYEEGnPNMfymKzpsMZcRFs.webp",
+    "width": 1024,
+    "height": 1024,
+    "size_bytes": 499292,
+    "prompt": "A dramatic scene of a massive meteor striking the ocean, with the wave visibly originating from the impact zone. The meteor creates a fiery explosion, and the wave forms a circular pattern radiating outward, with the water violently surging upward near the point of impact. The wave is immense and dynamic, emphasizing the energy of the meteor strike. The atmosphere is dark and intense with ash-filled clouds and glowing light from the explosion. The perspective highlights the central impact and the expanding wave, showcasing the destructive force.",
+    "gen_id": "x0SOKSPaMzrJsqcL",
+    "seed": 1235859186,
+    "asset_pointer": "file-service://file-LYEEGnPNMfymKzpsMZcRFs?shared_conversation_id=6b24452f-805c-83eb-a3ea-8b190a6e41ce",
+    "downloaded": "image-02-file-LYEEGnPNMfymKzpsMZcRFs.webp",
+    "content_type": "image/webp",
+    "downloaded_bytes": 499292
+  },
+  {
+    "index": 3,
+    "file_id": "file-PCCrXgF2cGdxGxNEvL6Z5h",
+    "filename": "image-03-file-PCCrXgF2cGdxGxNEvL6Z5h.webp",
+    "width": 1024,
+    "height": 1024,
+    "size_bytes": 480072,
+    "prompt": "A dramatic scene of a massive meteor striking the middle of the ocean under a dark, stormy sky. The meteor creates a fiery explosion at the impact point, with water surging violently upward. A massive circular wave radiates outward from the center of the impact, emphasizing the scale of the destruction. The dark sky above is filled with ominous clouds and ash, illuminated by the glow of the explosion. The perspective highlights the meteor's impact in the vast ocean, with the wave spreading outward into the turbulent waters.",
+    "gen_id": "0yT0cQMxS58gkAgI",
+    "seed": 3349130023,
+    "asset_pointer": "file-service://file-PCCrXgF2cGdxGxNEvL6Z5h?shared_conversation_id=6b24452f-805c-83eb-a3ea-8b190a6e41ce",
+    "downloaded": "image-03-file-PCCrXgF2cGdxGxNEvL6Z5h.webp",
+    "content_type": "image/webp",
+    "downloaded_bytes": 480072
+  }
+]

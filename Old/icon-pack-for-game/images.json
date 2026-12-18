@@ -1,0 +1,62 @@
+[
+  {
+    "index": 1,
+    "file_id": "file-XzdwBodAU5Z1j8Sz3rB6mF",
+    "filename": "image-01-file-XzdwBodAU5Z1j8Sz3rB6mF.webp",
+    "width": 1024,
+    "height": 1024,
+    "size_bytes": 259136,
+    "prompt": "A collection of flat-style game icons designed for a post-apocalyptic RPG card game. The set includes icons for resources (food, water, wood, stone, metal, energy, meteor shard), character roles (warrior, scout, builder, engineer, medic), actions (attack, defense, exploration, healing, resource gathering), and items (sword, shield, pickaxe, potion). Each icon is clean and minimalistic, featuring sharp edges and vibrant colors, ensuring easy recognition in small sizes. The design has a cohesive style with slight texture to add depth, perfect for a flat-themed game.",
+    "gen_id": "Df02aiP810LDp9hE",
+    "seed": 1417376094,
+    "asset_pointer": "file-service://file-XzdwBodAU5Z1j8Sz3rB6mF?shared_conversation_id=6b230af9-4c98-83eb-aa55-414db39c156e",
+    "downloaded": "image-01-file-XzdwBodAU5Z1j8Sz3rB6mF.webp",
+    "content_type": "image/webp",
+    "downloaded_bytes": 259136
+  },
+  {
+    "index": 2,
+    "file_id": "file-TqoWtBDEWWzzQHrUGKogAX",
+    "filename": "image-02-file-TqoWtBDEWWzzQHrUGKogAX.webp",
+    "width": 1024,
+    "height": 1024,
+    "size_bytes": 459594,
+    "prompt": "A collection of photorealistic game icons designed for a post-apocalyptic RPG card game. The icons include resources (realistic depictions of food, water droplets, wood planks, rough stones, metal ingots, glowing energy orbs, meteor shards), character roles (warrior with armor and weapon, scout with a map, builder with tools, engineer with a wrench, medic with a first aid kit), and items (detailed sword, shield, pickaxe, health potion). Each icon is intricately detailed and textured to match a photorealistic style, with soft lighting and shadows enhancing depth and realism.",
+    "gen_id": "YnZGp1irCyfWsFdT",
+    "seed": 1061754815,
+    "asset_pointer": "file-service://file-TqoWtBDEWWzzQHrUGKogAX?shared_conversation_id=6b230af9-4c98-83eb-aa55-414db39c156e",
+    "downloaded": "image-02-file-TqoWtBDEWWzzQHrUGKogAX.webp",
+    "content_type": "image/webp",
+    "downloaded_bytes": 459594
+  },
+  {
+    "index": 3,
+    "file_id": "file-NEt6RrEZJyLGcdGmQgnLgZ",
+    "filename": "image-03-file-NEt6RrEZJyLGcdGmQgnLgZ.webp",
+    "width": 1024,
+    "height": 1024,
+    "size_bytes": 463846,
+    "prompt": "A large collection of photorealistic game icons designed for a post-apocalyptic RPG card game, featuring twice as many icons. The set includes resources (realistic depictions of food, water droplets, wood planks, rough stones, metal ingots, glowing energy orbs, meteor shards, and additional items like scrap metal and seeds), character roles (warrior with armor and weapon, scout with a map, builder with tools, engineer with a wrench, medic with a first aid kit, and new roles like archer, mage, and trader), and items (detailed sword, shield, pickaxe, health potion, bow, arrows, wrench, backpack, binoculars). Each icon is intricately detailed and textured with soft lighting and shadows to match a photorealistic style, ensuring a cohesive and immersive design.",
+    "gen_id": "Cc0NWkZgESVpSVRy",
+    "seed": 58780632,
+    "asset_pointer": "file-service://file-NEt6RrEZJyLGcdGmQgnLgZ?shared_conversation_id=6b230af9-4c98-83eb-aa55-414db39c156e",
+    "downloaded": "image-03-file-NEt6RrEZJyLGcdGmQgnLgZ.webp",
+    "content_type": "image/webp",
+    "downloaded_bytes": 463846
+  },
+  {
+    "index": 4,
+    "file_id": "file-SzQMCkusHVoFsJg39ajhhZ",
+    "filename": "image-04-file-SzQMCkusHVoFsJg39ajhhZ.webp",
+    "width": 1024,
+    "height": 1024,
+    "size_bytes": 478080,
+    "prompt": "An even larger collection of photorealistic game icons designed for a post-apocalyptic RPG card game, now featuring additional work and fighting icons. The set includes resources (realistic depictions of food, water droplets, wood planks, rough stones, metal ingots, glowing energy orbs, meteor shards, scrap metal, seeds), expanded character roles (warrior with armor and weapon, scout with a map, builder with tools, engineer with a wrench, medic with a first aid kit, archer, mage, trader, miner, farmer, blacksmith), and more items (detailed sword, shield, pickaxe, health potion, bow, arrows, wrench, backpack, binoculars, hammer, sickle, spear, axe). Work icons include mining, farming, smithing, and crafting. Fighting icons include battle stances, weapons in motion, and explosion effects. Each icon is intricately detailed and textured with soft lighting and shadows to maintain a photorealistic and cohesive style.",
+    "gen_id": "I6VPFFSwghLINtAz",
+    "seed": 58780632,
+    "asset_pointer": "file-service://file-SzQMCkusHVoFsJg39ajhhZ?shared_conversation_id=6b230af9-4c98-83eb-aa55-414db39c156e",
+    "downloaded": "image-04-file-SzQMCkusHVoFsJg39ajhhZ.webp",
+    "content_type": "image/webp",
+    "downloaded_bytes": 478080
+  }
+]

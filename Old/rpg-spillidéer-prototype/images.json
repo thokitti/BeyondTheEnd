@@ -1,0 +1,47 @@
+[
+  {
+    "index": 1,
+    "file_id": "file-U5mir4SvO9OyRPCzBdgryf5L",
+    "filename": "image-01-file-U5mir4SvO9OyRPCzBdgryf5L.webp",
+    "width": 1792,
+    "height": 1024,
+    "size_bytes": 762304,
+    "prompt": "Concept art for a hybrid RPG-simulation game set 200 years after an asteroid has devastated Earth, killing 95% of the population. The setting is a post-apocalyptic environment with ruins of modern cities overgrown with nature. In the foreground, a lone protagonist stands with a small group of survivors near a newly built camp with basic shelters and defenses. The camp shows signs of development, such as small gardens and a rudimentary watchtower. The character appears thoughtful, wearing a mix of salvaged futuristic armor and scavenged materials, symbolizing their role as a leader rebuilding society. Various resource icons and indicators are subtly present around the camp to reflect survival mechanics. The scene conveys a mix of hope and hardship.",
+    "gen_id": "s2OpyxP0DJf5AEo6",
+    "seed": 2258837004,
+    "asset_pointer": "file-service://file-U5mir4SvO9OyRPCzBdgryf5L?shared_conversation_id=6b24453e-f31c-83eb-961f-b7aabf560d3e",
+    "downloaded": "image-01-file-U5mir4SvO9OyRPCzBdgryf5L.webp",
+    "content_type": "image/webp",
+    "downloaded_bytes": 762304
+  },
+  {
+    "index": 2,
+    "file_id": "file-u3TyPN2igBDfFLdmuUVFTIDE",
+    "filename": "image-02-file-u3TyPN2igBDfFLdmuUVFTIDE.webp",
+    "width": 1792,
+    "height": 1024,
+    "size_bytes": 766096,
+    "prompt": "Concept art for a card-based survival and community-building game set 200 years after a post-apocalyptic asteroid impact. The scene shows a tabletop setup with cards representing resources, buildings, characters, and events, all illustrated in a post-apocalyptic style. The player’s hand holds several cards with options like 'Build Shelter', 'Gather Food', and 'Defend from Raiders'. In the background, a makeshift settlement is depicted, blending futuristic scrap with ruins of old civilization.",
+    "gen_id": "RKAPY0PANCqbh62b",
+    "seed": 3405967614,
+    "asset_pointer": "file-service://file-u3TyPN2igBDfFLdmuUVFTIDE?shared_conversation_id=6b24453e-f31c-83eb-961f-b7aabf560d3e",
+    "downloaded": "image-02-file-u3TyPN2igBDfFLdmuUVFTIDE.webp",
+    "content_type": "image/webp",
+    "downloaded_bytes": 766096
+  },
+  {
+    "index": 3,
+    "file_id": "file-wP4ZvYasXNTFSVMQoatdoh6s",
+    "filename": "image-03-file-wP4ZvYasXNTFSVMQoatdoh6s.webp",
+    "width": 1792,
+    "height": 1024,
+    "size_bytes": 910202,
+    "prompt": "Concept art for a board game-inspired simulation game set 200 years after a post-apocalyptic asteroid impact. The scene displays a hexagonal tile board representing different terrain types (ruins, forests, water sources) with settlements and resources placed on tiles. Players use tokens representing survivors, buildings, and resources. A small post-apocalyptic settlement is shown being developed by placing structures and defending against tokens representing threats such as mutant creatures or raider groups.",
+    "gen_id": "1OCJCNItyQUoW76x",
+    "seed": 1048562450,
+    "asset_pointer": "file-service://file-wP4ZvYasXNTFSVMQoatdoh6s?shared_conversation_id=6b24453e-f31c-83eb-961f-b7aabf560d3e",
+    "downloaded": "image-03-file-wP4ZvYasXNTFSVMQoatdoh6s.webp",
+    "content_type": "image/webp",
+    "downloaded_bytes": 910202
+  }
+]

@@ -1,0 +1,1589 @@
+<!DOCTYPE html>
+
+<html lang="en" data-theme="light">
+<head>
+    <title>Oxanium Font</title>
+    <meta charSet="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="dns-prefetch" href="//fonts.googleapis.com">
+    <link rel="dns-prefetch" href="//pagead2.googlesyndication.com">
+    <link rel="dns-prefetch" href="//www.google-analytics.com">
+    <link rel="dns-prefetch" href="//adservice.google.com">
+    <link rel="dns-prefetch" href="//googleads.g.doubleclick.net">
+    <link rel="dns-prefetch" href="//www.googletagservices.com">
+    <link rel="dns-prefetch" href="//www.doubleclickbygoogle.com">
+    <link rel="dns-prefetch" href="//fonts.gstatic.com">
+    <link rel="dns-prefetch" href="//static.wfonts.com">
+    <link rel="dns-prefetch" href="//media.wfonts.com">
+
+    
+    <link rel="preconnect" href="https://static.wfonts.com">
+
+    <link rel="preload"
+          href="https://static.wfonts.com/Content/css/icomoon-v1.0/fonts/icomoon1.ttf?vgix3i"
+          as="font"
+          type="font/woff2"
+          crossorigin>
+
+    
+    
+
+<meta name="description" content="Oxanium by Severin Meyer from category Techno, Sci-Fi" />
+<meta name="keywords" content="Oxanium, Severin Meyer, Techno, Sci-Fi, Sci Fi, Techno" />
+
+
+<meta property="og:locale" content="en_US" />
+<meta property="og:site_name" content="www.wfonts.com" />
+<meta property="og:title" content="Oxanium" />
+<meta property="og:description" content="Oxanium by Severin Meyer from category Techno, Sci-Fi" />
+<meta property="og:url" content="https://www.wfonts.com/font/oxanium" />
+<meta property="og:image" content="https://media.wfonts.com/sample-character/data/2017/10/08/oxanium/Oxanium-Bold.ttf" />
+
+
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:site" content="www.wfonts.com">
+<meta name="twitter:title" content="Oxanium">
+<meta name="twitter:description" content="Oxanium by Severin Meyer from category Techno, Sci-Fi">
+<meta name="twitter:url" content="https://www.wfonts.com/font/oxanium">
+
+<link rel="canonical" href="https://www.wfonts.com/font/oxanium" />
+
+
+    <meta itemprop="dateCreated" content="10/8/2017 2:53:32 AM" />
+    <meta itemprop="dateModified" content="10/8/2017 2:53:32 AM" />
+    
+
+
+        <link href="https://static.wfonts.com/Assets/css/1.1.2.9.css" rel="stylesheet" />
+            <script type="text/plain"
+                    data-cookie-category="marketing"
+                    data-src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7253668261457811"
+                    async
+                    crossorigin="anonymous"></script>
+        <!-- GA4 base script with bot screen filter -->
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-TS0JV8MQVD"></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag() { dataLayer.push(arguments); }
+
+            // Consent Mode default
+            gtag('consent', 'default', {
+                ad_storage: 'denied',
+                ad_user_data: 'denied',
+                ad_personalization: 'denied',
+                analytics_storage: 'denied'
+            });
+
+            function getScreenResolution() {
+                try {
+                    return window.screen.width + 'x' + window.screen.height;
+                } catch (e) {
+                    return '';
+                }
+            }
+
+            function isBadGAScreenResolution() {
+                try {
+                    var w = window.screen.width || 0;
+                    var h = window.screen.height || 0;
+                    var res = w + 'x' + h;
+
+                    var badScreens = {
+                        '1280x1200': true,
+                        '3840x2160': true,
+                        '1024x1024': true,
+                        '1366x1366': true,
+                        '1600x1600': true,
+                        '2000x2000': true,
+                        '1024x10000': true
+                    };
+
+                    // block resolution if bot
+                    if (badScreens[res]) {
+                        return true;
+                    }
+
+                    // block square screen: 1024x1024, 1600x1600...
+                    if (w > 0 && h > 0 && w === h) {
+                        return true;
+                    }
+
+                    return false;
+                } catch (e) {
+                    // allow if error js
+                    return false;
+                }
+            }
+
+            window.__gaBotScreenBlocked = isBadGAScreenResolution();
+
+            if (!window.__gaBotScreenBlocked) {
+                gtag('js', new Date());
+
+                gtag('config', 'G-TS0JV8MQVD', {
+                    send_page_view: false,
+                    screen_resolution_custom: getScreenResolution(),
+                    traffic_type: 'valid_web'
+                });
+            }
+        </script>
+        <script defer src="https://static.wfonts.com/Assets/js/1.1.2.9.js"></script>
+
+
+    
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.wfonts.com/"},{"@type":"ListItem","position":2,"name":"Display Styles","item":"https://www.wfonts.com/category/display-styles"},{"@type":"ListItem","position":3,"name":"Techno, Sci-Fi","item":"https://www.wfonts.com/category/display-styles/techno-sci-fi"},{"@type":"ListItem","position":4,"name":"Oxanium","item":"https://www.wfonts.com/font/oxanium"}]}
+    </script>
+        <script type="application/ld+json">
+            {"@context":"http://schema.org/","@type":"SoftwareApplication","name":"Oxanium","operatingSystem":"WINDOWS","applicationCategory":"https://schema.org/FontApplication","aggregateRating":{"@type":"AggregateRating","ratingValue":"4","reviewCount":"2","bestRating":"4","worstRating":"4"}}
+        </script>
+
+
+    <script type='application/ld+json'>
+        {"@context":"https:\/\/schema.org","@type":"WebSite","@id":"#website","url":"https:\/\/www.wfonts.com\/","name":"Download free font","potentialAction":{"@type":"SearchAction","target":"https:\/\/www.wfonts.com\/search?q={search_term_string}","query-input":"required name=search_term_string"}}
+    </script>
+
+</head>
+<body>
+
+
+    <header>
+        <div class="container">
+            <nav>
+                <ul>
+                    <li class="show-xs">
+                        <a aria-label="Discover all fonts categories" class="secondary" href="javascript:;" data-toggle="font-category">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" class="icon-menu"><path d="M4 6l16 0"></path><path d="M4 12l16 0"></path><path d="M4 18l16 0"></path></svg>
+                        </a>
+                    </li>
+                    <li class="hide-xs"><a class="secondary" href="/" title=""><strong>wFonts</strong></a></li>
+                </ul>
+                <ul>
+                    <li>
+                        <form method="get" action="/search" id="formSearch">
+
+                            <input required aria-label="Search" placeholder="Typing to start..." type="search" name="q" id="searchBox" value="" />
+                            <div id="autocompleteResult"></div>
+                        </form>
+                    </li>
+
+                        <li>
+                            <a aria-label="Logon your account" class="secondary" role="button" href="/Account/Login?ReturnUrl=/font/oxanium">
+                                <svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 -960 960 960" width="20px"><path d="M480-144v-72h264v-528H480v-72h264q29.7 0 50.85 21.15Q816-773.7 816-744v528q0 29.7-21.15 50.85Q773.7-144 744-144H480Zm-72-168-51-51 81-81H144v-72h294l-81-81 51-51 168 168-168 168Z" /></svg>
+                                <span class="hide-xs">Login</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a aria-label="Create a new account" class="secondary" role="button" href="/Account/Register">
+                                <svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 -960 960 960" width="20px"><path d="M708-432v-84h-84v-72h84v-84h72v84h84v72h-84v84h-72Zm-324-48q-60 0-102-42t-42-102q0-60 42-102t102-42q60 0 102 42t42 102q0 60-42 102t-102 42ZM96-192v-92q0-25.78 12.5-47.39T143-366q55-32 116-49t125-17q64 0 125 17t116 49q22 13 34.5 34.61T672-284v92H96Zm72-72h432v-20q0-6.47-3.03-11.76-3.02-5.3-7.97-8.24-47-27-99-41.5T384-360q-54 0-106 14.5T179-304q-4.95 2.94-7.98 8.24Q168-290.47 168-284v20Zm216.21-288Q414-552 435-573.21t21-51Q456-654 434.79-675t-51-21Q354-696 333-674.79t-21 51Q312-594 333.21-573t51 21Zm-.21-73Zm0 361Z" /></svg>
+                                <span class="hide-xs">Sign-up</span>
+                            </a>
+                        </li>
+                    <li>
+                        <a title="Theme switcher" href="javascript:;" id="themeToggle" class="secondary">
+                            <span id="themeIcon">🌙</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+
+    
+
+
+
+
+<main class="layout-details container">
+    
+
+
+
+<aside id="font-category" class="mslide left">
+    <nav>
+        <ul class="show-xs">
+            <li><a class="secondary" href="/"><strong>Home</strong></a></li>
+            <li class="close-m-menu" data-toggle="font-category">
+                <a class="secondary">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M18 6l-12 12" /><path d="M6 6l12 12" /></svg>
+                </a>
+            </li>
+        </ul>
+
+
+            <details open>
+                <summary>
+                    <strong>Top Fonts</strong>
+                </summary>
+                <ul>
+                            <li><a class="secondary" href="/top/recent">Most recent fonts</a></li>
+                            <li><a class="secondary" href="/top/view">Most view fonts</a></li>
+                            <li><a class="secondary" href="/top/download">Most download fonts</a></li>
+                            <li><a class="secondary" href="/top/rated">Best rated fonts</a></li>
+                </ul>
+            </details>
+
+
+                <details >
+                    <summary>
+                        <a class="secondary" href="/category/core-styles"><strong>Core Styles</strong></a>
+                    </summary>
+                    <ul>
+                                <li>
+                                    <a class="secondary" href="/category/core-styles/blackletter-gothic">Blackletter, Gothic</a>
+                                </li>
+                                <li>
+                                    <a class="secondary" href="/category/core-styles/modern-minimal">Modern, Minimal</a>
+                                </li>
+                                <li>
+                                    <a class="secondary" href="/category/core-styles/monospace-typewriter">Monospace, Typewriter</a>
+                                </li>
+                                <li>
+                                    <a class="secondary" href="/category/core-styles/sans-serif">Sans Serif</a>
+                                </li>
+                                <li>
+                                    <a class="secondary" href="/category/core-styles/script-handwritten">Script, Handwritten</a>
+                                </li>
+                                <li>
+                                    <a class="secondary" href="/category/core-styles/style-variants">Style Variants</a>
+                                </li>
+                    </ul>
+                </details>
+                <details open>
+                    <summary>
+                        <a class="secondary" href="/category/display-styles"><strong>Display Styles</strong></a>
+                    </summary>
+                    <ul>
+                                <li>
+                                    <a class="secondary" href="/category/display-styles/decorative">Decorative</a>
+                                </li>
+                                <li>
+                                    <a class="secondary" href="/category/display-styles/display-general">Display General</a>
+                                </li>
+                                <li>
+                                    <a class="secondary" href="/category/display-styles/elegant-wedding">Elegant, Wedding</a>
+                                </li>
+                                <li>
+                                    <a class="secondary" href="/category/display-styles/fantasy-esoteric">Fantasy, Esoteric</a>
+                                </li>
+                                <li>
+                                    <a class="secondary" href="/category/display-styles/gaming">Gaming</a>
+                                </li>
+                                <li>
+                                    <a class="secondary" href="/category/display-styles/geometric-grid">Geometric, Grid</a>
+                                </li>
+                                <li>
+                                    <a class="secondary" href="/category/display-styles/horror-grunge">Horror, Grunge</a>
+                                </li>
+                                <li>
+                                    <a class="secondary" href="/category/display-styles/kids-cartoon">Kids, Cartoon</a>
+                                </li>
+                                <li>
+                                    <a class="secondary" href="/category/display-styles/music-dance">Music, Dance</a>
+                                </li>
+                                <li>
+                                    <a class="secondary" href="/category/display-styles/nature-organic">Nature, Organic</a>
+                                </li>
+                                <li>
+                                    <a class="secondary" href="/category/display-styles/pixel-bitmap">Pixel, Bitmap</a>
+                                </li>
+                                <li>
+                                    <a class="secondary" href="/category/display-styles/retro-vintage">Retro, Vintage</a>
+                                </li>
+                                <li>
+                                    <a class="secondary" href="/category/display-styles/sport">Sport</a>
+                                </li>
+                                <li>
+                                    <a class="secondary" href="/category/display-styles/stencil-military">Stencil, Military</a>
+                                </li>
+                                <li class="active">
+                                    <a class="secondary" href="/category/display-styles/techno-sci-fi" aria-current="page">Techno, Sci-Fi</a>
+                                </li>
+                                <li>
+                                    <a class="secondary" href="/category/display-styles/urban-tattoo">Urban, Tattoo</a>
+                                </li>
+                                <li>
+                                    <a class="secondary" href="/category/display-styles/western">Western</a>
+                                </li>
+                    </ul>
+                </details>
+                <details >
+                    <summary>
+                        <a class="secondary" href="/category/thematic-holiday"><strong>Thematic, Holiday</strong></a>
+                    </summary>
+                    <ul>
+                                <li>
+                                    <a class="secondary" href="/category/thematic-holiday/art-creative">Art, Creative</a>
+                                </li>
+                                <li>
+                                    <a class="secondary" href="/category/thematic-holiday/holiday-seasons">Holiday, Seasons</a>
+                                </li>
+                                <li>
+                                    <a class="secondary" href="/category/thematic-holiday/mood-lifestyle">Mood, Lifestyle</a>
+                                </li>
+                    </ul>
+                </details>
+                <details >
+                    <summary>
+                        <a class="secondary" href="/category/culture-language"><strong>Culture, Language</strong></a>
+                    </summary>
+                    <ul>
+                                <li>
+                                    <a class="secondary" href="/category/culture-language/ancient-mythic">Ancient, Mythic</a>
+                                </li>
+                                <li>
+                                    <a class="secondary" href="/category/culture-language/classical">Classical</a>
+                                </li>
+                                <li>
+                                    <a class="secondary" href="/category/culture-language/east-asian">East Asian</a>
+                                </li>
+                                <li>
+                                    <a class="secondary" href="/category/culture-language/european">European</a>
+                                </li>
+                                <li>
+                                    <a class="secondary" href="/category/culture-language/generic-foreign">Generic Foreign</a>
+                                </li>
+                                <li>
+                                    <a class="secondary" href="/category/culture-language/latin-american">Latin American</a>
+                                </li>
+                                <li>
+                                    <a class="secondary" href="/category/culture-language/middle-eastern-asian">Middle Eastern, Asian</a>
+                                </li>
+                                <li>
+                                    <a class="secondary" href="/category/culture-language/national-styles">National Styles</a>
+                                </li>
+                                <li>
+                                    <a class="secondary" href="/category/culture-language/vietnamese">Vietnamese</a>
+                                </li>
+                    </ul>
+                </details>
+                <details >
+                    <summary>
+                        <a class="secondary" href="/category/brand-media"><strong>Brand, Media</strong></a>
+                    </summary>
+                    <ul>
+                                <li>
+                                    <a class="secondary" href="/category/brand-media/brand-logo-style">Brand, Logo Style</a>
+                                </li>
+                                <li>
+                                    <a class="secondary" href="/category/brand-media/film-television">Film, Television</a>
+                                </li>
+                                <li>
+                                    <a class="secondary" href="/category/brand-media/franchise-character">Franchise / Character</a>
+                                </li>
+                    </ul>
+                </details>
+                <details >
+                    <summary>
+                        <a class="secondary" href="/category/symbols-icons"><strong>Symbols, Icons</strong></a>
+                    </summary>
+                    <ul>
+                                <li>
+                                    <a class="secondary" href="/category/symbols-icons/dingbats-ornaments">Dingbats, Ornaments</a>
+                                </li>
+                                <li>
+                                    <a class="secondary" href="/category/symbols-icons/people-faces">People, Faces</a>
+                                </li>
+                                <li>
+                                    <a class="secondary" href="/category/symbols-icons/shapes-icons">Shapes, Icons</a>
+                                </li>
+                    </ul>
+                </details>
+                <details >
+                    <summary>
+                        <a class="secondary" href="/category/system-technical"><strong>System, Technical</strong></a>
+                    </summary>
+                    <ul>
+                                <li>
+                                    <a class="secondary" href="/category/system-technical/encoding">Encoding</a>
+                                </li>
+                                <li>
+                                    <a class="secondary" href="/category/system-technical/os-fonts">OS Fonts</a>
+                                </li>
+                    </ul>
+                </details>
+                <details >
+                    <summary>
+                        <a class="secondary" href="/category/other"><strong>Other</strong></a>
+                    </summary>
+                    <ul>
+                                <li>
+                                    <a class="secondary" href="/category/other/miscellaneous">Miscellaneous</a>
+                                </li>
+                                <li>
+                                    <a class="secondary" href="/category/other/specialty">Specialty</a>
+                                </li>
+                    </ul>
+                </details>
+
+
+    </nav>
+</aside>
+
+    <nav aria-label="breadcrumb">
+    <ol>
+            <li>
+                    <a href="/">Home</a>
+            </li>
+            <li>
+                    <a href="/category/display-styles">Display Styles</a>
+            </li>
+            <li>
+                    <a href="/category/display-styles/techno-sci-fi">Techno, Sci-Fi</a>
+            </li>
+            <li>
+                    <span aria-current="page">Oxanium</span>
+            </li>
+    </ol>
+</nav>
+
+    <aside class="table-of-content">
+        <nav id="toc">
+            <details>
+                <summary><i class="icon-file-text"></i> <span>Table of contents</span></summary>
+                <ol>
+                    <li><a class="secondary" href="#summary">Summary</a></li>
+                    <li><a class="secondary" href="#font-preview-section">Custom preview</a></li>
+                    <li><a class="secondary" href="#characters-table">Characters table</a></li>
+                    <li><a class="secondary" href="#release-note">Release note</a></li>
+                    <li><a class="secondary" href="#archive">Download & Archive</a></li>
+                    <li><a class="secondary" href="#simmilar">Simmilar fonts</a></li>
+                </ol>
+            </details>
+
+            <div class="adr">
+                <ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-7253668261457811"
+     data-ad-slot="4908186718"
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins>
+
+            </div>
+        </nav>
+    </aside>
+
+
+    <div class="font-details">
+        <article id="summary">
+            <div class="heading">
+                <h1>Oxanium</h1>
+            </div>
+
+            <div class="summary-container">
+                <div class="font-summary">
+
+                    <div>
+                        <i class="icon-adn"></i> Font name:
+                    </div>
+                    <div class="grid-stats">
+                        <strong>Oxanium</strong>
+                            <a aria-label="Add from your favorites" role="button" class="outline" data-user="0" data-id="0" data-action="favorite">
+                                <i class="icon-heart"></i>
+                            </a>
+                    </div>
+
+                    <div><i class="icon-briefcase"></i> Categories</div>
+                    <div><a href="/category/display-styles/techno-sci-fi" title="Find all font by Techno, Sci-Fi category"><strong>Techno, Sci-Fi</strong></a></div>
+
+
+                        <div>
+                            <i class="icon-copyright"></i> Author:
+                        </div>
+                        <div>
+                            <a title="Find all font by Severin Meyer author" href="/author/severin-meyer">
+                                <strong>Severin Meyer</strong>
+                            </a>
+                        </div>
+                                            <div>
+                            <i class="icon-info"></i> License:
+                        </div>
+                        <div>
+                            <a title="Find all font with Public domain, GPL, OFL license" href="/license/public-domain-gpl-ofl">
+                                <strong>Public domain, GPL, OFL</strong>
+                            </a>
+                        </div>
+                                            <div>
+                            <i class="icon-link"></i> Website:
+                        </div>
+                        <div>
+                            https://sev.dev/fonts/
+                        </div>
+                    <div>
+                        <i class="icon-file-text"></i> Files:
+                    </div>
+                    <div>
+                        <strong><a href="#archive">17</a></strong>
+                    </div>
+
+                    <div>
+                        <i class="icon-eye"></i> Views:
+                    </div>
+                    <div class="grid-stats">
+                        <strong>264</strong>
+
+                    </div>
+
+                    <div>
+                        <i class="icon-download"></i> Downloads:
+                    </div>
+                    <div class="grid-stats">
+                        <strong>51</strong>
+
+                    </div>
+                    <div>
+                        <i class="icon-star"></i> Rating:
+                    </div>
+
+                    <div data-rating
+                         data-item-id="142388"
+                         data-avg="4"
+                         data-votes="2">
+                    </div>
+
+
+                    <div>
+                        <i class="icon-tag"></i> Tags
+                    </div>
+                    <div>
+                        <div>
+                            <a href="/tag/sci-fi" title="Find all font by Sci Fi tag"><strong>Sci Fi</strong></a>, <a href="/tag/techno" title="Find all font by Techno tag"><strong>Techno</strong></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gg-ad">
+                    <ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-7253668261457811"
+     data-ad-slot="4908186718"
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins>
+
+                </div>
+            </div>
+        </article>
+
+
+        <article id="font-preview-section">
+            <h2>Font custom preview</h2>
+
+            <form id="font-preview-form">
+                <div class="grid">
+                    <div>
+                        <label>Styles</label>
+                        <select name="style" aria-label="Select font style format" required>
+
+                                <option value="/data/2017/10/08/oxanium/Oxanium-Bold.ttf" selected>Oxanium-Bold.ttf</option>
+                                <option value="/data/2017/10/08/oxanium/Oxanium-ExtraBold.ttf" >Oxanium-ExtraBold.ttf</option>
+                                <option value="/data/2017/10/08/oxanium/Oxanium-ExtraLight.ttf" >Oxanium-ExtraLight.ttf</option>
+                                <option value="/data/2017/10/08/oxanium/Oxanium-Light.ttf" >Oxanium-Light.ttf</option>
+                                <option value="/data/2017/10/08/oxanium/Oxanium-Medium.ttf" >Oxanium-Medium.ttf</option>
+                                <option value="/data/2017/10/08/oxanium/Oxanium-Regular.ttf" >Oxanium-Regular.ttf</option>
+                                <option value="/data/2017/10/08/oxanium/Oxanium-SemiBold.ttf" >Oxanium-SemiBold.ttf</option>
+                                <option value="/data/2017/10/08/oxanium/Oxanium-Bold.woff" >Oxanium-Bold.woff</option>
+                                <option value="/data/2017/10/08/oxanium/Oxanium-ExtraBold.woff" >Oxanium-ExtraBold.woff</option>
+                                <option value="/data/2017/10/08/oxanium/Oxanium-ExtraLight.woff" >Oxanium-ExtraLight.woff</option>
+                                <option value="/data/2017/10/08/oxanium/Oxanium-Light.woff" >Oxanium-Light.woff</option>
+                                <option value="/data/2017/10/08/oxanium/Oxanium-Medium.woff" >Oxanium-Medium.woff</option>
+                                <option value="/data/2017/10/08/oxanium/Oxanium-Regular.woff" >Oxanium-Regular.woff</option>
+                                <option value="/data/2017/10/08/oxanium/Oxanium-SemiBold.woff" >Oxanium-SemiBold.woff</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>Color</label>
+                        <input type="color" name="color" aria-label="Color picker">
+                    </div>
+                </div>
+
+                <div>
+                    <label>
+                        <span>
+                            Size
+                            <strong id="font-size-value">32px</strong>
+                        </span>
+                    </label>
+                    <input type="range" name="size" min="10" max="120" value="32" aria-label="Customize size preview">
+                </div>
+
+                <div>
+                    <label>
+                        Text
+                    </label>
+                    <div id="preview-text-input"
+                         contenteditable="true"
+                         data-role="preview-text"
+                         data-placeholder="Write something to preview..."></div>
+                </div>
+            </form>
+
+            <div id="preview-render" aria-live="polite"></div>
+
+            <div class="pre-css">
+                <pre id="css-snippet-box"></pre>
+                <button type="button" id="copy-css-btn" aria-label="Copy custom font style using your website">
+                    <i class="icon-content_copy"></i>
+                </button>
+            </div>
+
+        </article>
+
+        <article id="characters-table">
+
+
+                <div class="grid">
+                    <h2>Characters table sample</h2>
+                    <select id="get-language" name="get-language" aria-label="Supported languages and preview..." onchange="changeCmap(142388, this.value);" required>
+                        <option value="" disabled selected>Select supports languages preview...</option>
+                            <optgroup label="Latin">
+                                    <option value="basic-latin">Basic Latin (95)</option>
+                                    <option value="latin-1">Latin-1 Supplement (96)</option>
+                                    <option value="latin-ext-a">Latin Extended-A (85)</option>
+                                    <option value="latin-ext-b">Latin Extended-B (6)</option>
+                                    <option value="latin-ext-add">Latin Extended Additional (1)</option>
+                            </optgroup>
+                            <optgroup label="European &amp; Classical Scripts">
+                                    <option value="greek">Greek and Coptic (1)</option>
+                            </optgroup>
+                            <optgroup label="Symbols &amp; Punctuation">
+                                    <option value="punctuation">General Punctuation (16)</option>
+                                    <option value="currency">Currency Symbols (3)</option>
+                                    <option value="letterlike">Letterlike Symbols (4)</option>
+                                    <option value="math">Mathematical Operators (14)</option>
+                                    <option value="geometric">Geometric Shapes (1)</option>
+                            </optgroup>
+                    </select>
+                </div>
+            <div id="table-chars">
+                    <div class="table-chars-r">
+                            <div>
+                                <span class="label">A</span>
+                                <span class="preview">A</span>
+                            </div>
+                            <div>
+                                <span class="label">B</span>
+                                <span class="preview">B</span>
+                            </div>
+                            <div>
+                                <span class="label">C</span>
+                                <span class="preview">C</span>
+                            </div>
+                            <div>
+                                <span class="label">D</span>
+                                <span class="preview">D</span>
+                            </div>
+                            <div>
+                                <span class="label">E</span>
+                                <span class="preview">E</span>
+                            </div>
+                            <div>
+                                <span class="label">F</span>
+                                <span class="preview">F</span>
+                            </div>
+                            <div>
+                                <span class="label">G</span>
+                                <span class="preview">G</span>
+                            </div>
+                            <div>
+                                <span class="label">H</span>
+                                <span class="preview">H</span>
+                            </div>
+                            <div>
+                                <span class="label">I</span>
+                                <span class="preview">I</span>
+                            </div>
+                            <div>
+                                <span class="label">J</span>
+                                <span class="preview">J</span>
+                            </div>
+                            <div>
+                                <span class="label">K</span>
+                                <span class="preview">K</span>
+                            </div>
+                            <div>
+                                <span class="label">L</span>
+                                <span class="preview">L</span>
+                            </div>
+                            <div>
+                                <span class="label">M</span>
+                                <span class="preview">M</span>
+                            </div>
+                            <div>
+                                <span class="label">N</span>
+                                <span class="preview">N</span>
+                            </div>
+                            <div>
+                                <span class="label">O</span>
+                                <span class="preview">O</span>
+                            </div>
+                            <div>
+                                <span class="label">P</span>
+                                <span class="preview">P</span>
+                            </div>
+                            <div>
+                                <span class="label">Q</span>
+                                <span class="preview">Q</span>
+                            </div>
+                            <div>
+                                <span class="label">R</span>
+                                <span class="preview">R</span>
+                            </div>
+                            <div>
+                                <span class="label">S</span>
+                                <span class="preview">S</span>
+                            </div>
+                            <div>
+                                <span class="label">T</span>
+                                <span class="preview">T</span>
+                            </div>
+                            <div>
+                                <span class="label">U</span>
+                                <span class="preview">U</span>
+                            </div>
+                            <div>
+                                <span class="label">V</span>
+                                <span class="preview">V</span>
+                            </div>
+                            <div>
+                                <span class="label">W</span>
+                                <span class="preview">W</span>
+                            </div>
+                            <div>
+                                <span class="label">X</span>
+                                <span class="preview">X</span>
+                            </div>
+                            <div>
+                                <span class="label">Y</span>
+                                <span class="preview">Y</span>
+                            </div>
+                            <div>
+                                <span class="label">Z</span>
+                                <span class="preview">Z</span>
+                            </div>
+                    </div>
+                    <div class="table-chars-r">
+                            <div>
+                                <span class="label">a</span>
+                                <span class="preview">a</span>
+                            </div>
+                            <div>
+                                <span class="label">b</span>
+                                <span class="preview">b</span>
+                            </div>
+                            <div>
+                                <span class="label">c</span>
+                                <span class="preview">c</span>
+                            </div>
+                            <div>
+                                <span class="label">d</span>
+                                <span class="preview">d</span>
+                            </div>
+                            <div>
+                                <span class="label">e</span>
+                                <span class="preview">e</span>
+                            </div>
+                            <div>
+                                <span class="label">f</span>
+                                <span class="preview">f</span>
+                            </div>
+                            <div>
+                                <span class="label">g</span>
+                                <span class="preview">g</span>
+                            </div>
+                            <div>
+                                <span class="label">h</span>
+                                <span class="preview">h</span>
+                            </div>
+                            <div>
+                                <span class="label">i</span>
+                                <span class="preview">i</span>
+                            </div>
+                            <div>
+                                <span class="label">j</span>
+                                <span class="preview">j</span>
+                            </div>
+                            <div>
+                                <span class="label">k</span>
+                                <span class="preview">k</span>
+                            </div>
+                            <div>
+                                <span class="label">l</span>
+                                <span class="preview">l</span>
+                            </div>
+                            <div>
+                                <span class="label">m</span>
+                                <span class="preview">m</span>
+                            </div>
+                            <div>
+                                <span class="label">n</span>
+                                <span class="preview">n</span>
+                            </div>
+                            <div>
+                                <span class="label">o</span>
+                                <span class="preview">o</span>
+                            </div>
+                            <div>
+                                <span class="label">p</span>
+                                <span class="preview">p</span>
+                            </div>
+                            <div>
+                                <span class="label">q</span>
+                                <span class="preview">q</span>
+                            </div>
+                            <div>
+                                <span class="label">r</span>
+                                <span class="preview">r</span>
+                            </div>
+                            <div>
+                                <span class="label">s</span>
+                                <span class="preview">s</span>
+                            </div>
+                            <div>
+                                <span class="label">t</span>
+                                <span class="preview">t</span>
+                            </div>
+                            <div>
+                                <span class="label">u</span>
+                                <span class="preview">u</span>
+                            </div>
+                            <div>
+                                <span class="label">v</span>
+                                <span class="preview">v</span>
+                            </div>
+                            <div>
+                                <span class="label">w</span>
+                                <span class="preview">w</span>
+                            </div>
+                            <div>
+                                <span class="label">x</span>
+                                <span class="preview">x</span>
+                            </div>
+                            <div>
+                                <span class="label">y</span>
+                                <span class="preview">y</span>
+                            </div>
+                            <div>
+                                <span class="label">z</span>
+                                <span class="preview">z</span>
+                            </div>
+                    </div>
+                    <div class="table-chars-r">
+                            <div>
+                                <span class="label">0</span>
+                                <span class="preview">0</span>
+                            </div>
+                            <div>
+                                <span class="label">1</span>
+                                <span class="preview">1</span>
+                            </div>
+                            <div>
+                                <span class="label">2</span>
+                                <span class="preview">2</span>
+                            </div>
+                            <div>
+                                <span class="label">3</span>
+                                <span class="preview">3</span>
+                            </div>
+                            <div>
+                                <span class="label">4</span>
+                                <span class="preview">4</span>
+                            </div>
+                            <div>
+                                <span class="label">5</span>
+                                <span class="preview">5</span>
+                            </div>
+                            <div>
+                                <span class="label">6</span>
+                                <span class="preview">6</span>
+                            </div>
+                            <div>
+                                <span class="label">7</span>
+                                <span class="preview">7</span>
+                            </div>
+                            <div>
+                                <span class="label">8</span>
+                                <span class="preview">8</span>
+                            </div>
+                            <div>
+                                <span class="label">9</span>
+                                <span class="preview">9</span>
+                            </div>
+                    </div>
+                    <div class="table-chars-r">
+                            <div>
+                                <span class="label">)</span>
+                                <span class="preview">)</span>
+                            </div>
+                            <div>
+                                <span class="label">!</span>
+                                <span class="preview">!</span>
+                            </div>
+                            <div>
+                                <span class="label">2</span>
+                                <span class="preview">2</span>
+                            </div>
+                            <div>
+                                <span class="label">#</span>
+                                <span class="preview">#</span>
+                            </div>
+                            <div>
+                                <span class="label">$</span>
+                                <span class="preview">$</span>
+                            </div>
+                            <div>
+                                <span class="label">%</span>
+                                <span class="preview">%</span>
+                            </div>
+                            <div>
+                                <span class="label">^</span>
+                                <span class="preview">^</span>
+                            </div>
+                            <div>
+                                <span class="label">&amp;</span>
+                                <span class="preview">&amp;</span>
+                            </div>
+                            <div>
+                                <span class="label">*</span>
+                                <span class="preview">*</span>
+                            </div>
+                            <div>
+                                <span class="label">(</span>
+                                <span class="preview">(</span>
+                            </div>
+                            <div>
+                                <span class="label">.</span>
+                                <span class="preview">.</span>
+                            </div>
+                            <div>
+                                <span class="label">/</span>
+                                <span class="preview">/</span>
+                            </div>
+                            <div>
+                                <span class="label">;</span>
+                                <span class="preview">;</span>
+                            </div>
+                            <div>
+                                <span class="label">&#39;</span>
+                                <span class="preview">&#39;</span>
+                            </div>
+                            <div>
+                                <span class="label">[</span>
+                                <span class="preview">[</span>
+                            </div>
+                            <div>
+                                <span class="label">&lt;</span>
+                                <span class="preview">&lt;</span>
+                            </div>
+                            <div>
+                                <span class="label">?</span>
+                                <span class="preview">?</span>
+                            </div>
+                            <div>
+                                <span class="label">&quot;</span>
+                                <span class="preview">&quot;</span>
+                            </div>
+                            <div>
+                                <span class="label">}</span>
+                                <span class="preview">}</span>
+                            </div>
+                    </div>
+            </div>
+        </article>
+
+
+
+        <article id="release-note">
+            <h2>Release note</h2>
+Oxanium is a square, futuristic font family. It includes seven weights, and supports the Adobe Latin 3 character set.<br /><br />Optimized webfont versions are available at<a target="_blank" rel="nofollow"><br />https://sev.dev/fonts/oxanium/</a>        </article>
+
+
+        <article id="archive">
+            <div class="grid">
+                <h2>Font archive files</h2>
+                    <a aria-label="Download all Oxanium font, oxanium.zip" role="button" href="https://static.wfonts.com/download/data/2017/10/08/oxanium/oxanium.zip" track-method="download" track-id="142388">
+                        <i class="icon-download"></i> <span>Download oxanium.zip</span> (372.5KB)
+                    </a>
+            </div>
+            <div class="font-archive">
+                <strong>#</strong>
+                <strong>File name</strong>
+                <strong>Size</strong>
+                <strong></strong>
+
+                    <strong class="idx">1</strong>
+                    <strong class="filename">
+                        FONTLOG.txt
+                    </strong>
+                    <span>
+                        980B
+                    </span>
+                    <span>
+                            <a role="button" href="https://static.wfonts.com/download/data/2017/10/08/oxanium/FONTLOG.txt" aria-label="Download FONTLOG.txt" track-method="download" track-id="142388"><i class="icon-download"></i></a>
+                    </span>
+                    <strong class="idx">2</strong>
+                    <strong class="filename">
+                        LICENSE.txt
+                    </strong>
+                    <span>
+                        4.3KB
+                    </span>
+                    <span>
+                            <a role="button" href="https://static.wfonts.com/download/data/2017/10/08/oxanium/LICENSE.txt" aria-label="Download LICENSE.txt" track-method="download" track-id="142388"><i class="icon-download"></i></a>
+                    </span>
+                    <strong class="idx">3</strong>
+                    <strong class="filename">
+                        Oxanium-Bold.ttf
+                    </strong>
+                    <span>
+                        54.2KB
+                    </span>
+                    <span>
+                            <a role="button" href="https://static.wfonts.com/download/data/2017/10/08/oxanium/Oxanium-Bold.ttf" aria-label="Download Oxanium-Bold.ttf" track-method="download" track-id="142388"><i class="icon-download"></i></a>
+                    </span>
+                    <strong class="idx">4</strong>
+                    <strong class="filename">
+                        Oxanium-ExtraBold.ttf
+                    </strong>
+                    <span>
+                        54.3KB
+                    </span>
+                    <span>
+                            <a role="button" href="https://static.wfonts.com/download/data/2017/10/08/oxanium/Oxanium-ExtraBold.ttf" aria-label="Download Oxanium-ExtraBold.ttf" track-method="download" track-id="142388"><i class="icon-download"></i></a>
+                    </span>
+                    <strong class="idx">5</strong>
+                    <strong class="filename">
+                        Oxanium-ExtraLight.ttf
+                    </strong>
+                    <span>
+                        54.4KB
+                    </span>
+                    <span>
+                            <a role="button" href="https://static.wfonts.com/download/data/2017/10/08/oxanium/Oxanium-ExtraLight.ttf" aria-label="Download Oxanium-ExtraLight.ttf" track-method="download" track-id="142388"><i class="icon-download"></i></a>
+                    </span>
+                    <strong class="idx">6</strong>
+                    <strong class="filename">
+                        Oxanium-Light.ttf
+                    </strong>
+                    <span>
+                        54.3KB
+                    </span>
+                    <span>
+                            <a role="button" href="https://static.wfonts.com/download/data/2017/10/08/oxanium/Oxanium-Light.ttf" aria-label="Download Oxanium-Light.ttf" track-method="download" track-id="142388"><i class="icon-download"></i></a>
+                    </span>
+                    <strong class="idx">7</strong>
+                    <strong class="filename">
+                        Oxanium-Medium.ttf
+                    </strong>
+                    <span>
+                        54.3KB
+                    </span>
+                    <span>
+                            <a role="button" href="https://static.wfonts.com/download/data/2017/10/08/oxanium/Oxanium-Medium.ttf" aria-label="Download Oxanium-Medium.ttf" track-method="download" track-id="142388"><i class="icon-download"></i></a>
+                    </span>
+                    <strong class="idx">8</strong>
+                    <strong class="filename">
+                        Oxanium-Regular.ttf
+                    </strong>
+                    <span>
+                        54.2KB
+                    </span>
+                    <span>
+                            <a role="button" href="https://static.wfonts.com/download/data/2017/10/08/oxanium/Oxanium-Regular.ttf" aria-label="Download Oxanium-Regular.ttf" track-method="download" track-id="142388"><i class="icon-download"></i></a>
+                    </span>
+                    <strong class="idx">9</strong>
+                    <strong class="filename">
+                        Oxanium-SemiBold.ttf
+                    </strong>
+                    <span>
+                        54.3KB
+                    </span>
+                    <span>
+                            <a role="button" href="https://static.wfonts.com/download/data/2017/10/08/oxanium/Oxanium-SemiBold.ttf" aria-label="Download Oxanium-SemiBold.ttf" track-method="download" track-id="142388"><i class="icon-download"></i></a>
+                    </span>
+                    <strong class="idx">10</strong>
+                    <strong class="filename">
+                        oxanium.png
+                    </strong>
+                    <span>
+                        16.5KB
+                    </span>
+                    <span>
+                            <a role="button" href="https://static.wfonts.com/download/data/2017/10/08/oxanium/oxanium.png" aria-label="Download oxanium.png" track-method="download" track-id="142388"><i class="icon-download"></i></a>
+                    </span>
+                    <strong class="idx">11</strong>
+                    <strong class="filename">
+                        Oxanium-Bold.woff
+                    </strong>
+                    <span>
+                        24.2KB
+                    </span>
+                    <span>
+                            <a role="button" href="https://static.wfonts.com/download/data/2017/10/08/oxanium/Oxanium-Bold.woff" aria-label="Download Oxanium-Bold.woff" track-method="download" track-id="142388"><i class="icon-download"></i></a>
+                    </span>
+                    <strong class="idx">12</strong>
+                    <strong class="filename">
+                        Oxanium-ExtraBold.woff
+                    </strong>
+                    <span>
+                        24.4KB
+                    </span>
+                    <span>
+                            <a role="button" href="https://static.wfonts.com/download/data/2017/10/08/oxanium/Oxanium-ExtraBold.woff" aria-label="Download Oxanium-ExtraBold.woff" track-method="download" track-id="142388"><i class="icon-download"></i></a>
+                    </span>
+                    <strong class="idx">13</strong>
+                    <strong class="filename">
+                        Oxanium-ExtraLight.woff
+                    </strong>
+                    <span>
+                        24.5KB
+                    </span>
+                    <span>
+                            <a role="button" href="https://static.wfonts.com/download/data/2017/10/08/oxanium/Oxanium-ExtraLight.woff" aria-label="Download Oxanium-ExtraLight.woff" track-method="download" track-id="142388"><i class="icon-download"></i></a>
+                    </span>
+                    <strong class="idx">14</strong>
+                    <strong class="filename">
+                        Oxanium-Light.woff
+                    </strong>
+                    <span>
+                        24.5KB
+                    </span>
+                    <span>
+                            <a role="button" href="https://static.wfonts.com/download/data/2017/10/08/oxanium/Oxanium-Light.woff" aria-label="Download Oxanium-Light.woff" track-method="download" track-id="142388"><i class="icon-download"></i></a>
+                    </span>
+                    <strong class="idx">15</strong>
+                    <strong class="filename">
+                        Oxanium-Medium.woff
+                    </strong>
+                    <span>
+                        24.5KB
+                    </span>
+                    <span>
+                            <a role="button" href="https://static.wfonts.com/download/data/2017/10/08/oxanium/Oxanium-Medium.woff" aria-label="Download Oxanium-Medium.woff" track-method="download" track-id="142388"><i class="icon-download"></i></a>
+                    </span>
+                    <strong class="idx">16</strong>
+                    <strong class="filename">
+                        Oxanium-Regular.woff
+                    </strong>
+                    <span>
+                        24.1KB
+                    </span>
+                    <span>
+                            <a role="button" href="https://static.wfonts.com/download/data/2017/10/08/oxanium/Oxanium-Regular.woff" aria-label="Download Oxanium-Regular.woff" track-method="download" track-id="142388"><i class="icon-download"></i></a>
+                    </span>
+                    <strong class="idx">17</strong>
+                    <strong class="filename">
+                        Oxanium-SemiBold.woff
+                    </strong>
+                    <span>
+                        24.4KB
+                    </span>
+                    <span>
+                            <a role="button" href="https://static.wfonts.com/download/data/2017/10/08/oxanium/Oxanium-SemiBold.woff" aria-label="Download Oxanium-SemiBold.woff" track-method="download" track-id="142388"><i class="icon-download"></i></a>
+                    </span>
+            </div>
+        </article>
+
+        <article class="similar" id="simmilar">
+            <h2>Simmilar fonts</h2>
+
+<div class="font-item">
+    <p><a title="Download free font Xolonium" href="/font/xolonium">Xolonium</a></p>
+
+        <div class="font-image">
+                <a href="/font/xolonium" aria-label="Download Xolonium font">
+                    <img src="https://media.wfonts.com/viewfont/m/data/2016/05/25/xolonium/Xolonium-Bold.otf" width="800" height="120" alt="Xolonium"
+                         srcset="https://media.wfonts.com/viewfont/s/data/2016/05/25/xolonium/Xolonium-Bold.otf 400w,https://media.wfonts.com/viewfont/m/data/2016/05/25/xolonium/Xolonium-Bold.otf 800w"
+                         sizes="(max-width: 768px) 400px, 800px"
+                         loading="lazy">
+                </a>
+
+        </div>
+
+    <div class="font-meta">
+
+        <span class="font-stats">
+            <span class="stas-view">
+                <i class="icon-eye"></i> 272
+            </span>
+
+            <span class="stas-download">
+                <i class="icon-download"></i> 28
+            </span>
+            <span class="stas-rate">
+                <i class="icon-star-o"></i> 0
+            </span>
+        </span>
+        <span class="show-rate-list" data-rating data-avg="0" data-item-id="13199" data-readonly="1" data-showonly="1"></span>
+    </div>
+</div>
+
+<div class="font-item">
+    <p><a title="Download free font Gamma 1500" href="/font/gamma-1500">Gamma 1500</a></p>
+
+        <div class="font-image">
+                <a href="/font/gamma-1500" aria-label="Download Gamma 1500 font">
+                    <img src="https://media.wfonts.com/viewfont/m/data/2014/02/16/gamma-1500/gamma1500.ttf" width="800" height="120" alt="Gamma 1500"
+                         srcset="https://media.wfonts.com/viewfont/s/data/2014/02/16/gamma-1500/gamma1500.ttf 400w,https://media.wfonts.com/viewfont/m/data/2014/02/16/gamma-1500/gamma1500.ttf 800w"
+                         sizes="(max-width: 768px) 400px, 800px"
+                         loading="lazy">
+                </a>
+
+        </div>
+
+    <div class="font-meta">
+
+        <span class="font-stats">
+            <span class="stas-view">
+                <i class="icon-eye"></i> 95
+            </span>
+
+            <span class="stas-download">
+                <i class="icon-download"></i> 5
+            </span>
+            <span class="stas-rate">
+                <i class="icon-star-o"></i> 2
+            </span>
+        </span>
+        <span class="show-rate-list" data-rating data-avg="4" data-item-id="146542" data-readonly="1" data-showonly="1"></span>
+    </div>
+</div>
+
+<div class="font-item">
+    <p><a title="Download free font Kreon" href="/font/kreon">Kreon</a></p>
+
+        <div class="font-image">
+                <a href="/font/kreon" aria-label="Download Kreon font">
+                    <img src="https://media.wfonts.com/viewfont/m/data/2016/02/28/kreon/Kreon Outline Italic.ttf" width="800" height="120" alt="Kreon"
+                         srcset="https://media.wfonts.com/viewfont/s/data/2016/02/28/kreon/Kreon%20Outline%20Italic.ttf 400w,https://media.wfonts.com/viewfont/m/data/2016/02/28/kreon/Kreon%20Outline%20Italic.ttf 800w"
+                         sizes="(max-width: 768px) 400px, 800px"
+                         loading="lazy">
+                </a>
+
+        </div>
+
+    <div class="font-meta">
+
+        <span class="font-stats">
+            <span class="stas-view">
+                <i class="icon-eye"></i> 232
+            </span>
+
+            <span class="stas-download">
+                <i class="icon-download"></i> 39
+            </span>
+            <span class="stas-rate">
+                <i class="icon-star-o"></i> 3
+            </span>
+        </span>
+        <span class="show-rate-list" data-rating data-avg="3.333333" data-item-id="109434" data-readonly="1" data-showonly="1"></span>
+    </div>
+</div>
+
+<div class="font-item">
+    <p><a title="Download free font Obti Sans" href="/font/obti-sans">Obti Sans</a></p>
+
+        <div class="font-image">
+                <a href="/font/obti-sans" aria-label="Download Obti Sans font">
+                    <img src="https://media.wfonts.com/viewfont/m/data/2016/10/19/obti-sans/Obti Sans - Mac.ttf" width="800" height="120" alt="Obti Sans"
+                         srcset="https://media.wfonts.com/viewfont/s/data/2016/10/19/obti-sans/Obti%20Sans%20-%20Mac.ttf 400w,https://media.wfonts.com/viewfont/m/data/2016/10/19/obti-sans/Obti%20Sans%20-%20Mac.ttf 800w"
+                         sizes="(max-width: 768px) 400px, 800px"
+                         loading="lazy">
+                </a>
+
+        </div>
+
+    <div class="font-meta">
+
+        <span class="font-stats">
+            <span class="stas-view">
+                <i class="icon-eye"></i> 123
+            </span>
+
+            <span class="stas-download">
+                <i class="icon-download"></i> 6
+            </span>
+            <span class="stas-rate">
+                <i class="icon-star-o"></i> 1
+            </span>
+        </span>
+        <span class="show-rate-list" data-rating data-avg="4" data-item-id="109786" data-readonly="1" data-showonly="1"></span>
+    </div>
+</div>
+
+<div class="font-item">
+    <p><a title="Download free font Thoemel" href="/font/thoemel">Thoemel</a></p>
+
+        <div class="font-image">
+                <a href="/font/thoemel" aria-label="Download Thoemel font">
+                    <img src="https://media.wfonts.com/viewfont/m/data/2017/01/10/thoemel/Thoemel.ttf" width="800" height="120" alt="Thoemel"
+                         srcset="https://media.wfonts.com/viewfont/s/data/2017/01/10/thoemel/Thoemel.ttf 400w,https://media.wfonts.com/viewfont/m/data/2017/01/10/thoemel/Thoemel.ttf 800w"
+                         sizes="(max-width: 768px) 400px, 800px"
+                         loading="lazy">
+                </a>
+
+        </div>
+
+    <div class="font-meta">
+
+        <span class="font-stats">
+            <span class="stas-view">
+                <i class="icon-eye"></i> 128
+            </span>
+
+            <span class="stas-download">
+                <i class="icon-download"></i> 5
+            </span>
+            <span class="stas-rate">
+                <i class="icon-star-o"></i> 2
+            </span>
+        </span>
+        <span class="show-rate-list" data-rating data-avg="4" data-item-id="111157" data-readonly="1" data-showonly="1"></span>
+    </div>
+</div>
+
+<div class="font-item">
+    <p><a title="Download free font Unicephalon" href="/font/unicephalon">Unicephalon</a></p>
+
+        <div class="font-image">
+                <a href="/font/unicephalon" aria-label="Download Unicephalon font">
+                    <img src="https://media.wfonts.com/viewfont/m/data/2017/10/16/unicephalon/unicephalon.ttf" width="800" height="120" alt="Unicephalon"
+                         srcset="https://media.wfonts.com/viewfont/s/data/2017/10/16/unicephalon/unicephalon.ttf 400w,https://media.wfonts.com/viewfont/m/data/2017/10/16/unicephalon/unicephalon.ttf 800w"
+                         sizes="(max-width: 768px) 400px, 800px"
+                         loading="lazy">
+                </a>
+
+        </div>
+
+    <div class="font-meta">
+
+        <span class="font-stats">
+            <span class="stas-view">
+                <i class="icon-eye"></i> 78
+            </span>
+
+            <span class="stas-download">
+                <i class="icon-download"></i> 0
+            </span>
+            <span class="stas-rate">
+                <i class="icon-star-o"></i> 1
+            </span>
+        </span>
+        <span class="show-rate-list" data-rating data-avg="3" data-item-id="131552" data-readonly="1" data-showonly="1"></span>
+    </div>
+</div>
+
+<div class="font-item">
+    <p><a title="Download free font Supercomputer" href="/font/supercomputer">Supercomputer</a></p>
+
+        <div class="font-image">
+                <a href="/font/supercomputer" aria-label="Download Supercomputer font">
+                    <img src="https://media.wfonts.com/viewfont/m/data/2017/10/16/supercomputer/supercomputer.ttf" width="800" height="120" alt="Supercomputer"
+                         srcset="https://media.wfonts.com/viewfont/s/data/2017/10/16/supercomputer/supercomputer.ttf 400w,https://media.wfonts.com/viewfont/m/data/2017/10/16/supercomputer/supercomputer.ttf 800w"
+                         sizes="(max-width: 768px) 400px, 800px"
+                         loading="lazy">
+                </a>
+
+        </div>
+
+    <div class="font-meta">
+
+        <span class="font-stats">
+            <span class="stas-view">
+                <i class="icon-eye"></i> 70
+            </span>
+
+            <span class="stas-download">
+                <i class="icon-download"></i> 1
+            </span>
+            <span class="stas-rate">
+                <i class="icon-star-o"></i> 1
+            </span>
+        </span>
+        <span class="show-rate-list" data-rating data-avg="3" data-item-id="131553" data-readonly="1" data-showonly="1"></span>
+    </div>
+</div>
+
+<div class="font-item">
+    <p><a title="Download free font Multivac" href="/font/multivac">Multivac</a></p>
+
+        <div class="font-image">
+                <a href="/font/multivac" aria-label="Download Multivac font">
+                    <img src="https://media.wfonts.com/viewfont/m/data/2017/10/16/multivac/multivac-ghost.ttf" width="800" height="120" alt="Multivac"
+                         srcset="https://media.wfonts.com/viewfont/s/data/2017/10/16/multivac/multivac-ghost.ttf 400w,https://media.wfonts.com/viewfont/m/data/2017/10/16/multivac/multivac-ghost.ttf 800w"
+                         sizes="(max-width: 768px) 400px, 800px"
+                         loading="lazy">
+                </a>
+
+        </div>
+
+    <div class="font-meta">
+
+        <span class="font-stats">
+            <span class="stas-view">
+                <i class="icon-eye"></i> 70
+            </span>
+
+            <span class="stas-download">
+                <i class="icon-download"></i> 2
+            </span>
+            <span class="stas-rate">
+                <i class="icon-star-o"></i> 1
+            </span>
+        </span>
+        <span class="show-rate-list" data-rating data-avg="3" data-item-id="131554" data-readonly="1" data-showonly="1"></span>
+    </div>
+</div>
+
+<div class="font-item">
+    <p><a title="Download free font Membra" href="/font/membra">Membra</a></p>
+
+        <div class="font-image">
+                <a href="/font/membra" aria-label="Download Membra font">
+                    <img src="https://media.wfonts.com/viewfont/m/data/2017/10/16/membra/membra.ttf" width="800" height="120" alt="Membra"
+                         srcset="https://media.wfonts.com/viewfont/s/data/2017/10/16/membra/membra.ttf 400w,https://media.wfonts.com/viewfont/m/data/2017/10/16/membra/membra.ttf 800w"
+                         sizes="(max-width: 768px) 400px, 800px"
+                         loading="lazy">
+                </a>
+
+        </div>
+
+    <div class="font-meta">
+
+        <span class="font-stats">
+            <span class="stas-view">
+                <i class="icon-eye"></i> 114
+            </span>
+
+            <span class="stas-download">
+                <i class="icon-download"></i> 1
+            </span>
+            <span class="stas-rate">
+                <i class="icon-star-o"></i> 2
+            </span>
+        </span>
+        <span class="show-rate-list" data-rating data-avg="3" data-item-id="131555" data-readonly="1" data-showonly="1"></span>
+    </div>
+</div>
+
+<div class="font-item">
+    <p><a title="Download free font Lazenby Computer" href="/font/lazenby-computer">Lazenby Computer</a></p>
+
+        <div class="font-image">
+                <a href="/font/lazenby-computer" aria-label="Download Lazenby Computer font">
+                    <img src="https://media.wfonts.com/viewfont/m/data/2017/10/16/lazenby-computer/LazenbyCompSmooth.ttf" width="800" height="120" alt="Lazenby Computer"
+                         srcset="https://media.wfonts.com/viewfont/s/data/2017/10/16/lazenby-computer/LazenbyCompSmooth.ttf 400w,https://media.wfonts.com/viewfont/m/data/2017/10/16/lazenby-computer/LazenbyCompSmooth.ttf 800w"
+                         sizes="(max-width: 768px) 400px, 800px"
+                         loading="lazy">
+                </a>
+
+        </div>
+
+    <div class="font-meta">
+
+        <span class="font-stats">
+            <span class="stas-view">
+                <i class="icon-eye"></i> 158
+            </span>
+
+            <span class="stas-download">
+                <i class="icon-download"></i> 7
+            </span>
+            <span class="stas-rate">
+                <i class="icon-star-o"></i> 2
+            </span>
+        </span>
+        <span class="show-rate-list" data-rating data-avg="3" data-item-id="131556" data-readonly="1" data-showonly="1"></span>
+    </div>
+</div>
+        </article>
+
+    </div>
+</main>
+
+
+
+
+
+
+
+
+    <footer>
+        <div class="container">
+            <section>
+                <aside class="links">
+                    <nav>
+                        <div class="browse-az">
+                            <div class="browse-az-wrapper">
+                                <strong>Browse fonts</strong>
+                                <ul>
+                                        <li><a class="secondary" href="/prefix/0">#</a></li>
+                                        <li><a class="secondary" href="/prefix/a">A</a></li>
+                                        <li><a class="secondary" href="/prefix/b">B</a></li>
+                                        <li><a class="secondary" href="/prefix/c">C</a></li>
+                                        <li><a class="secondary" href="/prefix/d">D</a></li>
+                                        <li><a class="secondary" href="/prefix/e">E</a></li>
+                                        <li><a class="secondary" href="/prefix/f">F</a></li>
+                                        <li><a class="secondary" href="/prefix/g">G</a></li>
+                                        <li><a class="secondary" href="/prefix/h">H</a></li>
+                                        <li><a class="secondary" href="/prefix/i">I</a></li>
+                                        <li><a class="secondary" href="/prefix/j">J</a></li>
+                                        <li><a class="secondary" href="/prefix/k">K</a></li>
+                                        <li><a class="secondary" href="/prefix/l">L</a></li>
+                                        <li><a class="secondary" href="/prefix/m">M</a></li>
+                                        <li><a class="secondary" href="/prefix/n">N</a></li>
+                                        <li><a class="secondary" href="/prefix/o">O</a></li>
+                                        <li><a class="secondary" href="/prefix/p">P</a></li>
+                                        <li><a class="secondary" href="/prefix/q">Q</a></li>
+                                        <li><a class="secondary" href="/prefix/r">R</a></li>
+                                        <li><a class="secondary" href="/prefix/s">S</a></li>
+                                        <li><a class="secondary" href="/prefix/t">T</a></li>
+                                        <li><a class="secondary" href="/prefix/v">V</a></li>
+                                        <li><a class="secondary" href="/prefix/u">U</a></li>
+                                        <li><a class="secondary" href="/prefix/x">X</a></li>
+                                        <li><a class="secondary" href="/prefix/y">Y</a></li>
+                                        <li><a class="secondary" href="/prefix/z">Z</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                            <ul>
+                                <li><strong>Categories</strong></li>
+                                    <li><a class="secondary" href="/category/culture-language">Culture, Language</a></li>
+                                    <li><a class="secondary" href="/category/symbols-icons">Symbols, Icons</a></li>
+                                    <li><a class="secondary" href="/category/core-styles">Core Styles</a></li>
+                                    <li><a class="secondary" href="/category/brand-media">Brand, Media</a></li>
+                                    <li><a class="secondary" href="/category/display-styles">Display Styles</a></li>
+                                    <li><a class="secondary" href="/category/thematic-holiday">Thematic, Holiday</a></li>
+                                                            </ul>
+                            <ul>
+                                <li><strong>Quick links</strong></li>
+                                    <li><a class="secondary" href="/top/rated" target="_self">Popular Fonts</a></li>
+                                    <li><a class="secondary" href="/top/view" target="_self">Cool fonts</a></li>
+                                    <li><a class="secondary" href="/top/download" target="_self">Most download fonts</a></li>
+                                    <li><a class="secondary" href="/top/recent" target="_self">Latest fonts</a></li>
+                                                                    <li><a class="secondary" href="javascript:;" data-cookie-open="settings">Cookie settings</a></li>
+                            </ul>
+                            <ul>
+                                <li><strong>Useful Info</strong></li>
+                                    <li><a class="secondary" href="/about" target="_self">About Us</a></li>
+                                    <li><a class="secondary" href="/contact" target="_self">Contact Us</a></li>
+                                    <li><a class="secondary" href="/tos" target="_self">Terms &amp; Conditions</a></li>
+                                    <li><a class="secondary" href="/privacy" target="_self">Privacy Policy</a></li>
+                                    <li><a class="secondary" href="/cookie-policy" target="_self">Cookies Policy</a></li>
+                                    <li><a class="secondary" href="/Account/UploadFont" target="_self">Upload a Font</a></li>
+                                                            </ul>
+                    </nav>
+                </aside>
+            </section>
+        </div>
+
+        <section>
+            <hr />
+            <div class="container">2025 © All Rights Reserved.</div>
+        </section>
+    </footer>
+
+
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6b109475cc7f576',t:'MTc5NzQ1OTIxNg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6b109475cc7f576',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
