@@ -7,28 +7,56 @@ Structure: [_structure.md](_structure.md)
 
 ## Intro
 
-Gear, tools, consumables. Attach to a [hero](hero.md) or [unit](unit.md). MVP: **simple attach** — no procedural legendaries.
+Gear with **identity** — a pistol vs an assault rifle is a choice, not a HUD counter.
+
+Items are **cards in cards**: they live in slots **inside** a [colonist](colonist.md). Open the person → swap loadout. Closed on the mat, the colonist may show a small cue; the Item is not a separate board tile while equipped.
+
+**Not nested:** other colonists, Locations, Events — those stay on the mat. Fungible colony goods are **Resources** (Food, Metal, Fabric, Power Cells) — see [production.md](../production.md).
+
+MVP: **simple attach** — no procedural legendaries. Each Item has a **tier** (I–IV) so progression stays honest — [production.md](../production.md#progression--rating).
 
 ---
 
 ## Catalog
 
-1. Gear  
+1. Weapons  
+  *(no cards yet — melee vs ranged)*  
+2. Tools  
   *(no cards yet)*  
-2. Consumables  
+3. Wear  
+  *(no cards yet)*  
+4. Consumables  
   *(no cards yet)*  
 
 ---
 
-## 1. Gear
+## 1. Weapons
 
-*(No cards listed yet.)*
+Fit **one melee slot** or **one ranged slot** on a colonist ([colonist.md](colonist.md#41-weapons-2)).
+
+- Define **damage** for that attack mode.
+- Scale with colonist **Melee** or **Ranged**.
+- Combat **commit** = activate colonist; **resolve** = auto + light RNG; which weapon applies = range/context (adjacent → melee slot, farther → ranged slot).
 
 ---
 
-## 2. Consumables
+## 2. Tools
+
+Fit the **two tool slots**. Soft production bonuses when staffing (Farming / Crafting / Labor). Catalog TBD.
+
+---
+
+## 3. Wear
+
+Fit the **four wear slots**. Support **Defence** / mitigation and flavor. Catalog TBD.
+
+---
+
+## 4. Consumables
 
 *(No cards listed yet.)*
+
+One-shot or charge items in a slot, **or** spent from Stockpile without a card — decide per item. Bulk **ammo** is Stockpile spent by the equipped weapon, not one card per bullet.
 
 ---
 
@@ -36,9 +64,10 @@ Gear, tools, consumables. Attach to a [hero](hero.md) or [unit](unit.md). MVP: *
 
 ### Open
 
-- Board card then attach vs slot UI only.
-- Crafting: Scrap → Workshop → item.
+- Craft flow: Scrap → Workshop → Item on board, then equip **vs** spawn into a free slot (lean: board-then-equip).
+- Crowbar dual-tag (tool vs melee).
+- Concrete catalog (pipe, pistol, rifle, jacket, …).
 
 ### Related
 
-- [hero.md](hero.md) · [unit.md](unit.md) · [building.md](building.md)
+- [colonist.md](colonist.md) · [location.md](location.md) · [production.md](../production.md) · [gameplay.md](../gameplay.md)

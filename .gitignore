@@ -1,0 +1,20 @@
+# Dependencies / build (demo also has its own)
+demo/node_modules/
+demo/dist/
+node_modules/
+dist/
+*.local
+.DS_Store
+Thumbs.db
+
+# Secrets — never commit real keys
+secrets/**
+!secrets/README.md
+!secrets/**/*.example
+
+# Art working files (raw Sogni / edits) — approved/ and prompts/ may be tracked
+art/work/**
+!art/work/.gitkeep
+art/raw/
+**/*.env
+!**/*.env.example

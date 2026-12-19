@@ -1,0 +1,182 @@
+# Card type: Location
+
+Parent: [overview.md](../overview.md) · Gameplay: [gameplay.md](../gameplay.md)  
+Structure: [_structure.md](_structure.md)
+
+---
+
+## Intro
+
+Anything that **occupies a cell on the mat** and takes part in **adjacency recipes** (source / colonist staffing / offtaker) — whether you built it or found it.
+
+**Rebrand:** formerly “Building.” Constructed **buildings** are still the bulk of the catalog; they are now a **group** under Location, not the type name.
+
+Shared rules: production / combat-before-produce / Local vs Stockpile — [gameplay.md](../gameplay.md#production-adjacency-recipes), materials in [production.md](../production.md).
+
+Frame color: one Location chrome; subtype icon distinguishes External vs Building (etc.).
+
+---
+
+## Catalog
+
+1. External / scavenge sites  
+  1.1 Rural  
+  1.2 Suburbs  
+  1.3 City  
+  1.4 Visit a neighbor *(later)*  
+  1.5 *(later: cave, scavenge town, …)*  
+2. Buildings — production  
+  2.1 Mine  
+  2.2 Farm  
+  2.3 Generator  
+  2.4 Workshop  
+3. Buildings — logistics  
+  3.1 Storage  
+4. Buildings — defense / shelter  
+  *(no cards yet)*  
+
+---
+
+## 1. External / scavenge sites
+
+Places you **encounter or claim**, not construct. Often the first Location after intro (pick 1 of 3). Multiple externals can sit on the mat over a run (“scavenge town,” “visit a neighbor,” “go down a cave”).
+
+Worked like other Locations: need adjacent [colonists](colonist.md) (+ offtaker rules as designed). Lean toward **Stockpile** outputs so early play reads clearly.
+
+Shared for the three starters (working):
+
+- Need **adjacent colonist**; Stockpile packs via offtaker when Storage exists (early exception TBD).
+- Pattern: **Always** (reliable every work) + **independent chance outputs** on the same OUT row. Each % is the likelihood that output spawns **that cycle** — chances do **not** sum to 100% and are not mutually exclusive.
+- Prefer **Farming** (Rural), **Labor** (all), light **Crafting** on finds.
+- **No grades / tiers on these rewards for now** — Food is just Food; gear bonuses are **random Item** (`?`), not named tiers.
+- Face: if it’s not on OUT, it doesn’t drop here — no separate Never list on the card.
+- Face layout (runtime): up to **3 icons** (**1 IN + 2 OUT** typical); see [gui.md](../gui.md#card-chrome-shared).
+- **Exhaustion (open):** taper later so they don’t replace buildings forever.
+- Soft param: matching colonist param may bump Always by +1 (tune later).
+
+### 1.1 Rural
+
+- **Id:** `location.external.rural`
+- **Theme:** Orchards, game, timber. Eat well, poor tech.
+- **Prefer:** Farming, Labor.
+- **Always:** **+2 Food**
+- **Chances (independent):**
+
+| Chance | Result |
+|--------|--------|
+| 15% | **+1 Fabric** |
+| 15% | **Random Item** (`?`) |
+
+- **Status:** Working — post-intro choice.
+
+### 1.2 Suburbs
+
+- **Id:** `location.external.suburbs`
+- **Theme:** Houses, sheds, garage. Flexible start.
+- **Prefer:** Labor, light Crafting.
+- **Always:** **+1 Food** and **+1 Fabric**
+- **Chances (independent):**
+
+| Chance | Result |
+|--------|--------|
+| 15% | **+1 Food** |
+| 15% | **+1 Metal** |
+| 15% | **Random Item** (`?`) |
+
+- **Status:** Working — post-intro choice.
+
+### 1.3 City
+
+- **Id:** `location.external.city`
+- **Theme:** Wrecks and shops. Metal rich, hungry.
+- **Prefer:** Labor, Crafting.
+- **Always:** **+2 Metal**
+- **Chances (independent):**
+
+| Chance | Result |
+|--------|--------|
+| 15% | **+1 Metal** |
+| 15% | **+1 Food** |
+| 10% | **+1 Power Cell** |
+| 10% | **Random Item** (`?`) |
+
+- **Status:** Working — post-intro choice.
+
+**Pick in one line:** Rural = Food (+Fabric spice); Suburbs = Food+Fabric (+Metal spice); City = Metal / kit, accept food pressure.
+
+### 1.4 Visit a neighbor *(later)*
+
+- **Id:** `location.external.neighbor` (or event-spawned — open)
+- **Role:** Persistent (or recurring) other enclave. **Relationship** friendly ↔ hostile gates trade, help, and whether the visit is opportunity or fight.
+- **Trade (intent):** sell Resources, spare Items, spare animals; sell **duplicate blueprints** after the colony has **learned** them. Blueprints are learned knowledge; cows/items are instance goods — see [production.md](../production.md#blueprints-learn-vs-sell).
+- **Status:** Parked — not required for starter three.
+
+---
+
+## 2. Buildings — production
+
+**Built** Location cards: spend Resources → place on the mat ([production.md](../production.md#build-buildings-cards)). Need colonist staffing + offtaker rules as designed. Nested occupants/blueprints = **later**.
+
+### 2.1 Mine
+
+- **Id:** `location.building.mine`
+- **Role:** Stable **Metal** source.
+- **Status:** Stub — recipe numbers TBD.
+
+### 2.2 Farm
+
+- **Id:** `location.building.farm`
+- **Role:** Stable **Food** (crops abstracted — no crop cards yet).
+- **Status:** Stub.
+
+### 2.3 Generator
+
+- **Id:** `location.building.generator`
+- **Role:** Emits **Local** Raw Power to adjacent consumers.
+- **Status:** Stub.
+
+### 2.4 Workshop
+
+- **Id:** `location.building.workshop`
+- **Role:** Spend **Metal** and/or **Fabric** → **Items** (tier-capped); possible win landmark.
+- **Status:** Stub.
+
+### 2.5 Smelter
+
+- **Id:** `location.building.smelter`
+- **Role:** Camp melt. Concentrate scrap metal into bars (**Metal ×2 → Metal ×1** working). Fiction: scraps in, poured metal out; HUD stays untiered Metal.
+- **Face (demo):** real IN chip (not empty); Always OUT ×1. **More recipes later** (other melts / combinations) — active recipe + live staffing overlays TBD.
+- **Prefer:** Crafting, Labor.
+- **Status:** Demo card in Cards gallery; plate `plate-smelter-krea-style-v1.png`.
+
+---
+
+## 3. Buildings — logistics
+
+### 3.1 Storage
+
+- **Id:** `location.building.storage`
+- **Role:** Offtaker / stockpile capacity on the board.
+- **Status:** Stub — full offtaker blocks new stockpile.
+
+---
+
+## 4. Buildings — defense / shelter
+
+*(No cards listed yet.)*
+
+---
+
+## Notes
+
+### Open
+
+- Exact MVP lists and recipe tables.
+- Exhaustion / taper for external scavenge so they don’t replace buildings forever.
+- Post-intro: force pick among 1.1–1.3 before board (see [gui.md](../gui.md) flow later).
+- Neighbor: keep as Location vs Event that spawns a Location; how standing is tracked and shown.
+- Early offtaker exception for starter externals.
+
+### Related
+
+- [production.md](../production.md) · [colonist.md](colonist.md) · [gui.md](../gui.md) · [event.md](event.md) · [story.md](story.md)

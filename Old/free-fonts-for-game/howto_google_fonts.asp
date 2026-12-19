@@ -4229,7 +4229,7 @@ function googleFonts() {
         window.setTimeout(function () {drawtable(2);},1000);
       }
     };
-  xmlhttp.open("GET", "https://www.googleapis.com/webfonts/v1/webfonts?key=AIzaSyCz-kpy86ft7U0Dh1LYkhTxrr_QPK27s1I&", true);
+  xmlhttp.open("GET", "https://www.googleapis.com/webfonts/v1/webfonts?key=REDACTED_GOOGLE_API_KEY&", true);
   xmlhttp.send();
 }
 function drawtable() {

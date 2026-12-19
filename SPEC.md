@@ -11,11 +11,11 @@ Short working summary. **Expanded design lives in [`design/`](design/)** — sta
 
 **Pillars (non-negotiable for v1 thinking):**
 
-1. **Adjacency is the game** — The table *is* the colony. Who sits next to whom is the main puzzle: sources, offtakers, and workers around a producer, not just “play a card for an effect.”
+1. **Adjacency is the game** — The table *is* the colony. Who sits next to whom is the main puzzle: sources, offtakers, and colonists around a producer, not just “play a card for an effect.”
 2. **Turn-based decisions** — One activation per card per round; production resolves at round end if the card was not activated. (Older “real-time but calm” notes are superseded.)
 3. **Colony rebuild** — Start small; expand the playable area and capability over time.
-4. **Cards as systems** — Heroes, buildings, workers, gear, and events are the verbs; resources live in UI, not as clutter on the board.
-5. **Strategic, not twitchy** — Tension from scarcity and positioning, not from clocks or APM.
+4. **Cards as systems** — Colonists and locations on the mat; gear inside colonists; stockpile goods in the HUD.
+5. **Strategic, not twitchy** — Scarce named colonists and layout, not clocks, APM, or faceless armies.
 
 ---
 
@@ -27,7 +27,7 @@ Short working summary. **Expanded design lives in [`design/`](design/)** — sta
 
 - Story surfaces through cards (intro sequence + unlocks tied to play).
 - Multiple endings as a *goal shape* (e.g. survival, military dominance, economic strength, discovering something lost like a sealed ark) — details later.
-- Lose when the colony cannot continue (hero/core destroyed, critical resources collapsed, or an agreed fail state for a scenario). Exact fail rules TBD under Open questions.
+- Lose when the colony cannot continue (leader downed, critical resources collapsed, or an agreed fail state for a scenario). Exact fail rules TBD under Open questions.
 
 ---
 
@@ -64,7 +64,7 @@ flowchart TD
 
 - **Grid** where cards occupy cells; the active area starts small and can expand (colony growth).
 - **Adjacency is the trick:** buildings and roles only fully work when the right neighbors are present. Defenses and bonuses can also depend on neighbors.
-- **Hero capacity:** The player’s hero (or leadership) limits how many cards can be meaningfully active / how large the outpost can run — exact numbers TBD.
+- **Leader capacity:** The leader colonist (or leadership) limits how many cards can be meaningfully active / how large the outpost can run — exact numbers TBD.
 - Play area presentation intent: minimal “felt mat” with a clear border for the active zone (see Presentation).
 
 Not in this doc: cell sizes, balance tables, full expansion costs, whether adjacency is orthogonal-only or includes diagonals.
@@ -77,11 +77,12 @@ Only types needed to express the loop later. Everything else is cut or deferred.
 
 | Type | Role on the board |
 |------|-------------------|
-| **Hero** | Player identity; grows; influences capacity / leadership. Starts in play. |
-| **Building** | Colony structure; producers that need the right neighbors to run; can be defended. |
-| **Unit / Worker** | Staff adjacent production (can contribute to **more than one** neighbor building); also fight or take other roles. |
-| **Item** | Gear attached to a hero/unit (simple attach for MVP — no deep procedural affixes). |
+| **Colonist** | Named people (RimWorld-shaped). Staff by adjacency; fight when activated. **Leader** tag = identity / capacity / lose anchor. Loadout: 1 melee + 1 ranged + 2 tools + 4 wear. |
+| **Location** | Sites & buildings; producers that need the right neighbors to run; can be defended. |
+| **Item** | Gear as **cards inside** a colonist. Damage from weapons; commit = activate, resolve = auto by range. |
 | **Event / Action** | One-shot or timed effects; pressure and opportunities. |
+
+Canon: [`design/cards/colonist.md`](design/cards/colonist.md), [`design/production.md`](design/production.md).
 
 **Per-card actions (working rules):**
 
@@ -105,20 +106,17 @@ Hybrid (paused real-time) stays on the Open questions list only as a *possible r
 
 ## 7. Resources & production (MVP)
 
-### Two categories: Local vs Stockpile
+Canon detail: [`design/production.md`](design/production.md).
 
-Not everything is a global number in the HUD. Split products by *how they move*:
+### Three forms: Local / Resources / Item
 
-| Category | How it moves | Where you see it | Examples (names TBD) |
-|----------|--------------|------------------|----------------------|
-| **Local** | Only via **adjacency** — cannot be banked or shipped across the board | On the cards / links between neighbors (not a global counter) | Raw power, heat, live feed from a cable, “unpacked” ore mid-transfer |
-| **Stockpile** | Can be **transported / stored**; caught in the **HUD/GUI** | Colony stock numbers | Power cells, food, scrap, parts, ammo |
+| Category | How it moves | Where you see it | Canon examples |
+|----------|--------------|------------------|--------------|
+| **Local** | Adjacency only | Links between neighbors | Raw Power |
+| **Resources** | Banked / spent from UI | HUD | Food, Metal, Fabric, Power Cells |
+| **Item** | Equipped on a colonist | Loadout slots | Weapons, tools, wear |
 
-**Design intent:** Local goods force layout (generator must sit next to what it feeds). Stockpile goods are the flexible currency you spend from the UI once an offtaker has converted or packed them.
-
-**Example:** A generator produces **raw power** only into adjacent consumers. A battery press adjacent to that generator (worker + offtaker path) turns raw power into **power cells**, which then live in the GUI and can supply distant buildings or gear without adjacency.
-
-MVP stockpile set stays small: Food, Scrap (or Materials), Power cells (or similar), maybe Parts later. Local types stay few so the board doesn’t become an invisible wire simulator.
+**Design intent:** Local forces layout; Resources are flexible currency after offtaker/pack; Items are chosen objects. Buildings are Location cards you build. Chains = adjacency, not belts. Nested pastures/blueprints = later — see [`design/production.md`](design/production.md).
 
 ### Adjacency recipe (the core production idea)
 
@@ -127,7 +125,7 @@ A production building can require neighbors to function (or to function at full 
 | Need | What sits adjacent | Example |
 |------|--------------------|---------|
 | **Source** | Card that supplies input | Mine, scrap pile, farm, wreck |
-| **Worker** | Unit staffing the building | Settler adjacent to the producer |
+| **Colonist** | Person staffing the building | Colonist adjacent to the producer |
 | **Offtaker** | Card that accepts or consumes output | Storage, next chain building, or a consumer |
 
 **Why offtaker exists — the “four workers on a mine” problem:**  
@@ -198,8 +196,8 @@ Revisited against the locked design. Defaults below are **working decisions** fo
 
 | Question | Working answer |
 |----------|----------------|
-| **Win / lose (first scenario)** | **Lose:** hero downed, or Food at 0 at end of round for **2** consecutive rounds. **Win:** survive **N** rounds *or* complete one target recipe/building (e.g. “Workshop online”). Exact N tuned in playtest. |
-| **Hero attributes** | **Drop** Combat/Survival/Leadership/Engineering for MVP. Hero = identity + **capacity** (how much board/staff you can run) + maybe one simple special later. |
+| **Win / lose (first scenario)** | **Lose:** **leader** colonist downed, or Food at 0 at end of round for **2** consecutive rounds. **Win:** survive **N** rounds *or* complete one target recipe/building (e.g. “Workshop online”). Exact N tuned in playtest. |
+| **Colonist parameters** | **Six:** Melee, Ranged, Defence ∥ Farming, Crafting, Labor. **HP** and **damage** outside that set — damage mainly from equipped Items, scaled by Melee/Ranged. Leader adds **capacity** (not a seventh param). |
 | **Exploration / new cards** | **Draw from a small deck** (or fixed draft pile). No map tokens or shop for MVP. |
 | **Combat randomness** | **Light** — deterministic base (attack vs defense), small variance or crit chance so skill/layout still dominate. Not a dice-fest. |
 | **Adjacency shape** | **Orthogonal only** (4-neighbor). No diagonals for recipes/staffing. |
@@ -254,4 +252,4 @@ Useful `Old/` material when revisiting a section — still not canon:
 
 ---
 
-*Last updated: New game intro sequence (10 A3 story cards).*
+*Last updated: Building type rebranded to Location (external + buildings).*

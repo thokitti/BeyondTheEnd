@@ -30,12 +30,14 @@ Tech demo reference: [`demo/`](../demo/) — 3D mat, pick/drop, flip FX (not fin
 
 | Element | Shows | Notes |
 |---------|--------|------|
-| **Stockpile bar** | Food, Scrap, Power Cells | Global bankables only — see Local vs Stockpile in [gameplay.md](gameplay.md) |
+| **Stockpile bar** | Food, Metal, Fabric, Power Cells | Resources only — [production.md](production.md) |
+| **Hand / staging** | Unplaced cards (cap ~3–5) | Blueprints, new colonists, spare Items — [gameplay.md](gameplay.md#hand--staging-working) |
 | **Round / phase** | Whose step; fight vs production clarity | Make “fight before production” readable |
-| **Hero capacity** | How much board you can run | Tied to [cards/hero.md](cards/hero.md) |
+| **Leader capacity** | How much board you can run | Tied to leader [colonist](cards/colonist.md) |
 | **Alerts** | Blocked recipes, full offtaker, starved chain | Prefer spatial cues on board + light HUD toast |
 
-**Not in HUD:** Local goods (e.g. Raw Power) — shown on/between adjacent cards, not as a global counter.
+**Not in HUD:** Local goods (e.g. Raw Power) — shown on/between adjacent cards, not as a global counter.  
+**Open:** Schematics tray separate from hand; neighbor standing UI.
 
 ---
 
@@ -103,10 +105,51 @@ Audience for now: **you + early testers** — keep it simple, not cloud accounts
 
 ## Card chrome (shared)
 
-- Top: subtype icon; optional attrs / passives (hero attrs if used).
+### Face aspect (game-wide)
+
+**Portrait 3:4** — width ÷ height = **0.75**.
+
+| Surface | Must match |
+|---------|------------|
+| Frame / face art | e.g. **768×1024** (or any 3:4 export) |
+| DOM cards | `aspect-ratio: 3 / 4` |
+| 3D mat mesh | e.g. **1.5 × 2.0** world units (thickness separate) |
+| Canvas paint | Same 3:4 buffer; 1:1 UV, no stretch |
+
+Frame chrome is the source of truth. Colonist / Item / Event / Location mat cards share this ratio; only chrome and inner layout differ. Intro story “A3” layouts are an exception (not mat cards).
+
+- Top: subtype icon; optional attrs / passives (colonist attrs if used).
 - Mid: art.
 - Bottom: name, short text, activate affordances.
-- Distinct **hero** treatment vs other characters.
+- Distinct **leader** treatment vs other colonists; **open colonist** loadout: 1 melee + 1 ranged + 2 tools + 4 wear (cards in cards).
+
+### Location faces (runtime assembly)
+
+Cards are **data + layers**, not baked per-variant art:
+
+| Layer | Source |
+|-------|--------|
+| Frame | Shared chrome (`demo/public/art/frame/`) |
+| Plate | Per Location art |
+| Icons | Shared Food / Metal / Fabric / Cells / `?` |
+| Rules | Recipe data (Always + chance % on OUT) |
+
+**Layout:** if the recipe spends inputs → centered input chips | solid **➜** | outputs; if free (no inputs) → **outputs only** (no blank slot, no arrow). Face budget **3 icons total**. Independent **chance** outs collapse to one dotted **?** chip; full `%` list is in the tooltip. No Never row — absence from OUT is enough.
+
+**Frame regions (separate boxes, not one scroll stack):**
+
+| Region | Content |
+|--------|---------|
+| Art window | Plate only (`FRAME_ART_BOX`) |
+| Name rail | Card title only (`FRAME_NAME_BOX`) — no tooltip |
+| Theme band | Flavour text (`FRAME_THEME_BOX`) — upper parchment |
+| Icon band | Recipe chips + arrow (`FRAME_IO_BOX`) — fixed Y on every card |
+
+Pixel boxes live in `demo/src/locationData.ts` and drive both DOM % layout and canvas paint.
+
+**Type on Location faces:** **Bebas Neue** (name rail) + **Titillium Web** (theme / labels / badges), self-hosted OFL under `demo/public/fonts/` (source zip also in repo `fonts/`). Ink tokens: `CARD_INK` / `--card-ink-*` — near-black on parchment for mat contrast.
+
+**Tooltips / hot zones:** productive only — IN empty, Always/chance icons. Not on the name. Board paints the same face to a canvas texture (no 3D hot zones yet).
 
 Per-type notes in [cards/](cards/).
 

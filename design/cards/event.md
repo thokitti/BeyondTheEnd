@@ -18,6 +18,7 @@ Long-form lore / intro reel → [story.md](story.md).
   1.1 Raider strike  
 2. Opportunities  
   2.1 Supply find  
+  2.2 Wanderer  
 3. Tactical actions  
   *(no cards yet)*  
 
@@ -38,8 +39,14 @@ Long-form lore / intro reel → [story.md](story.md).
 ### 2.1 Supply find
 
 - **Id:** `event.supply-find`
-- **Role:** Small stockpile bump or free placeable card.
+- **Role:** Small Resource bump or free placeable card (→ hand or board per [gameplay.md](../gameplay.md#hand--staging-working)).
 - **Status:** Stub.
+
+### 2.2 Wanderer
+
+- **Id:** `event.wanderer`
+- **Role:** One-shot contact — trade, recruit lean, or threat. Lighter than a persistent neighbor relationship.
+- **Status:** Parked / stub — ties to trade rules in [production.md](../production.md#neighbors--trade).
 
 ---
 
@@ -53,8 +60,10 @@ Long-form lore / intro reel → [story.md](story.md).
 
 ### Open
 
-- Hand vs world deck; enemy as unit tag vs separate type.
+- Hand vs world deck for event draws.
+- Enemy as colonist/hostile tag vs separate type.
+- Wanderer vs neighbor: when is standing remembered?
 
 ### Related
 
-- [story.md](story.md) · [gameplay.md](../gameplay.md) · [unit.md](unit.md) · [gui.md](../gui.md)
+- [story.md](story.md) · [gameplay.md](../gameplay.md) · [production.md](../production.md) · [colonist.md](colonist.md) · [location.md](location.md) · [gui.md](../gui.md)

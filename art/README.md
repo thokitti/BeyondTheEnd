@@ -1,0 +1,52 @@
+# Art pipeline
+
+Card **art plates** (under chrome/text) land here eventually. See design discussion: layered frame + plate.
+
+## Layout
+
+| Path | Purpose | Git / Cursor |
+|------|---------|----------------|
+| `art/work/` | Scratch: T2I batches, edits, rejects | **Ignored** |
+| `art/raw/` | Optional dump from API runs | **Ignored** |
+| `art/approved/` | Chosen plates / frames ready for the demo | **Tracked** — see [`approved/README.md`](approved/README.md) |
+| `art/prompts/` | Prompt packs / style lock MD (no secrets) | Track |
+| `demo/public/art/` | **Runtime copies** the demo loads (frame, plates, keyed icons) | Track with demo |
+
+Approved art is the source of truth for style. The game **assembles** cards at runtime from layers under `demo/public/art/` + recipe data — do not bake every card variant as a single PNG. Icon chroma-cut helper: `_tools/cut_resource_icons.py`.
+
+**Card face aspect (game-wide):** portrait **3:4** (e.g. 768×1024). DOM, canvas paint, and 3D mesh must match — see [`design/gui.md`](../design/gui.md#face-aspect-game-wide).
+
+## Manual Sogni flow (intent)
+
+1. Style bake-off T2I → pick one → save as style lock under `art/approved/` or `art/prompts/`
+2. Image-edit / variations for Location plates, materials, etc. into `art/work/`
+3. Promote keepers to `art/approved/`, copy/cut into `demo/public/art/`, wire via card assembler
+
+Scripts + API wiring come later; credentials stay in `secrets/sogni.env`.
+
+## App identity (do not rotate)
+
+Sogni rate-limits / can lock accounts that mint **new app IDs** every call (SDK `appId` daily new-ID cap → `4061`). OpenRouter-style clients have the same class of problem if `X-Title` / referer changes every request.
+
+**Always use one fixed string for this project:**
+
+`beyond-the-end-art-pipe`
+
+- REST: `app_source` / `X-App-Source`
+- SDK: stable `appId` + optional `appSource`
+- Never generate a new name per Cursor session, prompt, or image
+- Other apps on the same account get their **own** fixed name — two stables, not dozens of throwaways
+
+## Billing preference (account policy)
+
+**Prefer Sogni Unlimited (subscription). Avoid Sparks when possible.**
+
+| Prefer | Avoid unless explicitly asked |
+|--------|-------------------------------|
+| Covered open-weight / Supernet models on the Unlimited plan | Premium Spark vendor models (GPT Image, Seedream, Seedance, etc.) |
+| API `billing_mode: "subscription"` so eligible jobs fail instead of silently spending tokens | `billing_mode: "tokens"` or Spark-only paths |
+| Qwen Image Edit / Krea / similar plan-covered edit models for consistency batches | Paying Spark for “faster queue” on covered models |
+
+If a job **cannot** run on Unlimited, **stop and ask** before spending Sparks — don’t auto-fallback.
+
+Refs: [Unlimited plans](https://docs.sogni.ai/pricing/unlimited-plan-details/), [Billing](https://docs.sogni.ai/sogni-intelligence/billing-and-cost-control/).

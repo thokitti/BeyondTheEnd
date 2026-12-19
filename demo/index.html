@@ -13,6 +13,44 @@
         --accent: #c4a574;
         --accent-dim: #8a7349;
         --border: #3a433c;
+        /* Location card parchment ink — match CARD_INK in locationData.ts */
+        --card-ink-title: #0a0705;
+        --card-ink-theme: #16110c;
+        --card-ink-label: #1a100a;
+        --card-ink-arrow: #6e5540;
+        --card-ink-empty: #3a2a18;
+        --card-ink-badge: #16110c;
+        --card-ink-badge-halo: #f4ead6;
+        --font-card-display: "Bebas Neue", "Segoe UI", system-ui, sans-serif;
+        --font-card-body: "Titillium Web", "Segoe UI", system-ui, sans-serif;
+      }
+      @font-face {
+        font-family: "Bebas Neue";
+        src: url("/fonts/BebasNeue-Regular.ttf") format("truetype");
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Titillium Web";
+        src: url("/fonts/TitilliumWeb-SemiBold.ttf") format("truetype");
+        font-weight: 600;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Titillium Web";
+        src: url("/fonts/TitilliumWeb-Bold.ttf") format("truetype");
+        font-weight: 700;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Titillium Web";
+        src: url("/fonts/TitilliumWeb-Black.ttf") format("truetype");
+        font-weight: 900;
+        font-style: normal;
+        font-display: swap;
       }
       * {
         margin: 0;
@@ -167,59 +205,74 @@
         justify-content: center;
         padding: clamp(8px, 2vh, 24px);
       }
-      .intro-card {
+      .intro-stack {
+        position: relative;
         width: min(720px, 92vw);
-        height: min(1018px, 96vh); /* ~A3 portrait ratio 1:√2 */
+        height: min(1018px, 96vh);
         max-height: 96vh;
+      }
+      .intro-card {
+        position: absolute;
+        inset: 0;
         display: flex;
         flex-direction: column;
-        background: #d8d0c0;
+        background:
+          linear-gradient(180deg, #e4dcc8 0%, #d4cab4 55%, #cfc4ae 100%);
         color: #1a1612;
-        border: 3px solid #4a4034;
+        border: 4px solid #3d342a;
+        border-radius: 14px;
         box-shadow:
-          0 12px 40px rgba(0, 0, 0, 0.55),
-          inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+          0 18px 50px rgba(0, 0, 0, 0.55),
+          0 2px 0 rgba(255, 255, 255, 0.2) inset,
+          0 -2px 0 rgba(0, 0, 0, 0.12) inset;
         cursor: pointer;
-        transform: translateX(0);
-        opacity: 1;
-        transition:
-          transform 0.45s cubic-bezier(0.4, 0, 0.7, 1),
-          opacity 0.45s ease;
         user-select: none;
+        overflow: hidden;
       }
-      .intro-card:hover,
-      .intro-card:focus-visible {
+      .intro-card.is-under {
+        z-index: 1;
+        pointer-events: none;
+        transform: translate(6px, 8px) rotate(1.2deg);
+      }
+      .intro-card.is-top {
+        z-index: 2;
+      }
+      .intro-card.is-top:hover,
+      .intro-card.is-top:focus-visible {
         cursor: pointer;
         outline: none;
         box-shadow:
-          0 16px 48px rgba(0, 0, 0, 0.65),
-          inset 0 0 0 1px rgba(255, 255, 255, 0.3),
+          0 22px 56px rgba(0, 0, 0, 0.62),
+          0 2px 0 rgba(255, 255, 255, 0.22) inset,
           0 0 0 2px #c4a574;
       }
-      .intro-card.is-out {
-        transform: translateX(-120%);
-        opacity: 0;
+      /* Slide off only — no fade; card underneath is already visible */
+      .intro-card.is-leaving,
+      .intro-card.is-leaving:hover,
+      .intro-card.is-leaving:focus-visible {
+        z-index: 3;
         pointer-events: none;
+        animation: intro-card-leave 0.5s cubic-bezier(0.4, 0.05, 0.6, 1) forwards;
       }
-      .intro-card.is-enter-ready {
-        transition: none;
-        transform: translateX(110%);
-        opacity: 0;
-      }
-      .intro-card.is-in {
-        transform: translateX(0);
-        opacity: 1;
+      @keyframes intro-card-leave {
+        from {
+          transform: translate(0, 0) rotate(0deg);
+        }
+        to {
+          transform: translateX(-120vw) rotate(-8deg);
+        }
       }
       .intro-card-header {
-        padding: 0.85rem 1.1rem 0.5rem;
+        padding: 1rem 1.25rem 0.55rem;
         flex: 0 0 auto;
+        border-bottom: 1px solid rgba(74, 64, 52, 0.25);
       }
       .intro-card-progress {
-        font-size: 0.75rem;
-        letter-spacing: 0.08em;
+        font-size: 0.72rem;
+        letter-spacing: 0.1em;
         text-transform: uppercase;
         color: #6a5e50;
-        margin-bottom: 0.2rem;
+        margin-bottom: 0.25rem;
       }
       .intro-card-title {
         font-size: clamp(1.25rem, 2.4vw, 1.75rem);
@@ -229,12 +282,14 @@
       }
       .intro-card-image-wrap {
         flex: 0 0 auto;
-        margin: 0 1rem;
+        margin: 0.85rem 1.15rem 0;
         aspect-ratio: 16 / 9;
-        max-height: 38%;
+        max-height: 36%;
         overflow: hidden;
         border: 2px solid #5a4e42;
+        border-radius: 8px;
         background: #2a2a2a;
+        box-shadow: 0 1px 0 rgba(255, 255, 255, 0.2);
       }
       .intro-card-image {
         width: 100%;
@@ -247,7 +302,7 @@
         flex: 1 1 auto;
         min-height: 0;
         overflow: auto;
-        padding: 0.9rem 1.15rem 0.4rem;
+        padding: 0.95rem 1.25rem 0.35rem;
       }
       .intro-card-text {
         font-size: clamp(0.85rem, 1.35vw, 1.02rem);
@@ -258,11 +313,546 @@
       .intro-card-hint {
         flex: 0 0 auto;
         text-align: center;
-        font-size: 0.75rem;
-        letter-spacing: 0.06em;
+        font-size: 0.72rem;
+        letter-spacing: 0.08em;
         text-transform: uppercase;
         color: #7a6e60;
-        padding: 0.55rem 1rem 0.85rem;
+        padding: 0.65rem 1rem 0.95rem;
+        border-top: 1px solid rgba(74, 64, 52, 0.2);
+      }
+      .intro-skip {
+        position: absolute;
+        right: 16px;
+        bottom: 16px;
+        z-index: 6;
+        appearance: none;
+        border: 1px solid var(--border);
+        background: rgba(30, 36, 32, 0.92);
+        color: var(--text);
+        padding: 0.55rem 0.9rem;
+        font-size: 0.85rem;
+        cursor: pointer;
+      }
+      .intro-skip:hover,
+      .intro-skip:focus-visible {
+        border-color: var(--accent-dim);
+        color: var(--accent);
+        outline: none;
+      }
+
+      /* Post-intro: pick starting external Location */
+      .location-pick-root {
+        position: absolute;
+        inset: 0;
+        z-index: 5;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1.5rem;
+        overflow: auto;
+        background:
+          radial-gradient(ellipse at 50% 15%, #2a332c 0%, transparent 50%),
+          var(--bg);
+      }
+      .location-pick-panel {
+        width: min(1100px, 100%);
+      }
+      .location-pick-title {
+        text-align: center;
+        color: var(--accent);
+        font-size: 1.6rem;
+        font-weight: 650;
+        margin-bottom: 0.35rem;
+      }
+      .location-pick-sub {
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.9rem;
+        max-width: 36rem;
+        margin: 0 auto 1.5rem;
+        line-height: 1.4;
+      }
+      .location-pick-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+      }
+      @media (max-width: 900px) {
+        .location-pick-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      button.location-pick-choice {
+        appearance: none;
+        border: none;
+        padding: 0;
+        margin: 0;
+        background: transparent;
+        cursor: pointer;
+        display: block;
+        width: 100%;
+        text-align: left;
+        color: inherit;
+        border-radius: 10px;
+      }
+      button.location-pick-choice:hover .loc-card,
+      button.location-pick-choice:focus-visible .loc-card {
+        outline: none;
+        filter:
+          drop-shadow(0 0 0 1px var(--accent))
+          drop-shadow(0 12px 28px rgba(0, 0, 0, 0.5));
+      }
+      button.location-pick-choice:focus-visible {
+        outline: none;
+      }
+
+      /* Runtime Location card (layers + hot zones).
+         Sizes use cqw so pick + board face stay proportional at any card width. */
+      .loc-card {
+        position: relative;
+        aspect-ratio: 3 / 4; /* game-wide card face standard */
+        width: 100%;
+        container-type: inline-size;
+        container-name: loc-card;
+        border-radius: 0;
+        overflow: visible;
+        background: transparent; /* keyed frame — no black plate behind */
+        box-shadow: none;
+        color: var(--card-ink-title);
+        font-family: var(--font-card-body);
+        filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.45));
+      }
+      .loc-card-visual {
+        position: absolute;
+        inset: 0;
+        background: transparent;
+      }
+      .loc-card-art-window {
+        /* left/top/width/height from FRAME_ART_BOX — inset shade = fitted in frame */
+        position: absolute;
+        z-index: 1;
+        overflow: hidden;
+        border-radius: 4px;
+        box-shadow:
+          inset 0 0 0 1px rgba(0, 0, 0, 0.35),
+          inset 0 3px 10px rgba(0, 0, 0, 0.45),
+          inset 0 -2px 6px rgba(0, 0, 0, 0.25),
+          inset 3px 0 8px rgba(0, 0, 0, 0.2),
+          inset -3px 0 8px rgba(0, 0, 0, 0.2);
+      }
+      .loc-card-plate {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center center;
+        display: block;
+      }
+      .loc-card-frame {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: fill;
+        pointer-events: none;
+        display: block;
+        z-index: 2;
+        background: transparent;
+      }
+      /* Name rail — separate box on the frame's title segment */
+      .loc-card-nameplate {
+        position: absolute;
+        z-index: 3;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0 0.35rem;
+        overflow: hidden;
+        pointer-events: none;
+      }
+      .loc-card-name {
+        margin: 0;
+        font-family: var(--font-card-display);
+        font-size: 6.2cqw;
+        font-weight: 400;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--card-ink-title);
+        text-align: center;
+        line-height: 1;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 100%;
+        /* Bebas Neue sits optically high in its em box */
+        transform: translateY(0.08em);
+      }
+      /* Flavour — fixed upper band (FRAME_THEME_BOX) */
+      .loc-card-theme {
+        position: absolute;
+        z-index: 3;
+        margin: 0;
+        padding: 0.2cqw 0.4cqw;
+        box-sizing: border-box;
+        overflow: hidden;
+        font-family: var(--font-card-body);
+        font-size: 4.8cqw;
+        font-weight: 600;
+        line-height: 1.25;
+        color: var(--card-ink-theme);
+        pointer-events: none;
+      }
+      /* Recipe icons — fixed lower band (FRAME_IO_BOX); same Y on every card */
+      .loc-card-io {
+        position: absolute;
+        z-index: 3;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        gap: 2.2cqw;
+        min-width: 0;
+        box-sizing: border-box;
+        padding: 0 0.4cqw;
+        overflow: visible;
+      }
+      .loc-card-col {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.7cqw;
+        flex: 0 0 auto;
+        min-width: 0;
+      }
+      .loc-card-arrow {
+        font-family: var(--font-card-body);
+        font-size: 6.5cqw;
+        font-weight: 900;
+        line-height: 1;
+        color: var(--card-ink-arrow);
+        flex: 0 0 auto;
+        align-self: center;
+        text-shadow: none;
+        -webkit-text-stroke: 0.08cqw rgba(40, 28, 16, 0.2);
+      }
+      .loc-card-grid {
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: 20cqw;
+        grid-template-rows: 20cqw;
+        gap: 1.5cqw;
+        justify-content: center;
+        justify-items: center;
+      }
+      .loc-card-empty {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 20cqw;
+        height: 20cqw;
+        border: 0.3cqw solid var(--card-ink-empty);
+        border-radius: 0.9cqw;
+        color: var(--card-ink-empty);
+        font-family: var(--font-card-body);
+        font-weight: 700;
+        font-size: 6.5cqw;
+        box-sizing: border-box;
+      }
+      .loc-icon-chip {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 20cqw;
+        height: 20cqw;
+        padding: 1.4cqw;
+        box-sizing: border-box;
+        border: none;
+        background: transparent; /* no light plate behind icons */
+        border-radius: 0.8cqw;
+        cursor: help;
+        overflow: visible;
+      }
+      .loc-icon-chance {
+        opacity: 0.92;
+        outline: 0.2cqw dashed rgba(40, 24, 16, 0.28);
+        outline-offset: -0.2cqw;
+      }
+      .loc-icon-chip img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        pointer-events: none;
+        /* kill any leftover near-white/green matte in browsers that composite oddly */
+        background: transparent;
+      }
+      .loc-icon-chip:hover,
+      .loc-icon-chip:focus-visible {
+        background: rgba(40, 24, 16, 0.1);
+      }
+      .loc-icon-count {
+        position: absolute;
+        /* inset onto the icon art (chips letterbox landscape icons) */
+        right: 1.1cqw;
+        bottom: 3.5cqw;
+        left: auto;
+        z-index: 2;
+        display: inline-flex;
+        align-items: baseline;
+        font-family: var(--font-card-body);
+        font-size: 5.6cqw;
+        font-weight: 900;
+        letter-spacing: 0;
+        line-height: 1;
+        color: var(--card-ink-badge);
+        background: none;
+        border: none;
+        border-radius: 0;
+        padding: 0;
+        /* parchment halo — count sits on dark icon pixels */
+        -webkit-text-stroke: 0.34cqw var(--card-ink-badge-halo);
+        paint-order: stroke fill;
+        text-shadow:
+          0 0 0.22cqw var(--card-ink-badge-halo),
+          0 0 0.5cqw var(--card-ink-badge-halo),
+          0.14cqw 0 0 var(--card-ink-badge-halo),
+          -0.14cqw 0 0 var(--card-ink-badge-halo),
+          0 0.14cqw 0 var(--card-ink-badge-halo),
+          0 -0.14cqw 0 var(--card-ink-badge-halo);
+        box-shadow: none;
+        white-space: nowrap;
+        pointer-events: none;
+      }
+      .loc-icon-mul {
+        font-size: 0.7em;
+        font-weight: 700;
+        line-height: 1;
+        margin-right: 0.06em;
+        -webkit-text-stroke: 0.26cqw var(--card-ink-badge-halo);
+        paint-order: stroke fill;
+      }
+      .loc-chance-pct {
+        position: absolute;
+        left: 0.25cqw;
+        top: 0.15cqw;
+        z-index: 1;
+        font-family: var(--font-card-body);
+        font-size: 2.9cqw;
+        font-weight: 900;
+        font-variant-numeric: tabular-nums;
+        color: var(--card-ink-badge);
+        text-shadow: 0 0 2px #000, 0 1px 2px #000, 0 0 4px #000;
+        line-height: 1;
+      }
+      .loc-card-empty:hover,
+      .loc-card-empty:focus-visible {
+        background: rgba(40, 24, 16, 0.1);
+      }
+      .loc-icon-chip:focus-visible,
+      .loc-card-empty:focus-visible {
+        outline: 2px solid rgba(40, 24, 16, 0.45);
+        outline-offset: 1px;
+      }
+
+      .card-tooltip {
+        position: fixed;
+        z-index: 100;
+        max-width: 16rem;
+        padding: 0.55rem 0.7rem;
+        border-radius: 6px;
+        background: #141814;
+        border: 1px solid var(--border);
+        color: var(--text);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+        pointer-events: none;
+        font-size: 0.8rem;
+        line-height: 1.35;
+      }
+      .card-tooltip strong {
+        display: block;
+        color: var(--accent);
+        margin-bottom: 0.2rem;
+        font-size: 0.78rem;
+      }
+      .card-tooltip span {
+        color: var(--muted);
+        white-space: pre-line;
+      }
+
+      /* —— Card gallery (menu → Cards) —— */
+      .card-gallery-root {
+        position: absolute;
+        inset: 0;
+        z-index: 8;
+        display: flex;
+        flex-direction: column;
+        background: #0e1010;
+        color: var(--text);
+      }
+      .card-gallery-bar {
+        flex-shrink: 0;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.75rem 1.25rem;
+        padding: 0.65rem 1rem;
+        border-bottom: 1px solid var(--border);
+        background: rgba(30, 36, 32, 0.96);
+      }
+      .card-gallery-back {
+        appearance: none;
+        border: 1px solid var(--border);
+        background: #252c27;
+        color: var(--text);
+        padding: 0.4rem 0.75rem;
+        font-size: 0.85rem;
+        cursor: pointer;
+      }
+      .card-gallery-back:hover {
+        border-color: var(--accent-dim);
+        color: var(--accent);
+      }
+      .card-gallery-title {
+        font-size: 1.1rem;
+        font-weight: 650;
+        color: var(--accent);
+        letter-spacing: 0.04em;
+        margin: 0;
+      }
+      .card-gallery-toggles {
+        margin-left: auto;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.85rem 1.1rem;
+        font-size: 0.8rem;
+        color: var(--muted);
+      }
+      .card-gallery-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        cursor: pointer;
+        user-select: none;
+      }
+      .card-gallery-toggle input {
+        accent-color: var(--accent);
+      }
+      .card-gallery-zoom {
+        display: inline-flex;
+        align-items: baseline;
+        gap: 0.4rem;
+        padding: 0.25rem 0.65rem;
+        border: 1px solid var(--border);
+        background: #1a201c;
+        font-size: 0.85rem;
+        user-select: none;
+      }
+      .card-gallery-zoom-key {
+        color: var(--muted);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        font-size: 0.68rem;
+        font-weight: 650;
+      }
+      .card-gallery-zoom-value {
+        font-variant-numeric: tabular-nums;
+        color: var(--accent);
+        font-weight: 700;
+        min-width: 3.2rem;
+      }
+      .card-gallery-viewport {
+        flex: 1;
+        min-height: 0;
+        overflow: auto;
+        padding: 1.25rem 1.5rem 2.5rem;
+      }
+      .card-gallery-stage {
+        transform-origin: top left;
+        width: max-content;
+        min-width: 100%;
+      }
+      .card-gallery-lane {
+        margin-bottom: 1.75rem;
+      }
+      .card-gallery-lane-title {
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin: 0 0 0.65rem;
+        padding-bottom: 0.35rem;
+        border-bottom: 1px solid rgba(58, 67, 60, 0.7);
+      }
+      .card-gallery-lane-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.25rem;
+        align-items: flex-start;
+      }
+      .card-gallery-slot {
+        width: 220px;
+        flex-shrink: 0;
+      }
+      .card-gallery-slot .loc-card {
+        width: 100%;
+        filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.55));
+      }
+      .card-gallery-caption {
+        margin: 0.4rem 0 0;
+        font-size: 0.68rem;
+        color: var(--muted);
+        word-break: break-all;
+        font-family: ui-monospace, Consolas, monospace;
+      }
+      .card-gallery-root.hide-captions .card-gallery-caption {
+        display: none;
+      }
+      .card-gallery-empty {
+        margin: 0;
+        padding: 1.25rem 1rem;
+        color: var(--muted);
+        font-size: 0.85rem;
+        border: 1px dashed rgba(58, 67, 60, 0.8);
+        border-radius: 4px;
+        min-width: 12rem;
+      }
+      .card-gallery-root.hide-empty-lanes
+        .card-gallery-lane:has(.card-gallery-empty) {
+        display: none;
+      }
+      .card-gallery-hint {
+        position: absolute;
+        right: 12px;
+        bottom: 10px;
+        margin: 0;
+        font-size: 0.72rem;
+        color: var(--muted);
+        pointer-events: none;
+        opacity: 0.85;
+      }
+      /* Debug: frame region boxes */
+      .card-gallery-root.debug-regions .loc-card-art-window {
+        outline: 2px solid rgba(80, 200, 255, 0.95);
+        outline-offset: -1px;
+        background-color: rgba(80, 200, 255, 0.08);
+      }
+      .card-gallery-root.debug-regions .loc-card-nameplate {
+        outline: 2px solid rgba(0, 180, 255, 0.95);
+        outline-offset: -1px;
+        background: rgba(0, 180, 255, 0.12);
+      }
+      .card-gallery-root.debug-regions .loc-card-theme {
+        outline: 2px solid rgba(120, 200, 80, 0.95);
+        outline-offset: -1px;
+        background: rgba(120, 200, 80, 0.1);
+      }
+      .card-gallery-root.debug-regions .loc-card-io {
+        outline: 2px solid rgba(255, 100, 40, 0.95);
+        outline-offset: -1px;
+        background: rgba(255, 100, 40, 0.1);
       }
     </style>
   </head>
@@ -279,6 +869,10 @@
             <button type="button" class="menu-btn" id="btn-continue" disabled>
               Continue
               <span class="meta" id="continue-meta">No save yet</span>
+            </button>
+            <button type="button" class="menu-btn" id="btn-cards">
+              Cards
+              <span class="meta">Layout lab · all types</span>
             </button>
             <button type="button" class="menu-btn" id="btn-settings">
               Settings

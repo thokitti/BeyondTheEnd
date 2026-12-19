@@ -1,8 +1,10 @@
 import { formatSavedAt, hasSave, loadSave, loadSettings, saveSettings } from "./save";
+import { setUiScreen } from "./session";
 
 export type MenuCallbacks = {
   onNewGame: () => void;
   onContinue: () => void;
+  onCards: () => void;
 };
 
 export function initMenu(callbacks: MenuCallbacks): {
@@ -16,6 +18,7 @@ export function initMenu(callbacks: MenuCallbacks): {
   const btnNew = requireEl<HTMLButtonElement>("#btn-new-game");
   const btnContinue = requireEl<HTMLButtonElement>("#btn-continue");
   const continueMeta = requireEl<HTMLElement>("#continue-meta");
+  const btnCards = requireEl<HTMLButtonElement>("#btn-cards");
   const btnSettings = requireEl<HTMLButtonElement>("#btn-settings");
   const btnSettingsBack = requireEl<HTMLButtonElement>("#btn-settings-back");
   const skipIntro = requireEl<HTMLInputElement>("#setting-skip-intro");
@@ -36,6 +39,7 @@ export function initMenu(callbacks: MenuCallbacks): {
   function showMenu(): void {
     settings.hidden = true;
     menu.hidden = false;
+    setUiScreen({ name: "menu" });
     refreshContinue();
   }
 
@@ -44,6 +48,7 @@ export function initMenu(callbacks: MenuCallbacks): {
     skipIntro.checked = s.skipIntro;
     menu.hidden = true;
     settings.hidden = false;
+    setUiScreen({ name: "settings" });
   }
 
   function hideAll(): void {
@@ -56,6 +61,7 @@ export function initMenu(callbacks: MenuCallbacks): {
     if (!hasSave()) return;
     callbacks.onContinue();
   });
+  btnCards.addEventListener("click", () => callbacks.onCards());
   btnSettings.addEventListener("click", () => showSettings());
   btnSettingsBack.addEventListener("click", () => showMenu());
   skipIntro.addEventListener("change", () => {

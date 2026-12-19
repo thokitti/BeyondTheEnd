@@ -1,0 +1,14 @@
+﻿# Large / noisy — don't index in Cursor
+demo/node_modules/
+demo/dist/
+node_modules/
+dist/
+
+# Secrets
+secrets/**
+!secrets/README.md
+!secrets/**/*.example
+
+# Raw image generations / edits
+art/work/
+art/raw/

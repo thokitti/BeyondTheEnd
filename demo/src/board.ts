@@ -1,4 +1,6 @@
 import * as THREE from "three";
+import { paintLocationFace } from "./cards/paintLocationFace";
+import type { StarterLocation } from "./locationData";
 
 const TABLE_Y = 0;
 const CARD_THICKNESS = 0.04;
@@ -6,8 +8,9 @@ const CARD_REST_Y = TABLE_Y + CARD_THICKNESS / 2;
 const CARD_LIFT_Y = CARD_REST_Y + 0.18;
 const DRAG_THRESHOLD_PX = 6;
 const FLIP_DURATION_MS = 520;
-const cardWidth = 1.4;
-const cardHeight = 2.0;
+/** Mat card face = portrait 3:4 (same as frame / DOM / paint). See design/gui.md. */
+const cardWidth = 1.5;
+const cardHeight = 2.0; // 1.5 / 2.0 === 0.75
 const CARD_FLIP_Y = TABLE_Y + cardWidth / 2 + 0.08;
 
 type Sparkle = {
@@ -26,6 +29,7 @@ type BoardHandles = {
   onPointerDown: (e: PointerEvent) => void;
   onPointerMove: (e: PointerEvent) => void;
   onPointerUp: (e: PointerEvent) => void;
+  onWheel: (e: WheelEvent) => void;
   onResize: () => void;
   onKeyDown: (e: KeyboardEvent) => void;
 };
@@ -34,6 +38,8 @@ let active: BoardHandles | null = null;
 
 export type BoardOptions = {
   onRequestMenu?: () => void;
+  /** First external Location on the mat (post-intro pick). */
+  startingLocation?: StarterLocation;
 };
 
 export function startBoard(
@@ -45,16 +51,31 @@ export function startBoard(
   }
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x1a1a1a);
+  const fogColor = 0x1a1a1a;
+  scene.background = new THREE.Color(fogColor);
+  scene.fog = new THREE.Fog(fogColor, 28, 70);
+
+  /** Near top-down: height zooms; Z offset keeps a slight tilt. */
+  const CAM_HEIGHT_MIN = 6;
+  const CAM_HEIGHT_MAX = 36;
+  const CAM_TILT = 1.8 / 15; // z-offset / default height
+  let camHeight = 15;
+  const lookTarget = new THREE.Vector3(0, 0, 0);
 
   const camera = new THREE.PerspectiveCamera(
-    45,
+    42,
     window.innerWidth / window.innerHeight,
     0.1,
-    100,
+    200,
   );
-  camera.position.set(0, 8, 9);
-  camera.lookAt(0, 0, 0);
+
+  function syncCamera(): void {
+    const zOff = camHeight * CAM_TILT;
+    camera.position.set(lookTarget.x, camHeight, lookTarget.z + zOff);
+    camera.lookAt(lookTarget);
+    scene.fog = new THREE.Fog(fogColor, camHeight * 1.6, camHeight * 4.2);
+  }
+  syncCamera();
 
   const renderer = new THREE.WebGLRenderer({ antialias: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -64,13 +85,14 @@ export function startBoard(
 
   scene.add(new THREE.AmbientLight(0xffffff, 0.55));
 
-  const keyLight = new THREE.DirectionalLight(0xffffff, 1.1);
-  keyLight.position.set(4, 10, 6);
+  const keyLight = new THREE.DirectionalLight(0xffffff, 1.05);
+  keyLight.position.set(6, 18, 4);
   keyLight.castShadow = true;
   keyLight.shadow.mapSize.set(1024, 1024);
   scene.add(keyLight);
 
-  const matSize = 12;
+  /** Large felt that recenters under the view — board feels endless. */
+  const matSize = 80;
   const mat = new THREE.Mesh(
     new THREE.PlaneGeometry(matSize, matSize),
     new THREE.MeshStandardMaterial({
@@ -84,20 +106,44 @@ export function startBoard(
   mat.receiveShadow = true;
   scene.add(mat);
 
+  function syncMatUnderView(): void {
+    mat.position.x = lookTarget.x;
+    mat.position.z = lookTarget.z;
+  }
+  syncMatUnderView();
+
   const tablePlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -TABLE_Y);
 
+  const loc = options.startingLocation;
   const edgeMat = new THREE.MeshStandardMaterial({
     color: 0x5c4030,
     roughness: 0.8,
     metalness: 0.05,
   });
   const frontMat = new THREE.MeshStandardMaterial({
-    map: makeLabelTexture("DUMMY", "#d4b896", "#3a2a1a"),
+    map: loc
+      ? makeLabelTexture(loc.cardLabel, loc.faceBg, loc.faceFg)
+      : makeLabelTexture("DUMMY", "#d4b896", "#3a2a1a"),
     roughness: 0.65,
     metalness: 0.1,
   });
+  if (loc) {
+    void paintLocationFace(loc).then((canvas) => {
+      const prev = frontMat.map;
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+      frontMat.map = tex;
+      frontMat.needsUpdate = true;
+      prev?.dispose();
+    });
+  }
   const backMat = new THREE.MeshStandardMaterial({
-    map: makeLabelTexture("BACK", "#2a3540", "#c8d0d8"),
+    map: makeLabelTexture(
+      loc ? "LOCATION" : "BACK",
+      "#2a3540",
+      "#c8d0d8",
+    ),
     roughness: 0.7,
     metalness: 0.05,
   });
@@ -157,8 +203,11 @@ export function startBoard(
 
   let dragging = false;
   let pointerOnCard = false;
+  let panning = false;
+  let panMoved = false;
   let downX = 0;
   let downY = 0;
+  const panLastHit = new THREE.Vector3();
   let flipActive = false;
   let flipStartMs = 0;
   let flipFromY = CARD_REST_Y;
@@ -230,19 +279,30 @@ export function startBoard(
   function onPointerDown(event: PointerEvent): void {
     if (event.button !== 0 || flipActive) return;
     setPointerFromEvent(event);
-    if (!hitCard()) return;
     if (!projectOntoTable()) return;
 
-    pointerOnCard = true;
-    dragging = false;
     downX = event.clientX;
     downY = event.clientY;
-    dragOffset.set(
-      card.position.x - hitPoint.x,
-      0,
-      card.position.z - hitPoint.z,
-    );
     renderer.domElement.setPointerCapture(event.pointerId);
+
+    if (hitCard()) {
+      pointerOnCard = true;
+      dragging = false;
+      panning = false;
+      dragOffset.set(
+        card.position.x - hitPoint.x,
+        0,
+        card.position.z - hitPoint.z,
+      );
+      return;
+    }
+
+    // Empty mat: pan the endless board
+    pointerOnCard = false;
+    panning = true;
+    panMoved = false;
+    panLastHit.copy(hitPoint);
+    renderer.domElement.style.cursor = "grabbing";
   }
 
   function onPointerMove(event: PointerEvent): void {
@@ -253,8 +313,26 @@ export function startBoard(
       return;
     }
 
+    if (panning) {
+      if (!projectOntoTable()) return;
+      const dx = event.clientX - downX;
+      const dy = event.clientY - downY;
+      if (!panMoved && Math.hypot(dx, dy) < DRAG_THRESHOLD_PX) return;
+      panMoved = true;
+      // Dragging the felt under the cursor: move look by inverse delta on the table
+      lookTarget.x -= hitPoint.x - panLastHit.x;
+      lookTarget.z -= hitPoint.z - panLastHit.z;
+      syncCamera();
+      syncMatUnderView();
+      // Re-project after camera move so next delta is stable
+      if (projectOntoTable()) {
+        panLastHit.copy(hitPoint);
+      }
+      return;
+    }
+
     if (!pointerOnCard) {
-      renderer.domElement.style.cursor = hitCard() ? "grab" : "default";
+      renderer.domElement.style.cursor = hitCard() ? "grab" : "grab";
       return;
     }
 
@@ -269,32 +347,33 @@ export function startBoard(
     if (!dragging) return;
     if (!projectOntoTable()) return;
 
-    const half = matSize / 2 - Math.max(cardWidth, cardHeight) / 2;
-    card.position.x = THREE.MathUtils.clamp(
-      hitPoint.x + dragOffset.x,
-      -half,
-      half,
-    );
-    card.position.z = THREE.MathUtils.clamp(
-      hitPoint.z + dragOffset.z,
-      -half,
-      half,
-    );
+    // No edge clamp — place anywhere on the endless board
+    card.position.x = hitPoint.x + dragOffset.x;
+    card.position.z = hitPoint.z + dragOffset.z;
     card.position.y = CARD_LIFT_Y;
   }
 
   function onPointerUp(event: PointerEvent): void {
-    if (!pointerOnCard || flipActive) return;
-
-    const wasDragging = dragging;
-    pointerOnCard = false;
-    dragging = false;
+    if (flipActive) return;
 
     try {
       renderer.domElement.releasePointerCapture(event.pointerId);
     } catch {
       // already released
     }
+
+    if (panning) {
+      panning = false;
+      panMoved = false;
+      renderer.domElement.style.cursor = hitCard() ? "grab" : "grab";
+      return;
+    }
+
+    if (!pointerOnCard) return;
+
+    const wasDragging = dragging;
+    pointerOnCard = false;
+    dragging = false;
 
     if (wasDragging) {
       card.position.y = CARD_REST_Y;
@@ -368,7 +447,20 @@ export function startBoard(
     }
   }
 
+  function onWheel(event: WheelEvent): void {
+    event.preventDefault();
+    // Scroll up = zoom in (lower camera)
+    const factor = event.deltaY > 0 ? 1.08 : 1 / 1.08;
+    camHeight = THREE.MathUtils.clamp(
+      camHeight * factor,
+      CAM_HEIGHT_MIN,
+      CAM_HEIGHT_MAX,
+    );
+    syncCamera();
+  }
+
   renderer.domElement.addEventListener("pointerdown", onPointerDown);
+  renderer.domElement.addEventListener("wheel", onWheel, { passive: false });
   window.addEventListener("pointermove", onPointerMove);
   window.addEventListener("pointerup", onPointerUp);
   window.addEventListener("pointercancel", onPointerUp);
@@ -393,6 +485,7 @@ export function startBoard(
     onPointerDown,
     onPointerMove,
     onPointerUp,
+    onWheel,
     onResize,
     onKeyDown,
   };
@@ -406,6 +499,7 @@ export function stopBoard(): void {
     "pointerdown",
     active.onPointerDown,
   );
+  active.renderer.domElement.removeEventListener("wheel", active.onWheel);
   window.removeEventListener("pointermove", active.onPointerMove);
   window.removeEventListener("pointerup", active.onPointerUp);
   window.removeEventListener("pointercancel", active.onPointerUp);
