@@ -274,7 +274,7 @@ function paintChipSlot(
   }
 }
 
-/** Count on the icon’s bottom-right; parchment halo if it sits on dark art. */
+/** Count at the icon’s top-right, inset with a margin; normal ×N font. */
 function drawCountMark(
   ctx: CanvasRenderingContext2D,
   count: number,
@@ -282,38 +282,23 @@ function drawCountMark(
   chipY: number,
   chip: number,
 ): void {
-  const digitSize = cq(5.6);
-  const mulSize = digitSize * 0.7;
-  const digit = String(count);
-  // Inset onto icon art — landscape icons letterbox inside the square chip
-  const baseline = chipY + chip - cq(3.7);
-  const right = chipX + chip - cq(1.1);
+  const size = cq(5.6);
+  const text = `×${count}`;
+  const margin = cq(0.7);
+  const right = chipX + chip - margin;
+  const top = chipY + margin;
 
-  ctx.textAlign = "left";
-  ctx.textBaseline = "alphabetic";
+  ctx.font = `900 ${size}px ${FONT_BODY}`;
+  ctx.textAlign = "right";
+  ctx.textBaseline = "top";
   ctx.lineJoin = "round";
   ctx.miterLimit = 2;
-
-  ctx.font = `900 ${digitSize}px ${FONT_BODY}`;
-  const digitW = ctx.measureText(digit).width;
-  ctx.font = `700 ${mulSize}px ${FONT_BODY}`;
-  const mulW = ctx.measureText("×").width;
-  const gap = cq(0.12);
-  const total = mulW + gap + digitW;
-  let x = right - total;
-
-  const paint = (text: string, px: number, size: number, weight: number) => {
-    ctx.font = `${weight} ${size}px ${FONT_BODY}`;
-    ctx.lineWidth = Math.max(2, size * 0.26);
-    ctx.strokeStyle = CARD_INK.badgeStroke;
-    ctx.strokeText(text, px, baseline);
-    ctx.fillStyle = CARD_INK.badge;
-    ctx.fillText(text, px, baseline);
-  };
-
-  paint("×", x, mulSize, 700);
-  x += mulW + gap;
-  paint(digit, x, digitSize, 900);
+  ctx.lineWidth = Math.max(2, size * 0.18);
+  ctx.strokeStyle = CARD_INK.badgeStroke;
+  ctx.strokeText(text, right, top);
+  ctx.fillStyle = CARD_INK.badge;
+  ctx.fillText(text, right, top);
+  ctx.textAlign = "left";
 }
 
 function wrapText(

@@ -90,9 +90,9 @@ export const CARD_INK = {
   /** Soft brown — sits on parchment without competing with icons. */
   arrow: "#6e5540",
   empty: "#3a2a18",
-  /** Count numeral — dark ink; parchment halo keeps it readable on icon art. */
+  /** Count numeral — dark ink; dusty parchment halo on icon art. */
   badge: "#16110c",
-  badgeStroke: "#f4ead6",
+  badgeStroke: "#c6b08a",
 } as const;
 
 /** Regions on 768×1024 v2 frame (pixels). Separate content boxes — not one scroll stack. */

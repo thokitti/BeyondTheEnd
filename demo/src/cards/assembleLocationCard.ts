@@ -148,7 +148,7 @@ function makeInputChip(inp: RecipeOutput): HTMLElement {
 function countBadge(count: number, icon: string): string {
   if (icon === "item") return `<span class="loc-icon-count">?</span>`;
   if (count <= 1) return "";
-  return `<span class="loc-icon-count"><span class="loc-icon-mul">×</span>${count}</span>`;
+  return `<span class="loc-icon-count">×${count}</span>`;
 }
 
 function makeAlwaysChip(out: RecipeOutput): HTMLElement {

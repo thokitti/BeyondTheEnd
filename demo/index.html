@@ -20,7 +20,7 @@
         --card-ink-arrow: #6e5540;
         --card-ink-empty: #3a2a18;
         --card-ink-badge: #16110c;
-        --card-ink-badge-halo: #f4ead6;
+        --card-ink-badge-halo: #c6b08a;
         --font-card-display: "Bebas Neue", "Segoe UI", system-ui, sans-serif;
         --font-card-body: "Titillium Web", "Segoe UI", system-ui, sans-serif;
       }
@@ -593,13 +593,11 @@
       }
       .loc-icon-count {
         position: absolute;
-        /* inset onto the icon art (chips letterbox landscape icons) */
-        right: 1.1cqw;
-        bottom: 3.5cqw;
+        top: 0.7cqw;
+        right: 0.7cqw;
         left: auto;
+        bottom: auto;
         z-index: 2;
-        display: inline-flex;
-        align-items: baseline;
         font-family: var(--font-card-body);
         font-size: 5.6cqw;
         font-weight: 900;
@@ -610,27 +608,15 @@
         border: none;
         border-radius: 0;
         padding: 0;
-        /* parchment halo — count sits on dark icon pixels */
-        -webkit-text-stroke: 0.34cqw var(--card-ink-badge-halo);
+        /* dusty parchment halo — lifts count off dark icon pixels */
+        -webkit-text-stroke: 0.22cqw var(--card-ink-badge-halo);
         paint-order: stroke fill;
         text-shadow:
-          0 0 0.22cqw var(--card-ink-badge-halo),
-          0 0 0.5cqw var(--card-ink-badge-halo),
-          0.14cqw 0 0 var(--card-ink-badge-halo),
-          -0.14cqw 0 0 var(--card-ink-badge-halo),
-          0 0.14cqw 0 var(--card-ink-badge-halo),
-          0 -0.14cqw 0 var(--card-ink-badge-halo);
+          0 0 0.28cqw var(--card-ink-badge-halo),
+          0 0 0.55cqw var(--card-ink-badge-halo);
         box-shadow: none;
         white-space: nowrap;
         pointer-events: none;
-      }
-      .loc-icon-mul {
-        font-size: 0.7em;
-        font-weight: 700;
-        line-height: 1;
-        margin-right: 0.06em;
-        -webkit-text-stroke: 0.26cqw var(--card-ink-badge-halo);
-        paint-order: stroke fill;
       }
       .loc-chance-pct {
         position: absolute;
