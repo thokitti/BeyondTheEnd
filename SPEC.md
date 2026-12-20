@@ -11,11 +11,12 @@ Short working summary. **Expanded design lives in [`design/`](design/)** — sta
 
 **Pillars (non-negotiable for v1 thinking):**
 
-1. **Adjacency is the game** — The table *is* the colony. Who sits next to whom is the main puzzle: sources, offtakers, and colonists around a producer, not just “play a card for an effect.”
+1. **Adjacency is the game** — The table *is* the colony. Who sits next to whom is the main puzzle: sources, output seats, storage, and colonists around a producer, not just “play a card for an effect.”
 2. **Turn-based decisions** — One activation per card per round; production resolves at round end if the card was not activated. (Older “real-time but calm” notes are superseded.)
 3. **Colony rebuild** — Start small; expand the playable area and capability over time.
-4. **Cards as systems** — Colonists and locations on the mat; gear inside colonists; stockpile goods in the HUD.
+4. **Cards as systems** — Colonists and locations on the mat; gear inside colonists; bulk goods as stacks and storage — [`design/logistics.md`](design/logistics.md).
 5. **Strategic, not twitchy** — Scarce named colonists and layout, not clocks, APM, or faceless armies.
+6. **Scavenge world** — Cards are scarce finds. No traditional build menu; blueprints must be researched or assembled — [`design/technology.md`](design/technology.md).
 
 ---
 
@@ -25,9 +26,11 @@ Short working summary. **Expanded design lives in [`design/`](design/)** — sta
 
 **Direction (not a full story bible):**
 
-- Story surfaces through cards (intro sequence + unlocks tied to play).
-- Multiple endings as a *goal shape* (e.g. survival, military dominance, economic strength, discovering something lost like a sealed ark) — details later.
-- Lose when the colony cannot continue (leader downed, critical resources collapsed, or an agreed fail state for a scenario). Exact fail rules TBD under Open questions.
+- Story surfaces through cards (intro sequence + unlocks tied to play). The ten intro cards stay as written.
+- This card game is chapter one of a shared IP — [design/ip.md](design/ip.md). Later titles are out of scope here.
+- Long game: keep building, expanding, optimizing; research and unlocks; tribe toward ~20–40. Scavenge world: cards stay scarce.
+- Multiple endings as **peer** goal shapes (force, diplomatic, tech, exploration, endure/rebuild, and departure on the boat). The boat finish does not stand out; one or two quiet easter eggs are enough. Details later.
+- Lose when the colony cannot continue (leader downed, critical resources collapsed, or an agreed fail state for a scenario). First-scenario rules stay in §10.
 
 ---
 
@@ -64,10 +67,12 @@ flowchart TD
 
 - **Grid** where cards occupy cells; the active area starts small and can expand (colony growth).
 - **Adjacency is the trick:** buildings and roles only fully work when the right neighbors are present. Defenses and bonuses can also depend on neighbors.
+- **Seats:** **4** orthogonal worker seats; **8** resource in/out seats. Bulk stacks max **5**. Detail: [`design/logistics.md`](design/logistics.md).
+- **Board verbs:** produce / craft = adjacent + idle; explore = adjacent + activate; melee = adjacent; ranged = over multiple fields. Detail: [`design/gameplay.md`](design/gameplay.md#board-verbs).
 - **Leader capacity:** The leader colonist (or leadership) limits how many cards can be meaningfully active / how large the outpost can run — exact numbers TBD.
 - Play area presentation intent: minimal “felt mat” with a clear border for the active zone (see Presentation).
 
-Not in this doc: cell sizes, balance tables, full expansion costs, whether adjacency is orthogonal-only or includes diagonals.
+Not in this doc: cell sizes, balance tables, full expansion costs.
 
 ---
 
@@ -78,17 +83,19 @@ Only types needed to express the loop later. Everything else is cut or deferred.
 | Type | Role on the board |
 |------|-------------------|
 | **Colonist** | Named people (RimWorld-shaped). Staff by adjacency; fight when activated. **Leader** tag = identity / capacity / lose anchor. Loadout: 1 melee + 1 ranged + 2 tools + 4 wear. |
-| **Location** | Sites & buildings; producers that need the right neighbors to run; can be defended. |
+| **Location** | Sites, buildings, storage; producers that need the right neighbors to run; can be defended. Storage opens and holds cards. |
 | **Item** | Gear as **cards inside** a colonist. Damage from weapons; commit = activate, resolve = auto by range. |
-| **Event / Action** | One-shot or timed effects; pressure and opportunities. |
+| **Event / Action** | One-shot or timed effects; pressure and opportunities. Explore adjacent to resolve. |
+| **Blueprint** *(working)* | Scarce plans. Research / assemble into Locations, recipes, enhancements, or story — [`design/technology.md`](design/technology.md). |
 
 Canon: [`design/cards/colonist.md`](design/cards/colonist.md), [`design/production.md`](design/production.md).
 
 **Per-card actions (working rules):**
 
-- **Attack** — Activate to strike an enemy card on the board.
+- **Attack** — Activate to strike an enemy card on the board. Melee adjacent; ranged over multiple fields.
+- **Explore** — Activate adjacent to an unknown Event or Location.
 - **Defense** — Always available; triggers when the card is attacked.
-- **Production** — Fires automatically at round end **if** the card was not activated that round.
+- **Production** — Fires automatically at round end **if** the card was not activated that round. Stand next to the building to craft / produce.
 
 **Deferred card ideas (not MVP):** Terrain/location deck as a full system, hidden double-sided reveals as a core loop, deep faction identity kits, collectible story-set fusion (3-card story unlocks), upgrade layers that rewrite card art.
 
@@ -108,15 +115,15 @@ Hybrid (paused real-time) stays on the Open questions list only as a *possible r
 
 Canon detail: [`design/production.md`](design/production.md).
 
-### Three forms: Local / Resources / Item
+### Three forms: Local / Bulk / Item
 
 | Category | How it moves | Where you see it | Canon examples |
 |----------|--------------|------------------|--------------|
 | **Local** | Adjacency only | Links between neighbors | Raw Power |
-| **Resources** | Banked / spent from UI | HUD | Food, Metal, Fabric, Power Cells |
+| **Bulk goods** | Stacks, carts, storage | Mat seats + optional HUD totals | Food, Metal, Fabric, Power Cells |
 | **Item** | Equipped on a colonist | Loadout slots | Weapons, tools, wear |
 
-**Design intent:** Local forces layout; Resources are flexible currency after offtaker/pack; Items are chosen objects. Buildings are Location cards you build. Chains = adjacency, not belts. Nested pastures/blueprints = later — see [`design/production.md`](design/production.md).
+**Design intent:** Local forces layout; bulk cards stack to 5 and store in Granary / locker / fridge; Items are chosen objects. Buildings are Location cards you assemble. Chains = adjacency, not belts. Nested pastures = later — see [`design/production.md`](design/production.md), [`design/logistics.md`](design/logistics.md).
 
 ### Adjacency recipe (the core production idea)
 
@@ -126,10 +133,10 @@ A production building can require neighbors to function (or to function at full 
 |------|--------------------|---------|
 | **Source** | Card that supplies input | Mine, scrap pile, farm, wreck |
 | **Colonist** | Person staffing the building | Colonist adjacent to the producer |
-| **Offtaker** | Card that accepts or consumes output | Storage, next chain building, or a consumer |
+| **Output seat** | Chosen of 8 resource seats; stack max 5 | Storage, cart pickup, next bench |
 
-**Why offtaker exists — the “four workers on a mine” problem:**  
-You can ring a Mine with workers and dig hard — but without somewhere for ore to *go*, production has nowhere to land. Extra workers without an offtaker (or with a full one) don’t help; the bottleneck is the dump / next step. That forces spatial tradeoffs: every neighbor cell spent on a fourth worker is a cell *not* spent on storage, a cart, or the next building in the chain.
+**Why the output seat exists — the “four workers on a mine” problem:**  
+You can staff a Mine hard — but without a free output seat, storage, or cart, production has nowhere to land. Extra workers without a dump don’t help. That forces spatial tradeoffs: seats spent on workers are seats not spent on crates, a cart, or the next building.
 
 **Shared staffing:**  
 If a character sits adjacent to **two** production buildings, they can provide worker production to **both**. One well-placed person bridging two buildings is a deliberate power move — and a single-point vulnerability if they are hurt or downed.
@@ -138,21 +145,21 @@ If a character sits adjacent to **two** production buildings, they can provide w
 
 - **Hurt** → may contribute only partial staffing that round (reduced rate).
 - **Downed** (or removed) → counts as **no worker** for adjacent recipes that round.
-- If they were the only bridge or the only staff on a critical node, the **entire chain can stall** (e.g. mine still has source + offtaker seats, but nobody able to work → no scrap → workshop starves next).
+- If they were the only bridge or the only staff on a critical node, the **entire chain can stall** (e.g. mine still has input + output seats, but nobody able to work → no Metal → workshop starves next).
 
 Working implications (still light on numbers):
 
-- More adjacent workers can raise throughput **up to a cap**, but only while source + offtaker capacity allow it — and only counting workers still fit to work after combat.
-- Missing offtaker → little or no **stockpile** output (Local may still flow to an adjacent consumer; nothing new appears in the GUI without a pack/store step).
+- More workers on seats can raise throughput **up to a cap**, but only while input stacks + output space allow it — and only counting workers still fit to work after combat.
+- Full output seat / storage → no new bulk that round (Local may still flow to an adjacent consumer).
 - Missing / downed worker → idle or crawl; missing source → nothing to process.
 - Soft vs hard failure when a recipe piece is missing remains TBD; wounded = partial is the leaning default.
 
-The board is a **spatial production graph**: rearrange to open or choke chains; killing a bridging worker or smashing the only offtaker hurts more than “lose 3 scrap.”
+The board is a **spatial production graph**: rearrange to open or choke chains; killing a bridging worker or filling the only output seat hurts more than “lose 3 Metal.”
 
 **Example chains:**
-- Mine + workers + cart/storage → **Scrap** (stockpile in GUI).
-- Generator adjacent to Workshop → **raw power** (local only); + battery building/offtaker → **power cells** (stockpile).
-- Scrap + worker + Workshop → Parts (stockpile), etc.
+- Mine + workers + cart/Granary → **Metal** stacks / storage.
+- Generator adjacent to Workshop → **raw power** (local only); pack → **Power Cells**.
+- Metal + worker + Workshop → Items / later Parts.
 
 Micromanagement after setup should stay about **layout and protection**, not clicking every resource tick.
 
@@ -198,15 +205,15 @@ Revisited against the locked design. Defaults below are **working decisions** fo
 |----------|----------------|
 | **Win / lose (first scenario)** | **Lose:** **leader** colonist downed, or Food at 0 at end of round for **2** consecutive rounds. **Win:** survive **N** rounds *or* complete one target recipe/building (e.g. “Workshop online”). Exact N tuned in playtest. |
 | **Colonist parameters** | **Six:** Melee, Ranged, Defence ∥ Farming, Crafting, Labor. **HP** and **damage** outside that set — damage mainly from equipped Items, scaled by Melee/Ranged. Leader adds **capacity** (not a seventh param). |
-| **Exploration / new cards** | **Draw from a small deck** (or fixed draft pile). No map tokens or shop for MVP. |
+| **Exploration / new cards** | Spatial lean: stand adjacent to an Event or Location and activate. Finds are scarce. A small deck / draft pile can still stub MVP. No shop. |
 | **Combat randomness** | **Light** — deterministic base (attack vs defense), small variance or crit chance so skill/layout still dominate. Not a dice-fest. |
-| **Adjacency shape** | **Orthogonal only** (4-neighbor). No diagonals for recipes/staffing. |
-| **Offtaker full** | Production that needs that offtaker **does not add stockpile** that round (blocked/wasted). No silent global overflow. |
+| **Adjacency shape** | **Workers / staffing / explore / melee:** 4 orthogonal. **Resource in/out:** 8 seats including diagonals. |
+| **Output full** | If the chosen output seat is at stack **5**, production **does not add** that round. No silent overflow. |
 | **Worker scaling** | Each fit adjacent worker adds staffing up to a **per-building cap** (start at **2**). Shared worker counts toward **each** adjacent building’s cap. |
-| **Missing recipe piece** | **Hard stop** if source or offtaker missing/full. **Crawl or zero** if no fit worker. **Hurt worker** = partial staffing (see below). |
+| **Missing recipe piece** | **Hard stop** if inputs missing or output seat / storage full. **Crawl or zero** if no fit worker. **Hurt worker** = partial staffing (see below). |
 | **Hurt / recovery** | **Wounded ≈ half staffing.** **Downed = 0.** Recovery: **start of next round** if still on board and not downed (no extra action for MVP). |
-| **Naming** | Keep **Local** vs **Stockpile**. |
-| **MVP resource list** | **Local:** Raw Power. **Stockpile:** Food, Scrap, Power Cells. Add Parts only if a second chain needs it. |
+| **Naming** | Keep **Local**. Bulk goods are stackable cards; HUD may show totals. |
+| **MVP goods list** | **Local:** Raw Power. **Bulk:** Food, Metal, Fabric, Power Cells. Add Parts only if a second chain needs it. |
 | **Local hop / relays** | **Direct neighbors only** for MVP. No cable/relay chaining yet. |
 | **Terrain / location cards** | **Not MVP** — deferred. |
 | **Hybrid / real-time** | **Closed.** Stay turn-based. |
@@ -232,7 +239,7 @@ Do not pull these into the design until the core loop is proven:
 - Procedural legendary weapon naming / affix factories
 - PVP
 - Analytics / telemetry backends
-- Deep logistics simulation (belts, paths, continuous flow) — adjacency recipes stay; conveyor-sim does not
+- Deep logistics simulation (belts, continuous flow) — stacks, storage, and driven carts stay; conveyor-sim does not
 - Full story arc collectible fusion systems
 - Full playable prototype / game rules in code (tech demo pick/drop only for now)
 - Switching to Unity/Godot/Babylon unless Three clearly fails us
@@ -252,4 +259,4 @@ Useful `Old/` material when revisiting a section — still not canon:
 
 ---
 
-*Last updated: Building type rebranded to Location (external + buildings).*
+*Last updated: stacks, 4/8 seats, storage, carts (`design/logistics.md`); intro cards unchanged.*

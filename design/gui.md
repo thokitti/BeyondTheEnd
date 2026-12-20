@@ -30,13 +30,14 @@ Tech demo reference: [`demo/`](../demo/) — 3D mat, pick/drop, flip FX (not fin
 
 | Element | Shows | Notes |
 |---------|--------|------|
-| **Stockpile bar** | Food, Metal, Fabric, Power Cells | Resources only — [production.md](production.md) |
-| **Hand / staging** | Unplaced cards (cap ~3–5) | Blueprints, new colonists, spare Items — [gameplay.md](gameplay.md#hand--staging-working) |
+| **Stockpile bar** | Food, Metal, Fabric, Power Cells totals | Optional read of bulk cards in stacks + storage — [logistics.md](logistics.md) |
+| **Hand / staging** | Unplaced cards (cap ~3–5) | Scarce blueprints, new colonists, spare Items, finished Locations — [gameplay.md](gameplay.md#hand--staging-working) |
 | **Round / phase** | Whose step; fight vs production clarity | Make “fight before production” readable |
 | **Leader capacity** | How much board you can run | Tied to leader [colonist](cards/colonist.md) |
-| **Alerts** | Blocked recipes, full offtaker, starved chain | Prefer spatial cues on board + light HUD toast |
+| **Alerts** | Blocked recipes, full output stack, full storage, starved chain, fridge unpowered | Prefer spatial cues on board + light HUD toast |
 
 **Not in HUD:** Local goods (e.g. Raw Power) — shown on/between adjacent cards, not as a global counter.  
+**Board seats:** show **4** worker seats and **8** resource seats on producing Locations. Stacks of **1–5** must be countable. Open storage like an open colonist.
 **Open:** Schematics tray separate from hand; neighbor standing UI.
 
 ---
@@ -122,6 +123,7 @@ Frame chrome is the source of truth. Colonist / Item / Event / Location mat card
 - Mid: art.
 - Bottom: name, short text, activate affordances.
 - Distinct **leader** treatment vs other colonists; **open colonist** loadout: 1 melee + 1 ranged + 2 tools + 4 wear (cards in cards).
+- **Open storage** (Granary, locker, fridge): cards inside, fill count, fridge power state.
 
 ### Location faces (runtime assembly)
 

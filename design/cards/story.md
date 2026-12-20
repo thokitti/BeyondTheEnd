@@ -168,6 +168,7 @@ Your journey starts here. Resources are scarce, danger is close, and how you pla
 ## 2. In-run unlocks
 
 Unlockable story beats during play (milestones, factions, endings). Empty for MVP.  
+A researched **blueprint / story fragment** can open an arc — [technology.md](../technology.md).  
 Collectible “fuse three story cards” arcs stay **out of scope** for v1.
 
 *(No cards listed yet.)*
@@ -187,4 +188,5 @@ Collectible “fuse three story cards” arcs stay **out of scope** for v1.
 
 ### Related
 
-- [event.md](event.md) · [gui.md](../gui.md) · [gameplay.md](../gameplay.md)
+- Intro cards stay as written. Deeper IP (frigate, trilogy, peer endings): [../ip.md](../ip.md)
+- [event.md](event.md) · [gui.md](../gui.md) · [gameplay.md](../gameplay.md) · [../technology.md](../technology.md) · [../ip.md](../ip.md)

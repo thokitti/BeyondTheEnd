@@ -7,11 +7,13 @@ Structure: [_structure.md](_structure.md)
 
 ## Intro
 
-Anything that **occupies a cell on the mat** and takes part in **adjacency recipes** (source / colonist staffing / offtaker) — whether you built it or found it.
+Anything that **occupies a cell on the mat** and takes part in **adjacency recipes** (inputs / worker seats / output seats) — whether you assembled it from a blueprint or found / claimed it.
 
 **Rebrand:** formerly “Building.” Constructed **buildings** are still the bulk of the catalog; they are now a **group** under Location, not the type name.
 
-Shared rules: production / combat-before-produce / Local vs Stockpile — [gameplay.md](../gameplay.md#production-adjacency-recipes), materials in [production.md](../production.md).
+Shared rules: production / combat-before-produce / stacks and storage — [gameplay.md](../gameplay.md#production-adjacency-recipes), [logistics.md](../logistics.md), goods in [production.md](../production.md).
+
+**Seats:** **4** orthogonal worker seats; **8** resource in/out seats.
 
 Frame color: one Location chrome; subtype icon distinguishes External vs Building (etc.).
 
@@ -31,7 +33,10 @@ Frame color: one Location chrome; subtype icon distinguishes External vs Buildin
   2.3 Generator  
   2.4 Workshop  
 3. Buildings — logistics  
-  3.1 Storage  
+  3.1 Granary / Food storage  
+  3.2 Ammo locker  
+  3.3 Fridge / cold store  
+  3.4 Cart / Pickup *(transporter; needs a driver)*  
 4. Buildings — defense / shelter  
   *(no cards yet)*  
 
@@ -41,11 +46,11 @@ Frame color: one Location chrome; subtype icon distinguishes External vs Buildin
 
 Places you **encounter or claim**, not construct. Often the first Location after intro (pick 1 of 3). Multiple externals can sit on the mat over a run (“scavenge town,” “visit a neighbor,” “go down a cave”).
 
-Worked like other Locations: need adjacent [colonists](colonist.md) (+ offtaker rules as designed). Lean toward **Stockpile** outputs so early play reads clearly.
+**Explore** an unknown site: stand adjacent, activate. **Work** a known site: worker on a 4-seat, leave idle — [gameplay.md](../gameplay.md#board-verbs). Outputs land as bulk cards on a chosen resource seat (stack max 5) — [logistics.md](../logistics.md). Scavenge can also yield scarce cards (Item, later blueprint) — [technology.md](../technology.md).
 
 Shared for the three starters (working):
 
-- Need **adjacent colonist**; Stockpile packs via offtaker when Storage exists (early exception TBD).
+- Need a colonist on a **worker seat**; output needs a free resource seat or storage (early exception TBD).
 - Pattern: **Always** (reliable every work) + **independent chance outputs** on the same OUT row. Each % is the likelihood that output spawns **that cycle** — chances do **not** sum to 100% and are not mutually exclusive.
 - Prefer **Farming** (Rural), **Labor** (all), light **Crafting** on finds.
 - **No grades / tiers on these rewards for now** — Food is just Food; gear bonuses are **random Item** (`?`), not named tiers.
@@ -115,7 +120,7 @@ Shared for the three starters (working):
 
 ## 2. Buildings — production
 
-**Built** Location cards: spend Resources → place on the mat ([production.md](../production.md#build-buildings-cards)). Need colonist staffing + offtaker rules as designed. Nested occupants/blueprints = **later**.
+**Assembled** Location cards: finish a blueprint, spend bulk goods, place on the mat ([technology.md](../technology.md), [production.md](../production.md#build-buildings-cards)). Need worker seats, resource seats, and storage rules as designed — [logistics.md](../logistics.md). Nested occupants = **later**.
 
 ### 2.1 Mine
 
@@ -144,7 +149,7 @@ Shared for the three starters (working):
 ### 2.5 Smelter
 
 - **Id:** `location.building.smelter`
-- **Role:** Camp melt. Concentrate scrap metal into bars (**Metal ×2 → Metal ×1** working). Fiction: scraps in, poured metal out; HUD stays untiered Metal.
+- **Role:** Camp melt. Concentrate scrap metal into bars (**Metal ×2 → Metal ×1** working). Fiction: scraps in, poured metal out. Output is Metal cards on a resource seat.
 - **Face (demo):** real IN chip (not empty); Always OUT ×1. **More recipes later** (other melts / combinations) — active recipe + live staffing overlays TBD.
 - **Prefer:** Crafting, Labor.
 - **Status:** Demo card in Cards gallery; plate `plate-smelter-krea-style-v1.png`.
@@ -153,11 +158,31 @@ Shared for the three starters (working):
 
 ## 3. Buildings — logistics
 
-### 3.1 Storage
+Open like a character: closed = fill cue; open = cards inside. Detail: [logistics.md](../logistics.md).
 
-- **Id:** `location.building.storage`
-- **Role:** Offtaker / stockpile capacity on the board.
-- **Status:** Stub — full offtaker blocks new stockpile.
+### 3.1 Granary / Food storage
+
+- **Id:** `location.building.granary`
+- **Role:** Hold Food cards. Working cap **20**.
+- **Status:** Working.
+
+### 3.2 Ammo locker
+
+- **Id:** `location.building.ammo-locker`
+- **Role:** Hold ammo cards off the open mat.
+- **Status:** Working — catalog later.
+
+### 3.3 Fridge / cold store
+
+- **Id:** `location.building.fridge`
+- **Role:** Hold Food (maybe meds). Working cap **20**. Spends a **Power Cell** every now and then; unpowered → capacity drop and/or spoil.
+- **Status:** Working.
+
+### 3.4 Cart / Pickup
+
+- **Id:** `location.vehicle.cart` *(working id)*
+- **Role:** Transporter when a colonist stands on a worker seat beside it. Can take a store order (output → Granary).
+- **Status:** Working.
 
 ---
 
@@ -175,8 +200,9 @@ Shared for the three starters (working):
 - Exhaustion / taper for external scavenge so they don’t replace buildings forever.
 - Post-intro: force pick among 1.1–1.3 before board (see [gui.md](../gui.md) flow later).
 - Neighbor: keep as Location vs Event that spawns a Location; how standing is tracked and shown.
-- Early offtaker exception for starter externals.
+- Early output exception for starter externals.
+- Storage caps; fridge power interval.
 
 ### Related
 
-- [production.md](../production.md) · [colonist.md](colonist.md) · [gui.md](../gui.md) · [event.md](event.md) · [story.md](story.md)
+- [production.md](../production.md) · [logistics.md](../logistics.md) · [technology.md](../technology.md) · [colonist.md](colonist.md) · [gui.md](../gui.md) · [event.md](event.md) · [story.md](story.md)

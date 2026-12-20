@@ -10,6 +10,8 @@ Structure: [_structure.md](_structure.md)
 One-shot or timed **in-run** pressures and opportunities. Not persistent colony structure.  
 Long-form lore / intro reel → [story.md](story.md).
 
+**Explore:** stand adjacent to an Event card and activate to resolve it — [gameplay.md](../gameplay.md#board-verbs). Finds (including scarce blueprints) usually go to hand.
+
 ---
 
 ## Catalog
@@ -39,7 +41,7 @@ Long-form lore / intro reel → [story.md](story.md).
 ### 2.1 Supply find
 
 - **Id:** `event.supply-find`
-- **Role:** Small Resource bump or free placeable card (→ hand or board per [gameplay.md](../gameplay.md#hand--staging-working)).
+- **Role:** Small Resource bump or free placeable card (→ hand or board per [gameplay.md](../gameplay.md#hand--staging-working)). May include a scarce Item or blueprint.
 - **Status:** Stub.
 
 ### 2.2 Wanderer
@@ -66,4 +68,4 @@ Long-form lore / intro reel → [story.md](story.md).
 
 ### Related
 
-- [story.md](story.md) · [gameplay.md](../gameplay.md) · [production.md](../production.md) · [colonist.md](colonist.md) · [location.md](location.md) · [gui.md](../gui.md)
+- [story.md](story.md) · [gameplay.md](../gameplay.md) · [technology.md](../technology.md) · [production.md](../production.md) · [colonist.md](colonist.md) · [location.md](location.md) · [gui.md](../gui.md)

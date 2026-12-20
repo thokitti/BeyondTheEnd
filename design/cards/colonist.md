@@ -42,10 +42,11 @@ Frame color: one Colonist chrome; optional leader / specialty icon.
 ### 1.1 Colonist
 
 - **Id:** `colonist.person` (concrete ids per named character later, e.g. `colonist.maya`)
-- **Role:** Staff adjacent Locations and/or fight; carry Items in personal slots.
+- **Role:** Staff adjacent Locations, explore, research / assemble, and/or fight; carry Items in personal slots.
 - **Rules:**
-  - **Placement = job.** Adjacent to a Location → can staff it. Elsewhere → guard, idle, or other board roles.
-  - **Activate to fight** (or use a special); **leave idle** to count for production at round end.
+  - **Placement = job.** On a Location’s **worker seat** (4 orthogonal) → can staff it. Adjacent to an unknown Event / Location → can explore. Next to a Cart / Pickup → can drive it. Elsewhere → guard, idle, or other board roles.
+  - **Activate to fight, explore, or use a special**; **leave idle** to count for production at round end.
+  - **Ranged** can reach over multiple fields; **melee** is adjacent — [gameplay.md](../gameplay.md#board-verbs).
   - Shared staffing: one colonist between two buildings may staff both; fragile if wounded/downed.
   - Wounded ≈ half staffing; downed = 0 for production that round.
   - Recovery (MVP): wounded recovers at **start of next round** if still on board and not downed — see [gameplay.md](../gameplay.md).
@@ -80,7 +81,7 @@ UI: compact on chrome or open-colonist panel — [gui.md](../gui.md).
 |-------|-----------|
 | **Farming** | Farm / food sites |
 | **Crafting** | Workshop / gear making |
-| **Labor** | Mine, haul, offtaker grunt, general staffing |
+| **Labor** | Mine, haul, cart / storage grunt, general staffing |
 
 Old Combat / Survival / Leadership / Engineering set is **superseded** by these six. Capacity stays on the **leader** tag, not a seventh param.
 
@@ -113,7 +114,7 @@ Open the colonist → nested [Item](item.md) cards. Empty slots are normal (scar
 | Slot | Use |
 |------|-----|
 | **Melee** | Adjacent / close fight |
-| **Ranged** | Farther targets / ranged reach |
+| **Ranged** | Farther targets over multiple fields |
 
 Combat picks the slot from **range/context** when the colonist is activated — no dual-wield menu. Missing the needed weapon → weak improvised or cannot attack that way (tune later).
 
@@ -133,10 +134,10 @@ Cloth / armor / outfit slots (working layout: e.g. head, body, hands, feet — e
 
 - Numeric ranges for the six params; soft bonus formulas per Location.
 - How many colonists at start; new arrivals → **hand then place** (working lean) — [gameplay.md](../gameplay.md#hand--staging-working).
-- Exact damage formula (Item value × param); ranged reach definition on the grid.
+- Exact damage formula (Item value × param); ranged reach in fields (lean: multiple fields, not automatically the whole mat).
 - Wear slot names; food upkeep per colonist (likely yes).
 
 ### Related
 
-- [item.md](item.md) · [location.md](location.md) · [gameplay.md](../gameplay.md) · [gui.md](../gui.md)  
+- [item.md](item.md) · [location.md](location.md) · [gameplay.md](../gameplay.md) · [technology.md](../technology.md) · [gui.md](../gui.md)  
 - Legacy redirects: [hero.md](hero.md) · [unit.md](unit.md)

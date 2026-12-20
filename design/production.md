@@ -5,7 +5,7 @@ Parent: [overview.md](overview.md) · Loop rules: [gameplay.md](gameplay.md)
 How goods move, what is a Resource vs an Item, tiers, and early chains.  
 Archive: `Old/production-chain-design/`, `Old/production-chain-breakdown/` — reference only.
 
-**Steering line:** People and buildings on the mat; bulk in the HUD; gear in people. Nested toys (animals, blueprints, …) stay in **Later** until the core loop is fun.
+**Steering line:** People and buildings on the mat; bulk as stackable cards and storage; gear in people. Nested toys (animals, …) stay in **Later** until the core loop is fun. Blueprints: [technology.md](technology.md). Stacks, seats, carts: [logistics.md](logistics.md).
 
 ---
 
@@ -13,9 +13,10 @@ Archive: `Old/production-chain-design/`, `Old/production-chain-breakdown/` — r
 
 - Adjacency chains = the assembly line (not Factorio belts).
 - Named [colonists](cards/colonist.md) are scarce staffing.
-- **Resources** = HUD numbers. **Items** = gear cards. **Local** = neighbor-only flows.
-- Progression: day-one apples and pipes, not ICBMs; deeper board setup → better grades/tiers.
-- Constructed **buildings are Location cards** you pay for and place.
+- **Bulk goods** = stackable cards (max **5** per seat) and typed storage. HUD may show totals. **Items** = gear cards. **Local** = neighbor-only flows.
+- Progression: day-one apples and bats, not ICBMs; deeper board setup → better grades/tiers. The camp stays a **mix** of crude and recovered tech.
+- Constructed **buildings are Location cards**. They enter play by finishing scarce blueprints, not a build menu — [technology.md](technology.md).
+- **Scavenge world:** unique cards stay few. Scale-up adds diverse benches and storage, not eight smithies — [logistics.md](logistics.md).
 
 ---
 
@@ -23,10 +24,11 @@ Archive: `Old/production-chain-design/`, `Old/production-chain-breakdown/` — r
 
 | Term | Meaning |
 |------|---------|
-| **Resources** | Fungible Stockpile goods on the HUD — Food, Metal, Fabric, Power Cells |
+| **Bulk goods** | Fungible stackable cards — Food, Metal, Fabric, Power Cells, later coal / fuel / ammo |
 | **Local** | Flows only between adjacent cards — e.g. Raw Power (not a HUD counter) |
 | **Items** | Named gear cards inside colonists — [item.md](cards/item.md) |
 | **Scrap** | Retired as a Resource name — split into **Metal** + **Fabric** |
+| **Stockpile** | Totals of bulk goods; cards live in stacks and storage |
 
 ---
 
@@ -35,7 +37,7 @@ Archive: `Old/production-chain-design/`, `Old/production-chain-breakdown/` — r
 | Form | What | Where |
 |------|------|--------|
 | **Local** | Ephemeral, layout-forced | Between neighbors |
-| **Resources** (Stockpile) | Amount-only bankables | HUD |
+| **Bulk goods** | Amount matters; identical cards stack | Resource seats, storage, HUD totals |
 | **Items** | Identity + choice | Inside colonist loadout |
 
 **Decision rule**
@@ -43,10 +45,10 @@ Archive: `Old/production-chain-design/`, `Old/production-chain-breakdown/` — r
 | Question | Form |
 |----------|------|
 | Must sit next to X? | **Local** |
-| Only the amount matters? | **Resource** |
+| Only the amount matters? | **Bulk card** (stack / store) |
 | Choose which one / equip it? | **Item** |
 
-Bulk Resource piles are **not** mat cards. Sites (Rural, Mine, …) are [Locations](cards/location.md); their output becomes Resources or Items.
+Sites (Rural, Mine, …) are [Locations](cards/location.md); their output becomes bulk cards or Items.
 
 ---
 
@@ -60,14 +62,16 @@ Bulk Resource piles are **not** mat cards. Sites (Rural, Mine, …) are [Locatio
 
 No relay hops for now (direct neighbors only).
 
-### Resources (HUD)
+### Bulk goods (stack / store)
 
 | Name | Role |
 |------|------|
 | **Food** | Upkeep / lose pressure; **grade** I→III (apples → better meals) without separate Bread cards |
 | **Metal** | Structure, weapons, craft sink |
 | **Fabric** | Wear, soft goods, cloth/leather sink |
-| **Power Cells** | Packed portable power |
+| **Power Cells** | Packed portable power; fridge and machines spend these |
+
+Later bulk, not locked: coal, fuel, ammo, Parts, Chemicals. Rare unique salvage stays an Item / blueprint card.
 
 **Dual-use:** spend Food now or feed a Cook step for higher grade; spend Metal/Fabric on buildings vs Items.
 
@@ -87,7 +91,7 @@ Weapons / tools / wear — tiered cards. See [item.md](cards/item.md), loadout i
 | **IV — Rare** | Landmark / late | Military cache | Landmark recipes |
 
 - **Items** always have a tier.
-- **Food** has a **grade** (same Resource, better value / morale — display TBD).
+- **Food** has a **grade** (same bulk good, better value / morale — display TBD).
 - **Metal / Fabric / Cells** stay untiered; quality appears when crafted into Items.
 - Starter externals: **max tier II**. Gates from Location type + buildings online, not flat loot tables.
 
@@ -97,20 +101,20 @@ Scavenge pattern: **Always** (reliable) + **independent chance outputs** on OUT 
 
 ## Build buildings (cards)
 
-**External** Locations = claim/pick (Rural, Suburbs, City…).  
-**Buildings** = spend Resources → place a Location card on the grid (Farm, Mine, Storage, Workshop, Generator, …).
+**External** Locations = claim/pick / explore (Rural, Suburbs, City…).  
+**Buildings** = finish a blueprint, spend bulk goods, place a Location card on the grid (Farm, Mine, Granary, Workshop, Generator, …).
 
-Unlocks = what’s buildable (leader capacity / prior buildings), not a separate Civ tech screen. Exact costs TBD.
+No traditional build menu. Unlocks come from recovered plans + people researching / assembling them — [technology.md](technology.md). Leader capacity still limits how much board you can run. Exact costs TBD.
 
-Early build order (working): **Storage** → **Farm** and/or **Mine** → **Workshop** / **Cook** → **Generator**.
+Early useful order (working, once plans exist): **Granary / Storage** → **Farm** and/or **Mine** → **Workshop** / **Cook** → **Generator**.
 
 ---
 
 ## Chains (core)
 
-Recipe triangle — [gameplay.md](gameplay.md#production-adjacency-recipes):
+Recipe triangle — [gameplay.md](gameplay.md#production-adjacency-recipes) · seats and stacks — [logistics.md](logistics.md):
 
-1. Source · 2. Colonist staffing · 3. Offtaker (Storage / next step)
+1. Source · 2. Colonist on a worker seat · 3. Output seat / storage / next step
 
 | Chain | Sketch |
 |-------|--------|
@@ -132,48 +136,54 @@ Ideas we like; not required for first playable loop. Hand/staging rules that sup
 
 - **Pasture** + animal cards inside (cow/sheep — **instance-bound**, one building only)
 - **Field** + crop cards inside
-- **Blueprints** / recipes on Workshops — **knowledge**, reusable across factories once learned
 
 ### Blueprints: learn vs sell
 
-- Finding a blueprint → usually **hand** → **learn** (colony knows the recipe) and/or install in a building slot  
+Canon path: [technology.md](technology.md).
+
+- Finding a blueprint → usually **hand** → **research** and/or **assemble**  
 - Knowledge is **permanent**; you do not forget tracers because you traded the paper  
 - **Spare** blueprint card after learn → can **sell** to neighbors / wanderers  
 - Instance spares (extra cow, spare Item) → sell or keep; they are not “learned”
+- Learned recipes can live on Workshops once the colony knows them
 
 ### Neighbors & trade
 
 - Neighbors can be **friendly or hostile** — a **relationship / standing** matters  
 - Trade: Resources, spare Items, spare animals; optional sell of duplicate blueprints  
 - Wanderers = lighter one-shot trade / recruit / threat  
-- Visit-neighbor as Location and/or Event — see [location.md](cards/location.md), [event.md](cards/event.md)
+- Visit-neighbor as Location and/or Event — see [location.md](cards/location.md), [event.md](cards/event.md)  
+- Per run, the neighbor set may be **lightly randomized** (small count, mixed attitudes). Force and Diplomatic endings later need these enclaves — [ip.md](ip.md)
 
 ### Other parked
 
-- **Ammo** as Resource; recipes e.g. Metal (+ Chem) via Workshop / Armory  
+- **Ammo** as bulk cards; recipes e.g. Metal (+ Chem) via Workshop / Armory  
 - **Parts**, Chemicals, richer roster unlocked by buildings  
-- **Vehicles** + expedition Locations as adjacency hubs  
-- Endgame **~20–30** colonists, expedition spares, multi-ending landmarks  
+- **Vehicles** + expedition Locations as adjacency hubs; cart / pickup as transporter — [logistics.md](logistics.md)
+- Endgame tribe **~20–40** people, expedition spares, multi-ending landmarks — [ip.md](ip.md)  
+- Research / unlocks: [technology.md](technology.md)
 - Cook/Bakery multi-step Food grade line  
 
 ---
 
 ## What we are not doing (near term)
 
-- Resource quantities as board / nested clutter  
-- Belts, relays, continuous tick factories  
+- Uncapped piles; stack max is **5** on a seat  
+- Factorio belts, relays, continuous tick factories  
+- Eight copies of the same smithy as the growth path  
 - Shipping every nested idea before the core loop plays  
 
 ---
 
 ## Open / tune
 
-- Exact build costs and offtaker capacities  
-- Food grade HUD display  
-- Early offtaker: must Storage exist vs site packs to HUD  
+- Exact build costs and storage caps  
+- Food grade display  
+- Early storage: must Granary exist vs starter site drops stacks on a seat  
+- Logistics opens: [logistics.md](logistics.md#open)
 - Ammo timing; Parts / Chem entry point  
 - Board-then-equip vs spawn-in-slot for crafted Items  
-- Blueprint: learn-on-find vs must install once before knowledge sticks  
+- Blueprint research / assemble details — [technology.md](technology.md#open)  
 - Neighbor standing meter vs discrete friendly/hostile tags  
 - Whether selling a blueprint gives the buyer knowledge only as flavor or a real rival buff  
 
@@ -181,4 +191,4 @@ Ideas we like; not required for first playable loop. Hand/staging rules that sup
 
 ## Related
 
-- [gameplay.md](gameplay.md) · [gui.md](gui.md) · [cards/location.md](cards/location.md) · [cards/item.md](cards/item.md) · [cards/colonist.md](cards/colonist.md) · [cards/event.md](cards/event.md)
+- [gameplay.md](gameplay.md) · [logistics.md](logistics.md) · [technology.md](technology.md) · [gui.md](gui.md) · [ip.md](ip.md) · [cards/location.md](cards/location.md) · [cards/item.md](cards/item.md) · [cards/colonist.md](cards/colonist.md) · [cards/event.md](cards/event.md)

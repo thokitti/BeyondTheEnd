@@ -10,11 +10,12 @@ Hub for the game design spec. **This folder is canon for design.**
 
 ## Pillars
 
-1. **Adjacency is the game** — sources, offtakers, and colonists around producers.
+1. **Adjacency is the game** — sources, output seats, storage, and colonists around producers.
 2. **Turn-based** — activate once per card per round; production at round end if idle.
 3. **Colony rebuild** — start small; grow the playable board.
-4. **Cards as systems** — people and places on the mat; gear inside colonists; **Resources** in the HUD.
+4. **Cards as systems** — people and places on the mat; gear inside colonists; bulk goods as stackable cards and storage — [logistics.md](logistics.md).
 5. **Strategic, not twitchy** — scarce named colonists and layout, not APM or faceless armies.
+6. **Scavenge world** — cards are scarce finds. No traditional build menu; blueprints must be researched or assembled — [technology.md](technology.md).
 
 **Playtest:** text-only cards for now; art is planned, not required — see [gui.md](gui.md#playtest-art-policy).
 
@@ -26,8 +27,11 @@ Hub for the game design spec. **This folder is canon for design.**
 |-----|----------------|
 | [overview.md](overview.md) | This hub — pillars, index, cross-cutting status |
 | [gameplay.md](gameplay.md) | Loop, board, combat, production, win/lose |
-| [production.md](production.md) | Resources (Food/Metal/Fabric/Cells), tiers, build buildings, later-parked ideas |
+| [production.md](production.md) | Goods, tiers, chains, finished Locations, later-parked ideas |
+| [logistics.md](logistics.md) | Stacks of 5, 4 worker / 8 resource seats, storage, carts |
+| [technology.md](technology.md) | Scarcity, blueprints, research / assemble, unlocks |
 | [gui.md](gui.md) | Menus, HUD, stockpile UI, presentation |
+| [ip.md](ip.md) | Shared IP, frigate, trilogy, long-game endings — intro cards stay as written |
 | [cards/colonist.md](cards/colonist.md) | Colonists (named people; leader tag) |
 | [cards/location.md](cards/location.md) | Locations (buildings + external/scavenge sites) |
 | [cards/item.md](cards/item.md) | Items / gear (cards inside colonists) |
@@ -47,12 +51,15 @@ Hub for the game design spec. **This folder is canon for design.**
 | Type | Doc | One-line role |
 |------|-----|---------------|
 | Colonist | [cards/colonist.md](cards/colonist.md) | Named people; staff by adjacency; fight when activated; leader tag = lose/capacity |
-| Location | [cards/location.md](cards/location.md) | Mat cells with recipes — buildings (bulk) + external/scavenge sites |
+| Location | [cards/location.md](cards/location.md) | Mat cells with recipes — buildings, storage, external/scavenge sites |
 | Item | [cards/item.md](cards/item.md) | Gear as cards **inside** a colonist (open to swap) |
 | Event / Action | [cards/event.md](cards/event.md) | Pressure, opportunity, one-shots |
 | Story | [cards/story.md](cards/story.md) | Intro + lore beats; **not** board adjacency |
+| Blueprint *(working)* | [technology.md](technology.md) | Scarce plans; research / assemble into Locations, recipes, enhancements, story |
 
-**Intro:** ten story cards (Discovery → New Dawn) live in [cards/story.md](cards/story.md).
+**Intro:** ten story cards (Discovery → New Dawn) live in [cards/story.md](cards/story.md). Leave that sequence as written.
+
+**IP / long game:** shared fiction, frigate, trilogy, and peer endings — [ip.md](ip.md). First playable still uses the short win/lose in [gameplay.md](gameplay.md).
 
 Deferred (not MVP systems): deep faction kits, procedural legendaries, in-run story-set fusion.
 
@@ -61,12 +68,14 @@ Deferred (not MVP systems): deep faction kits, procedural legendaries, in-run st
 ## Cross-cutting rules (pointers)
 
 - **Round order:** place → activate → **fight** → **production** → world — detail in [gameplay.md](gameplay.md).
-- **Resources / Local / Items:** [production.md](production.md) · HUD in [gui.md](gui.md).
+- **Goods / stacks / storage / Items:** [production.md](production.md) · [logistics.md](logistics.md) · HUD totals in [gui.md](gui.md).
+- **Seats:** 4 orthogonal worker seats; 8 resource in/out seats — [logistics.md](logistics.md).
 - **People vs goods vs gear:** [gameplay.md](gameplay.md#what-is-a-card).
-- **Build buildings** as Location cards — [production.md](production.md#build-buildings-cards).
+- **Board verbs:** produce / craft adjacent + idle; explore adjacent + activate; melee adjacent; ranged over multiple fields — [gameplay.md](gameplay.md#board-verbs).
+- **Buildings** enter as finished blueprint Locations, not a build menu — [technology.md](technology.md).
 - **Hand / staging:** finds land in hand before mat (working) — [gameplay.md](gameplay.md#hand--staging-working).
 - **Combat:** commit = activate; resolve = auto; 1 melee + 1 ranged by range — [gameplay.md](gameplay.md#combat).
-- **Per-card actions:** Attack (activate) · Defense (passive) · Production (if not activated) — per type docs.
+- **Per-card actions:** Attack / explore / special (activate) · Defense (passive) · Production (if not activated) — per type docs.
 
 ---
 
@@ -78,7 +87,7 @@ Tracked in detail under [gameplay.md](gameplay.md#open--tune): survive-N, food-f
 
 ## Out of scope (v1)
 
-Full faction bible, PVP, analytics backends, conveyor logistics, story-set fusion systems, engine switch unless Three.js fails.
+Full faction bible, PVP, analytics backends, Factorio-style belts / conveyor sim, story-set fusion systems, engine switch unless Three.js fails. Carts and storage cards are in — [logistics.md](logistics.md).
 
 ---
 

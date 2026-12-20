@@ -11,7 +11,7 @@ Gear with **identity** — a pistol vs an assault rifle is a choice, not a HUD c
 
 Items are **cards in cards**: they live in slots **inside** a [colonist](colonist.md). Open the person → swap loadout. Closed on the mat, the colonist may show a small cue; the Item is not a separate board tile while equipped.
 
-**Not nested:** other colonists, Locations, Events — those stay on the mat. Fungible colony goods are **Resources** (Food, Metal, Fabric, Power Cells) — see [production.md](../production.md).
+**Not nested:** other colonists, Locations, Events — those stay on the mat. Fungible colony goods are **bulk cards** (Food, Metal, Fabric, Power Cells) that stack and store — see [production.md](../production.md), [logistics.md](../logistics.md).
 
 MVP: **simple attach** — no procedural legendaries. Each Item has a **tier** (I–IV) so progression stays honest — [production.md](../production.md#progression--rating).
 
@@ -56,7 +56,7 @@ Fit the **four wear slots**. Support **Defence** / mitigation and flavor. Catalo
 
 *(No cards listed yet.)*
 
-One-shot or charge items in a slot, **or** spent from Stockpile without a card — decide per item. Bulk **ammo** is Stockpile spent by the equipped weapon, not one card per bullet.
+One-shot or charge items in a slot, **or** spent from bulk stores without a unique Item card — decide per item. Bulk **ammo** is stacked / locker cards spent by the equipped weapon, not one unique card per bullet.
 
 ---
 
