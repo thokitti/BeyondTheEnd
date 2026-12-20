@@ -114,7 +114,7 @@ Audience for now: **you + early testers** — keep it simple, not cloud accounts
 | Frame / face art | e.g. **768×1024** (or any 3:4 export) |
 | DOM cards | `aspect-ratio: 3 / 4` |
 | 3D mat mesh | e.g. **1.5 × 2.0** world units (thickness separate) |
-| Canvas paint | Same 3:4 buffer; 1:1 UV, no stretch |
+| Canvas paint | Same 3:4 buffer; 1:1 UV, no stretch. Board texture is painted at **2×** design pixels (layout still measured on 768×1024). |
 
 Frame chrome is the source of truth. Colonist / Item / Event / Location mat cards share this ratio; only chrome and inner layout differ. Intro story “A3” layouts are an exception (not mat cards).
 

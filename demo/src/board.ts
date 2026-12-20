@@ -5,7 +5,9 @@ import type { StarterLocation } from "./locationData";
 const TABLE_Y = 0;
 const CARD_THICKNESS = 0.04;
 const CARD_REST_Y = TABLE_Y + CARD_THICKNESS / 2;
-const CARD_LIFT_Y = CARD_REST_Y + 0.18;
+/** Pickup height for click-hold and drag — high enough for the rounded shade to read. */
+const CARD_LIFT_Y = CARD_REST_Y + 0.7;
+const CARD_LIFT_LERP = 0.28;
 const DRAG_THRESHOLD_PX = 6;
 const FLIP_DURATION_MS = 520;
 /** Mat card face = portrait 3:4 (same as frame / DOM / paint). See design/gui.md. */
@@ -89,7 +91,10 @@ export function startBoard(
   keyLight.position.set(6, 18, 4);
   keyLight.castShadow = true;
   keyLight.shadow.mapSize.set(1024, 1024);
+  keyLight.shadow.bias = -0.0008;
   scene.add(keyLight);
+  scene.add(keyLight.target);
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
   /** Large felt that recenters under the view — board feels endless. */
   const matSize = 80;
@@ -109,23 +114,22 @@ export function startBoard(
   function syncMatUnderView(): void {
     mat.position.x = lookTarget.x;
     mat.position.z = lookTarget.z;
+    keyLight.position.set(lookTarget.x + 6, 18, lookTarget.z + 4);
+    keyLight.target.position.copy(lookTarget);
   }
   syncMatUnderView();
 
   const tablePlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -TABLE_Y);
 
   const loc = options.startingLocation;
-  const edgeMat = new THREE.MeshStandardMaterial({
-    color: 0x5c4030,
-    roughness: 0.8,
-    metalness: 0.05,
-  });
   const frontMat = new THREE.MeshStandardMaterial({
     map: loc
       ? makeLabelTexture(loc.cardLabel, loc.faceBg, loc.faceFg)
       : makeLabelTexture("DUMMY", "#d4b896", "#3a2a1a"),
     roughness: 0.65,
     metalness: 0.1,
+    transparent: true,
+    alphaTest: 0.4,
   });
   if (loc) {
     void paintLocationFace(loc).then((canvas) => {
@@ -146,18 +150,30 @@ export function startBoard(
     ),
     roughness: 0.7,
     metalness: 0.05,
+    transparent: true,
+    alphaTest: 0.4,
   });
 
-  const card = new THREE.Mesh(
-    new THREE.BoxGeometry(cardWidth, CARD_THICKNESS, cardHeight),
-    [edgeMat, edgeMat, frontMat, backMat, edgeMat, edgeMat],
-  );
+  /** Planes, not a box — box sides drew a square around the rounded face. */
+  const card = new THREE.Group();
   card.position.set(0, CARD_REST_Y, 0);
-  card.castShadow = true;
-  card.receiveShadow = true;
   scene.add(card);
 
-  const holdLight = new THREE.PointLight(0xffd29a, 0, 4.5, 2);
+  const faceGeo = new THREE.PlaneGeometry(cardWidth, cardHeight);
+  const frontMesh = new THREE.Mesh(faceGeo, frontMat);
+  frontMesh.rotation.x = -Math.PI / 2;
+  frontMesh.castShadow = false;
+  frontMesh.receiveShadow = false;
+  card.add(frontMesh);
+
+  const backMesh = new THREE.Mesh(faceGeo, backMat);
+  backMesh.rotation.x = Math.PI / 2;
+  backMesh.position.y = -CARD_THICKNESS;
+  backMesh.castShadow = false;
+  backMesh.receiveShadow = false;
+  card.add(backMesh);
+
+  const holdLight = new THREE.PointLight(0xffd29a, 0, 2.1, 2);
   holdLight.position.set(0, 0.15, 0);
   card.add(holdLight);
 
@@ -226,7 +242,7 @@ export function startBoard(
 
   function hitCard(): boolean {
     raycaster.setFromCamera(pointer, camera);
-    return raycaster.intersectObject(card, false).length > 0;
+    return raycaster.intersectObjects([frontMesh, backMesh], false).length > 0;
   }
 
   function easeOutQuad(t: number): number {
@@ -294,6 +310,7 @@ export function startBoard(
         0,
         card.position.z - hitPoint.z,
       );
+      renderer.domElement.style.cursor = "grabbing";
       return;
     }
 
@@ -340,7 +357,6 @@ export function startBoard(
     const dy = event.clientY - downY;
     if (!dragging && Math.hypot(dx, dy) >= DRAG_THRESHOLD_PX) {
       dragging = true;
-      card.position.y = CARD_LIFT_Y;
       renderer.domElement.style.cursor = "grabbing";
     }
 
@@ -350,7 +366,6 @@ export function startBoard(
     // No edge clamp — place anywhere on the endless board
     card.position.x = hitPoint.x + dragOffset.x;
     card.position.z = hitPoint.z + dragOffset.z;
-    card.position.y = CARD_LIFT_Y;
   }
 
   function onPointerUp(event: PointerEvent): void {
@@ -376,7 +391,6 @@ export function startBoard(
     dragging = false;
 
     if (wasDragging) {
-      card.position.y = CARD_REST_Y;
       renderer.domElement.style.cursor = "grab";
       return;
     }
@@ -384,8 +398,33 @@ export function startBoard(
     startFlip();
   }
 
+  function cardTargetY(): number {
+    if (dragging || pointerOnCard) return CARD_LIFT_Y;
+    return CARD_REST_Y;
+  }
+
+  function updateCardLift(): void {
+    if (flipActive) return;
+    const target = cardTargetY();
+    card.position.y = THREE.MathUtils.lerp(
+      card.position.y,
+      target,
+      CARD_LIFT_LERP,
+    );
+    if (Math.abs(card.position.y - target) < 0.002) {
+      card.position.y = target;
+    }
+  }
+
   function cardIsHeldUp(): boolean {
     return card.position.y > CARD_REST_Y + 0.05;
+  }
+
+  function syncCardShadow(): void {
+    // Resting cards touch the felt — no contact shade. Hold / drag / flip cast the rounded face.
+    const lift = pointerOnCard || dragging || flipActive;
+    frontMesh.castShadow = lift;
+    backMesh.castShadow = lift;
   }
 
   function updateHoldFx(now: number): void {
@@ -470,7 +509,9 @@ export function startBoard(
   let animationId = 0;
   function frame(now: number): void {
     updateFlip(now);
+    updateCardLift();
     updateHoldFx(now);
+    syncCardShadow();
     renderer.render(scene, camera);
     animationId = requestAnimationFrame(frame);
     if (active) {
@@ -516,23 +557,36 @@ function makeLabelTexture(
   bg: string,
   fg: string,
 ): THREE.CanvasTexture {
+  const scale = 2;
+  const w = 256;
+  const h = 384;
   const canvas = document.createElement("canvas");
-  canvas.width = 256;
-  canvas.height = 384;
+  canvas.width = w * scale;
+  canvas.height = h * scale;
   const ctx = canvas.getContext("2d");
   if (!ctx) {
     throw new Error("2D canvas context unavailable");
   }
+  ctx.setTransform(scale, 0, 0, scale, 0, 0);
+  ctx.clearRect(0, 0, w, h);
+  const radius = 18;
+  ctx.beginPath();
+  ctx.moveTo(radius, 0);
+  ctx.arcTo(w, 0, w, h, radius);
+  ctx.arcTo(w, h, 0, h, radius);
+  ctx.arcTo(0, h, 0, 0, radius);
+  ctx.arcTo(0, 0, w, 0, radius);
+  ctx.closePath();
   ctx.fillStyle = bg;
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.fill();
   ctx.strokeStyle = fg;
   ctx.lineWidth = 8;
-  ctx.strokeRect(8, 8, canvas.width - 16, canvas.height - 16);
+  ctx.stroke();
   ctx.fillStyle = fg;
   ctx.font = "bold 48px system-ui, sans-serif";
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ctx.fillText(text, canvas.width / 2, canvas.height / 2);
+  ctx.fillText(text, w / 2, h / 2);
 
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;

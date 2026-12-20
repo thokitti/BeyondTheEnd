@@ -17,6 +17,8 @@ import {
 
 const FACE_W = FRAME_FACE.width;
 const FACE_H = FRAME_FACE.height;
+/** Oversample the board texture vs design pixels so mat type stays sharper. */
+export const FACE_PAINT_SCALE = 2;
 
 /** Match `.loc-card` cqw sizes (1 cqw = 1% of face width). */
 const cq = (n: number) => (FACE_W * n) / 100;
@@ -92,10 +94,13 @@ export async function paintLocationFace(
   canvas?: HTMLCanvasElement,
 ): Promise<HTMLCanvasElement> {
   const c = canvas ?? document.createElement("canvas");
-  c.width = FACE_W;
-  c.height = FACE_H;
+  c.width = FACE_W * FACE_PAINT_SCALE;
+  c.height = FACE_H * FACE_PAINT_SCALE;
   const ctx = c.getContext("2d");
   if (!ctx) throw new Error("2D canvas context unavailable");
+  ctx.setTransform(FACE_PAINT_SCALE, 0, 0, FACE_PAINT_SCALE, 0, 0);
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = "high";
 
   const [, frame, plate, ...iconImgs] = await Promise.all([
     ensureCardFonts(),
@@ -113,8 +118,7 @@ export async function paintLocationFace(
     item: iconImgs[4],
   };
 
-  ctx.fillStyle = "#121416";
-  ctx.fillRect(0, 0, FACE_W, FACE_H);
+  ctx.clearRect(0, 0, FACE_W, FACE_H);
 
   const aw = FRAME_ART_BOX.right - FRAME_ART_BOX.left;
   const ah = FRAME_ART_BOX.bottom - FRAME_ART_BOX.top;
@@ -169,7 +173,57 @@ export async function paintLocationFace(
 
   paintRules(ctx, loc, icons);
 
+  // Keep alpha holes, but bleed nearby RGB so mipmaps don't fringe black.
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  bleedTransparentRgb(ctx, c.width, c.height, 4);
+
   return c;
+}
+
+/** Copy neighbor color into fully transparent pixels; alpha stays 0. */
+function bleedTransparentRgb(
+  ctx: CanvasRenderingContext2D,
+  width: number,
+  height: number,
+  passes: number,
+): void {
+  const img = ctx.getImageData(0, 0, width, height);
+  const data = img.data;
+  for (let pass = 0; pass < passes; pass++) {
+    const src = new Uint8ClampedArray(data);
+    for (let y = 0; y < height; y++) {
+      for (let x = 0; x < width; x++) {
+        const i = (y * width + x) * 4;
+        if (src[i + 3] !== 0) continue;
+        let r = 0;
+        let g = 0;
+        let b = 0;
+        let n = 0;
+        for (let oy = -1; oy <= 1; oy++) {
+          for (let ox = -1; ox <= 1; ox++) {
+            if (ox === 0 && oy === 0) continue;
+            const nx = x + ox;
+            const ny = y + oy;
+            if (nx < 0 || ny < 0 || nx >= width || ny >= height) continue;
+            const j = (ny * width + nx) * 4;
+            if (src[j + 3] === 0 && src[j] === 0 && src[j + 1] === 0 && src[j + 2] === 0) {
+              continue;
+            }
+            r += src[j];
+            g += src[j + 1];
+            b += src[j + 2];
+            n++;
+          }
+        }
+        if (n > 0) {
+          data[i] = Math.round(r / n);
+          data[i + 1] = Math.round(g / n);
+          data[i + 2] = Math.round(b / n);
+        }
+      }
+    }
+  }
+  ctx.putImageData(img, 0, 0);
 }
 
 function paintRules(
