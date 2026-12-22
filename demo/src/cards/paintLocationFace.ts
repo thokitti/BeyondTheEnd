@@ -76,6 +76,10 @@ export async function preloadLocationArt(
 ): Promise<void> {
   const urls = new Set<string>([
     ART_PATHS.frameKeyed,
+    ART_PATHS.characterKeyed,
+    ART_PATHS.itemKeyed,
+    ART_PATHS.eventKeyed,
+    ART_PATHS.blueprintKeyed,
     ...locations.map((l) => plateSrc(l)),
     ...Object.values(ICON_META).map((m) => m.src),
   ]);
@@ -131,7 +135,7 @@ export async function paintLocationFace(
   ctx.save();
   const ax = FRAME_ART_BOX.left;
   const ay = FRAME_ART_BOX.top;
-  roundRect(ctx, ax, ay, aw, ah, 6);
+  roundRect(ctx, ax, ay, aw, ah, 2);
   ctx.clip();
   ctx.drawImage(plate, sx, sy, sw, sh, ax, ay, aw, ah);
   // Inner edge shadow — image sits recessed in the frame
@@ -159,17 +163,18 @@ export async function paintLocationFace(
 
   ctx.drawImage(frame, 0, 0, FACE_W, FACE_H);
 
-  // Name rail — Bebas Neue (matches .loc-card-name ~6.2cqw)
-  const nameSize = cq(6.2);
-  const nameCx = (FRAME_NAME_BOX.left + FRAME_NAME_BOX.right) / 2;
+  // Name rail — Bebas Neue (matches .loc-card-name ~5.6cqw)
+  const nameSize = cq(5.6);
+  // Left-align after the type icon; stacking reads from the top band.
+  const nameX = FRAME_NAME_BOX.left;
   // +0.08em: Bebas sits optically high in its em box (same as CSS translateY)
   const nameCy =
     (FRAME_NAME_BOX.top + FRAME_NAME_BOX.bottom) / 2 + nameSize * 0.08;
   ctx.fillStyle = CARD_INK.title;
   ctx.font = `400 ${nameSize}px ${FONT_DISPLAY}`;
-  ctx.textAlign = "center";
+  ctx.textAlign = "left";
   ctx.textBaseline = "middle";
-  ctx.fillText(loc.cardLabel.toUpperCase(), nameCx, nameCy);
+  ctx.fillText(loc.cardLabel.toUpperCase(), nameX, nameCy);
 
   paintRules(ctx, loc, icons);
 

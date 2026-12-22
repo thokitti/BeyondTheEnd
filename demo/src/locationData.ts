@@ -65,9 +65,13 @@ export const ICON_META: Record<
 };
 
 export const ART_PATHS = {
-  frame: "/art/frame/frame-weathered-metal-v2.png",
-  /** Green outside + blue art window keyed transparent for DOM/canvas overlay */
-  frameKeyed: "/art/frame/frame-weathered-metal-v2-keyed.png",
+  frame: "/art/frame/frame-dark-iron-location-v1.png",
+  /** Black outside + black art window keyed transparent for DOM/canvas overlay */
+  frameKeyed: "/art/frame/frame-dark-iron-location-v1-keyed.png",
+  characterKeyed: "/art/frame/frame-dark-iron-character-v1-keyed.png",
+  itemKeyed: "/art/frame/frame-dark-iron-item-v1-keyed.png",
+  eventKeyed: "/art/frame/frame-dark-iron-event-v1-keyed.png",
+  blueprintKeyed: "/art/frame/frame-dark-iron-blueprint-v1-keyed.png",
 } as const;
 
 /** Card face type — Bebas Neue (titles) + Titillium Web (body). Self-hosted OFL. */
@@ -95,21 +99,19 @@ export const CARD_INK = {
   badgeStroke: "#c6b08a",
 } as const;
 
-/** Regions on 768×1024 v2 frame (pixels). Separate content boxes — not one scroll stack. */
-export const FRAME_ART_BOX = { left: 70, top: 66, right: 695, bottom: 501 } as const;
-/** Horizontal name rail between art and parchment. */
-export const FRAME_NAME_BOX = { left: 100, top: 520, right: 668, bottom: 572 } as const;
+/** Regions on 768×1024 dark-iron Location frame. Name sits on the top band. */
+export const FRAME_ART_BOX = { left: 54, top: 126, right: 714, bottom: 498 } as const;
+/** Top name band, inset past the place icon on the left. */
+export const FRAME_NAME_BOX = { left: 214, top: 44, right: 686, bottom: 92 } as const;
 /**
- * Lower parchment outer bounds (debug / legacy).
- * Measured on frame-weathered-metal-v2 (768×1024): clean parchment after
- * name-rail shadow (~y602+), inside side rims (~x68 / ~x700), above bottom
- * metal (~y958).
+ * Lower parchment outer bounds.
+ * Measured on frame-dark-iron-location-v1 (768×1024).
  */
-export const FRAME_RULES_BOX = { left: 72, top: 608, right: 698, bottom: 954 } as const;
+export const FRAME_RULES_BOX = { left: 78, top: 546, right: 694, bottom: 978 } as const;
 /** Flavour text — upper parchment band (fixed). */
-export const FRAME_THEME_BOX = { left: 88, top: 620, right: 682, bottom: 748 } as const;
+export const FRAME_THEME_BOX = { left: 92, top: 558, right: 680, bottom: 742 } as const;
 /** Recipe icon row — lower parchment band (fixed so every card aligns). */
-export const FRAME_IO_BOX = { left: 88, top: 752, right: 682, bottom: 922 } as const;
+export const FRAME_IO_BOX = { left: 92, top: 754, right: 680, bottom: 956 } as const;
 
 export const FRAME_FACE = { width: 768, height: 1024 } as const;
 

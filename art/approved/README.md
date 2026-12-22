@@ -4,7 +4,7 @@ Tracked in git. Promote keepers here from `art/work/` after review.
 
 ## Frames
 
-Working mat set: dark-iron type chrome, name on top, 7 / 43 / 50. Review copies stay under `art/review/frames/`. Demo Location faces still load weathered-metal v2 until layout boxes are remeasured.
+Working mat set: dark-iron type chrome, name on top, 7 / 43 / 50. Review copies stay under `art/review/frames/`. Demo Location faces load the keyed Location frame. Keyed overlays: `frame-dark-iron-*-v1-keyed.png`.
 
 | File | Notes |
 |------|--------|
@@ -13,6 +13,7 @@ Working mat set: dark-iron type chrome, name on top, 7 / 43 / 50. Review copies 
 | `frame-dark-iron-item-v1.png` | **Working try.** Item. Object/pouch mark, slightly tighter picture window. |
 | `frame-dark-iron-event-v1.png` | **Working try.** Event. Burst mark, slightly sharper corners. |
 | `frame-dark-iron-blueprint-v1.png` | **Working try.** Blueprint. Plan mark, drafting-grid wash on the parchment. |
+| `frame-dark-iron-*-v1-keyed.png` | Black outside + black art window keyed transparent for runtime overlay. |
 | `frame-weathered-metal-v2.png` | Previous Location demo chrome. Shorter art window (~42% height), mid name rail. Outside **#00FF00**; art window **#0000FF**. |
 | `frame-weathered-metal-v2-keyed.png` | Green/blue keyed transparent for runtime overlay. |
 | `frame-weathered-metal-v2-source.png` | Same as v2 pre-promote copy. |

@@ -129,7 +129,7 @@ Frame chrome is the source of truth. Character / Item / Event / Location / Bluep
 - Distinct **leader** treatment vs other Characters; **open Character** loadout: 1 melee + 1 ranged + 2 tools + 4 wear (cards in cards).
 - **Open storage** (Granary, locker, fridge): cards inside, fill count, fridge power state.
 
-Current Location demo faces still use a mid name rail. That layout is the old playtest chrome, not the stacking frame.
+Location demo faces now use the dark-iron Location frame: name on the top band, art in the middle window, rules on the lower parchment.
 
 ### Location faces (runtime assembly)
 
@@ -137,7 +137,7 @@ Cards are **data + layers**, not baked per-variant art:
 
 | Layer | Source |
 |-------|--------|
-| Frame | Shared chrome (`demo/public/art/frame/`) |
+| Frame | Dark-iron Location chrome (`demo/public/art/frame/frame-dark-iron-location-v1-keyed.png`) |
 | Plate | Per Location art |
 | Icons | Shared Food / Metal / Fabric / Cells / `?` |
 | Rules | Recipe data (Always + chance % on OUT) |
@@ -149,7 +149,7 @@ Cards are **data + layers**, not baked per-variant art:
 | Region | Content |
 |--------|---------|
 | Art window | Plate only (`FRAME_ART_BOX`) |
-| Name rail | Card title only (`FRAME_NAME_BOX`) — no tooltip |
+| Name rail | Card title on the **top** band (`FRAME_NAME_BOX`) — no tooltip |
 | Theme band | Flavour text (`FRAME_THEME_BOX`) — upper parchment |
 | Icon band | Recipe chips + arrow (`FRAME_IO_BOX`) — fixed Y on every card |
 

@@ -1,6 +1,13 @@
 import { assembleLocationCard } from "./cards/assembleLocationCard";
 import { preloadLocationArt } from "./cards/paintLocationFace";
-import { ALL_LOCATIONS, BUILDING_LOCATIONS, STARTER_LOCATIONS } from "./locationData";
+import {
+  ALL_LOCATIONS,
+  ART_PATHS,
+  BUILDING_LOCATIONS,
+  FRAME_NAME_BOX,
+  STARTER_LOCATIONS,
+  frameBoxCss,
+} from "./locationData";
 import { loadCardsUi, saveCardsUi, type CardsUiState } from "./session";
 
 export type CardGalleryOptions = {
@@ -47,21 +54,32 @@ const SWIMLANES: SwimlaneDef[] = [
     id: "characters",
     title: "Characters",
     populate: (row) => {
-      row.appendChild(emptyLaneNote("No character cards yet"));
+      row.appendChild(
+        makeFrameSlot("CHARACTER", ART_PATHS.characterKeyed, "character"),
+      );
     },
   },
   {
     id: "items",
     title: "Items",
     populate: (row) => {
-      row.appendChild(emptyLaneNote("No item cards yet"));
+      row.appendChild(makeFrameSlot("ITEM", ART_PATHS.itemKeyed, "item"));
     },
   },
   {
     id: "events",
     title: "Events",
     populate: (row) => {
-      row.appendChild(emptyLaneNote("No event cards yet"));
+      row.appendChild(makeFrameSlot("EVENT", ART_PATHS.eventKeyed, "event"));
+    },
+  },
+  {
+    id: "blueprints",
+    title: "Blueprints",
+    populate: (row) => {
+      row.appendChild(
+        makeFrameSlot("BLUEPRINT", ART_PATHS.blueprintKeyed, "blueprint"),
+      );
     },
   },
 ];
@@ -77,11 +95,40 @@ function makeLocationSlot(loc: (typeof STARTER_LOCATIONS)[number]): HTMLElement 
   return slot;
 }
 
-function emptyLaneNote(text: string): HTMLElement {
-  const el = document.createElement("p");
-  el.className = "card-gallery-empty";
-  el.textContent = text;
-  return el;
+function makeFrameSlot(label: string, frameSrc: string, id: string): HTMLElement {
+  const slot = document.createElement("div");
+  slot.className = "card-gallery-slot";
+  const card = document.createElement("article");
+  card.className = "loc-card";
+  const nameCss = frameBoxCss(FRAME_NAME_BOX);
+  card.innerHTML = `
+    <div class="loc-card-visual">
+      <img class="loc-card-frame" alt="" draggable="false" />
+    </div>
+    <div class="loc-card-nameplate">
+      <h2 class="loc-card-name"></h2>
+    </div>
+  `;
+  const frame = card.querySelector<HTMLImageElement>(".loc-card-frame");
+  const nameplate = card.querySelector<HTMLElement>(".loc-card-nameplate");
+  const nameEl = card.querySelector(".loc-card-name");
+  if (!frame || !nameplate || !nameEl) {
+    throw new Error("frame preview markup incomplete");
+  }
+  frame.src = frameSrc;
+  nameEl.textContent = label;
+  Object.assign(nameplate.style, {
+    left: nameCss.left,
+    top: nameCss.top,
+    width: nameCss.width,
+    height: nameCss.height,
+  });
+  slot.appendChild(card);
+  const cap = document.createElement("p");
+  cap.className = "card-gallery-caption";
+  cap.textContent = id;
+  slot.appendChild(cap);
+  return slot;
 }
 
 export function startCardGallery(options: CardGalleryOptions): void {
