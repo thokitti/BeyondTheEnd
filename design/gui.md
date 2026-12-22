@@ -10,13 +10,13 @@ Presentation and interface — not board rules (those are [gameplay.md](gameplay
 
 - **Tabletop / felt mat** first; HUD supports, doesn’t dominate.
 - Avoid busy RTS chrome.
-- Frame **color by card type**; subtype icon; short rules text readable at card size.
+- **Name on top.** Frame **shape / material by card type**; subtype icon; short rules text readable at card size. **Color** reserved for **tier**, later.
 - Art direction (later): post-apocalyptic, readable; AI art OK as intent only.
 
 ### Playtest art policy
 
 **For now we only plan art — we playtest without it.**  
-Cards are **text + type chrome** (name, rules, frame/color). No portraits, no story illustrations required to validate adjacency / loop / UI.
+Cards are **text + type chrome** (name on top, rules, type frame). No portraits, no story illustrations required to validate adjacency / loop / UI.
 
 - Keep art notes and story image archives as **reference / backlog**, not blockers.
 - Intro story can be **text cards / plain screens** until art is scheduled.
@@ -117,13 +117,19 @@ Audience for now: **you + early testers** — keep it simple, not cloud accounts
 | 3D mat mesh | e.g. **1.5 × 2.0** world units (thickness separate) |
 | Canvas paint | Same 3:4 buffer; 1:1 UV, no stretch. Board texture is painted at **2×** design pixels (layout still measured on 768×1024). |
 
-Frame chrome is the source of truth. Colonist / Item / Event / Location mat cards share this ratio; only chrome and inner layout differ. Intro story “A3” layouts are an exception (not mat cards).
+Frame chrome is the source of truth. Character / Item / Event / Location / Blueprint mat cards share this ratio; only chrome and inner layout differ. Intro story “A3” layouts are an exception (not mat cards).
 
-- Top: subtype icon; optional attrs / passives (colonist attrs if used).
+**New mat frame (working):**
+
+- **Name on top** — the band a stack still shows.
+- Type reads from **frame character** (shape, rails, material), not from color. Per-type notes: [overview.md](overview.md#card-types-mvp).
+- **Color** waits for **tier**.
 - Mid: art.
-- Bottom: name, short text, activate affordances.
-- Distinct **leader** treatment vs other colonists; **open colonist** loadout: 1 melee + 1 ranged + 2 tools + 4 wear (cards in cards).
+- Lower face: short text, activate affordances, type-specific readouts.
+- Distinct **leader** treatment vs other Characters; **open Character** loadout: 1 melee + 1 ranged + 2 tools + 4 wear (cards in cards).
 - **Open storage** (Granary, locker, fridge): cards inside, fill count, fridge power state.
+
+Current Location demo faces still use a mid name rail. That layout is the old playtest chrome, not the stacking frame.
 
 ### Location faces (runtime assembly)
 

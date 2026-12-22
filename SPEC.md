@@ -80,13 +80,16 @@ Not in this doc: cell sizes, balance tables, full expansion costs.
 
 Only types needed to express the loop later. Everything else is cut or deferred.
 
-| Type | Role on the board |
-|------|-------------------|
-| **Colonist** | Named people (RimWorld-shaped). Staff by adjacency; fight when activated. **Leader** tag = identity / capacity / lose anchor. Loadout: 1 melee + 1 ranged + 2 tools + 4 wear. |
-| **Location** | Sites, buildings, storage; producers that need the right neighbors to run; can be defended. Storage opens and holds cards. |
-| **Item** | Gear as **cards inside** a colonist. Damage from weapons; commit = activate, resolve = auto by range. |
-| **Event / Action** | One-shot or timed effects; pressure and opportunities. Explore adjacent to resolve. |
-| **Blueprint** *(working)* | Scarce plans. Research / assemble into Locations, recipes, enhancements, or story — [`design/technology.md`](design/technology.md). |
+| Type | Role on the board | Frame stands out by |
+|------|-------------------|---------------------|
+| **Character** | Named person. **Colonist** is a status. Staff by adjacency; fight when activated. **Leader** tag = identity / capacity / lose anchor. Loadout: 1 melee + 1 ranged + 2 tools + 4 wear. | Portrait frame; person window; status on the top name band |
+| **Location** | Sites, buildings, storage; producers that need the right neighbors to run; can be defended. Storage opens and holds cards. | Heavier structural / site rails; recipe face |
+| **Item** | Portable gear. Equipped inside a Character. Damage from weapons; commit = activate, resolve = auto by range. | Tighter object plate; hold / stack / equip |
+| **Event / Action** | One-shot or timed effects; pressure and opportunities. Explore adjacent to resolve. | Sharper interrupt / temporary look |
+| **Blueprint** *(working)* | Scarce plans. Research / assemble into Locations, recipes, enhancements, or story — [`design/technology.md`](design/technology.md). | Schematic plan; unfinished until finished |
+| **Story** | Intro + lore. Not board adjacency. | Narrative A3 card; not a mat frame |
+
+Shared mat chrome: **name on top**; type from **frame**, not color. Color waits for **tier**. Bulk goods are mat cards; type vs Item still open. Full table: [`design/overview.md`](design/overview.md#card-types-mvp).
 
 Canon: [`design/cards/colonist.md`](design/cards/colonist.md), [`design/production.md`](design/production.md).
 
@@ -170,7 +173,7 @@ Defer: Factorio-scale belts/logistics, battery micromanagement for every weapon,
 ## 8. Presentation intent
 
 - Feel of a **tabletop / felt mat**, not a busy RTS HUD.
-- **Frame color** = card type; small subtype icon; name + short rules text.
+- **Name on top.** Frame shape / material = card type; small subtype icon; short rules text. **Color** = tier, later.
 - Art direction: post-apocalyptic, readable at card size; AI-assisted art is fine as an *intent*, not an asset pipeline commitment.
 - Intro story cards are **narrative framing**, not the play board itself.
 

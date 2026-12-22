@@ -12,6 +12,8 @@ Long-form lore / intro reel → [story.md](story.md).
 
 **Explore:** stand adjacent to an Event card and activate to resolve it — [gameplay.md](../gameplay.md#board-verbs). Finds (including scarce blueprints) usually go to hand.
 
+Frame: interrupt chrome, name on top; reads as a temporary beat on the mat — [overview.md](../overview.md#card-types-mvp).
+
 ---
 
 ## Catalog

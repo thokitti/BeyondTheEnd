@@ -39,6 +39,8 @@ Bulk goods exist as stackable cards and storage contents — [logistics.md](logi
 
 Working card family / type. Catalog later.
 
+Frame: plan / schematic chrome, name on top; looks unfinished until researched or assembled — [overview.md](overview.md#card-types-mvp).
+
 A blueprint can be almost anything the old world left behind:
 
 | Example | After people finish it |

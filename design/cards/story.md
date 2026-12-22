@@ -8,7 +8,7 @@ Structure: [_structure.md](_structure.md)
 ## Intro
 
 **Narrative cards** — lore, the pre-game introduction, and later unlockable story beats.  
-They are **not** the play mat and do **not** use adjacency recipes.
+They are **not** the play mat and do **not** use adjacency recipes. Narrative A3 frame; not mat chrome — [overview.md](../overview.md#card-types-mvp).
 
 In-run threats and tactical one-shots stay under [event.md](event.md).  
 Art / mockup archive (reference / backlog only): [`Old/intro-story-cards-summary/`](../../Old/intro-story-cards-summary/).  

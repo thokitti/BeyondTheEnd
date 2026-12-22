@@ -15,7 +15,7 @@ Colonists are the **staffing currency** for production: a Location runs when a l
 
 **Cards in cards:** open a colonist to see gear slots; [Item](item.md) cards live **inside** that person. Locations and other people stay flat on the mat.
 
-Frame color: one Colonist chrome; optional leader / specialty icon.
+Frame: one **Character** chrome — portrait window, name on top, status mark (Colonist / Leader / …) on that band. Color waits for tier — [overview.md](../overview.md#card-types-mvp).
 
 ---
 

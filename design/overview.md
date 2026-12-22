@@ -32,7 +32,7 @@ Hub for the game design spec. **This folder is canon for design.**
 | [technology.md](technology.md) | Scarcity, blueprints, research / assemble, unlocks |
 | [gui.md](gui.md) | Menus, HUD, stockpile UI, presentation |
 | [ip.md](ip.md) | Shared IP, frigate, trilogy, long-game endings — intro cards stay as written |
-| [cards/colonist.md](cards/colonist.md) | Colonists (named people; leader tag) |
+| [cards/colonist.md](cards/colonist.md) | Characters (named people; Colonist / Leader are statuses) |
 | [cards/location.md](cards/location.md) | Locations (buildings + external/scavenge sites) |
 | [cards/item.md](cards/item.md) | Items / gear (cards inside colonists) |
 | [cards/hero.md](cards/hero.md) | Redirect → Colonist |
@@ -48,14 +48,18 @@ Hub for the game design spec. **This folder is canon for design.**
 
 ## Card types (MVP)
 
-| Type | Doc | One-line role |
-|------|-----|---------------|
-| Colonist | [cards/colonist.md](cards/colonist.md) | Named people; staff by adjacency; fight when activated; leader tag = lose/capacity |
-| Location | [cards/location.md](cards/location.md) | Mat cells with recipes — buildings, storage, external/scavenge sites |
-| Item | [cards/item.md](cards/item.md) | Gear as cards **inside** a colonist (open to swap) |
-| Event / Action | [cards/event.md](cards/event.md) | Pressure, opportunity, one-shots |
-| Story | [cards/story.md](cards/story.md) | Intro + lore beats; **not** board adjacency |
-| Blueprint *(working)* | [technology.md](technology.md) | Scarce plans; research / assemble into Locations, recipes, enhancements, story |
+Shared mat chrome: **name on top**, so a stack still reads. **Frame shape / material** marks type. **Color** is reserved for **tier**, later. Detail: [gui.md](gui.md#card-chrome-shared).
+
+| Type | Doc | One-line role | Frame stands out by |
+|------|-----|---------------|---------------------|
+| **Character** | [cards/colonist.md](cards/colonist.md) | Named person on the mat. **Colonist** is a status (plus Leader, wanderer, hostile, …). Staff by adjacency; fight when activated. | Portrait frame: person window dominates; status mark sits on the top name band |
+| **Location** | [cards/location.md](cards/location.md) | Mat cells with recipes — buildings, storage, external/scavenge sites | Structural site frame: heavier rails; recipe / seat face; reads as a place |
+| **Item** | [cards/item.md](cards/item.md) | Portable gear. Lives in a Character loadout when equipped; can sit in a haul stack | Object frame: tighter plate; reads as a thing you hold, stack, or equip |
+| **Event / Action** | [cards/event.md](cards/event.md) | Pressure, opportunity, one-shots | Interrupt frame: sharper, temporary look; reads as a beat sitting on the board |
+| **Blueprint** *(working)* | [technology.md](technology.md) | Scarce plans; research / assemble into Locations, recipes, enhancements, story | Plan frame: schematic / paper; looks unfinished until people finish it |
+| **Story** | [cards/story.md](cards/story.md) | Intro + lore beats; **not** board adjacency | Narrative card: A3 layout; not a mat frame |
+
+**Bulk goods** (Food, Metal, Fabric, Power Cells) are already mat cards. Whether they stay their own type or fold into **Item** is still open. Either way they need a stack-readable name band.
 
 **Intro:** ten story cards (Discovery → New Dawn) live in [cards/story.md](cards/story.md). Leave that sequence as written.
 

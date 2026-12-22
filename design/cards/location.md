@@ -15,7 +15,7 @@ Shared rules: production / combat-before-produce / stacks and storage — [gamep
 
 **Seats:** **4** orthogonal worker seats; **8** resource in/out seats.
 
-Frame color: one Location chrome; subtype icon distinguishes External vs Building (etc.).
+Frame: one Location chrome — heavier site rails, name on top; subtype icon distinguishes External vs Building (etc.). Color waits for tier — [overview.md](../overview.md#card-types-mvp).
 
 ---
 

@@ -15,6 +15,8 @@ Items are **cards in cards**: they live in slots **inside** a [colonist](colonis
 
 MVP: **simple attach** — no procedural legendaries. Each Item has a **tier** (I–IV) so progression stays honest — [production.md](../production.md#progression--rating).
 
+Frame: object chrome, name on top, tighter plate. Color later marks tier — [overview.md](../overview.md#card-types-mvp).
+
 ---
 
 ## Catalog
