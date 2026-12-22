@@ -99,8 +99,12 @@ export const CARD_INK = {
   badgeStroke: "#c6b08a",
 } as const;
 
-/** Regions on 768×1024 dark-iron Location frame. Name sits on the top band. */
-export const FRAME_ART_BOX = { left: 54, top: 126, right: 714, bottom: 498 } as const;
+/**
+ * Art window on 768×1024 dark-iron Location frame.
+ * Full rectangular hole (straight-edge bounds), with a 2px bleed under the
+ * metal so the plate fills the rounded inset and the frame clips the corners.
+ */
+export const FRAME_ART_BOX = { left: 42, top: 118, right: 726, bottom: 505 } as const;
 /** Top name band, inset past the place icon on the left. */
 export const FRAME_NAME_BOX = { left: 214, top: 44, right: 686, bottom: 92 } as const;
 /**

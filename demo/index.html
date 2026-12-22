@@ -528,11 +528,11 @@
         background: transparent;
       }
       .loc-card-art-window {
-        /* left/top/width/height from FRAME_ART_BOX — inset shade = fitted in frame */
+        /* left/top/width/height from FRAME_ART_BOX — plate fills the hole; frame clips corners */
         position: absolute;
         z-index: 1;
         overflow: hidden;
-        border-radius: 2px;
+        border-radius: 0;
         box-shadow:
           inset 0 0 0 1px rgba(0, 0, 0, 0.35),
           inset 0 3px 10px rgba(0, 0, 0, 0.45),
@@ -984,7 +984,7 @@
       </div>
 
       <div id="game">
-        <p id="hint">Drag to move · Click to flip · Esc / Menu to leave</p>
+        <p id="hint">Drag to move · Drop onto a card to stack · Click to flip · Esc / Menu to leave</p>
       </div>
       <button type="button" id="btn-menu">Menu</button>
     </div>

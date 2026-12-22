@@ -135,7 +135,9 @@ export async function paintLocationFace(
   ctx.save();
   const ax = FRAME_ART_BOX.left;
   const ay = FRAME_ART_BOX.top;
-  roundRect(ctx, ax, ay, aw, ah, 2);
+  // Rectangular fill — frame overlay supplies the rounded inset.
+  ctx.beginPath();
+  ctx.rect(ax, ay, aw, ah);
   ctx.clip();
   ctx.drawImage(plate, sx, sy, sw, sh, ax, ay, aw, ah);
   // Inner edge shadow — image sits recessed in the frame

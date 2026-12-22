@@ -30,7 +30,7 @@ function resetGameHost(): void {
   const hint = document.createElement("p");
   hint.id = "hint";
   hint.textContent =
-    "Scroll to zoom · Drag empty mat to pan · Drag card · Click to flip · Esc / Menu";
+    "Scroll to zoom · Drag empty mat to pan · Drag card · Drop onto a card to stack · Click to flip · Esc / Menu";
   game.appendChild(hint);
 }
 

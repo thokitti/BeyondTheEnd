@@ -19,7 +19,11 @@ const cardHeight = 2.0; // 1.5 / 2.0 === 0.75
 const CARD_FLIP_Y = TABLE_Y + cardWidth / 2 + 0.08;
 const SPAWN_STEP_X = 1.85;
 const SPAWN_STEP_Z = 2.25;
-const REST_STACK_STEP = 0.003;
+/** Drop within this XZ radius of a stack to snap onto it. */
+const SNAP_RADIUS = 0.92;
+/** Vertical peek so a stack still shows name bands and stays countable. */
+const STACK_OFFSET_Z = 0.14;
+const CARD_LIFT_CLEARANCE = CARD_LIFT_Y - CARD_REST_Y;
 
 type Sparkle = {
   phase: number;
@@ -40,6 +44,10 @@ type TableCard = {
   backMat: THREE.MeshStandardMaterial;
   holdLight: THREE.PointLight;
   restY: number;
+  stackId: number;
+  stackIndex: number;
+  stackX: number;
+  stackZ: number;
   flipActive: boolean;
   flipStartMs: number;
   flipFromY: number;
@@ -127,7 +135,7 @@ export function startBoard(
   const mat = new THREE.Mesh(
     new THREE.PlaneGeometry(matSize, matSize),
     new THREE.MeshStandardMaterial({
-      color: 0x3d4f3d,
+      color: 0x6a8264,
       roughness: 0.92,
       metalness: 0.05,
     }),
@@ -149,20 +157,102 @@ export function startBoard(
   const faceGeo = new THREE.PlaneGeometry(cardWidth, cardHeight);
   const cards: TableCard[] = [];
   let nextInstanceId = 1;
-  let topRestY = CARD_REST_Y;
+  let nextStackId = 1;
+  let snapTargetStackId: number | null = null;
 
   function anyFlipActive(): boolean {
     return cards.some((c) => c.flipActive);
   }
 
-  function bringToTop(card: TableCard): void {
-    topRestY += REST_STACK_STEP;
-    card.restY = topRestY;
-    if (!card.flipActive) {
-      card.group.position.y = Math.max(card.group.position.y, card.restY);
+  function cardsInStack(stackId: number): TableCard[] {
+    return cards
+      .filter((c) => c.stackId === stackId)
+      .sort((a, b) => a.stackIndex - b.stackIndex);
+  }
+
+  function stackBase(stackId: number): { x: number; z: number } {
+    const members = cardsInStack(stackId);
+    const base = members[0];
+    return { x: base?.stackX ?? 0, z: base?.stackZ ?? 0 };
+  }
+
+  function layoutStack(stackId: number): void {
+    const members = cardsInStack(stackId);
+    if (members.length === 0) return;
+    const baseX = members[0].stackX;
+    const baseZ = members[0].stackZ;
+    members.forEach((card, index) => {
+      card.stackIndex = index;
+      card.stackX = baseX;
+      card.stackZ = baseZ;
+      card.restY = CARD_REST_Y + index * CARD_THICKNESS;
+      card.group.position.x = baseX;
+      card.group.position.z = baseZ + index * STACK_OFFSET_Z;
+      if (!card.flipActive) {
+        card.group.position.y = card.restY;
+      }
+      card.frontMesh.renderOrder = index;
+      card.backMesh.renderOrder = index;
+    });
+  }
+
+  function detachFromStack(card: TableCard): void {
+    const oldId = card.stackId;
+    const remaining = cardsInStack(oldId).filter((c) => c !== card);
+    card.stackId = nextStackId++;
+    card.stackIndex = 0;
+    card.stackX = card.group.position.x;
+    card.stackZ = card.group.position.z;
+    if (remaining.length > 0) {
+      remaining.forEach((c, i) => {
+        c.stackIndex = i;
+      });
+      layoutStack(oldId);
     }
-    card.frontMesh.renderOrder = cards.length;
-    card.backMesh.renderOrder = cards.length;
+  }
+
+  function joinStack(card: TableCard, stackId: number): void {
+    const members = cardsInStack(stackId);
+    const base = members[0];
+    if (!base) return;
+    card.stackId = stackId;
+    card.stackX = base.stackX;
+    card.stackZ = base.stackZ;
+    card.stackIndex = members.length;
+    layoutStack(stackId);
+  }
+
+  function placeAsOwnStack(card: TableCard, x: number, z: number): void {
+    card.stackX = x;
+    card.stackZ = z;
+    card.stackIndex = 0;
+    layoutStack(card.stackId);
+  }
+
+  function findSnapStackId(card: TableCard): number | null {
+    let bestId: number | null = null;
+    let bestDist = SNAP_RADIUS;
+    const seen = new Set<number>();
+    for (const other of cards) {
+      if (other === card || other.stackId === card.stackId) continue;
+      if (seen.has(other.stackId)) continue;
+      seen.add(other.stackId);
+      const base = stackBase(other.stackId);
+      const dist = Math.hypot(
+        card.group.position.x - base.x,
+        card.group.position.z - base.z,
+      );
+      if (dist < bestDist) {
+        bestDist = dist;
+        bestId = other.stackId;
+      }
+    }
+    return bestId;
+  }
+
+  function bringToTop(card: TableCard): void {
+    card.frontMesh.renderOrder = 1000;
+    card.backMesh.renderOrder = 1000;
   }
 
   function applyCanvasTexture(
@@ -202,8 +292,7 @@ export function startBoard(
     });
 
     const group = new THREE.Group();
-    topRestY += REST_STACK_STEP;
-    const restY = topRestY;
+    const restY = CARD_REST_Y;
     group.position.set(opts.x, restY, opts.z);
     scene.add(group);
 
@@ -233,6 +322,10 @@ export function startBoard(
       backMat,
       holdLight,
       restY,
+      stackId: nextStackId++,
+      stackIndex: 0,
+      stackX: opts.x,
+      stackZ: opts.z,
       flipActive: false,
       flipStartMs: 0,
       flipFromY: restY,
@@ -242,6 +335,7 @@ export function startBoard(
     frontMesh.userData.tableCard = card;
     backMesh.userData.tableCard = card;
     cards.push(card);
+    layoutStack(card.stackId);
     return card;
   }
 
@@ -401,13 +495,18 @@ export function startBoard(
 
     downX = event.clientX;
     downY = event.clientY;
-    renderer.domElement.setPointerCapture(event.pointerId);
+    try {
+      renderer.domElement.setPointerCapture(event.pointerId);
+    } catch {
+      // Synthetic / already-captured pointers still drag via window listeners.
+    }
 
     const hit = hitCard();
     if (hit) {
       heldCard = hit;
       dragging = false;
       panning = false;
+      snapTargetStackId = null;
       bringToTop(hit);
       dragOffset.set(
         hit.group.position.x - hitPoint.x,
@@ -461,6 +560,7 @@ export function startBoard(
     const dy = event.clientY - downY;
     if (!dragging && Math.hypot(dx, dy) >= DRAG_THRESHOLD_PX) {
       dragging = true;
+      detachFromStack(heldCard);
       renderer.domElement.style.cursor = "grabbing";
     }
 
@@ -470,6 +570,7 @@ export function startBoard(
     // No edge clamp — place anywhere on the endless board
     heldCard.group.position.x = hitPoint.x + dragOffset.x;
     heldCard.group.position.z = hitPoint.z + dragOffset.z;
+    snapTargetStackId = findSnapStackId(heldCard);
   }
 
   function onPointerUp(event: PointerEvent): void {
@@ -496,15 +597,23 @@ export function startBoard(
     dragging = false;
 
     if (wasDragging) {
+      const snapId = findSnapStackId(card);
+      snapTargetStackId = null;
+      if (snapId !== null) {
+        joinStack(card, snapId);
+      } else {
+        placeAsOwnStack(card, card.group.position.x, card.group.position.z);
+      }
       renderer.domElement.style.cursor = "grab";
       return;
     }
 
+    snapTargetStackId = null;
     startFlip(card);
   }
 
   function cardTargetY(card: TableCard): number {
-    if (heldCard === card && (dragging || heldCard)) return CARD_LIFT_Y;
+    if (heldCard === card) return card.restY + CARD_LIFT_CLEARANCE;
     return card.restY;
   }
 
@@ -549,9 +658,11 @@ export function startBoard(
         ? THREE.MathUtils.lerp(card.holdLight.intensity, 2.2, 0.15)
         : THREE.MathUtils.lerp(card.holdLight.intensity, 0, 0.2);
 
-      const glow = held ? 0.22 : 0;
-      card.frontMat.emissive.setHex(0xffc878);
-      card.backMat.emissive.setHex(0xffc878);
+      const snapHot =
+        snapTargetStackId !== null && card.stackId === snapTargetStackId;
+      const glow = held ? 0.22 : snapHot ? 0.16 : 0;
+      card.frontMat.emissive.setHex(snapHot && !held ? 0x9ad4ff : 0xffc878);
+      card.backMat.emissive.setHex(snapHot && !held ? 0x9ad4ff : 0xffc878);
       card.frontMat.emissiveIntensity = THREE.MathUtils.lerp(
         card.frontMat.emissiveIntensity,
         glow,
