@@ -185,6 +185,106 @@
       #btn-menu[hidden] {
         display: none !important;
       }
+      #debug-spawn {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        z-index: 3;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        max-width: min(260px, calc(100vw - 24px));
+        width: min(260px, calc(100vw - 24px));
+      }
+      #btn-spawn-card {
+        appearance: none;
+        border: 1px solid var(--border);
+        background: rgba(30, 36, 32, 0.92);
+        color: var(--text);
+        padding: 0.45rem 0.75rem;
+        font-size: 0.85rem;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+      }
+      #btn-spawn-card:hover,
+      #btn-spawn-card:focus-visible,
+      #btn-spawn-card.is-open {
+        border-color: var(--accent-dim);
+        color: var(--accent);
+        outline: none;
+      }
+      .debug-spawn-tag {
+        font-size: 0.62rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted);
+        border: 1px solid var(--border);
+        padding: 0.08rem 0.32rem;
+      }
+      .debug-spawn-panel {
+        width: 100%;
+        background: rgba(20, 24, 22, 0.94);
+        border: 1px solid var(--border);
+        padding: 0.65rem 0.55rem 0.7rem;
+        max-height: min(72vh, 560px);
+        overflow: auto;
+      }
+      .debug-spawn-panel[hidden] {
+        display: none !important;
+      }
+      .debug-spawn-heading {
+        margin: 0 0.2rem 0.55rem;
+        font-size: 0.72rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .debug-spawn-group {
+        margin-bottom: 0.65rem;
+      }
+      .debug-spawn-group:last-child {
+        margin-bottom: 0;
+      }
+      .debug-spawn-group h2 {
+        margin: 0 0.2rem 0.3rem;
+        font-size: 0.72rem;
+        font-weight: 650;
+        color: var(--accent);
+      }
+      .debug-spawn-items {
+        display: flex;
+        flex-direction: column;
+        gap: 0.28rem;
+      }
+      .debug-spawn-item {
+        appearance: none;
+        width: 100%;
+        border: 1px solid var(--border);
+        background: #252c27;
+        color: var(--text);
+        padding: 0.4rem 0.5rem;
+        text-align: left;
+        cursor: pointer;
+      }
+      .debug-spawn-item:hover,
+      .debug-spawn-item:focus-visible {
+        border-color: var(--accent-dim);
+        color: var(--accent);
+        outline: none;
+      }
+      .debug-spawn-name {
+        display: block;
+        font-size: 0.88rem;
+      }
+      .debug-spawn-id {
+        display: block;
+        margin-top: 0.12rem;
+        font-size: 0.68rem;
+        color: var(--muted);
+      }
 
       /* Intro story — massive A3-ish portrait card */
       .intro-root {

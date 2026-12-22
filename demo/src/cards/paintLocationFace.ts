@@ -45,7 +45,7 @@ function loadImage(src: string): Promise<HTMLImageElement> {
   });
 }
 
-async function ensureCardFonts(): Promise<void> {
+export async function ensureCardFonts(): Promise<void> {
   if (!fontsReady) {
     fontsReady = (async () => {
       const faces = [

@@ -1,5 +1,8 @@
 import * as THREE from "three";
+import { catalogCardById } from "./cardCatalog";
 import { paintLocationFace } from "./cards/paintLocationFace";
+import { paintTypeFrameFace } from "./cards/paintTypeFrame";
+import { mountDebugSpawn, type DebugSpawnHandles } from "./debugSpawn";
 import type { StarterLocation } from "./locationData";
 
 const TABLE_Y = 0;
@@ -14,6 +17,9 @@ const FLIP_DURATION_MS = 520;
 const cardWidth = 1.5;
 const cardHeight = 2.0; // 1.5 / 2.0 === 0.75
 const CARD_FLIP_Y = TABLE_Y + cardWidth / 2 + 0.08;
+const SPAWN_STEP_X = 1.85;
+const SPAWN_STEP_Z = 2.25;
+const REST_STACK_STEP = 0.003;
 
 type Sparkle = {
   phase: number;
@@ -25,6 +31,22 @@ type Sparkle = {
   twinkle: number;
 };
 
+type TableCard = {
+  instanceId: number;
+  group: THREE.Group;
+  frontMesh: THREE.Mesh;
+  backMesh: THREE.Mesh;
+  frontMat: THREE.MeshStandardMaterial;
+  backMat: THREE.MeshStandardMaterial;
+  holdLight: THREE.PointLight;
+  restY: number;
+  flipActive: boolean;
+  flipStartMs: number;
+  flipFromY: number;
+  flipFromRotZ: number;
+  flipTargetRotZ: number;
+};
+
 type BoardHandles = {
   renderer: THREE.WebGLRenderer;
   animationId: number;
@@ -34,9 +56,11 @@ type BoardHandles = {
   onWheel: (e: WheelEvent) => void;
   onResize: () => void;
   onKeyDown: (e: KeyboardEvent) => void;
+  debugSpawn: DebugSpawnHandles;
 };
 
 let active: BoardHandles | null = null;
+let boardGeneration = 0;
 
 export type BoardOptions = {
   onRequestMenu?: () => void;
@@ -51,6 +75,8 @@ export function startBoard(
   if (active) {
     stopBoard();
   }
+
+  const generation = ++boardGeneration;
 
   const scene = new THREE.Scene();
   const fogColor = 0x1a1a1a;
@@ -120,62 +146,133 @@ export function startBoard(
   syncMatUnderView();
 
   const tablePlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -TABLE_Y);
+  const faceGeo = new THREE.PlaneGeometry(cardWidth, cardHeight);
+  const cards: TableCard[] = [];
+  let nextInstanceId = 1;
+  let topRestY = CARD_REST_Y;
 
-  const loc = options.startingLocation;
-  const frontMat = new THREE.MeshStandardMaterial({
-    map: loc
-      ? makeLabelTexture(loc.cardLabel, loc.faceBg, loc.faceFg)
-      : makeLabelTexture("DUMMY", "#d4b896", "#3a2a1a"),
-    roughness: 0.65,
-    metalness: 0.1,
-    transparent: true,
-    alphaTest: 0.4,
-  });
-  if (loc) {
-    void paintLocationFace(loc).then((canvas) => {
-      const prev = frontMat.map;
-      const tex = new THREE.CanvasTexture(canvas);
-      tex.colorSpace = THREE.SRGBColorSpace;
-      tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
-      frontMat.map = tex;
-      frontMat.needsUpdate = true;
-      prev?.dispose();
+  function anyFlipActive(): boolean {
+    return cards.some((c) => c.flipActive);
+  }
+
+  function bringToTop(card: TableCard): void {
+    topRestY += REST_STACK_STEP;
+    card.restY = topRestY;
+    if (!card.flipActive) {
+      card.group.position.y = Math.max(card.group.position.y, card.restY);
+    }
+    card.frontMesh.renderOrder = cards.length;
+    card.backMesh.renderOrder = cards.length;
+  }
+
+  function applyCanvasTexture(
+    material: THREE.MeshStandardMaterial,
+    canvas: HTMLCanvasElement,
+  ): void {
+    const prev = material.map;
+    const tex = new THREE.CanvasTexture(canvas);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    material.map = tex;
+    material.needsUpdate = true;
+    prev?.dispose();
+  }
+
+  function createTableCard(opts: {
+    frontLabel: string;
+    frontBg: string;
+    frontFg: string;
+    backLabel: string;
+    x: number;
+    z: number;
+  }): TableCard {
+    const frontMat = new THREE.MeshStandardMaterial({
+      map: makeLabelTexture(opts.frontLabel, opts.frontBg, opts.frontFg),
+      roughness: 0.65,
+      metalness: 0.1,
+      transparent: true,
+      alphaTest: 0.4,
+    });
+    const backMat = new THREE.MeshStandardMaterial({
+      map: makeLabelTexture(opts.backLabel, "#2a3540", "#c8d0d8"),
+      roughness: 0.7,
+      metalness: 0.05,
+      transparent: true,
+      alphaTest: 0.4,
+    });
+
+    const group = new THREE.Group();
+    topRestY += REST_STACK_STEP;
+    const restY = topRestY;
+    group.position.set(opts.x, restY, opts.z);
+    scene.add(group);
+
+    const frontMesh = new THREE.Mesh(faceGeo, frontMat);
+    frontMesh.rotation.x = -Math.PI / 2;
+    frontMesh.castShadow = false;
+    frontMesh.receiveShadow = false;
+    group.add(frontMesh);
+
+    const backMesh = new THREE.Mesh(faceGeo, backMat);
+    backMesh.rotation.x = Math.PI / 2;
+    backMesh.position.y = -CARD_THICKNESS;
+    backMesh.castShadow = false;
+    backMesh.receiveShadow = false;
+    group.add(backMesh);
+
+    const holdLight = new THREE.PointLight(0xffd29a, 0, 2.1, 2);
+    holdLight.position.set(0, 0.15, 0);
+    group.add(holdLight);
+
+    const card: TableCard = {
+      instanceId: nextInstanceId++,
+      group,
+      frontMesh,
+      backMesh,
+      frontMat,
+      backMat,
+      holdLight,
+      restY,
+      flipActive: false,
+      flipStartMs: 0,
+      flipFromY: restY,
+      flipFromRotZ: 0,
+      flipTargetRotZ: 0,
+    };
+    frontMesh.userData.tableCard = card;
+    backMesh.userData.tableCard = card;
+    cards.push(card);
+    return card;
+  }
+
+  function paintCatalogOntoCard(
+    card: TableCard,
+    catalogId: string,
+  ): void {
+    const entry = catalogCardById(catalogId);
+    if (!entry) return;
+    const paint =
+      entry.kind === "location"
+        ? paintLocationFace(entry.location)
+        : paintTypeFrameFace(entry.name, entry.frameSrc);
+    void paint.then((canvas) => {
+      if (generation !== boardGeneration) return;
+      applyCanvasTexture(card.frontMat, canvas);
     });
   }
-  const backMat = new THREE.MeshStandardMaterial({
-    map: makeLabelTexture(
-      loc ? "LOCATION" : "BACK",
-      "#2a3540",
-      "#c8d0d8",
-    ),
-    roughness: 0.7,
-    metalness: 0.05,
-    transparent: true,
-    alphaTest: 0.4,
+
+  const loc = options.startingLocation;
+  const startCard = createTableCard({
+    frontLabel: loc ? loc.cardLabel : "DUMMY",
+    frontBg: loc ? loc.faceBg : "#d4b896",
+    frontFg: loc ? loc.faceFg : "#3a2a1a",
+    backLabel: loc ? "LOCATION" : "BACK",
+    x: 0,
+    z: 0,
   });
-
-  /** Planes, not a box — box sides drew a square around the rounded face. */
-  const card = new THREE.Group();
-  card.position.set(0, CARD_REST_Y, 0);
-  scene.add(card);
-
-  const faceGeo = new THREE.PlaneGeometry(cardWidth, cardHeight);
-  const frontMesh = new THREE.Mesh(faceGeo, frontMat);
-  frontMesh.rotation.x = -Math.PI / 2;
-  frontMesh.castShadow = false;
-  frontMesh.receiveShadow = false;
-  card.add(frontMesh);
-
-  const backMesh = new THREE.Mesh(faceGeo, backMat);
-  backMesh.rotation.x = Math.PI / 2;
-  backMesh.position.y = -CARD_THICKNESS;
-  backMesh.castShadow = false;
-  backMesh.receiveShadow = false;
-  card.add(backMesh);
-
-  const holdLight = new THREE.PointLight(0xffd29a, 0, 2.1, 2);
-  holdLight.position.set(0, 0.15, 0);
-  card.add(holdLight);
+  if (loc) {
+    paintCatalogOntoCard(startCard, loc.id);
+  }
 
   const SPARKLE_COUNT = 28;
   const sparkles: Sparkle[] = [];
@@ -218,17 +315,12 @@ export function startBoard(
   const dragOffset = new THREE.Vector3();
 
   let dragging = false;
-  let pointerOnCard = false;
+  let heldCard: TableCard | null = null;
   let panning = false;
   let panMoved = false;
   let downX = 0;
   let downY = 0;
   const panLastHit = new THREE.Vector3();
-  let flipActive = false;
-  let flipStartMs = 0;
-  let flipFromY = CARD_REST_Y;
-  let flipFromRotZ = 0;
-  let flipTargetRotZ = 0;
 
   function setPointerFromEvent(event: PointerEvent): void {
     pointer.x = (event.clientX / window.innerWidth) * 2 - 1;
@@ -240,9 +332,13 @@ export function startBoard(
     return raycaster.ray.intersectPlane(tablePlane, hitPoint) !== null;
   }
 
-  function hitCard(): boolean {
+  function hitCard(): TableCard | null {
     raycaster.setFromCamera(pointer, camera);
-    return raycaster.intersectObjects([frontMesh, backMesh], false).length > 0;
+    const meshes = cards.flatMap((c) => [c.frontMesh, c.backMesh]);
+    const hits = raycaster.intersectObjects(meshes, false);
+    if (hits.length === 0) return null;
+    const card = hits[0].object.userData.tableCard as TableCard | undefined;
+    return card ?? null;
   }
 
   function easeOutQuad(t: number): number {
@@ -253,47 +349,53 @@ export function startBoard(
     return t * t;
   }
 
-  function startFlip(): void {
-    flipActive = true;
-    flipStartMs = performance.now();
-    flipFromY = card.position.y;
-    flipFromRotZ = card.rotation.z;
-    flipTargetRotZ = flipFromRotZ + Math.PI;
+  function startFlip(card: TableCard): void {
+    card.flipActive = true;
+    card.flipStartMs = performance.now();
+    card.flipFromY = card.group.position.y;
+    card.flipFromRotZ = card.group.rotation.z;
+    card.flipTargetRotZ = card.flipFromRotZ + Math.PI;
     renderer.domElement.style.cursor = "default";
   }
 
   function updateFlip(now: number): void {
-    if (!flipActive) return;
+    for (const card of cards) {
+      if (!card.flipActive) continue;
 
-    const t = Math.min(1, (now - flipStartMs) / FLIP_DURATION_MS);
-    let y: number;
-    if (t < 0.12) {
-      y = THREE.MathUtils.lerp(flipFromY, CARD_FLIP_Y, easeOutQuad(t / 0.12));
-    } else if (t < 0.88) {
-      y = CARD_FLIP_Y;
-    } else {
-      const drop = easeInQuad((t - 0.88) / 0.12);
-      y = THREE.MathUtils.lerp(CARD_FLIP_Y, CARD_REST_Y, drop);
-      if (t > 0.96) {
-        const bounce =
-          Math.sin(((t - 0.96) / 0.04) * Math.PI) * 0.03 * (1 - drop);
-        y += bounce;
+      const t = Math.min(1, (now - card.flipStartMs) / FLIP_DURATION_MS);
+      let y: number;
+      if (t < 0.12) {
+        y = THREE.MathUtils.lerp(card.flipFromY, CARD_FLIP_Y, easeOutQuad(t / 0.12));
+      } else if (t < 0.88) {
+        y = CARD_FLIP_Y;
+      } else {
+        const drop = easeInQuad((t - 0.88) / 0.12);
+        y = THREE.MathUtils.lerp(CARD_FLIP_Y, card.restY, drop);
+        if (t > 0.96) {
+          const bounce =
+            Math.sin(((t - 0.96) / 0.04) * Math.PI) * 0.03 * (1 - drop);
+          y += bounce;
+        }
       }
-    }
 
-    const rotT = easeInQuad(THREE.MathUtils.clamp((t - 0.08) / 0.72, 0, 1));
-    card.position.y = y;
-    card.rotation.z = THREE.MathUtils.lerp(flipFromRotZ, flipTargetRotZ, rotT);
+      const rotT = easeInQuad(THREE.MathUtils.clamp((t - 0.08) / 0.72, 0, 1));
+      card.group.position.y = y;
+      card.group.rotation.z = THREE.MathUtils.lerp(
+        card.flipFromRotZ,
+        card.flipTargetRotZ,
+        rotT,
+      );
 
-    if (t >= 1) {
-      flipActive = false;
-      card.position.y = CARD_REST_Y;
-      card.rotation.z = flipTargetRotZ;
+      if (t >= 1) {
+        card.flipActive = false;
+        card.group.position.y = card.restY;
+        card.group.rotation.z = card.flipTargetRotZ;
+      }
     }
   }
 
   function onPointerDown(event: PointerEvent): void {
-    if (event.button !== 0 || flipActive) return;
+    if (event.button !== 0 || anyFlipActive()) return;
     setPointerFromEvent(event);
     if (!projectOntoTable()) return;
 
@@ -301,21 +403,23 @@ export function startBoard(
     downY = event.clientY;
     renderer.domElement.setPointerCapture(event.pointerId);
 
-    if (hitCard()) {
-      pointerOnCard = true;
+    const hit = hitCard();
+    if (hit) {
+      heldCard = hit;
       dragging = false;
       panning = false;
+      bringToTop(hit);
       dragOffset.set(
-        card.position.x - hitPoint.x,
+        hit.group.position.x - hitPoint.x,
         0,
-        card.position.z - hitPoint.z,
+        hit.group.position.z - hitPoint.z,
       );
       renderer.domElement.style.cursor = "grabbing";
       return;
     }
 
     // Empty mat: pan the endless board
-    pointerOnCard = false;
+    heldCard = null;
     panning = true;
     panMoved = false;
     panLastHit.copy(hitPoint);
@@ -325,7 +429,7 @@ export function startBoard(
   function onPointerMove(event: PointerEvent): void {
     setPointerFromEvent(event);
 
-    if (flipActive) {
+    if (anyFlipActive()) {
       renderer.domElement.style.cursor = "default";
       return;
     }
@@ -348,8 +452,8 @@ export function startBoard(
       return;
     }
 
-    if (!pointerOnCard) {
-      renderer.domElement.style.cursor = hitCard() ? "grab" : "grab";
+    if (!heldCard) {
+      renderer.domElement.style.cursor = "grab";
       return;
     }
 
@@ -364,12 +468,12 @@ export function startBoard(
     if (!projectOntoTable()) return;
 
     // No edge clamp — place anywhere on the endless board
-    card.position.x = hitPoint.x + dragOffset.x;
-    card.position.z = hitPoint.z + dragOffset.z;
+    heldCard.group.position.x = hitPoint.x + dragOffset.x;
+    heldCard.group.position.z = hitPoint.z + dragOffset.z;
   }
 
   function onPointerUp(event: PointerEvent): void {
-    if (flipActive) return;
+    if (anyFlipActive()) return;
 
     try {
       renderer.domElement.releasePointerCapture(event.pointerId);
@@ -380,14 +484,15 @@ export function startBoard(
     if (panning) {
       panning = false;
       panMoved = false;
-      renderer.domElement.style.cursor = hitCard() ? "grab" : "grab";
+      renderer.domElement.style.cursor = "grab";
       return;
     }
 
-    if (!pointerOnCard) return;
+    if (!heldCard) return;
 
+    const card = heldCard;
     const wasDragging = dragging;
-    pointerOnCard = false;
+    heldCard = null;
     dragging = false;
 
     if (wasDragging) {
@@ -395,60 +500,71 @@ export function startBoard(
       return;
     }
 
-    startFlip();
+    startFlip(card);
   }
 
-  function cardTargetY(): number {
-    if (dragging || pointerOnCard) return CARD_LIFT_Y;
-    return CARD_REST_Y;
+  function cardTargetY(card: TableCard): number {
+    if (heldCard === card && (dragging || heldCard)) return CARD_LIFT_Y;
+    return card.restY;
   }
 
   function updateCardLift(): void {
-    if (flipActive) return;
-    const target = cardTargetY();
-    card.position.y = THREE.MathUtils.lerp(
-      card.position.y,
-      target,
-      CARD_LIFT_LERP,
-    );
-    if (Math.abs(card.position.y - target) < 0.002) {
-      card.position.y = target;
+    for (const card of cards) {
+      if (card.flipActive) continue;
+      const target = cardTargetY(card);
+      card.group.position.y = THREE.MathUtils.lerp(
+        card.group.position.y,
+        target,
+        CARD_LIFT_LERP,
+      );
+      if (Math.abs(card.group.position.y - target) < 0.002) {
+        card.group.position.y = target;
+      }
     }
   }
 
-  function cardIsHeldUp(): boolean {
-    return card.position.y > CARD_REST_Y + 0.05;
+  function cardIsHeldUp(card: TableCard): boolean {
+    return heldCard === card && card.group.position.y > card.restY + 0.05;
   }
 
   function syncCardShadow(): void {
     // Resting cards touch the felt — no contact shade. Hold / drag / flip cast the rounded face.
-    const lift = pointerOnCard || dragging || flipActive;
-    frontMesh.castShadow = lift;
-    backMesh.castShadow = lift;
+    for (const card of cards) {
+      const lift =
+        (heldCard === card && (dragging || Boolean(heldCard))) || card.flipActive;
+      card.frontMesh.castShadow = lift;
+      card.backMesh.castShadow = lift;
+    }
   }
 
   function updateHoldFx(now: number): void {
-    const held = cardIsHeldUp();
     const sec = now * 0.001;
+    let glowCard: TableCard | null = null;
 
-    holdLight.intensity = held
-      ? THREE.MathUtils.lerp(holdLight.intensity, 2.2, 0.15)
-      : THREE.MathUtils.lerp(holdLight.intensity, 0, 0.2);
+    for (const card of cards) {
+      const held = cardIsHeldUp(card);
+      if (held) glowCard = card;
 
-    const glow = held ? 0.22 : 0;
-    frontMat.emissive.setHex(0xffc878);
-    backMat.emissive.setHex(0xffc878);
-    frontMat.emissiveIntensity = THREE.MathUtils.lerp(
-      frontMat.emissiveIntensity,
-      glow,
-      0.15,
-    );
-    backMat.emissiveIntensity = THREE.MathUtils.lerp(
-      backMat.emissiveIntensity,
-      glow * 0.7,
-      0.15,
-    );
+      card.holdLight.intensity = held
+        ? THREE.MathUtils.lerp(card.holdLight.intensity, 2.2, 0.15)
+        : THREE.MathUtils.lerp(card.holdLight.intensity, 0, 0.2);
 
+      const glow = held ? 0.22 : 0;
+      card.frontMat.emissive.setHex(0xffc878);
+      card.backMat.emissive.setHex(0xffc878);
+      card.frontMat.emissiveIntensity = THREE.MathUtils.lerp(
+        card.frontMat.emissiveIntensity,
+        glow,
+        0.15,
+      );
+      card.backMat.emissiveIntensity = THREE.MathUtils.lerp(
+        card.backMat.emissiveIntensity,
+        glow * 0.7,
+        0.15,
+      );
+    }
+
+    const held = glowCard !== null;
     sparklePoints.visible = held || sparkleMat.opacity > 0.02;
     sparkleMat.opacity = THREE.MathUtils.lerp(
       sparkleMat.opacity,
@@ -456,9 +572,9 @@ export function startBoard(
       held ? 0.2 : 0.25,
     );
 
-    if (!sparklePoints.visible) return;
+    if (!sparklePoints.visible || !glowCard) return;
 
-    sparklePoints.position.copy(card.position);
+    sparklePoints.position.copy(glowCard.group.position);
 
     for (let i = 0; i < SPARKLE_COUNT; i++) {
       const s = sparkles[i];
@@ -474,6 +590,45 @@ export function startBoard(
     sparkleMat.size = 0.16 + Math.sin(sec * 6) * 0.04;
   }
 
+  function nextSpawnPosition(): { x: number; z: number } {
+    // Starter sits at origin; first spawn goes to its right, then wraps.
+    const i = cards.length;
+    const col = i % 4;
+    const row = Math.floor(i / 4);
+    return {
+      x: lookTarget.x + col * SPAWN_STEP_X,
+      z: lookTarget.z + row * SPAWN_STEP_Z,
+    };
+  }
+
+  function spawnCatalogCard(cardId: string): void {
+    const entry = catalogCardById(cardId);
+    if (!entry) return;
+    const pos = nextSpawnPosition();
+    const backLabel =
+      entry.kind === "location" ? "LOCATION" : entry.backLabel;
+    const frontLabel =
+      entry.kind === "location" ? entry.location.cardLabel : entry.name;
+    const frontBg =
+      entry.kind === "location" ? entry.location.faceBg : "#2a2420";
+    const frontFg =
+      entry.kind === "location" ? entry.location.faceFg : "#e8d4b0";
+    const card = createTableCard({
+      frontLabel,
+      frontBg,
+      frontFg,
+      backLabel,
+      x: pos.x,
+      z: pos.z,
+    });
+    paintCatalogOntoCard(card, entry.id);
+  }
+
+  const debugSpawn = mountDebugSpawn({
+    host: container,
+    onSpawn: spawnCatalogCard,
+  });
+
   function onResize(): void {
     camera.aspect = window.innerWidth / window.innerHeight;
     camera.updateProjectionMatrix();
@@ -482,6 +637,10 @@ export function startBoard(
 
   function onKeyDown(event: KeyboardEvent): void {
     if (event.key === "Escape") {
+      if (debugSpawn.isOpen()) {
+        debugSpawn.close();
+        return;
+      }
       options.onRequestMenu?.();
     }
   }
@@ -529,13 +688,16 @@ export function startBoard(
     onWheel,
     onResize,
     onKeyDown,
+    debugSpawn,
   };
 }
 
 export function stopBoard(): void {
   if (!active) return;
 
+  boardGeneration += 1;
   cancelAnimationFrame(active.animationId);
+  active.debugSpawn.unmount();
   active.renderer.domElement.removeEventListener(
     "pointerdown",
     active.onPointerDown,
