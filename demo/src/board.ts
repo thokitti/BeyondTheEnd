@@ -20,6 +20,10 @@ const cardHeight = 2.0; // 1.5 / 2.0 === 0.75
 const CARD_FLIP_Y = TABLE_Y + cardWidth / 2 + 0.08;
 const SPAWN_STEP_X = 1.85;
 const SPAWN_STEP_Z = 2.25;
+/** Playtest cell: one portrait card plus a small gutter. Snap comes later. */
+const GRID_CELL_X = 1.7;
+const GRID_CELL_Z = 2.2;
+const GRID_DIVISIONS = 48;
 /** Drop within this XZ radius of a stack to snap onto it. */
 const SNAP_RADIUS = 0.92;
 /** Vertical peek so a stack still shows name bands and stays countable. */
@@ -157,9 +161,32 @@ export function startBoard(
   mat.receiveShadow = true;
   scene.add(mat);
 
+  const grid = new THREE.GridHelper(
+    GRID_DIVISIONS,
+    GRID_DIVISIONS,
+    0x314338,
+    0x314338,
+  );
+  grid.scale.set(GRID_CELL_X, 1, GRID_CELL_Z);
+  grid.position.y = 0.004;
+  const gridMaterials = Array.isArray(grid.material)
+    ? grid.material
+    : [grid.material];
+  for (const material of gridMaterials) {
+    material.transparent = true;
+    material.opacity = 0.42;
+    material.depthWrite = false;
+  }
+  scene.add(grid);
+
   function syncMatUnderView(): void {
     mat.position.x = lookTarget.x;
     mat.position.z = lookTarget.z;
+    // Keep cell centers on the world lattice while the felt follows the view.
+    grid.position.x =
+      Math.round(lookTarget.x / GRID_CELL_X) * GRID_CELL_X + GRID_CELL_X * 0.5;
+    grid.position.z =
+      Math.round(lookTarget.z / GRID_CELL_Z) * GRID_CELL_Z + GRID_CELL_Z * 0.5;
     keyLight.position.set(lookTarget.x + 6, 18, lookTarget.z + 4);
     keyLight.target.position.copy(lookTarget);
   }
