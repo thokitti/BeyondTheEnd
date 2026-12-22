@@ -1,5 +1,17 @@
 /** Location cards — mirrors design/cards/location.md */
 
+import type { CardQuality } from "./cardFrame";
+
+export {
+  FRAME_ART_BOX,
+  FRAME_FACE,
+  FRAME_IO_BOX,
+  FRAME_NAME_BOX,
+  FRAME_RULES_BOX,
+  FRAME_THEME_BOX,
+  frameBoxCss,
+} from "./cardFrame";
+
 export type StarterLocationId =
   | "location.external.rural"
   | "location.external.suburbs"
@@ -51,6 +63,8 @@ export type StarterLocation = {
   chances: ChanceOutput[];
   faceBg: string;
   faceFg: string;
+  /** Play-card quality. Frame art is resolved from type + this step. */
+  quality: CardQuality;
 };
 
 export const ICON_META: Record<
@@ -63,16 +77,6 @@ export const ICON_META: Record<
   cells: { label: "Power Cells", src: "/art/icons/cells.png" },
   item: { label: "Random Item", src: "/art/icons/item.png" },
 };
-
-export const ART_PATHS = {
-  frame: "/art/frame/frame-dark-iron-location-v1.png",
-  /** Black outside + black art window keyed transparent for DOM/canvas overlay */
-  frameKeyed: "/art/frame/frame-dark-iron-location-v1-keyed.png",
-  characterKeyed: "/art/frame/frame-dark-iron-character-v1-keyed.png",
-  itemKeyed: "/art/frame/frame-dark-iron-item-v1-keyed.png",
-  eventKeyed: "/art/frame/frame-dark-iron-event-v1-keyed.png",
-  blueprintKeyed: "/art/frame/frame-dark-iron-blueprint-v1-keyed.png",
-} as const;
 
 /** Card face type — Bebas Neue (titles) + Titillium Web (body). Self-hosted OFL. */
 export const CARD_FONTS = {
@@ -98,43 +102,6 @@ export const CARD_INK = {
   badge: "#16110c",
   badgeStroke: "#c6b08a",
 } as const;
-
-/**
- * Art window on 768×1024 dark-iron Location frame.
- * Full rectangular hole (straight-edge bounds), with a 2px bleed under the
- * metal so the plate fills the rounded inset and the frame clips the corners.
- */
-export const FRAME_ART_BOX = { left: 42, top: 118, right: 726, bottom: 505 } as const;
-/** Top name band, inset past the place icon on the left. */
-export const FRAME_NAME_BOX = { left: 214, top: 44, right: 686, bottom: 92 } as const;
-/**
- * Lower parchment outer bounds.
- * Measured on frame-dark-iron-location-v1 (768×1024).
- */
-export const FRAME_RULES_BOX = { left: 78, top: 546, right: 694, bottom: 978 } as const;
-/** Flavour text — upper parchment band (fixed). */
-export const FRAME_THEME_BOX = { left: 92, top: 558, right: 680, bottom: 742 } as const;
-/** Recipe icon row — lower parchment band (fixed so every card aligns). */
-export const FRAME_IO_BOX = { left: 92, top: 754, right: 680, bottom: 956 } as const;
-
-export const FRAME_FACE = { width: 768, height: 1024 } as const;
-
-/** CSS % helpers for absolute boxes on the 3:4 face. */
-export function frameBoxCss(box: {
-  left: number;
-  top: number;
-  right: number;
-  bottom: number;
-}): { left: string; top: string; width: string; height: string } {
-  const w = FRAME_FACE.width;
-  const h = FRAME_FACE.height;
-  return {
-    left: `${((box.left / w) * 100).toFixed(3)}%`,
-    top: `${((box.top / h) * 100).toFixed(3)}%`,
-    width: `${(((box.right - box.left) / w) * 100).toFixed(3)}%`,
-    height: `${(((box.bottom - box.top) / h) * 100).toFixed(3)}%`,
-  };
-}
 
 export const STARTER_LOCATIONS: StarterLocation[] = [
   {
@@ -172,6 +139,7 @@ export const STARTER_LOCATIONS: StarterLocation[] = [
     ],
     faceBg: "#2a3d2e",
     faceFg: "#c8e0c4",
+    quality: "plain",
   },
   {
     id: "location.external.suburbs",
@@ -221,6 +189,7 @@ export const STARTER_LOCATIONS: StarterLocation[] = [
     ],
     faceBg: "#3d3428",
     faceFg: "#e8d4b0",
+    quality: "plain",
   },
   {
     id: "location.external.city",
@@ -271,6 +240,7 @@ export const STARTER_LOCATIONS: StarterLocation[] = [
     ],
     faceBg: "#2a3038",
     faceFg: "#b8c4d0",
+    quality: "plain",
   },
 ];
 
@@ -303,6 +273,7 @@ export const BUILDING_LOCATIONS: StarterLocation[] = [
     chances: [],
     faceBg: "#3a2820",
     faceFg: "#e8c4a0",
+    quality: "plain",
   },
 ];
 

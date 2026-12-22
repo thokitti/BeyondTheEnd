@@ -1,12 +1,12 @@
 import {
-  ART_PATHS,
+  FRAME_FACE,
+  FRAME_LAYOUT,
+  allFrameSrcs,
+  frameSrc,
+} from "../cardFrame";
+import {
   CARD_FONTS,
   CARD_INK,
-  FRAME_ART_BOX,
-  FRAME_FACE,
-  FRAME_IO_BOX,
-  FRAME_NAME_BOX,
-  FRAME_THEME_BOX,
   ICON_META,
   faceRecipeSlots,
   plateSrc,
@@ -76,11 +76,7 @@ export async function preloadLocationArt(
   locations: StarterLocation[],
 ): Promise<void> {
   const urls = new Set<string>([
-    ART_PATHS.frameKeyed,
-    ART_PATHS.characterKeyed,
-    ART_PATHS.itemKeyed,
-    ART_PATHS.eventKeyed,
-    ART_PATHS.blueprintKeyed,
+    ...allFrameSrcs(),
     ...locations.map((l) => plateSrc(l)),
     ...Object.values(ICON_META).map((m) => m.src),
   ]);
@@ -109,7 +105,7 @@ export async function paintLocationFace(
 
   const [, frame, plate, ...iconImgs] = await Promise.all([
     ensureCardFonts(),
-    loadImage(ART_PATHS.frameKeyed),
+    loadImage(frameSrc("location", loc.quality)),
     loadImage(plateSrc(loc)),
     ...(["food", "metal", "fabric", "cells", "item"] as ResourceIconId[]).map(
       (id) => loadImage(ICON_META[id].src),
@@ -125,8 +121,8 @@ export async function paintLocationFace(
 
   ctx.clearRect(0, 0, FACE_W, FACE_H);
 
-  const aw = FRAME_ART_BOX.right - FRAME_ART_BOX.left;
-  const ah = FRAME_ART_BOX.bottom - FRAME_ART_BOX.top;
+  const aw = FRAME_LAYOUT.art.right - FRAME_LAYOUT.art.left;
+  const ah = FRAME_LAYOUT.art.bottom - FRAME_LAYOUT.art.top;
   // object-fit: cover into art window (no stretch) — reuse plates as-is
   const scale = Math.max(aw / plate.naturalWidth, ah / plate.naturalHeight);
   const sw = aw / scale;
@@ -134,8 +130,8 @@ export async function paintLocationFace(
   const sx = (plate.naturalWidth - sw) / 2;
   const sy = (plate.naturalHeight - sh) / 2;
   ctx.save();
-  const ax = FRAME_ART_BOX.left;
-  const ay = FRAME_ART_BOX.top;
+  const ax = FRAME_LAYOUT.art.left;
+  const ay = FRAME_LAYOUT.art.top;
   // Rectangular fill — frame overlay supplies the rounded inset.
   ctx.beginPath();
   ctx.rect(ax, ay, aw, ah);
@@ -168,16 +164,20 @@ export async function paintLocationFace(
 
   // Name rail — Bebas Neue (matches .loc-card-name ~5.6cqw)
   const nameSize = cq(5.6);
-  // Left-align after the type icon; stacking reads from the top band.
-  const nameX = FRAME_NAME_BOX.left;
+  const nameCx = (FRAME_LAYOUT.name.left + FRAME_LAYOUT.name.right) / 2;
   // +0.08em: Bebas sits optically high in its em box (same as CSS translateY)
   const nameCy =
-    (FRAME_NAME_BOX.top + FRAME_NAME_BOX.bottom) / 2 + nameSize * 0.08;
+    (FRAME_LAYOUT.name.top + FRAME_LAYOUT.name.bottom) / 2 + nameSize * 0.08;
   ctx.fillStyle = CARD_INK.title;
   ctx.font = `400 ${nameSize}px ${FONT_DISPLAY}`;
-  ctx.textAlign = "left";
+  ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ctx.fillText(loc.cardLabel.toUpperCase(), nameX, nameCy);
+  ctx.fillText(
+    loc.cardLabel.toUpperCase(),
+    nameCx,
+    nameCy,
+    FRAME_LAYOUT.name.right - FRAME_LAYOUT.name.left,
+  );
 
   paintRules(ctx, loc, icons);
 
@@ -246,10 +246,10 @@ function paintRules(
   const arrowGap = cq(2.8);
 
   // Theme — fixed upper band
-  const themeLeft = FRAME_THEME_BOX.left;
-  const themeRight = FRAME_THEME_BOX.right;
-  const themeBottom = FRAME_THEME_BOX.bottom;
-  let y = FRAME_THEME_BOX.top;
+  const themeLeft = FRAME_LAYOUT.theme.left;
+  const themeRight = FRAME_LAYOUT.theme.right;
+  const themeBottom = FRAME_LAYOUT.theme.bottom;
+  let y = FRAME_LAYOUT.theme.top;
   ctx.fillStyle = CARD_INK.theme;
   ctx.font = `${cardBoldText() ? 700 : 600} ${themeSize}px ${FONT_BODY}`;
   ctx.textAlign = "left";
@@ -262,10 +262,10 @@ function paintRules(
   }
 
   // Icons — fixed lower band (same Y on every card)
-  const ioMid = (FRAME_IO_BOX.left + FRAME_IO_BOX.right) / 2;
+  const ioMid = (FRAME_LAYOUT.io.left + FRAME_LAYOUT.io.right) / 2;
   const gridY =
-    FRAME_IO_BOX.top +
-    (FRAME_IO_BOX.bottom - FRAME_IO_BOX.top - chip) / 2;
+    FRAME_LAYOUT.io.top +
+    (FRAME_LAYOUT.io.bottom - FRAME_LAYOUT.io.top - chip) / 2;
 
   const { inputs, emptyIn, outs } = faceRecipeSlots(loc);
   const nOut = Math.max(outs.length, 1);

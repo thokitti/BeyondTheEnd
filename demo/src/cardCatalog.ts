@@ -1,10 +1,10 @@
 import { IRON_PIPE_CARDS, type WeaponItem } from "./itemData";
 import {
-  ART_PATHS,
   BUILDING_LOCATIONS,
   STARTER_LOCATIONS,
   type StarterLocation,
 } from "./locationData";
+import { TEMPLATE_CARDS, type TemplateCard } from "./templateData";
 
 /** Cards that exist in the demo today — gallery + board faces. */
 export type CatalogCard =
@@ -26,9 +26,8 @@ export type CatalogCard =
       id: string;
       name: string;
       group: string;
-      kind: "frame";
-      frameSrc: string;
-      backLabel: string;
+      kind: "template";
+      template: TemplateCard;
     };
 
 export const CATALOG_CARDS: CatalogCard[] = [
@@ -50,22 +49,15 @@ export const CATALOG_CARDS: CatalogCard[] = [
       location,
     }),
   ),
-  {
-    id: "character",
-    name: "Character",
-    group: "Characters",
-    kind: "frame",
-    frameSrc: ART_PATHS.characterKeyed,
-    backLabel: "CHARACTER",
-  },
-  {
-    id: "item",
-    name: "Item",
-    group: "Items",
-    kind: "frame",
-    frameSrc: ART_PATHS.itemKeyed,
-    backLabel: "ITEM",
-  },
+  ...TEMPLATE_CARDS.map(
+    (template): CatalogCard => ({
+      id: template.id,
+      name: template.name,
+      group: `Templates — ${template.typeLabel}`,
+      kind: "template",
+      template,
+    }),
+  ),
   ...IRON_PIPE_CARDS.map(
     (item): CatalogCard => ({
       id: item.id,
@@ -75,22 +67,6 @@ export const CATALOG_CARDS: CatalogCard[] = [
       item,
     }),
   ),
-  {
-    id: "event",
-    name: "Event",
-    group: "Events",
-    kind: "frame",
-    frameSrc: ART_PATHS.eventKeyed,
-    backLabel: "EVENT",
-  },
-  {
-    id: "blueprint",
-    name: "Blueprint",
-    group: "Blueprints",
-    kind: "frame",
-    frameSrc: ART_PATHS.blueprintKeyed,
-    backLabel: "BLUEPRINT",
-  },
 ];
 
 export function catalogCardById(id: string): CatalogCard | undefined {

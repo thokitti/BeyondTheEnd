@@ -1,14 +1,6 @@
-import {
-  CARD_FONTS,
-  CARD_INK,
-  FRAME_FACE,
-} from "../locationData";
-import {
-  QUALITY_ART_BOX,
-  QUALITY_NAME_BOX,
-  QUALITY_RULES_BOX,
-  type WeaponItem,
-} from "../itemData";
+import { FRAME_FACE, FRAME_LAYOUT, frameSrc } from "../cardFrame";
+import { CARD_FONTS, CARD_INK } from "../locationData";
+import { type WeaponItem } from "../itemData";
 import {
   FACE_PAINT_SCALE,
   bleedTransparentRgb,
@@ -55,21 +47,21 @@ export async function paintItemFace(
 
   const [, frame, plate] = await Promise.all([
     ensureCardFonts(),
-    loadImage(item.frameSrc),
+    loadImage(frameSrc("item", item.quality)),
     loadImage(item.plateSrc),
   ]);
 
   ctx.clearRect(0, 0, FACE_W, FACE_H);
 
-  const aw = QUALITY_ART_BOX.right - QUALITY_ART_BOX.left;
-  const ah = QUALITY_ART_BOX.bottom - QUALITY_ART_BOX.top;
+  const aw = FRAME_LAYOUT.art.right - FRAME_LAYOUT.art.left;
+  const ah = FRAME_LAYOUT.art.bottom - FRAME_LAYOUT.art.top;
   const scale = Math.max(aw / plate.naturalWidth, ah / plate.naturalHeight);
   const sw = aw / scale;
   const sh = ah / scale;
   const sx = (plate.naturalWidth - sw) / 2;
   const sy = (plate.naturalHeight - sh) / 2;
-  const ax = QUALITY_ART_BOX.left;
-  const ay = QUALITY_ART_BOX.top;
+  const ax = FRAME_LAYOUT.art.left;
+  const ay = FRAME_LAYOUT.art.top;
   ctx.save();
   ctx.beginPath();
   ctx.rect(ax, ay, aw, ah);
@@ -80,9 +72,9 @@ export async function paintItemFace(
   ctx.drawImage(frame, 0, 0, FACE_W, FACE_H);
 
   const nameSize = cq(5.6);
-  const nameCx = (QUALITY_NAME_BOX.left + QUALITY_NAME_BOX.right) / 2;
+  const nameCx = (FRAME_LAYOUT.name.left + FRAME_LAYOUT.name.right) / 2;
   const nameCy =
-    (QUALITY_NAME_BOX.top + QUALITY_NAME_BOX.bottom) / 2 + nameSize * 0.08;
+    (FRAME_LAYOUT.name.top + FRAME_LAYOUT.name.bottom) / 2 + nameSize * 0.08;
   ctx.fillStyle = CARD_INK.title;
   ctx.font = `400 ${nameSize}px ${FONT_DISPLAY}`;
   ctx.textAlign = "center";
@@ -91,17 +83,17 @@ export async function paintItemFace(
     item.cardLabel,
     nameCx,
     nameCy,
-    QUALITY_NAME_BOX.right - QUALITY_NAME_BOX.left,
+    FRAME_LAYOUT.name.right - FRAME_LAYOUT.name.left,
   );
 
-  const rulesCx = (QUALITY_RULES_BOX.left + QUALITY_RULES_BOX.right) / 2;
+  const rulesCx = (FRAME_LAYOUT.rules.left + FRAME_LAYOUT.rules.right) / 2;
   ctx.fillStyle = CARD_INK.theme;
   ctx.font = `700 ${cq(4.4)}px ${FONT_BODY}`;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ctx.fillText(item.qualityLabel, rulesCx, QUALITY_RULES_BOX.top + 36);
+  ctx.fillText(item.qualityLabel, rulesCx, FRAME_LAYOUT.rules.top + 36);
   ctx.font = `600 ${cq(3.8)}px ${FONT_BODY}`;
-  ctx.fillText(item.slotLabel, rulesCx, QUALITY_RULES_BOX.top + 78);
+  ctx.fillText(item.slotLabel, rulesCx, FRAME_LAYOUT.rules.top + 78);
 
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   bleedTransparentRgb(ctx, c.width, c.height, 4);

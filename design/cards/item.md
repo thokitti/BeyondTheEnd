@@ -15,7 +15,7 @@ Items are **cards in cards**: they live in slots **inside** a [colonist](colonis
 
 MVP: **simple attach**. Named items and rarity come later. Each Item has one **quality**: Crude, Plain, Good, Superior, or Pristine — [production.md](../production.md#progression--quality).
 
-Frame: object chrome, name on top, tighter plate. Quality uses the same mark as every other play card — [overview.md](../overview.md#card-types-mvp).
+Frame: shared mat master, Item teal / cobalt body, name on top, object plate. Quality uses the same mark as every other play card — [overview.md](../overview.md#card-types-mvp), [gui.md](../gui.md#card-chrome-shared).
 
 ---
 

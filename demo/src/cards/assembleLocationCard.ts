@@ -1,13 +1,8 @@
+import { FRAME_LAYOUT, frameBoxCss, frameSrc } from "../cardFrame";
 import {
-  ART_PATHS,
-  FRAME_ART_BOX,
-  FRAME_IO_BOX,
-  FRAME_NAME_BOX,
-  FRAME_THEME_BOX,
   ICON_META,
   chancePoolTooltipDetail,
   faceRecipeSlots,
-  frameBoxCss,
   plateSrc,
   type ChanceOutput,
   type RecipeOutput,
@@ -27,10 +22,10 @@ export function assembleLocationCard(loc: StarterLocation): HTMLElement {
   root.style.setProperty("--loc-bg", loc.faceBg);
   root.style.setProperty("--loc-fg", loc.faceFg);
 
-  const artCss = frameBoxCss(FRAME_ART_BOX);
-  const nameCss = frameBoxCss(FRAME_NAME_BOX);
-  const themeCss = frameBoxCss(FRAME_THEME_BOX);
-  const ioCss = frameBoxCss(FRAME_IO_BOX);
+  const artCss = frameBoxCss(FRAME_LAYOUT.art);
+  const nameCss = frameBoxCss(FRAME_LAYOUT.name);
+  const themeCss = frameBoxCss(FRAME_LAYOUT.theme);
+  const ioCss = frameBoxCss(FRAME_LAYOUT.io);
 
   root.innerHTML = `
     <div class="loc-card-visual">
@@ -39,8 +34,8 @@ export function assembleLocationCard(loc: StarterLocation): HTMLElement {
       </div>
       <img class="loc-card-frame" alt="" draggable="false" />
     </div>
-    <div class="loc-card-nameplate">
-      <h2 class="loc-card-name"></h2>
+    <div class="loc-card-nameplate loc-card-nameplate-center">
+      <h2 class="loc-card-name loc-card-name-center"></h2>
     </div>
     <p class="loc-card-theme"></p>
     <div class="loc-card-io">
@@ -104,7 +99,7 @@ export function assembleLocationCard(loc: StarterLocation): HTMLElement {
   });
 
   plate.src = plateSrc(loc);
-  frame.src = ART_PATHS.frameKeyed;
+  frame.src = frameSrc("location", loc.quality);
   nameEl.textContent = loc.cardLabel;
   themeEl.textContent = loc.theme;
 

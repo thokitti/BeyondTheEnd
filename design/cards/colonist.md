@@ -15,7 +15,7 @@ Colonists are the **staffing currency** for production: a Location runs when a l
 
 **Cards in cards:** open a colonist to see gear slots; [Item](item.md) cards live **inside** that person. Locations and other people stay flat on the mat.
 
-Frame: one **Character** chrome — portrait window, name on top, status mark (Colonist / Leader / …) on that band. Quality uses the same five steps as every other play card — [production.md](../production.md#progression--quality).
+Frame: shared mat master, Character olive body, portrait window, name on top. Status mark (Colonist / Leader / …) can sit on that band later. Quality uses the same five steps as every other play card — [production.md](../production.md#progression--quality), [gui.md](../gui.md#card-chrome-shared).
 
 ---
 

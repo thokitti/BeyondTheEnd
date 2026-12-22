@@ -39,7 +39,7 @@ Bulk goods exist as stackable cards and storage contents — [logistics.md](logi
 
 Working card family / type. Catalog later.
 
-Frame: plan / schematic chrome, name on top; looks unfinished until researched or assembled — [overview.md](overview.md#card-types-mvp). Quality uses the same five steps as every other play card — [production.md](production.md#progression--quality).
+Frame: shared mat master, Blueprint khaki body, name on top; looks unfinished until researched or assembled — [overview.md](overview.md#card-types-mvp). Quality uses the same five steps as every other play card — [production.md](production.md#progression--quality), [gui.md](gui.md#card-chrome-shared).
 
 A blueprint can be almost anything the old world left behind:
 

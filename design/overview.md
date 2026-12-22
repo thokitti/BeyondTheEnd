@@ -48,15 +48,15 @@ Hub for the game design spec. **This folder is canon for design.**
 
 ## Card types (MVP)
 
-Shared mat chrome: **name on top**, so a stack still reads. **Frame shape / material** marks type. Every play card has one **quality**: Crude, Plain, Good, Superior, or Pristine. Detail: [production.md](production.md#progression--quality), [gui.md](gui.md#card-chrome-shared).
+Shared mat chrome: **name on top**, so a stack still reads. Mat types share one master frame. Type currently reads from **painted body color**. Every play card has one **quality**: Crude, Plain, Good, Superior, or Pristine. Detail: [production.md](production.md#progression--quality), [gui.md](gui.md#card-chrome-shared).
 
 | Type | Doc | One-line role | Frame stands out by |
 |------|-----|---------------|---------------------|
-| **Character** | [cards/colonist.md](cards/colonist.md) | Named person on the mat. **Colonist** is a status (plus Leader, wanderer, hostile, …). Staff by adjacency; fight when activated. | Portrait frame: person window dominates; status mark sits on the top name band |
-| **Location** | [cards/location.md](cards/location.md) | Mat cells with recipes — buildings, storage, external/scavenge sites | Structural site frame: heavier rails; recipe / seat face; reads as a place |
-| **Item** | [cards/item.md](cards/item.md) | Portable gear. Lives in a Character loadout when equipped; can sit in a haul stack | Object frame: tighter plate; reads as a thing you hold, stack, or equip |
-| **Event / Action** | [cards/event.md](cards/event.md) | Pressure, opportunity, one-shots | Interrupt frame: sharper, temporary look; reads as a beat sitting on the board |
-| **Blueprint** *(working)* | [technology.md](technology.md) | Scarce plans; research / assemble into Locations, recipes, enhancements, story | Plan frame: schematic / paper; looks unfinished until people finish it |
+| **Character** | [cards/colonist.md](cards/colonist.md) | Named person on the mat. **Colonist** is a status (plus Leader, wanderer, hostile, …). Staff by adjacency; fight when activated. | Olive body on the shared frame; portrait window; status mark later |
+| **Location** | [cards/location.md](cards/location.md) | Mat cells with recipes — buildings, storage, external/scavenge sites | Brown body; recipe / seat face; reads as a place |
+| **Item** | [cards/item.md](cards/item.md) | Portable gear. Lives in a Character loadout when equipped; can sit in a haul stack | Teal / cobalt body; object plate; hold / stack / equip |
+| **Event / Action** | [cards/event.md](cards/event.md) | Pressure, opportunity, one-shots | Rust-red body; reads as a beat sitting on the board |
+| **Blueprint** *(working)* | [technology.md](technology.md) | Scarce plans; research / assemble into Locations, recipes, enhancements, story | Khaki body; plan face; looks unfinished until people finish it |
 | **Story** | [cards/story.md](cards/story.md) | Intro + lore beats; **not** board adjacency | Narrative card: A3 layout; not a mat frame |
 
 **Bulk goods** (Food, Metal, Fabric, Power Cells) are already mat cards. Whether they stay their own type or fold into **Item** is still open. Either way they need a stack-readable name band.

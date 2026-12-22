@@ -4,7 +4,7 @@ import { hideCardZoom, showCardZoomCanvas } from "./cardZoom";
 import { resetCardTextStyle } from "./cards/cardTextStyle";
 import { paintItemFace } from "./cards/paintItemFace";
 import { paintLocationFace } from "./cards/paintLocationFace";
-import { paintTypeFrameFace } from "./cards/paintTypeFrame";
+import { paintTemplateFace } from "./cards/paintTemplateFace";
 import { mountDebugHud, type DebugHudHandles } from "./debugHud";
 import { isActionHeld, subscribeKeybinds } from "./keybinds";
 import type { StarterLocation } from "./locationData";
@@ -574,7 +574,7 @@ export function startBoard(
         ? paintLocationFace(entry.location)
         : entry.kind === "item"
           ? paintItemFace(entry.item)
-          : paintTypeFrameFace(entry.name, entry.frameSrc);
+          : paintTemplateFace(entry.template);
     void paint.then((canvas) => {
       if (generation !== boardGeneration) return;
       if (card.paintSerial !== serial) return;
@@ -1013,13 +1013,13 @@ export function startBoard(
         ? "LOCATION"
         : entry.kind === "item"
           ? "ITEM"
-          : entry.backLabel;
+          : entry.template.cardLabel;
     const frontLabel =
       entry.kind === "location"
         ? entry.location.cardLabel
         : entry.kind === "item"
           ? entry.item.cardLabel
-          : entry.name;
+          : entry.template.cardLabel;
     const frontBg =
       entry.kind === "location" ? entry.location.faceBg : "#2a2420";
     const frontFg =

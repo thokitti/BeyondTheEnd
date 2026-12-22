@@ -10,7 +10,7 @@ Presentation and interface — not board rules (those are [gameplay.md](gameplay
 
 - **Tabletop / felt mat** first; HUD supports, doesn’t dominate.
 - Avoid busy RTS chrome.
-- **Name on top.** Frame **shape / material by card type**; subtype icon; short rules text readable at card size. Every play card shows one **quality**: Crude, Plain, Good, Superior, or Pristine.
+- **Name on top.** Shared mat frame; type currently reads from painted body color; short rules text readable at card size. Every play card shows one **quality**: Crude, Plain, Good, Superior, or Pristine.
 - Art direction (later): post-apocalyptic, readable; AI art OK as intent only.
 
 ### Playtest art policy
@@ -117,30 +117,53 @@ Audience for now: **you + early testers** — keep it simple, not cloud accounts
 | 3D mat mesh | e.g. **1.5 × 2.0** world units (thickness separate) |
 | Canvas paint | Same 3:4 buffer; 1:1 UV, no stretch. Board texture is painted at **2×** design pixels (layout still measured on 768×1024). |
 
-Frame chrome is the source of truth. Character / Item / Event / Location / Blueprint mat cards share this ratio; only chrome and inner layout differ. Intro story “A3” layouts are an exception (not mat cards).
+Frame chrome is the source of truth. Character / Item / Event / Location / Blueprint mat cards share this ratio and the same master silhouette. Intro story “A3” layouts are an exception (not mat cards).
 
-**New mat frame (working):**
+**Shared mat frame (working):**
 
 - **Name on top** — the band a stack still shows.
-- Type reads from **frame character** (shape, rails, material), not from color. Per-type notes: [overview.md](overview.md#card-types-mvp).
-- **Quality** uses the same five steps on every play card. The mark has to read even when cards are stacked. Color and icon stay loose pieces on the shared frame.
+- One blank master for every mat type. Type currently reads from **painted body color** on that shared frame. Per-type silhouette differences can come later.
+- Working type colors: Character olive, Location brown, Item teal / cobalt, Event rust red, Blueprint khaki. Bulk-goods color stays open.
+- **Quality** uses the same five steps on every play card. Wear and corner metal carry the mark so it still reads when cards are stacked:
+  - Crude — taped / scavenged, no corner caps
+  - Plain — steel corners
+  - Good — bronze corners
+  - Superior — silver corners, more tech
+  - Pristine — gold corners, highest finish
+- Color and icon stay loose pieces. The type mark is not baked into a unique silhouette yet.
 - Mid: art.
 - Lower face: short text, activate affordances, type-specific readouts.
 - Distinct **leader** treatment vs other Characters; **open Character** loadout: 1 melee + 1 ranged + 2 tools + 4 wear (cards in cards).
 - **Open storage** (Granary, locker, fridge): cards inside, fill count, fridge power state.
 
-Location demo faces now use the dark-iron Location frame: name on the top band, art in the middle window, rules on the lower parchment.
+### Frame inherit
 
-### Location faces (runtime assembly)
+Cards store **type + quality**. They do not own a private frame file.
+
+Runtime catalog: [`demo/src/cardFrame.ts`](../demo/src/cardFrame.ts).
+
+| What lives in the catalog | Why |
+|---------------------------|-----|
+| Frame set id and keyed asset pattern `type-{type}-{quality}-keyed.png` | One swap point for art |
+| Layout boxes for art, name, rules, Location theme, Location icons | DOM and canvas paint read the same boxes |
+| Type and quality lists | Templates, Items, and Locations resolve the same way |
+
+To replace the frames later: drop the new keyed set, remeasure the layout boxes on the 768×1024 master, and leave card data unchanged. Location faces, Item faces, templates, gallery, pick, and the board all inherit that catalog.
+
+Review copies of the current array: `art/review/templates/type-mock-sheet-v1.png`. Runtime copies: `demo/public/art/frame/type-*-keyed.png`.
+
+### Mat faces (runtime assembly)
 
 Cards are **data + layers**, not baked per-variant art:
 
 | Layer | Source |
 |-------|--------|
-| Frame | Dark-iron Location chrome (`demo/public/art/frame/frame-dark-iron-location-v1-keyed.png`) |
-| Plate | Per Location art |
-| Icons | Shared Food / Metal / Fabric / Cells / `?` |
-| Rules | Recipe data (Always + chance % on OUT) |
+| Frame | Shared catalog: type + quality → keyed PNG |
+| Plate | Per card art, when the face has a picture |
+| Icons | Shared Food / Metal / Fabric / Cells / `?` on Location recipes |
+| Rules | Recipe data, quality readout, or type-specific text |
+
+Location demo faces now use the shared Location color frame: name on the top band, art in the middle window, theme and recipe icons on the lower parchment.
 
 **Layout:** if the recipe spends inputs → centered input chips | solid **➜** | outputs; if free (no inputs) → **outputs only** (no blank slot, no arrow). Face budget **3 icons total**. Independent **chance** outs collapse to one dotted **?** chip; full `%` list is in the tooltip. No Never row — absence from OUT is enough.
 
@@ -148,12 +171,13 @@ Cards are **data + layers**, not baked per-variant art:
 
 | Region | Content |
 |--------|---------|
-| Art window | Plate only (`FRAME_ART_BOX`) |
-| Name rail | Card title on the **top** band (`FRAME_NAME_BOX`) — no tooltip |
-| Theme band | Flavour text (`FRAME_THEME_BOX`) — upper parchment |
-| Icon band | Recipe chips + arrow (`FRAME_IO_BOX`) — fixed Y on every card |
+| Art window | Plate only (`FRAME_LAYOUT.art`) |
+| Name rail | Card title on the **top** band (`FRAME_LAYOUT.name`) — no tooltip |
+| Theme band | Location flavour text (`FRAME_LAYOUT.theme`) — upper parchment |
+| Icon band | Recipe chips + arrow (`FRAME_LAYOUT.io`) — fixed Y on every Location card |
+| Rules band | Item / template readout (`FRAME_LAYOUT.rules`) |
 
-Pixel boxes live in `demo/src/locationData.ts` and drive both DOM % layout and canvas paint.
+Pixel boxes live in `demo/src/cardFrame.ts` and drive both DOM % layout and canvas paint.
 
 **Type on Location faces:** **Bebas Neue** (name rail) + **Titillium Web** (theme / labels / badges), self-hosted OFL under `demo/public/fonts/` (source zip also in repo `fonts/`). Ink tokens: `CARD_INK` / `--card-ink-*` — near-black on parchment for mat contrast.
 

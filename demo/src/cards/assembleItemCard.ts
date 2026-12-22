@@ -1,10 +1,5 @@
-import { frameBoxCss } from "../locationData";
-import {
-  QUALITY_ART_BOX,
-  QUALITY_NAME_BOX,
-  QUALITY_RULES_BOX,
-  type WeaponItem,
-} from "../itemData";
+import { FRAME_LAYOUT, frameBoxCss, frameSrc } from "../cardFrame";
+import { type WeaponItem } from "../itemData";
 
 /** Runtime DOM Item card: quality frame, plate, name, quality readout. */
 export function assembleItemCard(item: WeaponItem): HTMLElement {
@@ -12,9 +7,9 @@ export function assembleItemCard(item: WeaponItem): HTMLElement {
   root.className = "loc-card";
   root.dataset.itemId = item.id;
 
-  const artCss = frameBoxCss(QUALITY_ART_BOX);
-  const nameCss = frameBoxCss(QUALITY_NAME_BOX);
-  const rulesCss = frameBoxCss(QUALITY_RULES_BOX);
+  const artCss = frameBoxCss(FRAME_LAYOUT.art);
+  const nameCss = frameBoxCss(FRAME_LAYOUT.name);
+  const rulesCss = frameBoxCss(FRAME_LAYOUT.rules);
 
   root.innerHTML = `
     <div class="loc-card-visual">
@@ -60,7 +55,7 @@ export function assembleItemCard(item: WeaponItem): HTMLElement {
   });
 
   plate.src = item.plateSrc;
-  frame.src = item.frameSrc;
+  frame.src = frameSrc("item", item.quality);
   nameEl.textContent = item.cardLabel;
   rulesEl.textContent = `${item.qualityLabel} · ${item.slotLabel}`;
 

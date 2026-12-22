@@ -1,15 +1,18 @@
 import { assembleItemCard } from "./cards/assembleItemCard";
 import { assembleLocationCard } from "./cards/assembleLocationCard";
+import { assembleTemplateCard } from "./cards/assembleTemplateCard";
 import { IRON_PIPE_CARDS } from "./itemData";
 import { preloadLocationArt } from "./cards/paintLocationFace";
 import {
   ALL_LOCATIONS,
-  ART_PATHS,
   BUILDING_LOCATIONS,
-  FRAME_NAME_BOX,
   STARTER_LOCATIONS,
-  frameBoxCss,
 } from "./locationData";
+import {
+  CARD_TYPE_STEPS,
+  templatesForType,
+  type TemplateCard,
+} from "./templateData";
 import { bindDomCardInspect } from "./cardZoom";
 import { formatBindCode, getBinding } from "./keybinds";
 import { loadCardsUi, saveCardsUi, type CardsUiState } from "./session";
@@ -55,39 +58,22 @@ const SWIMLANES: SwimlaneDef[] = [
       }
     },
   },
-  {
-    id: "characters",
-    title: "Characters",
-    populate: (row) => {
-      row.appendChild(
-        makeFrameSlot("CHARACTER", ART_PATHS.characterKeyed, "character"),
-      );
+  ...CARD_TYPE_STEPS.map((type) => ({
+    id: `templates-${type.id}`,
+    title: `Templates — ${type.label}`,
+    populate: (row: HTMLElement) => {
+      for (const card of templatesForType(type.id)) {
+        row.appendChild(makeTemplateSlot(card));
+      }
     },
-  },
+  })),
   {
-    id: "items",
-    title: "Items",
+    id: "items-iron-pipe",
+    title: "Items — Iron Pipe",
     populate: (row) => {
-      row.appendChild(makeFrameSlot("ITEM", ART_PATHS.itemKeyed, "item"));
       for (const item of IRON_PIPE_CARDS) {
         row.appendChild(makeItemSlot(item));
       }
-    },
-  },
-  {
-    id: "events",
-    title: "Events",
-    populate: (row) => {
-      row.appendChild(makeFrameSlot("EVENT", ART_PATHS.eventKeyed, "event"));
-    },
-  },
-  {
-    id: "blueprints",
-    title: "Blueprints",
-    populate: (row) => {
-      row.appendChild(
-        makeFrameSlot("BLUEPRINT", ART_PATHS.blueprintKeyed, "blueprint"),
-      );
     },
   },
 ];
@@ -114,38 +100,13 @@ function makeItemSlot(item: (typeof IRON_PIPE_CARDS)[number]): HTMLElement {
   return slot;
 }
 
-function makeFrameSlot(label: string, frameSrc: string, id: string): HTMLElement {
+function makeTemplateSlot(card: TemplateCard): HTMLElement {
   const slot = document.createElement("div");
   slot.className = "card-gallery-slot";
-  const card = document.createElement("article");
-  card.className = "loc-card";
-  const nameCss = frameBoxCss(FRAME_NAME_BOX);
-  card.innerHTML = `
-    <div class="loc-card-visual">
-      <img class="loc-card-frame" alt="" draggable="false" />
-    </div>
-    <div class="loc-card-nameplate">
-      <h2 class="loc-card-name"></h2>
-    </div>
-  `;
-  const frame = card.querySelector<HTMLImageElement>(".loc-card-frame");
-  const nameplate = card.querySelector<HTMLElement>(".loc-card-nameplate");
-  const nameEl = card.querySelector(".loc-card-name");
-  if (!frame || !nameplate || !nameEl) {
-    throw new Error("frame preview markup incomplete");
-  }
-  frame.src = frameSrc;
-  nameEl.textContent = label;
-  Object.assign(nameplate.style, {
-    left: nameCss.left,
-    top: nameCss.top,
-    width: nameCss.width,
-    height: nameCss.height,
-  });
-  slot.appendChild(card);
+  slot.appendChild(assembleTemplateCard(card));
   const cap = document.createElement("p");
   cap.className = "card-gallery-caption";
-  cap.textContent = id;
+  cap.textContent = card.id;
   slot.appendChild(cap);
   return slot;
 }

@@ -12,7 +12,7 @@ Long-form lore / intro reel → [story.md](story.md).
 
 **Explore:** stand adjacent to an Event card and activate to resolve it — [gameplay.md](../gameplay.md#board-verbs). Finds (including scarce blueprints) usually go to hand.
 
-Frame: interrupt chrome, name on top; reads as a temporary beat on the mat — [overview.md](../overview.md#card-types-mvp). Quality uses the same five steps as every other play card — [production.md](../production.md#progression--quality).
+Frame: shared mat master, Event rust-red body, name on top; reads as a temporary beat on the mat — [overview.md](../overview.md#card-types-mvp). Quality uses the same five steps as every other play card — [production.md](../production.md#progression--quality), [gui.md](../gui.md#card-chrome-shared).
 
 ---
 

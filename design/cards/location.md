@@ -15,7 +15,7 @@ Shared rules: production / combat-before-produce / stacks and storage — [gamep
 
 **Seats:** **4** orthogonal worker seats; **8** resource in/out seats.
 
-Frame: one Location chrome — heavier site rails, name on top; subtype icon distinguishes External vs Building (etc.). Quality uses the same five steps as every other play card — [production.md](../production.md#progression--quality).
+Frame: shared mat master, Location brown body, name on top; recipe / seat face. Subtype icon for External vs Building can come later. Quality uses the same five steps as every other play card — [production.md](../production.md#progression--quality), [gui.md](../gui.md#card-chrome-shared).
 
 ---
 
