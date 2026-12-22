@@ -69,7 +69,7 @@ Typed storage, working examples:
 | **Fridge / cold store** | Food, maybe meds | Working cap **20**; needs a **Power Cell** every now and then |
 | **Crate / general store** | Early mixed or typed stash | Smaller cap |
 
-If a fridge loses power: capacity drops and/or Food spoils / grades down. Exact timer TBD.
+If a fridge loses power: capacity drops and/or Food spoils / quality drops. Exact timer TBD.
 
 Storage is how the colony beats the stack-of-5 cap without flooding the mat.
 

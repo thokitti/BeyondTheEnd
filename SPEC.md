@@ -89,7 +89,7 @@ Only types needed to express the loop later. Everything else is cut or deferred.
 | **Blueprint** *(working)* | Scarce plans. Research / assemble into Locations, recipes, enhancements, or story — [`design/technology.md`](design/technology.md). | Schematic plan; unfinished until finished |
 | **Story** | Intro + lore. Not board adjacency. | Narrative A3 card; not a mat frame |
 
-Shared mat chrome: **name on top**; type from **frame**, not color. Color waits for **tier**. Bulk goods are mat cards; type vs Item still open. Full table: [`design/overview.md`](design/overview.md#card-types-mvp).
+Shared mat chrome: **name on top**; type from **frame**, not color. Every play card has one quality: Crude, Plain, Good, Superior, or Pristine. Bulk goods are mat cards; type vs Item still open. Full table: [`design/overview.md`](design/overview.md#card-types-mvp).
 
 Canon: [`design/cards/colonist.md`](design/cards/colonist.md), [`design/production.md`](design/production.md).
 
@@ -173,7 +173,7 @@ Defer: Factorio-scale belts/logistics, battery micromanagement for every weapon,
 ## 8. Presentation intent
 
 - Feel of a **tabletop / felt mat**, not a busy RTS HUD.
-- **Name on top.** Frame shape / material = card type; small subtype icon; short rules text. **Color** = tier, later.
+- **Name on top.** Frame shape / material = card type; small subtype icon; short rules text. Every play card shows one quality: Crude, Plain, Good, Superior, or Pristine.
 - Art direction: post-apocalyptic, readable at card size; AI-assisted art is fine as an *intent*, not an asset pipeline commitment.
 - Intro story cards are **narrative framing**, not the play board itself.
 

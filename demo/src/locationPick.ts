@@ -1,3 +1,4 @@
+import { bindDomCardInspect } from "./cardZoom";
 import { assembleLocationCard } from "./cards/assembleLocationCard";
 import { preloadLocationArt } from "./cards/paintLocationFace";
 import {
@@ -12,6 +13,7 @@ export type LocationPickCallbacks = {
 
 let root: HTMLElement | null = null;
 let callbacks: LocationPickCallbacks | null = null;
+let unbindInspect: (() => void) | null = null;
 
 export function startLocationPick(cb: LocationPickCallbacks): void {
   stopLocationPick();
@@ -32,6 +34,7 @@ export function startLocationPick(cb: LocationPickCallbacks): void {
   if (!grid) throw new Error("location pick grid missing");
 
   document.querySelector("#app")?.appendChild(root);
+  unbindInspect = bindDomCardInspect(root);
   window.addEventListener("keydown", onGlobalKey);
 
   void preloadLocationArt(STARTER_LOCATIONS).then(() => {
@@ -48,6 +51,8 @@ export function startLocationPick(cb: LocationPickCallbacks): void {
 
 export function stopLocationPick(): void {
   window.removeEventListener("keydown", onGlobalKey);
+  unbindInspect?.();
+  unbindInspect = null;
   root?.remove();
   root = null;
   callbacks = null;

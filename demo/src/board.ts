@@ -1,9 +1,12 @@
 import * as THREE from "three";
 import { catalogCardById } from "./cardCatalog";
+import { hideCardZoom, showCardZoomCanvas } from "./cardZoom";
 import { resetCardTextStyle } from "./cards/cardTextStyle";
+import { paintItemFace } from "./cards/paintItemFace";
 import { paintLocationFace } from "./cards/paintLocationFace";
 import { paintTypeFrameFace } from "./cards/paintTypeFrame";
 import { mountDebugHud, type DebugHudHandles } from "./debugHud";
+import { isActionHeld, subscribeKeybinds } from "./keybinds";
 import type { StarterLocation } from "./locationData";
 
 const TABLE_Y = 0;
@@ -18,16 +21,14 @@ const FLIP_DURATION_MS = 520;
 const cardWidth = 1.5;
 const cardHeight = 2.0; // 1.5 / 2.0 === 0.75
 const CARD_FLIP_Y = TABLE_Y + cardWidth / 2 + 0.08;
-const SPAWN_STEP_X = 1.85;
-const SPAWN_STEP_Z = 2.25;
-/** Playtest cell: one portrait card plus a small gutter. Snap comes later. */
+/** Playtest cell: one portrait card plus a small gutter. Cards snap to cell centers. */
 const GRID_CELL_X = 1.7;
 const GRID_CELL_Z = 2.2;
 const GRID_DIVISIONS = 48;
-/** Drop within this XZ radius of a stack to snap onto it. */
-const SNAP_RADIUS = 0.92;
-/** Vertical peek so a stack still shows name bands and stays countable. */
-const STACK_OFFSET_Z = 0.14;
+/** Vertical peek so a stack stays countable. */
+const STACK_OFFSET_Z = 0.06;
+/** Slight yaw so stacked cards fan instead of blending into one silhouette. */
+const STACK_FAN_STEP = THREE.MathUtils.degToRad(3.2);
 const CARD_LIFT_CLEARANCE = CARD_LIFT_Y - CARD_REST_Y;
 
 type Sparkle = {
@@ -62,6 +63,7 @@ type TableCard = {
   flipTargetRotZ: number;
   catalogId: string | null;
   paintSerial: number;
+  faceSerial: number;
 };
 
 type BoardHandles = {
@@ -74,6 +76,7 @@ type BoardHandles = {
   onWheel: (e: WheelEvent) => void;
   onResize: () => void;
   onKeyDown: (e: KeyboardEvent) => void;
+  unsubKeybinds: () => void;
   debugHud: DebugHudHandles;
 };
 
@@ -206,6 +209,23 @@ export function startBoard(
   let nextInstanceId = 1;
   let nextStackId = 1;
   let snapTargetStackId: number | null = null;
+  const cellHighlightTex = makeCellHighlightTexture();
+  const cellHighlightMat = new THREE.MeshBasicMaterial({
+    map: cellHighlightTex,
+    transparent: true,
+    depthWrite: false,
+    opacity: 0.92,
+  });
+  const cellHighlight = new THREE.Mesh(
+    new THREE.PlaneGeometry(GRID_CELL_X, GRID_CELL_Z),
+    cellHighlightMat,
+  );
+  cellHighlight.rotation.x = -Math.PI / 2;
+  cellHighlight.position.y = 0.012;
+  cellHighlight.renderOrder = 2;
+  cellHighlight.visible = false;
+  cellHighlight.raycast = () => {};
+  scene.add(cellHighlight);
 
   function anyFlipActive(): boolean {
     return cards.some((c) => c.flipActive);
@@ -231,6 +251,13 @@ export function startBoard(
     return { x: base?.stackX ?? 0, z: base?.stackZ ?? 0 };
   }
 
+  /** Alternate a small yaw so each layer’s corners peek out of the pile. */
+  function stackFanYaw(index: number, count: number): number {
+    if (count <= 1 || index === 0) return 0;
+    const sign = index % 2 === 1 ? 1 : -1;
+    return sign * Math.ceil(index / 2) * STACK_FAN_STEP;
+  }
+
   function layoutStack(stackId: number): void {
     const members = cardsInStack(stackId);
     if (members.length === 0) return;
@@ -243,6 +270,7 @@ export function startBoard(
       card.restY = CARD_REST_Y + index * CARD_THICKNESS;
       card.group.position.x = baseX;
       card.group.position.z = baseZ + index * STACK_OFFSET_Z;
+      card.group.rotation.y = stackFanYaw(index, members.length);
       if (!card.flipActive) {
         card.group.position.y = card.restY;
       }
@@ -291,38 +319,74 @@ export function startBoard(
     layoutStack(stackId);
   }
 
+  function gridCellAt(x: number, z: number): { x: number; z: number } {
+    return {
+      x: Math.round(x / GRID_CELL_X) * GRID_CELL_X,
+      z: Math.round(z / GRID_CELL_Z) * GRID_CELL_Z,
+    };
+  }
+
+  function sameCell(
+    ax: number,
+    az: number,
+    bx: number,
+    bz: number,
+  ): boolean {
+    return Math.abs(ax - bx) < 1e-4 && Math.abs(az - bz) < 1e-4;
+  }
+
+  function stackIdOnCell(
+    x: number,
+    z: number,
+    ignoreStackId: number | null,
+  ): number | null {
+    const seen = new Set<number>();
+    for (const other of cards) {
+      if (ignoreStackId !== null && other.stackId === ignoreStackId) continue;
+      if (seen.has(other.stackId)) continue;
+      seen.add(other.stackId);
+      const base = stackBase(other.stackId);
+      const cell = gridCellAt(base.x, base.z);
+      if (sameCell(cell.x, cell.z, x, z)) return other.stackId;
+    }
+    return null;
+  }
+
+  function hideDropTarget(): void {
+    snapTargetStackId = null;
+    cellHighlight.visible = false;
+  }
+
+  function updateDropTarget(slice: TableCard[]): void {
+    const lead = slice[0];
+    if (!lead) {
+      hideDropTarget();
+      return;
+    }
+    const cell = gridCellAt(lead.group.position.x, lead.group.position.z);
+    cellHighlight.position.x = cell.x;
+    cellHighlight.position.z = cell.z;
+    cellHighlight.visible = true;
+    snapTargetStackId = stackIdOnCell(cell.x, cell.z, lead.stackId);
+    cellHighlightMat.color.setHex(
+      snapTargetStackId !== null ? 0x9fd4ff : 0xffe2a0,
+    );
+  }
+
   function placeSliceAsOwnStack(slice: TableCard[]): void {
     if (slice.length === 0) return;
     const bottom = slice[0];
-    bottom.stackX = bottom.group.position.x;
-    bottom.stackZ = bottom.group.position.z;
+    const cell = gridCellAt(bottom.group.position.x, bottom.group.position.z);
+    bottom.stackX = cell.x;
+    bottom.stackZ = cell.z;
     layoutStack(bottom.stackId);
   }
 
   function findSnapStackId(slice: TableCard[]): number | null {
     const lead = slice[0];
     if (!lead) return null;
-    let bestId: number | null = null;
-    let bestDist = SNAP_RADIUS;
-    const seen = new Set<number>();
-    const heldIds = new Set(slice.map((c) => c.instanceId));
-    for (const other of cards) {
-      if (heldIds.has(other.instanceId) || other.stackId === lead.stackId) {
-        continue;
-      }
-      if (seen.has(other.stackId)) continue;
-      seen.add(other.stackId);
-      const base = stackBase(other.stackId);
-      const dist = Math.hypot(
-        lead.group.position.x - base.x,
-        lead.group.position.z - base.z,
-      );
-      if (dist < bestDist) {
-        bestDist = dist;
-        bestId = other.stackId;
-      }
-    }
-    return bestId;
+    const cell = gridCellAt(lead.group.position.x, lead.group.position.z);
+    return stackIdOnCell(cell.x, cell.z, lead.stackId);
   }
 
   function bringToTop(slice: TableCard[]): void {
@@ -330,6 +394,40 @@ export function startBoard(
       card.frontMesh.renderOrder = 1000 + index;
       card.backMesh.renderOrder = 1000 + index;
     });
+  }
+
+  function cardShowsBack(card: TableCard): boolean {
+    const halfTurns = Math.round(card.group.rotation.z / Math.PI);
+    return Math.abs(halfTurns) % 2 === 1;
+  }
+
+  function visibleFaceCanvas(card: TableCard): HTMLCanvasElement | null {
+    const map = cardShowsBack(card) ? card.backMat.map : card.frontMat.map;
+    const image = map?.image;
+    return image instanceof HTMLCanvasElement ? image : null;
+  }
+
+  function syncCardZoom(): void {
+    if (
+      !isActionHeld("inspectCard") ||
+      !hoveredCard ||
+      heldCards.length > 0 ||
+      dragging ||
+      panning
+    ) {
+      hideCardZoom();
+      return;
+    }
+    const canvas = visibleFaceCanvas(hoveredCard);
+    if (!canvas) {
+      hideCardZoom();
+      return;
+    }
+    const face = cardShowsBack(hoveredCard) ? "back" : "front";
+    showCardZoomCanvas(
+      canvas,
+      `board:${hoveredCard.instanceId}:${hoveredCard.faceSerial}:${face}`,
+    );
   }
 
   function cardMinFilter(): THREE.MinificationTextureFilter {
@@ -454,6 +552,7 @@ export function startBoard(
       flipTargetRotZ: 0,
       catalogId: null,
       paintSerial: 0,
+      faceSerial: 0,
     };
     frontMesh.userData.tableCard = card;
     backMesh.userData.tableCard = card;
@@ -473,11 +572,14 @@ export function startBoard(
     const paint =
       entry.kind === "location"
         ? paintLocationFace(entry.location)
-        : paintTypeFrameFace(entry.name, entry.frameSrc);
+        : entry.kind === "item"
+          ? paintItemFace(entry.item)
+          : paintTypeFrameFace(entry.name, entry.frameSrc);
     void paint.then((canvas) => {
       if (generation !== boardGeneration) return;
       if (card.paintSerial !== serial) return;
       applyCanvasTexture(card.frontMat, canvas);
+      card.faceSerial += 1;
     });
   }
 
@@ -584,8 +686,9 @@ export function startBoard(
     dragging = false;
     panning = false;
     panMoved = false;
-    snapTargetStackId = null;
+    hideDropTarget();
     hoveredCard = null;
+    hideCardZoom();
   }
 
   function easeOutQuad(t: number): number {
@@ -658,9 +761,10 @@ export function startBoard(
     if (hit) {
       heldCards = cardsFromHereUp(hit);
       hoveredCard = null;
+      hideCardZoom();
       dragging = false;
       panning = false;
-      snapTargetStackId = null;
+      hideDropTarget();
       bringToTop(heldCards);
       dragOffset.set(
         hit.group.position.x - hitPoint.x,
@@ -674,6 +778,7 @@ export function startBoard(
     // Empty mat: pan the endless board
     heldCards = [];
     hoveredCard = null;
+    hideCardZoom();
     panning = true;
     panMoved = false;
     panLastHit.copy(hitPoint);
@@ -713,6 +818,7 @@ export function startBoard(
     if (heldCards.length === 0) {
       hoveredCard = pointerOverCanvas(event) ? hitCard() : null;
       renderer.domElement.style.cursor = "grab";
+      syncCardZoom();
       return;
     }
 
@@ -720,6 +826,7 @@ export function startBoard(
     const dy = event.clientY - downY;
     if (!dragging && Math.hypot(dx, dy) >= DRAG_THRESHOLD_PX) {
       dragging = true;
+      hideCardZoom();
       detachSlice(heldCards);
       renderer.domElement.style.cursor = "grabbing";
     }
@@ -736,7 +843,7 @@ export function startBoard(
       card.group.position.x += moveX;
       card.group.position.z += moveZ;
     }
-    snapTargetStackId = findSnapStackId(heldCards);
+    updateDropTarget(heldCards);
   }
 
   function onPointerUp(event: PointerEvent): void {
@@ -770,7 +877,7 @@ export function startBoard(
 
     if (wasDragging) {
       const snapId = findSnapStackId(slice);
-      snapTargetStackId = null;
+      hideDropTarget();
       if (snapId !== null) {
         joinSlice(slice, snapId);
       } else {
@@ -780,7 +887,7 @@ export function startBoard(
       return;
     }
 
-    snapTargetStackId = null;
+    hideDropTarget();
     layoutStack(lead.stackId);
     if (!stacked) {
       startFlip(lead);
@@ -882,14 +989,19 @@ export function startBoard(
   }
 
   function nextSpawnPosition(): { x: number; z: number } {
-    // Starter sits at origin; first spawn goes to its right, then wraps.
-    const i = cards.length;
-    const col = i % 4;
-    const row = Math.floor(i / 4);
-    return {
-      x: lookTarget.x + col * SPAWN_STEP_X,
-      z: lookTarget.z + row * SPAWN_STEP_Z,
-    };
+    const origin = gridCellAt(lookTarget.x, lookTarget.z);
+    if (stackIdOnCell(origin.x, origin.z, null) === null) return origin;
+    for (let ring = 1; ring < 24; ring++) {
+      for (let dz = -ring; dz <= ring; dz++) {
+        for (let dx = -ring; dx <= ring; dx++) {
+          if (Math.max(Math.abs(dx), Math.abs(dz)) !== ring) continue;
+          const x = origin.x + dx * GRID_CELL_X;
+          const z = origin.z + dz * GRID_CELL_Z;
+          if (stackIdOnCell(x, z, null) === null) return { x, z };
+        }
+      }
+    }
+    return origin;
   }
 
   function spawnCatalogCard(cardId: string): void {
@@ -897,9 +1009,17 @@ export function startBoard(
     if (!entry) return;
     const pos = nextSpawnPosition();
     const backLabel =
-      entry.kind === "location" ? "LOCATION" : entry.backLabel;
+      entry.kind === "location"
+        ? "LOCATION"
+        : entry.kind === "item"
+          ? "ITEM"
+          : entry.backLabel;
     const frontLabel =
-      entry.kind === "location" ? entry.location.cardLabel : entry.name;
+      entry.kind === "location"
+        ? entry.location.cardLabel
+        : entry.kind === "item"
+          ? entry.item.cardLabel
+          : entry.name;
     const frontBg =
       entry.kind === "location" ? entry.location.faceBg : "#2a2420";
     const frontFg =
@@ -956,6 +1076,7 @@ export function startBoard(
 
   function onPointerLeave(): void {
     hoveredCard = null;
+    hideCardZoom();
   }
 
   renderer.domElement.addEventListener("pointerdown", onPointerDown);
@@ -966,6 +1087,7 @@ export function startBoard(
   window.addEventListener("pointercancel", onPointerUp);
   window.addEventListener("resize", onResize);
   window.addEventListener("keydown", onKeyDown);
+  const unsubKeybinds = subscribeKeybinds(syncCardZoom);
 
   let animationId = 0;
   function frame(now: number): void {
@@ -974,6 +1096,7 @@ export function startBoard(
       updateCardLift();
       updateHoldFx(now);
       syncCardShadow();
+      syncCardZoom();
       renderer.render(scene, camera);
     } catch (error) {
       console.error(error);
@@ -995,6 +1118,7 @@ export function startBoard(
     onWheel,
     onResize,
     onKeyDown,
+    unsubKeybinds,
     debugHud,
   };
 }
@@ -1019,6 +1143,8 @@ export function stopBoard(): void {
   window.removeEventListener("pointercancel", active.onPointerUp);
   window.removeEventListener("resize", active.onResize);
   window.removeEventListener("keydown", active.onKeyDown);
+  active.unsubKeybinds();
+  hideCardZoom();
 
   active.renderer.dispose();
   active.renderer.domElement.remove();
@@ -1061,6 +1187,44 @@ function makeLabelTexture(
   ctx.textBaseline = "middle";
   ctx.fillText(text, w / 2, h / 2);
 
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  return texture;
+}
+
+function makeCellHighlightTexture(): THREE.CanvasTexture {
+  const canvas = document.createElement("canvas");
+  canvas.width = 256;
+  canvas.height = 328;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) {
+    throw new Error("2D canvas context unavailable");
+  }
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  const inset = 14;
+  const radius = 22;
+  const x = inset;
+  const y = inset;
+  const w = canvas.width - inset * 2;
+  const h = canvas.height - inset * 2;
+  ctx.beginPath();
+  ctx.moveTo(x + radius, y);
+  ctx.arcTo(x + w, y, x + w, y + h, radius);
+  ctx.arcTo(x + w, y + h, x, y + h, radius);
+  ctx.arcTo(x, y + h, x, y, radius);
+  ctx.arcTo(x, y, x + w, y, radius);
+  ctx.closePath();
+  ctx.fillStyle = "rgba(255, 226, 150, 0.16)";
+  ctx.fill();
+  ctx.shadowColor = "rgba(255, 214, 120, 0.9)";
+  ctx.shadowBlur = 18;
+  ctx.strokeStyle = "rgba(255, 232, 170, 0.95)";
+  ctx.lineWidth = 8;
+  ctx.stroke();
+  ctx.shadowBlur = 0;
+  ctx.strokeStyle = "rgba(255, 248, 220, 0.9)";
+  ctx.lineWidth = 2.5;
+  ctx.stroke();
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
   return texture;

@@ -1,4 +1,6 @@
+import { assembleItemCard } from "./cards/assembleItemCard";
 import { assembleLocationCard } from "./cards/assembleLocationCard";
+import { IRON_PIPE_CARDS } from "./itemData";
 import { preloadLocationArt } from "./cards/paintLocationFace";
 import {
   ALL_LOCATIONS,
@@ -8,6 +10,8 @@ import {
   STARTER_LOCATIONS,
   frameBoxCss,
 } from "./locationData";
+import { bindDomCardInspect } from "./cardZoom";
+import { formatBindCode, getBinding } from "./keybinds";
 import { loadCardsUi, saveCardsUi, type CardsUiState } from "./session";
 
 export type CardGalleryOptions = {
@@ -30,6 +34,7 @@ let viewportEl: HTMLElement | null = null;
 let onKey: ((e: KeyboardEvent) => void) | null = null;
 let onWheel: ((e: WheelEvent) => void) | null = null;
 let persistTimer: number | null = null;
+let unbindInspect: (() => void) | null = null;
 
 const SWIMLANES: SwimlaneDef[] = [
   {
@@ -64,6 +69,9 @@ const SWIMLANES: SwimlaneDef[] = [
     title: "Items",
     populate: (row) => {
       row.appendChild(makeFrameSlot("ITEM", ART_PATHS.itemKeyed, "item"));
+      for (const item of IRON_PIPE_CARDS) {
+        row.appendChild(makeItemSlot(item));
+      }
     },
   },
   {
@@ -91,6 +99,17 @@ function makeLocationSlot(loc: (typeof STARTER_LOCATIONS)[number]): HTMLElement 
   const cap = document.createElement("p");
   cap.className = "card-gallery-caption";
   cap.textContent = loc.id;
+  slot.appendChild(cap);
+  return slot;
+}
+
+function makeItemSlot(item: (typeof IRON_PIPE_CARDS)[number]): HTMLElement {
+  const slot = document.createElement("div");
+  slot.className = "card-gallery-slot";
+  slot.appendChild(assembleItemCard(item));
+  const cap = document.createElement("p");
+  cap.className = "card-gallery-caption";
+  cap.textContent = item.id;
   slot.appendChild(cap);
   return slot;
 }
@@ -165,7 +184,7 @@ export function startCardGallery(options: CardGalleryOptions): void {
     <div class="card-gallery-viewport" id="card-gallery-viewport">
       <div class="card-gallery-stage" id="card-gallery-stage"></div>
     </div>
-    <p class="card-gallery-hint">Scroll wheel to zoom · Esc / Menu to leave</p>
+    <p class="card-gallery-hint">Scroll wheel to zoom · Hold ${formatBindCode(getBinding("inspectCard"))} and hover a card to inspect · Esc / Menu to leave</p>
   `;
 
   const stage = root.querySelector<HTMLElement>("#card-gallery-stage");
@@ -278,6 +297,7 @@ export function startCardGallery(options: CardGalleryOptions): void {
 
   rootEl = root;
   document.querySelector("#app")?.appendChild(root);
+  unbindInspect = bindDomCardInspect(root);
 
   // Restore scroll after layout
   requestAnimationFrame(() => {
@@ -302,6 +322,8 @@ export function stopCardGallery(): void {
     onWheel = null;
   }
   viewportEl = null;
+  unbindInspect?.();
+  unbindInspect = null;
   rootEl?.remove();
   rootEl = null;
 }

@@ -189,7 +189,7 @@ export async function paintLocationFace(
 }
 
 /** Copy neighbor color into fully transparent pixels; alpha stays 0. */
-function bleedTransparentRgb(
+export function bleedTransparentRgb(
   ctx: CanvasRenderingContext2D,
   width: number,
   height: number,

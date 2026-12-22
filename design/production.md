@@ -2,7 +2,7 @@
 
 Parent: [overview.md](overview.md) · Loop rules: [gameplay.md](gameplay.md)
 
-How goods move, what is a Resource vs an Item, tiers, and early chains.  
+How goods move, what is a Resource vs an Item, quality, and early chains.  
 Archive: `Old/production-chain-design/`, `Old/production-chain-breakdown/` — reference only.
 
 **Steering line:** People and buildings on the mat; bulk as stackable cards and storage; gear in people. Nested toys (animals, …) stay in **Later** until the core loop is fun. Blueprints: [technology.md](technology.md). Stacks, seats, carts: [logistics.md](logistics.md).
@@ -14,7 +14,7 @@ Archive: `Old/production-chain-design/`, `Old/production-chain-breakdown/` — r
 - Adjacency chains = the assembly line (not Factorio belts).
 - Named [colonists](cards/colonist.md) are scarce staffing.
 - **Bulk goods** = stackable cards (max **5** per seat) and typed storage. HUD may show totals. **Items** = gear cards. **Local** = neighbor-only flows.
-- Progression: day-one apples and bats, not ICBMs; deeper board setup → better grades/tiers. The camp stays a **mix** of crude and recovered tech.
+- Progression: day-one apples and bats, not ICBMs; deeper board setup → better quality. The camp stays a **mix** of crude and recovered work.
 - Constructed **buildings are Location cards**. They enter play by finishing scarce blueprints, not a build menu — [technology.md](technology.md).
 - **Scavenge world:** unique cards stay few. Scale-up adds diverse benches and storage, not eight smithies — [logistics.md](logistics.md).
 
@@ -66,34 +66,41 @@ No relay hops for now (direct neighbors only).
 
 | Name | Role |
 |------|------|
-| **Food** | Upkeep / lose pressure; **grade** I→III (apples → better meals) without separate Bread cards |
+| **Food** | Upkeep / lose pressure; same five **quality** steps as every other card, without separate Bread cards |
 | **Metal** | Structure, weapons, craft sink |
 | **Fabric** | Wear, soft goods, cloth/leather sink |
 | **Power Cells** | Packed portable power; fridge and machines spend these |
 
 Later bulk, not locked: coal, fuel, ammo, Parts, Chemicals. Rare unique salvage stays an Item / blueprint card.
 
-**Dual-use:** spend Food now or feed a Cook step for higher grade; spend Metal/Fabric on buildings vs Items.
+**Dual-use:** spend Food now or feed a Cook step for higher quality; spend Metal/Fabric on buildings vs Items.
 
 ### Items
 
-Weapons / tools / wear — tiered cards. See [item.md](cards/item.md), loadout in [colonist.md](cards/colonist.md).
+Weapons / tools / wear — quality-marked cards. See [item.md](cards/item.md), loadout in [colonist.md](cards/colonist.md).
 
 ---
 
-## Progression & tiers
+## Progression & quality
 
-| Tier | Feel | Early finds | Production payoff |
-|------|------|-------------|-------------------|
-| **I — Crude** | Survive today | Apples, pipe, torn cloth | Forage, basic farm |
-| **II — Basic** | Outpost | Crowbar, pistol, jacket | Farm + simple Workshop |
-| **III — Fine** | Real colony | Rifle, proper tools | Cook / longer chains |
-| **IV — Rare** | Landmark / late | Military cache | Landmark recipes |
+Quality is the shared measure on every play card. It says how well the thing is made and how well it holds together: scavenged and taped-together at the bottom, carefully kept work at the top.
 
-- **Items** always have a tier.
-- **Food** has a **grade** (same bulk good, better value / morale — display TBD).
-- **Metal / Fabric / Cells** stay untiered; quality appears when crafted into Items.
-- Starter externals: **max tier II**. Gates from Location type + buildings online, not flat loot tables.
+| Quality | Feel |
+|---------|------|
+| **Crude quality** | Taped together. Works today, fails soon. |
+| **Plain quality** | Usable kit. An outpost can get by on it. |
+| **Good quality** | Proper make. Sound tools, food, and colony gear. |
+| **Superior quality** | Well kept or skillfully rebuilt. |
+| **Pristine quality** | The best surviving or restored work. |
+
+- Every play card uses this same five-step scale: Character, Location, Item, Event, Blueprint, and bulk goods.
+- Story cards stay narrative and are not marked unless we decide otherwise.
+- The card structure stays the same at every quality. The quality mark and the numbers change.
+- **Rarity** comes later and is a separate layer.
+- **Named items** are a later plan. Legendary is not a quality step.
+- Blueprints still decide what the colony can make. Quality says how good the finished card is.
+- Starter finds stay at **Crude** or **Plain** quality. Gates come from Location type and buildings online, not flat loot tables.
+- Display on the card is still open. The mark has to read even when cards are stacked.
 
 Scavenge pattern: **Always** (reliable) + **independent chance outputs** on OUT (each % is per-cycle spawn chance, not a 100% exclusive table). Detail: [location.md](cards/location.md).
 
@@ -118,7 +125,7 @@ Recipe triangle — [gameplay.md](gameplay.md#production-adjacency-recipes) · s
 
 | Chain | Sketch |
 |-------|--------|
-| Food | Rural / Farm → Food (grade↑ later via Cook) |
+| Food | Rural / Farm → Food (quality↑ later via Cook) |
 | Metal | City / Mine → Metal → Workshop Items or buildings |
 | Fabric | Suburbs / (later Pasture) → Fabric → wear |
 | Power | Generator → Raw Power (Local) → pack → Power Cells |
@@ -162,7 +169,7 @@ Canon path: [technology.md](technology.md).
 - **Vehicles** + expedition Locations as adjacency hubs; cart / pickup as transporter — [logistics.md](logistics.md)
 - Endgame tribe **~20–40** people, expedition spares, multi-ending landmarks — [ip.md](ip.md)  
 - Research / unlocks: [technology.md](technology.md)
-- Cook/Bakery multi-step Food grade line  
+- Cook/Bakery multi-step Food quality line  
 
 ---
 
@@ -178,7 +185,7 @@ Canon path: [technology.md](technology.md).
 ## Open / tune
 
 - Exact build costs and storage caps  
-- Food grade display  
+- Quality mark on the card, readable in a stack  
 - Early storage: must Granary exist vs starter site drops stacks on a seat  
 - Logistics opens: [logistics.md](logistics.md#open)
 - Ammo timing; Parts / Chem entry point  

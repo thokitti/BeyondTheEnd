@@ -10,7 +10,7 @@ Presentation and interface — not board rules (those are [gameplay.md](gameplay
 
 - **Tabletop / felt mat** first; HUD supports, doesn’t dominate.
 - Avoid busy RTS chrome.
-- **Name on top.** Frame **shape / material by card type**; subtype icon; short rules text readable at card size. **Color** reserved for **tier**, later.
+- **Name on top.** Frame **shape / material by card type**; subtype icon; short rules text readable at card size. Every play card shows one **quality**: Crude, Plain, Good, Superior, or Pristine.
 - Art direction (later): post-apocalyptic, readable; AI art OK as intent only.
 
 ### Playtest art policy
@@ -123,7 +123,7 @@ Frame chrome is the source of truth. Character / Item / Event / Location / Bluep
 
 - **Name on top** — the band a stack still shows.
 - Type reads from **frame character** (shape, rails, material), not from color. Per-type notes: [overview.md](overview.md#card-types-mvp).
-- **Color** waits for **tier**.
+- **Quality** uses the same five steps on every play card. The mark has to read even when cards are stacked. Color and icon stay loose pieces on the shared frame.
 - Mid: art.
 - Lower face: short text, activate affordances, type-specific readouts.
 - Distinct **leader** treatment vs other Characters; **open Character** loadout: 1 melee + 1 ranged + 2 tools + 4 wear (cards in cards).

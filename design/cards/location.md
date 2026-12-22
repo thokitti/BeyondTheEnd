@@ -15,7 +15,7 @@ Shared rules: production / combat-before-produce / stacks and storage — [gamep
 
 **Seats:** **4** orthogonal worker seats; **8** resource in/out seats.
 
-Frame: one Location chrome — heavier site rails, name on top; subtype icon distinguishes External vs Building (etc.). Color waits for tier — [overview.md](../overview.md#card-types-mvp).
+Frame: one Location chrome — heavier site rails, name on top; subtype icon distinguishes External vs Building (etc.). Quality uses the same five steps as every other play card — [production.md](../production.md#progression--quality).
 
 ---
 
@@ -53,7 +53,7 @@ Shared for the three starters (working):
 - Need a colonist on a **worker seat**; output needs a free resource seat or storage (early exception TBD).
 - Pattern: **Always** (reliable every work) + **independent chance outputs** on the same OUT row. Each % is the likelihood that output spawns **that cycle** — chances do **not** sum to 100% and are not mutually exclusive.
 - Prefer **Farming** (Rural), **Labor** (all), light **Crafting** on finds.
-- **No grades / tiers on these rewards for now** — Food is just Food; gear bonuses are **random Item** (`?`), not named tiers.
+- Reward tables below are still the early sketch. Play cards use the shared quality scale — [production.md](../production.md#progression--quality).
 - Face: if it’s not on OUT, it doesn’t drop here — no separate Never list on the card.
 - Face layout (runtime): up to **3 icons** (**1 IN + 2 OUT** typical); see [gui.md](../gui.md#card-chrome-shared).
 - **Exhaustion (open):** taper later so they don’t replace buildings forever.
@@ -143,7 +143,7 @@ Shared for the three starters (working):
 ### 2.4 Workshop
 
 - **Id:** `location.building.workshop`
-- **Role:** Spend **Metal** and/or **Fabric** → **Items** (tier-capped); possible win landmark.
+- **Role:** Spend **Metal** and/or **Fabric** → **Items** (quality-capped); possible win landmark.
 - **Status:** Stub.
 
 ### 2.5 Smelter

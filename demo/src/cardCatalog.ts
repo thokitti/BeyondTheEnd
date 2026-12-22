@@ -1,3 +1,4 @@
+import { IRON_PIPE_CARDS, type WeaponItem } from "./itemData";
 import {
   ART_PATHS,
   BUILDING_LOCATIONS,
@@ -13,6 +14,13 @@ export type CatalogCard =
       group: string;
       kind: "location";
       location: StarterLocation;
+    }
+  | {
+      id: string;
+      name: string;
+      group: string;
+      kind: "item";
+      item: WeaponItem;
     }
   | {
       id: string;
@@ -58,6 +66,15 @@ export const CATALOG_CARDS: CatalogCard[] = [
     frameSrc: ART_PATHS.itemKeyed,
     backLabel: "ITEM",
   },
+  ...IRON_PIPE_CARDS.map(
+    (item): CatalogCard => ({
+      id: item.id,
+      name: item.name,
+      group: "Items — Iron Pipe",
+      kind: "item",
+      item,
+    }),
+  ),
   {
     id: "event",
     name: "Event",

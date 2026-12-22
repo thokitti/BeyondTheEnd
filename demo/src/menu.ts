@@ -1,3 +1,14 @@
+import {
+  formatBindCode,
+  getBinding,
+  isReservedBindCode,
+  KEYBIND_ACTIONS,
+  resetBinding,
+  setBinding,
+  setBindingCapture,
+  canonicalBindCode,
+  type KeybindId,
+} from "./keybinds";
 import { formatSavedAt, hasSave, loadSave, loadSettings, saveSettings } from "./save";
 import { setUiScreen } from "./session";
 
@@ -22,6 +33,9 @@ export function initMenu(callbacks: MenuCallbacks): {
   const btnSettings = requireEl<HTMLButtonElement>("#btn-settings");
   const btnSettingsBack = requireEl<HTMLButtonElement>("#btn-settings-back");
   const skipIntro = requireEl<HTMLInputElement>("#setting-skip-intro");
+  const keybindList = requireEl<HTMLElement>("#settings-keybinds");
+
+  let capturingId: KeybindId | null = null;
 
   function refreshContinue(): void {
     const save = loadSave();
@@ -36,7 +50,94 @@ export function initMenu(callbacks: MenuCallbacks): {
     }
   }
 
+  function bindButton(id: KeybindId): HTMLButtonElement | null {
+    return keybindList.querySelector<HTMLButtonElement>(`[data-bind-id="${id}"]`);
+  }
+
+  function refreshKeybinds(): void {
+    for (const action of KEYBIND_ACTIONS) {
+      const btn = bindButton(action.id);
+      if (!btn) continue;
+      if (capturingId === action.id) {
+        btn.textContent = "Press a key…";
+        btn.classList.add("is-listening");
+      } else {
+        btn.textContent = formatBindCode(getBinding(action.id));
+        btn.classList.remove("is-listening");
+      }
+    }
+  }
+
+  function stopCapture(): void {
+    capturingId = null;
+    setBindingCapture(false);
+    refreshKeybinds();
+  }
+
+  function startCapture(id: KeybindId): void {
+    capturingId = id;
+    setBindingCapture(true);
+    refreshKeybinds();
+  }
+
+  function renderKeybinds(): void {
+    keybindList.replaceChildren();
+    for (const action of KEYBIND_ACTIONS) {
+      const row = document.createElement("div");
+      row.className = "settings-bind-row";
+      row.innerHTML = `
+        <div class="settings-bind-copy">
+          <div class="settings-bind-label"></div>
+          <div class="settings-bind-help"></div>
+        </div>
+        <div class="settings-bind-controls">
+          <button type="button" class="settings-bind-btn"></button>
+          <button type="button" class="settings-bind-reset">Reset</button>
+        </div>
+      `;
+      const label = row.querySelector(".settings-bind-label");
+      const help = row.querySelector(".settings-bind-help");
+      const btn = row.querySelector<HTMLButtonElement>(".settings-bind-btn");
+      const reset = row.querySelector<HTMLButtonElement>(".settings-bind-reset");
+      if (!label || !help || !btn || !reset) {
+        throw new Error("keybind row markup incomplete");
+      }
+      label.textContent = action.label;
+      help.textContent = action.help;
+      btn.dataset.bindId = action.id;
+      btn.addEventListener("click", () => {
+        if (capturingId === action.id) {
+          stopCapture();
+          return;
+        }
+        startCapture(action.id);
+      });
+      reset.addEventListener("click", () => {
+        stopCapture();
+        resetBinding(action.id);
+        refreshKeybinds();
+      });
+      keybindList.appendChild(row);
+    }
+    refreshKeybinds();
+  }
+
+  function onCaptureKey(event: KeyboardEvent): void {
+    if (!capturingId || settings.hidden) return;
+    event.preventDefault();
+    event.stopPropagation();
+    if (event.key === "Escape") {
+      stopCapture();
+      return;
+    }
+    if (event.repeat) return;
+    if (isReservedBindCode(event.code)) return;
+    setBinding(capturingId, canonicalBindCode(event.code));
+    stopCapture();
+  }
+
   function showMenu(): void {
+    stopCapture();
     settings.hidden = true;
     menu.hidden = false;
     setUiScreen({ name: "menu" });
@@ -49,9 +150,11 @@ export function initMenu(callbacks: MenuCallbacks): {
     menu.hidden = true;
     settings.hidden = false;
     setUiScreen({ name: "settings" });
+    renderKeybinds();
   }
 
   function hideAll(): void {
+    stopCapture();
     menu.hidden = true;
     settings.hidden = true;
   }
@@ -67,7 +170,9 @@ export function initMenu(callbacks: MenuCallbacks): {
   skipIntro.addEventListener("change", () => {
     saveSettings({ skipIntro: skipIntro.checked });
   });
+  window.addEventListener("keydown", onCaptureKey, true);
 
+  renderKeybinds();
   refreshContinue();
   return { showMenu, showSettings, hideAll, refreshContinue };
 }

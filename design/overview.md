@@ -27,7 +27,7 @@ Hub for the game design spec. **This folder is canon for design.**
 |-----|----------------|
 | [overview.md](overview.md) | This hub — pillars, index, cross-cutting status |
 | [gameplay.md](gameplay.md) | Loop, board, combat, production, win/lose |
-| [production.md](production.md) | Goods, tiers, chains, finished Locations, later-parked ideas |
+| [production.md](production.md) | Goods, quality, chains, finished Locations, later-parked ideas |
 | [logistics.md](logistics.md) | Stacks of 5, 4 worker / 8 resource seats, storage, carts |
 | [technology.md](technology.md) | Scarcity, blueprints, research / assemble, unlocks |
 | [gui.md](gui.md) | Menus, HUD, stockpile UI, presentation |
@@ -48,7 +48,7 @@ Hub for the game design spec. **This folder is canon for design.**
 
 ## Card types (MVP)
 
-Shared mat chrome: **name on top**, so a stack still reads. **Frame shape / material** marks type. **Color** is reserved for **tier**, later. Detail: [gui.md](gui.md#card-chrome-shared).
+Shared mat chrome: **name on top**, so a stack still reads. **Frame shape / material** marks type. Every play card has one **quality**: Crude, Plain, Good, Superior, or Pristine. Detail: [production.md](production.md#progression--quality), [gui.md](gui.md#card-chrome-shared).
 
 | Type | Doc | One-line role | Frame stands out by |
 |------|-----|---------------|---------------------|
@@ -65,7 +65,7 @@ Shared mat chrome: **name on top**, so a stack still reads. **Frame shape / mate
 
 **IP / long game:** shared fiction, frigate, trilogy, and peer endings — [ip.md](ip.md). First playable still uses the short win/lose in [gameplay.md](gameplay.md).
 
-Deferred (not MVP systems): deep faction kits, procedural legendaries, in-run story-set fusion.
+Deferred (not MVP systems): deep faction kits, named items, rarity, procedural legendaries, in-run story-set fusion.
 
 ---
 

@@ -1,6 +1,14 @@
 const SAVE_KEY = "bte.save.v1";
 const SETTINGS_KEY = "bte.settings.v1";
 
+export type Keybinds = {
+  inspectCard: string;
+};
+
+const DEFAULT_KEYBINDS: Keybinds = {
+  inspectCard: "AltLeft",
+};
+
 export type SaveEnvelope = {
   schemaVersion: number;
   savedAt: string;
@@ -9,11 +17,23 @@ export type SaveEnvelope = {
 
 export type Settings = {
   skipIntro: boolean;
+  keybinds: Keybinds;
 };
 
 const defaultSettings: Settings = {
   skipIntro: false,
+  keybinds: { ...DEFAULT_KEYBINDS },
 };
+
+function parseKeybinds(raw: unknown): Keybinds {
+  const next = { ...DEFAULT_KEYBINDS };
+  if (!raw || typeof raw !== "object") return next;
+  const parsed = raw as Partial<Keybinds>;
+  if (typeof parsed.inspectCard === "string" && parsed.inspectCard.length > 0) {
+    next.inspectCard = parsed.inspectCard;
+  }
+  return next;
+}
 
 export function loadSave(): SaveEnvelope | null {
   try {
@@ -55,18 +75,28 @@ export function clearSave(): void {
 export function loadSettings(): Settings {
   try {
     const raw = localStorage.getItem(SETTINGS_KEY);
-    if (!raw) return { ...defaultSettings };
+    if (!raw) return { ...defaultSettings, keybinds: { ...DEFAULT_KEYBINDS } };
     const parsed = JSON.parse(raw) as Partial<Settings>;
     return {
       skipIntro: Boolean(parsed.skipIntro),
+      keybinds: parseKeybinds(parsed.keybinds),
     };
   } catch {
-    return { ...defaultSettings };
+    return { ...defaultSettings, keybinds: { ...DEFAULT_KEYBINDS } };
   }
 }
 
-export function saveSettings(settings: Settings): void {
-  localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+export function saveSettings(patch: Partial<Settings>): Settings {
+  const current = loadSettings();
+  const next: Settings = {
+    skipIntro:
+      patch.skipIntro === undefined ? current.skipIntro : Boolean(patch.skipIntro),
+    keybinds: patch.keybinds
+      ? parseKeybinds({ ...current.keybinds, ...patch.keybinds })
+      : current.keybinds,
+  };
+  localStorage.setItem(SETTINGS_KEY, JSON.stringify(next));
+  return next;
 }
 
 export function formatSavedAt(iso: string): string {

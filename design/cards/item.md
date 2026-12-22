@@ -13,9 +13,9 @@ Items are **cards in cards**: they live in slots **inside** a [colonist](colonis
 
 **Not nested:** other colonists, Locations, Events — those stay on the mat. Fungible colony goods are **bulk cards** (Food, Metal, Fabric, Power Cells) that stack and store — see [production.md](../production.md), [logistics.md](../logistics.md).
 
-MVP: **simple attach** — no procedural legendaries. Each Item has a **tier** (I–IV) so progression stays honest — [production.md](../production.md#progression--rating).
+MVP: **simple attach**. Named items and rarity come later. Each Item has one **quality**: Crude, Plain, Good, Superior, or Pristine — [production.md](../production.md#progression--quality).
 
-Frame: object chrome, name on top, tighter plate. Color later marks tier — [overview.md](../overview.md#card-types-mvp).
+Frame: object chrome, name on top, tighter plate. Quality uses the same mark as every other play card — [overview.md](../overview.md#card-types-mvp).
 
 ---
 

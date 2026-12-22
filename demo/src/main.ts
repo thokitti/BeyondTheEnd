@@ -10,9 +10,13 @@ import {
   locationById,
   type StarterLocation,
 } from "./locationData";
+import { hideCardZoom } from "./cardZoom";
+import { formatBindCode, getBinding, initKeybinds } from "./keybinds";
 import { initMenu } from "./menu";
 import { loadSettings } from "./save";
 import { getUiScreen, setUiScreen } from "./session";
+
+initKeybinds();
 
 const gameEl = document.querySelector<HTMLElement>("#game");
 const btnMenuEl = document.querySelector<HTMLButtonElement>("#btn-menu");
@@ -29,8 +33,8 @@ function resetGameHost(): void {
   game.replaceChildren();
   const hint = document.createElement("p");
   hint.id = "hint";
-  hint.textContent =
-    "Scroll to zoom · Drag empty mat to pan · Drag a card to lift it and those above · Drop to stack · Click a lone card to flip · Esc / Menu";
+  const inspectKey = formatBindCode(getBinding("inspectCard"));
+  hint.textContent = `Scroll to zoom · Drag empty mat to pan · Drag a card to lift it and those above · Drop snaps to a cell · Drop on a stack to pile · Click a lone card to flip · Hold ${inspectKey} and hover a card to inspect · Esc / Menu`;
   game.appendChild(hint);
 }
 
@@ -38,6 +42,7 @@ function enterBoard(location?: StarterLocation): void {
   stopIntro();
   stopLocationPick();
   stopCardGallery();
+  hideCardZoom();
   menu.hideAll();
   game.classList.add("active");
   btnMenu.hidden = false;
@@ -57,6 +62,7 @@ function returnToMenu(): void {
   stopIntro();
   stopLocationPick();
   stopCardGallery();
+  hideCardZoom();
   chosenLocation = undefined;
   resetGameHost();
   btnMenu.hidden = true;
@@ -68,6 +74,7 @@ function openCardGallery(): void {
   stopBoard();
   stopIntro();
   stopLocationPick();
+  hideCardZoom();
   menu.hideAll();
   btnMenu.hidden = true;
   resetGameHost();
