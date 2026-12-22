@@ -1,8 +1,9 @@
 import * as THREE from "three";
 import { catalogCardById } from "./cardCatalog";
+import { resetCardTextStyle } from "./cards/cardTextStyle";
 import { paintLocationFace } from "./cards/paintLocationFace";
 import { paintTypeFrameFace } from "./cards/paintTypeFrame";
-import { mountDebugSpawn, type DebugSpawnHandles } from "./debugSpawn";
+import { mountDebugHud, type DebugHudHandles } from "./debugHud";
 import type { StarterLocation } from "./locationData";
 
 const TABLE_Y = 0;
@@ -40,8 +41,8 @@ type TableCard = {
   group: THREE.Group;
   frontMesh: THREE.Mesh;
   backMesh: THREE.Mesh;
-  frontMat: THREE.MeshStandardMaterial;
-  backMat: THREE.MeshStandardMaterial;
+  frontMat: THREE.MeshBasicMaterial;
+  backMat: THREE.MeshBasicMaterial;
   aimRing: THREE.Mesh;
   aimRingMat: THREE.MeshBasicMaterial;
   holdLight: THREE.PointLight;
@@ -55,6 +56,8 @@ type TableCard = {
   flipFromY: number;
   flipFromRotZ: number;
   flipTargetRotZ: number;
+  catalogId: string | null;
+  paintSerial: number;
 };
 
 type BoardHandles = {
@@ -67,7 +70,7 @@ type BoardHandles = {
   onWheel: (e: WheelEvent) => void;
   onResize: () => void;
   onKeyDown: (e: KeyboardEvent) => void;
-  debugSpawn: DebugSpawnHandles;
+  debugHud: DebugHudHandles;
 };
 
 let active: BoardHandles | null = null;
@@ -86,6 +89,7 @@ export function startBoard(
   if (active) {
     stopBoard();
   }
+  resetCardTextStyle();
 
   const generation = ++boardGeneration;
 
@@ -96,9 +100,14 @@ export function startBoard(
 
   /** Near top-down: height zooms; Z offset keeps a slight tilt. */
   const CAM_HEIGHT_MIN = 6;
-  const CAM_HEIGHT_MAX = 36;
   const CAM_TILT = 1.8 / 15; // z-offset / default height
-  let camHeight = 15;
+  const CAM_HEIGHT_DEFAULT = 15;
+  /** Farthest zoom-out, as a percent of the old 100% view. */
+  const ZOOM_OUT_MIN = 1.16;
+  const CAM_HEIGHT_MAX = CAM_HEIGHT_DEFAULT / ZOOM_OUT_MIN;
+  /** Mipmaps from this zoom and farther out. Closer views sample the full face. */
+  const MIPMAP_ZOOM_MAX = 1.7;
+  let camHeight = CAM_HEIGHT_MAX;
   const lookTarget = new THREE.Vector3(0, 0, 0);
 
   const camera = new THREE.PerspectiveCamera(
@@ -296,14 +305,41 @@ export function startBoard(
     });
   }
 
+  function cardMinFilter(): THREE.MinificationTextureFilter {
+    const zoomPct = Math.round((CAM_HEIGHT_DEFAULT / camHeight) * 100);
+    return zoomPct > Math.round(MIPMAP_ZOOM_MAX * 100)
+      ? THREE.LinearFilter
+      : THREE.LinearMipmapLinearFilter;
+  }
+
+  function applyCardTextureFilter(texture: THREE.Texture | null): void {
+    if (!texture) return;
+    const minFilter = cardMinFilter();
+    if (texture.minFilter === minFilter && texture.magFilter === THREE.LinearFilter) {
+      return;
+    }
+    texture.minFilter = minFilter;
+    texture.magFilter = THREE.LinearFilter;
+    texture.needsUpdate = true;
+  }
+
+  function syncCardTextureFilters(): void {
+    for (const card of cards) {
+      applyCardTextureFilter(card.frontMat.map);
+      applyCardTextureFilter(card.backMat.map);
+    }
+    debugHud.setSample(cardMinFilter() === THREE.LinearFilter);
+  }
+
   function applyCanvasTexture(
-    material: THREE.MeshStandardMaterial,
+    material: THREE.MeshBasicMaterial,
     canvas: HTMLCanvasElement,
   ): void {
     const prev = material.map;
     const tex = new THREE.CanvasTexture(canvas);
     tex.colorSpace = THREE.SRGBColorSpace;
     tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    applyCardTextureFilter(tex);
     material.map = tex;
     material.needsUpdate = true;
     prev?.dispose();
@@ -317,17 +353,17 @@ export function startBoard(
     x: number;
     z: number;
   }): TableCard {
-    const frontMat = new THREE.MeshStandardMaterial({
-      map: makeLabelTexture(opts.frontLabel, opts.frontBg, opts.frontFg),
-      roughness: 0.65,
-      metalness: 0.1,
+    const frontMap = makeLabelTexture(opts.frontLabel, opts.frontBg, opts.frontFg);
+    const backMap = makeLabelTexture(opts.backLabel, "#2a3540", "#c8d0d8");
+    applyCardTextureFilter(frontMap);
+    applyCardTextureFilter(backMap);
+    const frontMat = new THREE.MeshBasicMaterial({
+      map: frontMap,
       transparent: true,
       alphaTest: 0.4,
     });
-    const backMat = new THREE.MeshStandardMaterial({
-      map: makeLabelTexture(opts.backLabel, "#2a3540", "#c8d0d8"),
-      roughness: 0.7,
-      metalness: 0.05,
+    const backMat = new THREE.MeshBasicMaterial({
+      map: backMap,
       transparent: true,
       alphaTest: 0.4,
     });
@@ -389,6 +425,8 @@ export function startBoard(
       flipFromY: restY,
       flipFromRotZ: 0,
       flipTargetRotZ: 0,
+      catalogId: null,
+      paintSerial: 0,
     };
     frontMesh.userData.tableCard = card;
     backMesh.userData.tableCard = card;
@@ -403,12 +441,15 @@ export function startBoard(
   ): void {
     const entry = catalogCardById(catalogId);
     if (!entry) return;
+    card.catalogId = catalogId;
+    const serial = ++card.paintSerial;
     const paint =
       entry.kind === "location"
         ? paintLocationFace(entry.location)
         : paintTypeFrameFace(entry.name, entry.frameSrc);
     void paint.then((canvas) => {
       if (generation !== boardGeneration) return;
+      if (card.paintSerial !== serial) return;
       applyCanvasTexture(card.frontMat, canvas);
     });
   }
@@ -465,6 +506,7 @@ export function startBoard(
   const pointer = new THREE.Vector2();
   const hitPoint = new THREE.Vector3();
   const dragOffset = new THREE.Vector3();
+  const faceTint = new THREE.Color();
 
   let dragging = false;
   let heldCards: TableCard[] = [];
@@ -490,12 +532,33 @@ export function startBoard(
   }
 
   function hitCard(): TableCard | null {
+    camera.updateMatrixWorld();
+    scene.updateMatrixWorld(true);
     raycaster.setFromCamera(pointer, camera);
     const meshes = cards.flatMap((c) => [c.frontMesh, c.backMesh]);
     const hits = raycaster.intersectObjects(meshes, false);
     if (hits.length === 0) return null;
     const card = hits[0].object.userData.tableCard as TableCard | undefined;
     return card ?? null;
+  }
+
+  function pointerOverCanvas(event: PointerEvent): boolean {
+    const rect = renderer.domElement.getBoundingClientRect();
+    return (
+      event.clientX >= rect.left &&
+      event.clientX <= rect.right &&
+      event.clientY >= rect.top &&
+      event.clientY <= rect.bottom
+    );
+  }
+
+  function clearPointerGesture(): void {
+    heldCards = [];
+    dragging = false;
+    panning = false;
+    panMoved = false;
+    snapTargetStackId = null;
+    hoveredCard = null;
   }
 
   function easeOutQuad(t: number): number {
@@ -593,6 +656,10 @@ export function startBoard(
   function onPointerMove(event: PointerEvent): void {
     setPointerFromEvent(event);
 
+    if ((heldCards.length > 0 || panning) && event.buttons === 0) {
+      onPointerUp(event);
+    }
+
     if (anyFlipActive()) {
       renderer.domElement.style.cursor = "default";
       return;
@@ -617,10 +684,7 @@ export function startBoard(
     }
 
     if (heldCards.length === 0) {
-      const overCanvas =
-        document.elementFromPoint(event.clientX, event.clientY) ===
-        renderer.domElement;
-      hoveredCard = overCanvas ? hitCard() : null;
+      hoveredCard = pointerOverCanvas(event) ? hitCard() : null;
       renderer.domElement.style.cursor = "grab";
       return;
     }
@@ -649,12 +713,16 @@ export function startBoard(
   }
 
   function onPointerUp(event: PointerEvent): void {
-    if (anyFlipActive()) return;
-
     try {
       renderer.domElement.releasePointerCapture(event.pointerId);
     } catch {
       // already released
+    }
+
+    if (anyFlipActive()) {
+      clearPointerGesture();
+      renderer.domElement.style.cursor = "default";
+      return;
     }
 
     if (panning) {
@@ -741,19 +809,9 @@ export function startBoard(
         snapTargetStackId !== null && card.stackId === snapTargetStackId;
       const hoverAim =
         hoveredCard === card && !held && !card.flipActive && heldCards.length === 0;
-      const glow = held ? 0.22 : snapHot ? 0.16 : 0;
-      card.frontMat.emissive.setHex(snapHot && !held ? 0x9ad4ff : 0xffc878);
-      card.backMat.emissive.setHex(snapHot && !held ? 0x9ad4ff : 0xffc878);
-      card.frontMat.emissiveIntensity = THREE.MathUtils.lerp(
-        card.frontMat.emissiveIntensity,
-        glow,
-        0.15,
-      );
-      card.backMat.emissiveIntensity = THREE.MathUtils.lerp(
-        card.backMat.emissiveIntensity,
-        glow * 0.7,
-        0.15,
-      );
+      faceTint.setHex(held ? 0xfff1d6 : snapHot ? 0xd7f0ff : 0xffffff);
+      card.frontMat.color.lerp(faceTint, 0.15);
+      card.backMat.color.lerp(faceTint, 0.15);
 
       card.aimRingMat.opacity = THREE.MathUtils.lerp(
         card.aimRingMat.opacity,
@@ -830,21 +888,25 @@ export function startBoard(
     paintCatalogOntoCard(card, entry.id);
   }
 
-  const debugSpawn = mountDebugSpawn({
+  const debugHud = mountDebugHud({
     host: container,
     onSpawn: spawnCatalogCard,
+    camHeight,
+    defaultHeight: CAM_HEIGHT_DEFAULT,
   });
+  syncCardTextureFilters();
 
   function onResize(): void {
     camera.aspect = window.innerWidth / window.innerHeight;
     camera.updateProjectionMatrix();
     renderer.setSize(window.innerWidth, window.innerHeight);
+    syncCardTextureFilters();
   }
 
   function onKeyDown(event: KeyboardEvent): void {
     if (event.key === "Escape") {
-      if (debugSpawn.isOpen()) {
-        debugSpawn.close();
+      if (debugHud.isOpen()) {
+        debugHud.close();
         return;
       }
       options.onRequestMenu?.();
@@ -861,6 +923,8 @@ export function startBoard(
       CAM_HEIGHT_MAX,
     );
     syncCamera();
+    debugHud.setZoom(camHeight);
+    syncCardTextureFilters();
   }
 
   function onPointerLeave(): void {
@@ -878,11 +942,15 @@ export function startBoard(
 
   let animationId = 0;
   function frame(now: number): void {
-    updateFlip(now);
-    updateCardLift();
-    updateHoldFx(now);
-    syncCardShadow();
-    renderer.render(scene, camera);
+    try {
+      updateFlip(now);
+      updateCardLift();
+      updateHoldFx(now);
+      syncCardShadow();
+      renderer.render(scene, camera);
+    } catch (error) {
+      console.error(error);
+    }
     animationId = requestAnimationFrame(frame);
     if (active) {
       active.animationId = animationId;
@@ -900,7 +968,7 @@ export function startBoard(
     onWheel,
     onResize,
     onKeyDown,
-    debugSpawn,
+    debugHud,
   };
 }
 
@@ -909,7 +977,7 @@ export function stopBoard(): void {
 
   boardGeneration += 1;
   cancelAnimationFrame(active.animationId);
-  active.debugSpawn.unmount();
+  active.debugHud.unmount();
   active.renderer.domElement.removeEventListener(
     "pointerdown",
     active.onPointerDown,

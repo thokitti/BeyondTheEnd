@@ -185,17 +185,52 @@
       #btn-menu[hidden] {
         display: none !important;
       }
-      #debug-spawn {
+      #debug-hud {
         position: absolute;
         top: 12px;
         left: 12px;
         z-index: 3;
         display: flex;
+        align-items: flex-start;
+        gap: 8px;
+      }
+      #debug-spawn {
+        display: flex;
         flex-direction: column;
         align-items: flex-start;
         gap: 8px;
         max-width: min(260px, calc(100vw - 24px));
-        width: min(260px, calc(100vw - 24px));
+      }
+      #debug-zoom {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        border: 1px solid var(--border);
+        background: rgba(30, 36, 32, 0.92);
+        color: var(--text);
+        padding: 0.45rem 0.75rem;
+        font-size: 0.85rem;
+        pointer-events: none;
+        user-select: none;
+        white-space: nowrap;
+      }
+      .debug-zoom-key {
+        color: var(--muted);
+      }
+      .debug-zoom-value {
+        font-variant-numeric: tabular-nums;
+        min-width: 3.2ch;
+      }
+      .debug-zoom-height {
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
+        font-size: 0.75rem;
+      }
+      .debug-zoom-sample {
+        color: var(--accent);
+        font-size: 0.72rem;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
       }
       #btn-spawn-card {
         appearance: none;
@@ -211,10 +246,30 @@
       }
       #btn-spawn-card:hover,
       #btn-spawn-card:focus-visible,
-      #btn-spawn-card.is-open {
+      #btn-spawn-card.is-open,
+      #btn-sharp-sample:hover,
+      #btn-sharp-sample:focus-visible,
+      #btn-sharp-sample.is-on,
+      #btn-bold-text:hover,
+      #btn-bold-text:focus-visible,
+      #btn-bold-text.is-on {
         border-color: var(--accent-dim);
         color: var(--accent);
         outline: none;
+      }
+      #btn-sharp-sample,
+      #btn-bold-text {
+        appearance: none;
+        border: 1px solid var(--border);
+        background: rgba(30, 36, 32, 0.92);
+        color: var(--text);
+        padding: 0.45rem 0.75rem;
+        font-size: 0.85rem;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        white-space: nowrap;
       }
       .debug-spawn-tag {
         font-size: 0.62rem;
@@ -225,7 +280,7 @@
         padding: 0.08rem 0.32rem;
       }
       .debug-spawn-panel {
-        width: 100%;
+        width: min(260px, calc(100vw - 24px));
         background: rgba(20, 24, 22, 0.94);
         border: 1px solid var(--border);
         padding: 0.65rem 0.55rem 0.7rem;

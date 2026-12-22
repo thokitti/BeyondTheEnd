@@ -14,6 +14,7 @@ import {
   type ResourceIconId,
   type StarterLocation,
 } from "../locationData";
+import { cardBoldText, cardContentSizeCqw } from "./cardTextStyle";
 
 const FACE_W = FRAME_FACE.width;
 const FACE_H = FRAME_FACE.height;
@@ -240,7 +241,7 @@ function paintRules(
 ): void {
   const chip = cq(20);
   const chipGap = cq(1.5);
-  const themeSize = cq(4.8);
+  const themeSize = cq(cardContentSizeCqw());
   const arrowSize = cq(6.5);
   const arrowGap = cq(2.8);
 
@@ -250,7 +251,7 @@ function paintRules(
   const themeBottom = FRAME_THEME_BOX.bottom;
   let y = FRAME_THEME_BOX.top;
   ctx.fillStyle = CARD_INK.theme;
-  ctx.font = `600 ${themeSize}px ${FONT_BODY}`;
+  ctx.font = `${cardBoldText() ? 700 : 600} ${themeSize}px ${FONT_BODY}`;
   ctx.textAlign = "left";
   ctx.textBaseline = "top";
   const themeLines = wrapText(ctx, loc.theme, themeRight - themeLeft);
