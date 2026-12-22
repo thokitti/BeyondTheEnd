@@ -42,6 +42,8 @@ type TableCard = {
   backMesh: THREE.Mesh;
   frontMat: THREE.MeshStandardMaterial;
   backMat: THREE.MeshStandardMaterial;
+  aimRing: THREE.Mesh;
+  aimRingMat: THREE.MeshBasicMaterial;
   holdLight: THREE.PointLight;
   restY: number;
   stackId: number;
@@ -61,6 +63,7 @@ type BoardHandles = {
   onPointerDown: (e: PointerEvent) => void;
   onPointerMove: (e: PointerEvent) => void;
   onPointerUp: (e: PointerEvent) => void;
+  onPointerLeave: () => void;
   onWheel: (e: WheelEvent) => void;
   onResize: () => void;
   onKeyDown: (e: KeyboardEvent) => void;
@@ -155,6 +158,14 @@ export function startBoard(
 
   const tablePlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -TABLE_Y);
   const faceGeo = new THREE.PlaneGeometry(cardWidth, cardHeight);
+  /** Outline sits just outside the card so a stack peek still shows the aimed layer. */
+  const AIM_RING_PAD = 0.09;
+  const aimRingGeo = new THREE.PlaneGeometry(
+    cardWidth + AIM_RING_PAD * 2,
+    cardHeight + AIM_RING_PAD * 2,
+  );
+  const aimRingTex = makeAimRingTexture();
+  let aimRingBottomFade = 0;
   const cards: TableCard[] = [];
   let nextInstanceId = 1;
   let nextStackId = 1;
@@ -168,6 +179,14 @@ export function startBoard(
     return cards
       .filter((c) => c.stackId === stackId)
       .sort((a, b) => a.stackIndex - b.stackIndex);
+  }
+
+  /** Bottom edge of a buried card sits under the cards above it. */
+  function aimRingCoverFade(card: TableCard): number {
+    const above =
+      cardsInStack(card.stackId).length - 1 - card.stackIndex;
+    if (above <= 0) return 0;
+    return Math.min(0.84, 0.72 + (above - 1) * 0.06);
   }
 
   function stackBase(stackId: number): { x: number; z: number } {
@@ -196,51 +215,71 @@ export function startBoard(
     });
   }
 
-  function detachFromStack(card: TableCard): void {
-    const oldId = card.stackId;
-    const remaining = cardsInStack(oldId).filter((c) => c !== card);
-    card.stackId = nextStackId++;
-    card.stackIndex = 0;
-    card.stackX = card.group.position.x;
-    card.stackZ = card.group.position.z;
+  function cardsFromHereUp(card: TableCard): TableCard[] {
+    return cardsInStack(card.stackId).filter(
+      (c) => c.stackIndex >= card.stackIndex,
+    );
+  }
+
+  function detachSlice(slice: TableCard[]): void {
+    if (slice.length === 0) return;
+    const oldId = slice[0].stackId;
+    const remaining = cardsInStack(oldId).filter((c) => !slice.includes(c));
+    const newId = nextStackId++;
+    const baseX = slice[0].stackX;
+    const baseZ = slice[0].group.position.z;
+    slice.forEach((card, index) => {
+      card.stackId = newId;
+      card.stackIndex = index;
+      card.stackX = baseX;
+      card.stackZ = baseZ;
+    });
     if (remaining.length > 0) {
-      remaining.forEach((c, i) => {
-        c.stackIndex = i;
+      remaining.forEach((card, index) => {
+        card.stackIndex = index;
       });
       layoutStack(oldId);
     }
   }
 
-  function joinStack(card: TableCard, stackId: number): void {
+  function joinSlice(slice: TableCard[], stackId: number): void {
     const members = cardsInStack(stackId);
     const base = members[0];
-    if (!base) return;
-    card.stackId = stackId;
-    card.stackX = base.stackX;
-    card.stackZ = base.stackZ;
-    card.stackIndex = members.length;
+    if (!base || slice.length === 0) return;
+    slice.forEach((card, index) => {
+      card.stackId = stackId;
+      card.stackX = base.stackX;
+      card.stackZ = base.stackZ;
+      card.stackIndex = members.length + index;
+    });
     layoutStack(stackId);
   }
 
-  function placeAsOwnStack(card: TableCard, x: number, z: number): void {
-    card.stackX = x;
-    card.stackZ = z;
-    card.stackIndex = 0;
-    layoutStack(card.stackId);
+  function placeSliceAsOwnStack(slice: TableCard[]): void {
+    if (slice.length === 0) return;
+    const bottom = slice[0];
+    bottom.stackX = bottom.group.position.x;
+    bottom.stackZ = bottom.group.position.z;
+    layoutStack(bottom.stackId);
   }
 
-  function findSnapStackId(card: TableCard): number | null {
+  function findSnapStackId(slice: TableCard[]): number | null {
+    const lead = slice[0];
+    if (!lead) return null;
     let bestId: number | null = null;
     let bestDist = SNAP_RADIUS;
     const seen = new Set<number>();
+    const heldIds = new Set(slice.map((c) => c.instanceId));
     for (const other of cards) {
-      if (other === card || other.stackId === card.stackId) continue;
+      if (heldIds.has(other.instanceId) || other.stackId === lead.stackId) {
+        continue;
+      }
       if (seen.has(other.stackId)) continue;
       seen.add(other.stackId);
       const base = stackBase(other.stackId);
       const dist = Math.hypot(
-        card.group.position.x - base.x,
-        card.group.position.z - base.z,
+        lead.group.position.x - base.x,
+        lead.group.position.z - base.z,
       );
       if (dist < bestDist) {
         bestDist = dist;
@@ -250,9 +289,11 @@ export function startBoard(
     return bestId;
   }
 
-  function bringToTop(card: TableCard): void {
-    card.frontMesh.renderOrder = 1000;
-    card.backMesh.renderOrder = 1000;
+  function bringToTop(slice: TableCard[]): void {
+    slice.forEach((card, index) => {
+      card.frontMesh.renderOrder = 1000 + index;
+      card.backMesh.renderOrder = 1000 + index;
+    });
   }
 
   function applyCanvasTexture(
@@ -309,6 +350,21 @@ export function startBoard(
     backMesh.receiveShadow = false;
     group.add(backMesh);
 
+    const aimRingMat = new THREE.MeshBasicMaterial({
+      map: aimRingTex,
+      transparent: true,
+      depthWrite: false,
+      depthTest: false,
+      opacity: 0,
+    });
+    const aimRing = new THREE.Mesh(aimRingGeo, aimRingMat);
+    aimRing.rotation.x = -Math.PI / 2;
+    aimRing.position.y = 0.035;
+    aimRing.renderOrder = 4000;
+    aimRing.raycast = () => {};
+    aimRing.visible = false;
+    group.add(aimRing);
+
     const holdLight = new THREE.PointLight(0xffd29a, 0, 2.1, 2);
     holdLight.position.set(0, 0.15, 0);
     group.add(holdLight);
@@ -320,6 +376,8 @@ export function startBoard(
       backMesh,
       frontMat,
       backMat,
+      aimRing,
+      aimRingMat,
       holdLight,
       restY,
       stackId: nextStackId++,
@@ -409,8 +467,13 @@ export function startBoard(
   const dragOffset = new THREE.Vector3();
 
   let dragging = false;
-  let heldCard: TableCard | null = null;
+  let heldCards: TableCard[] = [];
+  let hoveredCard: TableCard | null = null;
   let panning = false;
+
+  function isHeld(card: TableCard): boolean {
+    return heldCards.includes(card);
+  }
   let panMoved = false;
   let downX = 0;
   let downY = 0;
@@ -503,11 +566,12 @@ export function startBoard(
 
     const hit = hitCard();
     if (hit) {
-      heldCard = hit;
+      heldCards = cardsFromHereUp(hit);
+      hoveredCard = null;
       dragging = false;
       panning = false;
       snapTargetStackId = null;
-      bringToTop(hit);
+      bringToTop(heldCards);
       dragOffset.set(
         hit.group.position.x - hitPoint.x,
         0,
@@ -518,7 +582,8 @@ export function startBoard(
     }
 
     // Empty mat: pan the endless board
-    heldCard = null;
+    heldCards = [];
+    hoveredCard = null;
     panning = true;
     panMoved = false;
     panLastHit.copy(hitPoint);
@@ -551,7 +616,11 @@ export function startBoard(
       return;
     }
 
-    if (!heldCard) {
+    if (heldCards.length === 0) {
+      const overCanvas =
+        document.elementFromPoint(event.clientX, event.clientY) ===
+        renderer.domElement;
+      hoveredCard = overCanvas ? hitCard() : null;
       renderer.domElement.style.cursor = "grab";
       return;
     }
@@ -560,17 +629,23 @@ export function startBoard(
     const dy = event.clientY - downY;
     if (!dragging && Math.hypot(dx, dy) >= DRAG_THRESHOLD_PX) {
       dragging = true;
-      detachFromStack(heldCard);
+      detachSlice(heldCards);
       renderer.domElement.style.cursor = "grabbing";
     }
 
     if (!dragging) return;
     if (!projectOntoTable()) return;
 
-    // No edge clamp — place anywhere on the endless board
-    heldCard.group.position.x = hitPoint.x + dragOffset.x;
-    heldCard.group.position.z = hitPoint.z + dragOffset.z;
-    snapTargetStackId = findSnapStackId(heldCard);
+    const lead = heldCards[0];
+    const nextX = hitPoint.x + dragOffset.x;
+    const nextZ = hitPoint.z + dragOffset.z;
+    const moveX = nextX - lead.group.position.x;
+    const moveZ = nextZ - lead.group.position.z;
+    for (const card of heldCards) {
+      card.group.position.x += moveX;
+      card.group.position.z += moveZ;
+    }
+    snapTargetStackId = findSnapStackId(heldCards);
   }
 
   function onPointerUp(event: PointerEvent): void {
@@ -589,31 +664,36 @@ export function startBoard(
       return;
     }
 
-    if (!heldCard) return;
+    if (heldCards.length === 0) return;
 
-    const card = heldCard;
+    const slice = heldCards;
+    const lead = slice[0];
     const wasDragging = dragging;
-    heldCard = null;
+    const stacked = cardsInStack(lead.stackId).length > 1;
+    heldCards = [];
     dragging = false;
 
     if (wasDragging) {
-      const snapId = findSnapStackId(card);
+      const snapId = findSnapStackId(slice);
       snapTargetStackId = null;
       if (snapId !== null) {
-        joinStack(card, snapId);
+        joinSlice(slice, snapId);
       } else {
-        placeAsOwnStack(card, card.group.position.x, card.group.position.z);
+        placeSliceAsOwnStack(slice);
       }
       renderer.domElement.style.cursor = "grab";
       return;
     }
 
     snapTargetStackId = null;
-    startFlip(card);
+    layoutStack(lead.stackId);
+    if (!stacked) {
+      startFlip(lead);
+    }
   }
 
   function cardTargetY(card: TableCard): number {
-    if (heldCard === card) return card.restY + CARD_LIFT_CLEARANCE;
+    if (isHeld(card)) return card.restY + CARD_LIFT_CLEARANCE;
     return card.restY;
   }
 
@@ -633,14 +713,13 @@ export function startBoard(
   }
 
   function cardIsHeldUp(card: TableCard): boolean {
-    return heldCard === card && card.group.position.y > card.restY + 0.05;
+    return isHeld(card) && card.group.position.y > card.restY + 0.05;
   }
 
   function syncCardShadow(): void {
     // Resting cards touch the felt — no contact shade. Hold / drag / flip cast the rounded face.
     for (const card of cards) {
-      const lift =
-        (heldCard === card && (dragging || Boolean(heldCard))) || card.flipActive;
+      const lift = isHeld(card) || card.flipActive;
       card.frontMesh.castShadow = lift;
       card.backMesh.castShadow = lift;
     }
@@ -660,6 +739,8 @@ export function startBoard(
 
       const snapHot =
         snapTargetStackId !== null && card.stackId === snapTargetStackId;
+      const hoverAim =
+        hoveredCard === card && !held && !card.flipActive && heldCards.length === 0;
       const glow = held ? 0.22 : snapHot ? 0.16 : 0;
       card.frontMat.emissive.setHex(snapHot && !held ? 0x9ad4ff : 0xffc878);
       card.backMat.emissive.setHex(snapHot && !held ? 0x9ad4ff : 0xffc878);
@@ -673,6 +754,20 @@ export function startBoard(
         glow * 0.7,
         0.15,
       );
+
+      card.aimRingMat.opacity = THREE.MathUtils.lerp(
+        card.aimRingMat.opacity,
+        hoverAim ? 1 : 0,
+        0.28,
+      );
+      card.aimRing.visible = card.aimRingMat.opacity > 0.02;
+    }
+
+    const coverFade = hoveredCard ? aimRingCoverFade(hoveredCard) : 0;
+    if (coverFade !== aimRingBottomFade) {
+      aimRingBottomFade = coverFade;
+      paintAimRingTexture(aimRingTex.image as HTMLCanvasElement, coverFade);
+      aimRingTex.needsUpdate = true;
     }
 
     const held = glowCard !== null;
@@ -768,7 +863,12 @@ export function startBoard(
     syncCamera();
   }
 
+  function onPointerLeave(): void {
+    hoveredCard = null;
+  }
+
   renderer.domElement.addEventListener("pointerdown", onPointerDown);
+  renderer.domElement.addEventListener("pointerleave", onPointerLeave);
   renderer.domElement.addEventListener("wheel", onWheel, { passive: false });
   window.addEventListener("pointermove", onPointerMove);
   window.addEventListener("pointerup", onPointerUp);
@@ -796,6 +896,7 @@ export function startBoard(
     onPointerDown,
     onPointerMove,
     onPointerUp,
+    onPointerLeave,
     onWheel,
     onResize,
     onKeyDown,
@@ -812,6 +913,10 @@ export function stopBoard(): void {
   active.renderer.domElement.removeEventListener(
     "pointerdown",
     active.onPointerDown,
+  );
+  active.renderer.domElement.removeEventListener(
+    "pointerleave",
+    active.onPointerLeave,
   );
   active.renderer.domElement.removeEventListener("wheel", active.onWheel);
   window.removeEventListener("pointermove", active.onPointerMove);
@@ -864,6 +969,79 @@ function makeLabelTexture(
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
   return texture;
+}
+
+function makeAimRingTexture(): THREE.CanvasTexture {
+  const canvas = document.createElement("canvas");
+  canvas.width = 384;
+  canvas.height = 512;
+  paintAimRingTexture(canvas, 0);
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  return texture;
+}
+
+function paintAimRingTexture(
+  canvas: HTMLCanvasElement,
+  bottomFade: number,
+): void {
+  const w = canvas.width;
+  const h = canvas.height;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) {
+    throw new Error("2D canvas context unavailable");
+  }
+  ctx.clearRect(0, 0, w, h);
+
+  // Plane is card + pad; stroke rides the card edge so the ring reads on a thin peek.
+  const padX = (0.09 / (cardWidth + 0.18)) * w;
+  const padY = (0.09 / (cardHeight + 0.18)) * h;
+  const radius = 22;
+  const x = padX;
+  const y = padY;
+  const rw = w - padX * 2;
+  const rh = h - padY * 2;
+
+  const strokeRound = (inset: number, r: number) => {
+    const rr = Math.max(4, r - inset);
+    const sx = x + inset;
+    const sy = y + inset;
+    const sw = rw - inset * 2;
+    const sh = rh - inset * 2;
+    ctx.beginPath();
+    ctx.moveTo(sx + rr, sy);
+    ctx.arcTo(sx + sw, sy, sx + sw, sy + sh, rr);
+    ctx.arcTo(sx + sw, sy + sh, sx, sy + sh, rr);
+    ctx.arcTo(sx, sy + sh, sx, sy, rr);
+    ctx.arcTo(sx, sy, sx + sw, sy, rr);
+    ctx.closePath();
+  };
+
+  ctx.shadowColor = "rgba(255, 214, 120, 0.95)";
+  ctx.shadowBlur = 16;
+  ctx.strokeStyle = "rgba(255, 232, 170, 0.98)";
+  ctx.lineWidth = 7;
+  strokeRound(0, radius);
+  ctx.stroke();
+
+  ctx.shadowBlur = 0;
+  ctx.strokeStyle = "rgba(255, 248, 220, 0.95)";
+  ctx.lineWidth = 2.5;
+  strokeRound(1, radius);
+  ctx.stroke();
+
+  if (bottomFade > 0) {
+    // Canvas bottom maps to the card edge that upper cards cover.
+    const fadeH = Math.round(h * 0.16);
+    const fade = ctx.createLinearGradient(0, h - fadeH, 0, h);
+    fade.addColorStop(0, "rgba(0, 0, 0, 0)");
+    fade.addColorStop(0.45, `rgba(0, 0, 0, ${bottomFade * 0.55})`);
+    fade.addColorStop(1, `rgba(0, 0, 0, ${bottomFade})`);
+    ctx.globalCompositeOperation = "destination-out";
+    ctx.fillStyle = fade;
+    ctx.fillRect(0, h - fadeH, w, fadeH);
+    ctx.globalCompositeOperation = "source-over";
+  }
 }
 
 function makeSparkleTexture(): THREE.CanvasTexture {
