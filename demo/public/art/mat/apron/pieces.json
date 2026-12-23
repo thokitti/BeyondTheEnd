@@ -1,0 +1,510 @@
+{
+  "stains": [
+    {
+      "file": "stains-03.png",
+      "w": 576,
+      "h": 619,
+      "area": 187037
+    },
+    {
+      "file": "stains-01.png",
+      "w": 587,
+      "h": 569,
+      "area": 178693
+    },
+    {
+      "file": "stains-05.png",
+      "w": 565,
+      "h": 551,
+      "area": 178608
+    },
+    {
+      "file": "stains-00.png",
+      "w": 526,
+      "h": 562,
+      "area": 168660
+    },
+    {
+      "file": "stains-04.png",
+      "w": 125,
+      "h": 127,
+      "area": 7975
+    },
+    {
+      "file": "stains-02.png",
+      "w": 103,
+      "h": 133,
+      "area": 6099
+    }
+  ],
+  "cracks": [
+    {
+      "file": "cracks-01.png",
+      "w": 236,
+      "h": 267,
+      "area": 4744
+    },
+    {
+      "file": "cracks-03.png",
+      "w": 301,
+      "h": 327,
+      "area": 4460
+    },
+    {
+      "file": "cracks-00.png",
+      "w": 320,
+      "h": 293,
+      "area": 4262
+    },
+    {
+      "file": "cracks-02.png",
+      "w": 339,
+      "h": 205,
+      "area": 4071
+    },
+    {
+      "file": "cracks-04.png",
+      "w": 265,
+      "h": 254,
+      "area": 3771
+    }
+  ],
+  "chalk": [
+    {
+      "file": "chalk-00.png",
+      "w": 449,
+      "h": 443,
+      "area": 31575
+    },
+    {
+      "file": "chalk-04.png",
+      "w": 477,
+      "h": 481,
+      "area": 28911
+    },
+    {
+      "file": "chalk-02.png",
+      "w": 210,
+      "h": 54,
+      "area": 6197
+    },
+    {
+      "file": "chalk-03.png",
+      "w": 210,
+      "h": 48,
+      "area": 6037
+    },
+    {
+      "file": "chalk-05.png",
+      "w": 173,
+      "h": 50,
+      "area": 5011
+    },
+    {
+      "file": "chalk-01.png",
+      "w": 49,
+      "h": 154,
+      "area": 4842
+    },
+    {
+      "file": "chalk-06.png",
+      "w": 167,
+      "h": 48,
+      "area": 4551
+    }
+  ],
+  "rubble": [
+    {
+      "file": "rubble-00.png",
+      "w": 300,
+      "h": 783,
+      "area": 170065
+    },
+    {
+      "file": "rubble-01.png",
+      "w": 437,
+      "h": 611,
+      "area": 166232
+    },
+    {
+      "file": "rubble-06.png",
+      "w": 471,
+      "h": 549,
+      "area": 155853
+    },
+    {
+      "file": "rubble-05.png",
+      "w": 450,
+      "h": 567,
+      "area": 155731
+    },
+    {
+      "file": "rubble-03.png",
+      "w": 462,
+      "h": 541,
+      "area": 150948
+    },
+    {
+      "file": "rubble-04.png",
+      "w": 484,
+      "h": 505,
+      "area": 143887
+    },
+    {
+      "file": "rubble-02.png",
+      "w": 419,
+      "h": 461,
+      "area": 118299
+    }
+  ],
+  "chips": [
+    {
+      "file": "chips-26.png",
+      "w": 50,
+      "h": 45,
+      "area": 1407
+    },
+    {
+      "file": "chips-15.png",
+      "w": 44,
+      "h": 43,
+      "area": 1061
+    },
+    {
+      "file": "chips-27.png",
+      "w": 52,
+      "h": 36,
+      "area": 1022
+    },
+    {
+      "file": "chips-06.png",
+      "w": 42,
+      "h": 41,
+      "area": 992
+    },
+    {
+      "file": "chips-30.png",
+      "w": 43,
+      "h": 39,
+      "area": 923
+    },
+    {
+      "file": "chips-07.png",
+      "w": 35,
+      "h": 48,
+      "area": 897
+    },
+    {
+      "file": "chips-00.png",
+      "w": 39,
+      "h": 41,
+      "area": 884
+    },
+    {
+      "file": "chips-14.png",
+      "w": 48,
+      "h": 35,
+      "area": 856
+    },
+    {
+      "file": "chips-24.png",
+      "w": 43,
+      "h": 35,
+      "area": 818
+    },
+    {
+      "file": "chips-19.png",
+      "w": 28,
+      "h": 52,
+      "area": 757
+    },
+    {
+      "file": "chips-20.png",
+      "w": 52,
+      "h": 32,
+      "area": 734
+    },
+    {
+      "file": "chips-16.png",
+      "w": 39,
+      "h": 39,
+      "area": 723
+    },
+    {
+      "file": "chips-23.png",
+      "w": 48,
+      "h": 28,
+      "area": 695
+    },
+    {
+      "file": "chips-25.png",
+      "w": 37,
+      "h": 31,
+      "area": 626
+    },
+    {
+      "file": "chips-09.png",
+      "w": 35,
+      "h": 33,
+      "area": 623
+    },
+    {
+      "file": "chips-12.png",
+      "w": 35,
+      "h": 33,
+      "area": 605
+    },
+    {
+      "file": "chips-17.png",
+      "w": 46,
+      "h": 26,
+      "area": 596
+    },
+    {
+      "file": "chips-08.png",
+      "w": 43,
+      "h": 23,
+      "area": 543
+    },
+    {
+      "file": "chips-29.png",
+      "w": 31,
+      "h": 29,
+      "area": 510
+    },
+    {
+      "file": "chips-22.png",
+      "w": 52,
+      "h": 19,
+      "area": 498
+    },
+    {
+      "file": "chips-01.png",
+      "w": 40,
+      "h": 23,
+      "area": 492
+    },
+    {
+      "file": "chips-03.png",
+      "w": 27,
+      "h": 34,
+      "area": 488
+    },
+    {
+      "file": "chips-18.png",
+      "w": 33,
+      "h": 28,
+      "area": 483
+    },
+    {
+      "file": "chips-28.png",
+      "w": 31,
+      "h": 27,
+      "area": 442
+    },
+    {
+      "file": "chips-04.png",
+      "w": 43,
+      "h": 21,
+      "area": 438
+    },
+    {
+      "file": "chips-05.png",
+      "w": 32,
+      "h": 39,
+      "area": 433
+    },
+    {
+      "file": "chips-10.png",
+      "w": 28,
+      "h": 28,
+      "area": 430
+    },
+    {
+      "file": "chips-02.png",
+      "w": 39,
+      "h": 21,
+      "area": 411
+    }
+  ],
+  "tape": [
+    {
+      "file": "tape-06.png",
+      "w": 701,
+      "h": 470,
+      "area": 131565
+    },
+    {
+      "file": "tape-02.png",
+      "w": 668,
+      "h": 470,
+      "area": 131435
+    },
+    {
+      "file": "tape-00.png",
+      "w": 691,
+      "h": 485,
+      "area": 129967
+    },
+    {
+      "file": "tape-01.png",
+      "w": 713,
+      "h": 369,
+      "area": 129209
+    },
+    {
+      "file": "tape-05.png",
+      "w": 655,
+      "h": 469,
+      "area": 123194
+    },
+    {
+      "file": "tape-03.png",
+      "w": 678,
+      "h": 236,
+      "area": 118285
+    },
+    {
+      "file": "tape-04.png",
+      "w": 687,
+      "h": 214,
+      "area": 116547
+    }
+  ],
+  "grit": [
+    {
+      "file": "grit-03.png",
+      "w": 82,
+      "h": 151,
+      "area": 6837
+    },
+    {
+      "file": "grit-08.png",
+      "w": 97,
+      "h": 110,
+      "area": 6633
+    },
+    {
+      "file": "grit-00.png",
+      "w": 101,
+      "h": 114,
+      "area": 5978
+    },
+    {
+      "file": "grit-07.png",
+      "w": 131,
+      "h": 106,
+      "area": 5883
+    },
+    {
+      "file": "grit-01.png",
+      "w": 91,
+      "h": 93,
+      "area": 5866
+    },
+    {
+      "file": "grit-04.png",
+      "w": 81,
+      "h": 96,
+      "area": 5470
+    },
+    {
+      "file": "grit-05.png",
+      "w": 54,
+      "h": 147,
+      "area": 4730
+    },
+    {
+      "file": "grit-02.png",
+      "w": 95,
+      "h": 72,
+      "area": 4113
+    },
+    {
+      "file": "grit-06.png",
+      "w": 69,
+      "h": 88,
+      "area": 4072
+    },
+    {
+      "file": "grit-09.png",
+      "w": 26,
+      "h": 26,
+      "area": 314
+    }
+  ],
+  "frame": [
+    {
+      "file": "frame-00.png",
+      "w": 292,
+      "h": 261,
+      "area": 47578
+    },
+    {
+      "file": "frame-06.png",
+      "w": 317,
+      "h": 242,
+      "area": 45051
+    },
+    {
+      "file": "frame-08.png",
+      "w": 297,
+      "h": 228,
+      "area": 41866
+    },
+    {
+      "file": "frame-10.png",
+      "w": 280,
+      "h": 266,
+      "area": 41652
+    },
+    {
+      "file": "frame-02.png",
+      "w": 336,
+      "h": 204,
+      "area": 41055
+    },
+    {
+      "file": "frame-07.png",
+      "w": 310,
+      "h": 239,
+      "area": 40221
+    },
+    {
+      "file": "frame-11.png",
+      "w": 284,
+      "h": 241,
+      "area": 38611
+    },
+    {
+      "file": "frame-01.png",
+      "w": 273,
+      "h": 237,
+      "area": 38469
+    },
+    {
+      "file": "frame-09.png",
+      "w": 257,
+      "h": 255,
+      "area": 36743
+    },
+    {
+      "file": "frame-04.png",
+      "w": 285,
+      "h": 258,
+      "area": 36551
+    },
+    {
+      "file": "frame-03.png",
+      "w": 267,
+      "h": 263,
+      "area": 34845
+    },
+    {
+      "file": "frame-05.png",
+      "w": 236,
+      "h": 191,
+      "area": 24362
+    }
+  ]
+}

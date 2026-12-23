@@ -65,6 +65,8 @@ type TableCard = {
   backMat: THREE.MeshBasicMaterial;
   aimRing: THREE.Mesh;
   aimRingMat: THREE.MeshBasicMaterial;
+  contactShade: THREE.Mesh;
+  contactShadeMat: THREE.MeshBasicMaterial;
   holdLight: THREE.PointLight;
   restY: number;
   stackId: number;
@@ -161,9 +163,33 @@ export function startBoard(
   keyLight.castShadow = true;
   keyLight.shadow.mapSize.set(1024, 1024);
   keyLight.shadow.bias = -0.0008;
+  keyLight.shadow.camera.left = -28;
+  keyLight.shadow.camera.right = 28;
+  keyLight.shadow.camera.top = 28;
+  keyLight.shadow.camera.bottom = -28;
+  keyLight.shadow.camera.near = 1;
+  keyLight.shadow.camera.far = 52;
+  keyLight.shadow.camera.updateProjectionMatrix();
   scene.add(keyLight);
   scene.add(keyLight.target);
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+  /** Unlit apron cannot receive shadows; this catcher carries lift / flip shade. */
+  const shadowCatcher = new THREE.Mesh(
+    new THREE.PlaneGeometry(48, 48),
+    new THREE.ShadowMaterial({
+      color: 0x120e0a,
+      opacity: 0.4,
+      transparent: true,
+      depthWrite: false,
+    }),
+  );
+  shadowCatcher.rotation.x = -Math.PI / 2;
+  shadowCatcher.position.y = 0.01;
+  shadowCatcher.receiveShadow = true;
+  shadowCatcher.renderOrder = 5;
+  shadowCatcher.raycast = () => {};
+  scene.add(shadowCatcher);
 
   const groundFallback = new THREE.Mesh(
     new THREE.PlaneGeometry(48, 48),
@@ -207,6 +233,14 @@ export function startBoard(
     cardHeight + AIM_RING_PAD * 2,
   );
   const aimRingTex = makeAimRingTexture();
+  const contactShadeTex = makeContactShadeTexture();
+  const contactShadeGeo = new THREE.PlaneGeometry(
+    cardWidth * 1.2,
+    cardHeight * 1.16,
+  );
+  /** Sit just above the apron so the rest shade reads under a grounded card. */
+  const CONTACT_SHADE_Y = 0.015;
+  const CONTACT_SHADE_OPACITY = 0.58;
   let aimRingBottomFade = 0;
   const cards: TableCard[] = [];
   let nextInstanceId = 1;
@@ -349,8 +383,8 @@ export function startBoard(
       if (!card.flipActive) {
         card.group.position.y = card.restY;
       }
-      card.frontMesh.renderOrder = index;
-      card.backMesh.renderOrder = index;
+      card.frontMesh.renderOrder = 10 + index;
+      card.backMesh.renderOrder = 10 + index;
     });
   }
 
@@ -823,6 +857,7 @@ export function startBoard(
     const entry = catalogEntry(card);
     if (!entry) {
       card.aimRing.scale.set(1, 1, 1);
+      card.contactShade.scale.set(1, 1, 1);
       return;
     }
     const inset = FRAME_VISUAL_INSET[catalogQuality(entry)];
@@ -831,6 +866,16 @@ export function startBoard(
     const visH =
       cardHeight * (1 - (inset.top + inset.bottom) / FRAME_FACE.height);
     card.aimRing.scale.set(visW / cardWidth, visH / cardHeight, 1);
+  }
+
+  function cardVisualFit(card: TableCard): { x: number; y: number } {
+    const entry = catalogEntry(card);
+    if (!entry) return { x: 1, y: 1 };
+    const inset = FRAME_VISUAL_INSET[catalogQuality(entry)];
+    return {
+      x: 1 - (inset.left + inset.right) / FRAME_FACE.width,
+      y: 1 - (inset.top + inset.bottom) / FRAME_FACE.height,
+    };
   }
 
   function showCellMark(
@@ -1031,6 +1076,7 @@ export function startBoard(
     frontMesh.rotation.x = -Math.PI / 2;
     frontMesh.castShadow = false;
     frontMesh.receiveShadow = false;
+    frontMesh.renderOrder = 10;
     group.add(frontMesh);
 
     const backMesh = new THREE.Mesh(faceGeo, backMat);
@@ -1038,7 +1084,21 @@ export function startBoard(
     backMesh.position.y = -CARD_THICKNESS;
     backMesh.castShadow = false;
     backMesh.receiveShadow = false;
+    backMesh.renderOrder = 10;
     group.add(backMesh);
+
+    const contactShadeMat = new THREE.MeshBasicMaterial({
+      map: contactShadeTex,
+      transparent: true,
+      depthWrite: false,
+      opacity: CONTACT_SHADE_OPACITY,
+    });
+    const contactShade = new THREE.Mesh(contactShadeGeo, contactShadeMat);
+    contactShade.rotation.x = -Math.PI / 2;
+    contactShade.position.set(opts.x, CONTACT_SHADE_Y, opts.z);
+    contactShade.renderOrder = 6;
+    contactShade.raycast = () => {};
+    scene.add(contactShade);
 
     const aimRingMat = new THREE.MeshBasicMaterial({
       map: aimRingTex,
@@ -1068,6 +1128,8 @@ export function startBoard(
       backMat,
       aimRing,
       aimRingMat,
+      contactShade,
+      contactShadeMat,
       holdLight,
       restY,
       stackId: nextStackId++,
@@ -1627,11 +1689,45 @@ export function startBoard(
   }
 
   function syncCardShadow(): void {
-    // Resting cards touch the felt — no contact shade. Hold / drag / flip cast the rounded face.
+    // Hold / drag / flip cast the rounded face. Resting cards keep a small contact shade.
     for (const card of cards) {
       const lift = isHeld(card) || card.flipActive || isSnapping(card);
       card.frontMesh.castShadow = lift;
       card.backMesh.castShadow = lift;
+    }
+  }
+
+  function syncContactShades(): void {
+    for (const card of cards) {
+      const airborne =
+        card.flipActive ||
+        isSnapping(card) ||
+        card.group.position.y > card.restY + 0.04;
+      const buried = card.stackIndex > 0 && !isHeld(card) && !airborne;
+      const shade = card.contactShade;
+      if (buried) {
+        shade.visible = false;
+        continue;
+      }
+      const liftT = THREE.MathUtils.clamp(
+        (card.group.position.y - card.restY) / CARD_LIFT_CLEARANCE,
+        0,
+        1,
+      );
+      shade.visible = true;
+      shade.position.set(
+        card.group.position.x - 0.03,
+        CONTACT_SHADE_Y,
+        card.group.position.z - 0.022,
+      );
+      shade.rotation.x = -Math.PI / 2;
+      shade.rotation.y = card.group.rotation.y;
+      shade.rotation.z = 0;
+      const fit = cardVisualFit(card);
+      const spread = 1 + liftT * 0.18;
+      shade.scale.set(fit.x * spread, fit.y * spread, 1);
+      card.contactShadeMat.opacity =
+        CONTACT_SHADE_OPACITY * (1 - liftT * 0.72) * (card.flipActive ? 0.35 : 1);
     }
   }
 
@@ -1748,6 +1844,10 @@ export function startBoard(
   const debugHud = mountDebugHud({
     host: container,
     onSpawn: spawnCatalogCard,
+    onCycleGround: () => {
+      if (!playMat) return;
+      debugHud.setGroundKind(playMat.cycleGround());
+    },
     camHeight,
     defaultHeight: CAM_HEIGHT_DEFAULT,
   });
@@ -1812,6 +1912,7 @@ export function startBoard(
       updateCardLift();
       updateHoldFx(now);
       syncCardShadow();
+      syncContactShades();
       syncCardZoom();
       renderer.render(scene, camera);
     } catch (error) {
@@ -1984,6 +2085,37 @@ function makePickupMarkerTexture(): THREE.CanvasTexture {
   ctx.strokeStyle = "rgba(255, 248, 228, 0.55)";
   ctx.lineWidth = 2;
   ctx.stroke();
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  return texture;
+}
+
+function makeContactShadeTexture(): THREE.CanvasTexture {
+  const canvas = document.createElement("canvas");
+  canvas.width = 384;
+  canvas.height = 512;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) {
+    throw new Error("2D canvas context unavailable");
+  }
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  const inset = 46;
+  const radius = 36;
+  const x = inset;
+  const y = inset;
+  const w = canvas.width - inset * 2;
+  const h = canvas.height - inset * 2;
+  ctx.filter = "blur(16px)";
+  ctx.beginPath();
+  ctx.moveTo(x + radius, y);
+  ctx.arcTo(x + w, y, x + w, y + h, radius);
+  ctx.arcTo(x + w, y + h, x, y + h, radius);
+  ctx.arcTo(x, y + h, x, y, radius);
+  ctx.arcTo(x, y, x + w, y, radius);
+  ctx.closePath();
+  ctx.fillStyle = "rgba(10, 8, 6, 0.78)";
+  ctx.fill();
+  ctx.filter = "none";
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
   return texture;

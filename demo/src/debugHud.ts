@@ -4,6 +4,7 @@ export type DebugHudHandles = {
   unmount: () => void;
   setZoom: (camHeight: number) => void;
   setSample: (sharp: boolean) => void;
+  setGroundKind: (kind: string) => void;
   isOpen: () => boolean;
   close: () => void;
 };
@@ -11,11 +12,25 @@ export type DebugHudHandles = {
 export function mountDebugHud(options: {
   host: HTMLElement;
   onSpawn: (cardId: string) => void;
+  onCycleGround: () => void;
   camHeight: number;
   defaultHeight: number;
 }): DebugHudHandles {
   const root = document.createElement("div");
   root.id = "debug-hud";
+
+  const groundBtn = document.createElement("button");
+  groundBtn.type = "button";
+  groundBtn.id = "btn-ground-cycle";
+  groundBtn.title = "Debug: cycle apron layers";
+  groundBtn.innerHTML = `
+    Ground: <span id="debug-ground-kind">full</span>
+    <span class="debug-spawn-tag">Debug</span>
+  `;
+  const groundKindEl = groundBtn.querySelector<HTMLElement>("#debug-ground-kind");
+  if (!groundKindEl) {
+    throw new Error("debug ground markup incomplete");
+  }
 
   const zoom = document.createElement("div");
   zoom.id = "debug-zoom";
@@ -47,11 +62,21 @@ export function mountDebugHud(options: {
       : "Mipmapped card sampling";
   };
 
+  const setGroundKind = (kind: string) => {
+    groundKindEl.textContent = kind;
+  };
+
+  groundBtn.addEventListener("click", (event) => {
+    event.preventDefault();
+    options.onCycleGround();
+  });
+
   options.host.appendChild(root);
   const spawn: DebugSpawnHandles = mountDebugSpawn({
     host: root,
     onSpawn: options.onSpawn,
   });
+  root.appendChild(groundBtn);
   root.appendChild(zoom);
   setZoom(options.camHeight);
   setSample(false);
@@ -63,6 +88,7 @@ export function mountDebugHud(options: {
     },
     setZoom,
     setSample,
+    setGroundKind,
     isOpen: () => spawn.isOpen(),
     close: () => spawn.close(),
   };
