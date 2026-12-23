@@ -100,7 +100,7 @@ Quality is the shared measure on every play card. It says how well the thing is 
 - **Named items** are a later plan. Legendary is not a quality step.
 - Blueprints still decide what the colony can make. Quality says how good the finished card is.
 - Starter finds stay at **Crude** or **Plain** quality. Gates come from Location type and buildings online, not flat loot tables.
-- Quality reads from the shared frame: wear plus corner metal (none / steel / bronze / silver / gold), with more tech as the step rises. The mark has to read even when cards are stacked. Detail: [gui.md](gui.md#card-chrome-shared).
+- Quality reads from the shared frame: wear, corner metal (none / steel / bronze / silver / gold), and a quality paper under the punched frame, with more tech as the step rises. The mark has to read even when cards are stacked. Detail: [gui.md](gui.md#card-chrome-shared).
 
 Scavenge pattern: **Always** (reliable) + **independent chance outputs** on OUT (each % is per-cycle spawn chance, not a 100% exclusive table). Detail: [location.md](cards/location.md).
 

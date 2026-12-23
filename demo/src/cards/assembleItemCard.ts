@@ -1,7 +1,7 @@
-import { FRAME_LAYOUT, frameBoxCss, frameSrc } from "../cardFrame";
+import { FRAME_LAYOUT, frameBoxCss, frameSrc, paperSrc } from "../cardFrame";
 import { type WeaponItem } from "../itemData";
 
-/** Runtime DOM Item card: quality frame, plate, name, quality readout. */
+/** Runtime DOM Item card: quality paper, punched frame, plate, name, quality readout. */
 export function assembleItemCard(item: WeaponItem): HTMLElement {
   const root = document.createElement("article");
   root.className = "loc-card";
@@ -13,6 +13,7 @@ export function assembleItemCard(item: WeaponItem): HTMLElement {
 
   root.innerHTML = `
     <div class="loc-card-visual">
+      <img class="loc-card-paper" alt="" draggable="false" />
       <div class="loc-card-art-window">
         <img class="loc-card-plate" alt="" draggable="false" />
       </div>
@@ -26,12 +27,13 @@ export function assembleItemCard(item: WeaponItem): HTMLElement {
 
   const artWindow = root.querySelector<HTMLElement>(".loc-card-art-window");
   const plate = root.querySelector<HTMLImageElement>(".loc-card-plate");
+  const paper = root.querySelector<HTMLImageElement>(".loc-card-paper");
   const frame = root.querySelector<HTMLImageElement>(".loc-card-frame");
   const nameplate = root.querySelector<HTMLElement>(".loc-card-nameplate");
   const nameEl = root.querySelector(".loc-card-name");
   const rulesEl = root.querySelector<HTMLElement>(".loc-card-item-rules");
 
-  if (!artWindow || !plate || !frame || !nameplate || !nameEl || !rulesEl) {
+  if (!artWindow || !plate || !paper || !frame || !nameplate || !nameEl || !rulesEl) {
     throw new Error("item-card markup incomplete");
   }
 
@@ -54,6 +56,7 @@ export function assembleItemCard(item: WeaponItem): HTMLElement {
     height: rulesCss.height,
   });
 
+  paper.src = paperSrc(item.quality);
   plate.src = item.plateSrc;
   frame.src = frameSrc("item", item.quality);
   nameEl.textContent = item.cardLabel;

@@ -1,7 +1,7 @@
-import { FRAME_LAYOUT, frameBoxCss, frameSrc } from "../cardFrame";
+import { FRAME_LAYOUT, frameBoxCss, frameSrc, paperSrc } from "../cardFrame";
 import type { TemplateCard } from "../templateData";
 
-/** Runtime DOM template card: type frame, name, quality readout. */
+/** Runtime DOM template card: quality paper, punched type frame, name, quality readout. */
 export function assembleTemplateCard(card: TemplateCard): HTMLElement {
   const root = document.createElement("article");
   root.className = "loc-card";
@@ -13,6 +13,7 @@ export function assembleTemplateCard(card: TemplateCard): HTMLElement {
 
   root.innerHTML = `
     <div class="loc-card-visual">
+      <img class="loc-card-paper" alt="" draggable="false" />
       <div class="loc-card-art-window"></div>
       <img class="loc-card-frame" alt="" draggable="false" />
     </div>
@@ -23,12 +24,13 @@ export function assembleTemplateCard(card: TemplateCard): HTMLElement {
   `;
 
   const artWindow = root.querySelector<HTMLElement>(".loc-card-art-window");
+  const paper = root.querySelector<HTMLImageElement>(".loc-card-paper");
   const frame = root.querySelector<HTMLImageElement>(".loc-card-frame");
   const nameplate = root.querySelector<HTMLElement>(".loc-card-nameplate");
   const nameEl = root.querySelector(".loc-card-name");
   const rulesEl = root.querySelector<HTMLElement>(".loc-card-item-rules");
 
-  if (!artWindow || !frame || !nameplate || !nameEl || !rulesEl) {
+  if (!artWindow || !paper || !frame || !nameplate || !nameEl || !rulesEl) {
     throw new Error("template-card markup incomplete");
   }
 
@@ -51,6 +53,7 @@ export function assembleTemplateCard(card: TemplateCard): HTMLElement {
     height: rulesCss.height,
   });
 
+  paper.src = paperSrc(card.quality);
   frame.src = frameSrc(card.typeId, card.quality);
   nameEl.textContent = card.cardLabel;
   rulesEl.textContent = `${card.qualityLabel} · ${card.typeLabel}`;

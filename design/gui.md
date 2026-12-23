@@ -124,7 +124,7 @@ Frame chrome is the source of truth. Character / Item / Event / Location / Bluep
 - **Name on top** — the band a stack still shows.
 - One blank master for every mat type. Type currently reads from **painted body color** on that shared frame. Per-type silhouette differences can come later.
 - Working type colors: Character olive, Location brown, Item teal / cobalt, Event rust red, Blueprint khaki. Bulk-goods color stays open.
-- **Quality** uses the same five steps on every play card. Wear and corner metal carry the mark so it still reads when cards are stacked:
+- **Quality** uses the same five steps on every play card. Wear, corner metal, and paper carry the mark so it still reads when cards are stacked. Paper is a separate layer under the punched frame:
   - Crude — taped / scavenged, no corner caps
   - Plain — steel corners
   - Good — bronze corners
@@ -145,12 +145,13 @@ Runtime catalog: [`demo/src/cardFrame.ts`](../demo/src/cardFrame.ts).
 | What lives in the catalog | Why |
 |---------------------------|-----|
 | Frame set id and keyed asset pattern `type-{type}-{quality}-keyed.png` | One swap point for art |
+| Paper pattern `paper-{quality}-keyed.png` | Quality papers sit under the punched frame |
 | Layout boxes for art, name, rules, Location theme, Location icons | DOM and canvas paint read the same boxes |
 | Type and quality lists | Templates, Items, and Locations resolve the same way |
 
-To replace the frames later: drop the new keyed set, remeasure the layout boxes on the 768×1024 master, and leave card data unchanged. Location faces, Item faces, templates, gallery, pick, and the board all inherit that catalog.
+To replace the frames later: drop the new keyed set and matching papers, remeasure the layout boxes on the 768×1024 master, and leave card data unchanged. Location faces, Item faces, templates, gallery, pick, and the board all inherit that catalog.
 
-Review copies of the current array: `art/review/templates/type-mock-sheet-v1.png`. Runtime copies: `demo/public/art/frame/type-*-keyed.png`.
+Review copies of the current array: `art/review/templates/type-mock-sheet-v1.png`. Papers: `art/review/templates/paper-mock-sheet-v1.png`. Runtime copies: `demo/public/art/frame/type-*-keyed.png` and `demo/public/art/frame/paper-*-keyed.png`.
 
 ### Mat faces (runtime assembly)
 
@@ -158,7 +159,8 @@ Cards are **data + layers**, not baked per-variant art:
 
 | Layer | Source |
 |-------|--------|
-| Frame | Shared catalog: type + quality → keyed PNG |
+| Paper | Shared catalog: quality → keyed paper PNG |
+| Frame | Shared catalog: type + quality → punched keyed PNG |
 | Plate | Per card art, when the face has a picture |
 | Icons | Shared Food / Metal / Fabric / Cells / `?` on Location recipes |
 | Rules | Recipe data, quality readout, or type-specific text |

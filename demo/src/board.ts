@@ -1,5 +1,6 @@
 import * as THREE from "three";
-import { catalogCardById } from "./cardCatalog";
+import { catalogCardById, type CatalogCard } from "./cardCatalog";
+import { FRAME_FACE, FRAME_VISUAL_INSET, type CardQuality } from "./cardFrame";
 import { hideCardZoom, showCardZoomCanvas } from "./cardZoom";
 import { resetCardTextStyle } from "./cards/cardTextStyle";
 import { paintItemFace } from "./cards/paintItemFace";
@@ -30,6 +31,12 @@ const STACK_OFFSET_Z = 0.06;
 /** Slight yaw so stacked cards fan instead of blending into one silhouette. */
 const STACK_FAN_STEP = THREE.MathUtils.degToRad(3.2);
 const CARD_LIFT_CLEARANCE = CARD_LIFT_Y - CARD_REST_Y;
+const STACK_MAX = 5;
+const DROP_EMPTY = 0xffe2a0;
+const DROP_STACK_OK = 0x9fd4ff;
+const DROP_STACK_BLOCKED = 0xff6d62;
+const FACE_STACK_OK = 0xd7f0ff;
+const FACE_STACK_BLOCKED = 0xffc4be;
 
 type Sparkle = {
   phase: number;
@@ -209,6 +216,7 @@ export function startBoard(
   let nextInstanceId = 1;
   let nextStackId = 1;
   let snapTargetStackId: number | null = null;
+  let snapJoinAllowed = false;
   const cellHighlightTex = makeCellHighlightTexture();
   const cellHighlightMat = new THREE.MeshBasicMaterial({
     map: cellHighlightTex,
@@ -226,6 +234,29 @@ export function startBoard(
   cellHighlight.visible = false;
   cellHighlight.raycast = () => {};
   scene.add(cellHighlight);
+
+  const pickupMarkerTex = makePickupMarkerTexture();
+  const pickupMarkerMat = new THREE.MeshBasicMaterial({
+    map: pickupMarkerTex,
+    transparent: true,
+    depthWrite: false,
+    opacity: 0.88,
+  });
+  const pickupMarker = new THREE.Mesh(faceGeo, pickupMarkerMat);
+  pickupMarker.rotation.x = -Math.PI / 2;
+  pickupMarker.position.y = 0.018;
+  pickupMarker.renderOrder = 3;
+  pickupMarker.visible = false;
+  pickupMarker.raycast = () => {};
+  scene.add(pickupMarker);
+
+  type PickupOrigin = {
+    stackId: number;
+    stackIndex: number;
+    x: number;
+    z: number;
+  };
+  let pickupOrigin: PickupOrigin | null = null;
 
   function anyFlipActive(): boolean {
     return cards.some((c) => c.flipActive);
@@ -354,7 +385,121 @@ export function startBoard(
 
   function hideDropTarget(): void {
     snapTargetStackId = null;
+    snapJoinAllowed = false;
     cellHighlight.visible = false;
+  }
+
+  function hidePickupMarker(): void {
+    pickupMarker.visible = false;
+    pickupOrigin = null;
+  }
+
+  function showPickupMarker(lead: TableCard): void {
+    pickupOrigin = {
+      stackId: lead.stackId,
+      stackIndex: lead.stackIndex,
+      x: lead.stackX,
+      z: lead.stackZ,
+    };
+    const entry = catalogEntry(lead);
+    if (entry) {
+      const inset = FRAME_VISUAL_INSET[catalogQuality(entry)];
+      const visW =
+        cardWidth * (1 - (inset.left + inset.right) / FRAME_FACE.width);
+      const visH =
+        cardHeight * (1 - (inset.top + inset.bottom) / FRAME_FACE.height);
+      pickupMarker.scale.set(visW / cardWidth, visH / cardHeight, 1);
+    } else {
+      pickupMarker.scale.set(1, 1, 1);
+    }
+    pickupMarker.position.x = lead.stackX;
+    pickupMarker.position.z = lead.stackZ;
+    pickupMarker.visible = true;
+  }
+
+  function restoreSliceToOrigin(slice: TableCard[]): void {
+    const origin = pickupOrigin;
+    const lead = slice[0];
+    if (!lead) return;
+    if (origin && cardsInStack(origin.stackId).length > 0) {
+      joinSlice(slice, origin.stackId);
+      return;
+    }
+    lead.stackX = origin?.x ?? lead.stackX;
+    lead.stackZ = origin?.z ?? lead.stackZ;
+    layoutStack(lead.stackId);
+  }
+
+  function dropIsBlocked(slice: TableCard[]): boolean {
+    const lead = slice[0];
+    if (!lead) return false;
+    const cell = gridCellAt(lead.group.position.x, lead.group.position.z);
+    const occupied = stackIdOnCell(cell.x, cell.z, lead.stackId);
+    return occupied !== null && !canJoinStacks(slice, occupied);
+  }
+
+  function catalogEntry(card: TableCard): CatalogCard | undefined {
+    return card.catalogId ? catalogCardById(card.catalogId) : undefined;
+  }
+
+  function catalogQuality(entry: CatalogCard): CardQuality {
+    if (entry.kind === "location") return entry.location.quality;
+    if (entry.kind === "item") return entry.item.quality;
+    return entry.template.quality;
+  }
+
+  function stackKind(card: TableCard): "item" | "blueprint" | "unique" {
+    const entry = catalogEntry(card);
+    if (!entry) return "unique";
+    if (entry.kind === "item") return "item";
+    if (entry.kind === "template" && entry.template.typeId === "item") {
+      return "item";
+    }
+    if (entry.kind === "template" && entry.template.typeId === "blueprint") {
+      return "blueprint";
+    }
+    return "unique";
+  }
+
+  function canJoinStacks(slice: TableCard[], stackId: number): boolean {
+    const target = cardsInStack(stackId);
+    if (slice.length === 0 || target.length === 0) return false;
+    if (target.length + slice.length > STACK_MAX) return false;
+    const kinds = [...target, ...slice].map(stackKind);
+    if (kinds.some((kind) => kind === "unique")) return false;
+    return kinds.every((kind) => kind === kinds[0]);
+  }
+
+  function nearestEmptyCell(
+    origin: { x: number; z: number },
+    ignoreStackId: number | null,
+  ): { x: number; z: number } {
+    if (stackIdOnCell(origin.x, origin.z, ignoreStackId) === null) return origin;
+    for (let ring = 1; ring < 24; ring++) {
+      for (let dz = -ring; dz <= ring; dz++) {
+        for (let dx = -ring; dx <= ring; dx++) {
+          if (Math.max(Math.abs(dx), Math.abs(dz)) !== ring) continue;
+          const x = origin.x + dx * GRID_CELL_X;
+          const z = origin.z + dz * GRID_CELL_Z;
+          if (stackIdOnCell(x, z, ignoreStackId) === null) return { x, z };
+        }
+      }
+    }
+    return origin;
+  }
+
+  function applyAimRingFit(card: TableCard): void {
+    const entry = catalogEntry(card);
+    if (!entry) {
+      card.aimRing.scale.set(1, 1, 1);
+      return;
+    }
+    const inset = FRAME_VISUAL_INSET[catalogQuality(entry)];
+    const visW =
+      cardWidth * (1 - (inset.left + inset.right) / FRAME_FACE.width);
+    const visH =
+      cardHeight * (1 - (inset.top + inset.bottom) / FRAME_FACE.height);
+    card.aimRing.scale.set(visW / cardWidth, visH / cardHeight, 1);
   }
 
   function updateDropTarget(slice: TableCard[]): void {
@@ -367,9 +512,15 @@ export function startBoard(
     cellHighlight.position.x = cell.x;
     cellHighlight.position.z = cell.z;
     cellHighlight.visible = true;
-    snapTargetStackId = stackIdOnCell(cell.x, cell.z, lead.stackId);
+    const occupied = stackIdOnCell(cell.x, cell.z, lead.stackId);
+    snapTargetStackId = occupied;
+    snapJoinAllowed = occupied !== null && canJoinStacks(slice, occupied);
     cellHighlightMat.color.setHex(
-      snapTargetStackId !== null ? 0x9fd4ff : 0xffe2a0,
+      occupied === null
+        ? DROP_EMPTY
+        : snapJoinAllowed
+          ? DROP_STACK_OK
+          : DROP_STACK_BLOCKED,
     );
   }
 
@@ -386,7 +537,9 @@ export function startBoard(
     const lead = slice[0];
     if (!lead) return null;
     const cell = gridCellAt(lead.group.position.x, lead.group.position.z);
-    return stackIdOnCell(cell.x, cell.z, lead.stackId);
+    const occupied = stackIdOnCell(cell.x, cell.z, lead.stackId);
+    if (occupied === null || !canJoinStacks(slice, occupied)) return null;
+    return occupied;
   }
 
   function bringToTop(slice: TableCard[]): void {
@@ -568,6 +721,7 @@ export function startBoard(
     const entry = catalogCardById(catalogId);
     if (!entry) return;
     card.catalogId = catalogId;
+    applyAimRingFit(card);
     const serial = ++card.paintSerial;
     const paint =
       entry.kind === "location"
@@ -687,6 +841,7 @@ export function startBoard(
     panning = false;
     panMoved = false;
     hideDropTarget();
+    hidePickupMarker();
     hoveredCard = null;
     hideCardZoom();
   }
@@ -827,6 +982,8 @@ export function startBoard(
     if (!dragging && Math.hypot(dx, dy) >= DRAG_THRESHOLD_PX) {
       dragging = true;
       hideCardZoom();
+      const lead = heldCards[0];
+      if (lead) showPickupMarker(lead);
       detachSlice(heldCards);
       renderer.domElement.style.cursor = "grabbing";
     }
@@ -876,18 +1033,23 @@ export function startBoard(
     dragging = false;
 
     if (wasDragging) {
-      const snapId = findSnapStackId(slice);
+      const blocked = dropIsBlocked(slice);
+      const snapId = blocked ? null : findSnapStackId(slice);
       hideDropTarget();
-      if (snapId !== null) {
+      if (blocked) {
+        restoreSliceToOrigin(slice);
+      } else if (snapId !== null) {
         joinSlice(slice, snapId);
       } else {
         placeSliceAsOwnStack(slice);
       }
+      hidePickupMarker();
       renderer.domElement.style.cursor = "grab";
       return;
     }
 
     hideDropTarget();
+    hidePickupMarker();
     layoutStack(lead.stackId);
     if (!stacked) {
       startFlip(lead);
@@ -943,7 +1105,15 @@ export function startBoard(
         snapTargetStackId !== null && card.stackId === snapTargetStackId;
       const hoverAim =
         hoveredCard === card && !held && !card.flipActive && heldCards.length === 0;
-      faceTint.setHex(held ? 0xfff1d6 : snapHot ? 0xd7f0ff : 0xffffff);
+      faceTint.setHex(
+        held
+          ? 0xfff1d6
+          : snapHot
+            ? snapJoinAllowed
+              ? FACE_STACK_OK
+              : FACE_STACK_BLOCKED
+            : 0xffffff,
+      );
       card.frontMat.color.lerp(faceTint, 0.15);
       card.backMat.color.lerp(faceTint, 0.15);
 
@@ -989,19 +1159,7 @@ export function startBoard(
   }
 
   function nextSpawnPosition(): { x: number; z: number } {
-    const origin = gridCellAt(lookTarget.x, lookTarget.z);
-    if (stackIdOnCell(origin.x, origin.z, null) === null) return origin;
-    for (let ring = 1; ring < 24; ring++) {
-      for (let dz = -ring; dz <= ring; dz++) {
-        for (let dx = -ring; dx <= ring; dx++) {
-          if (Math.max(Math.abs(dx), Math.abs(dz)) !== ring) continue;
-          const x = origin.x + dx * GRID_CELL_X;
-          const z = origin.z + dz * GRID_CELL_Z;
-          if (stackIdOnCell(x, z, null) === null) return { x, z };
-        }
-      }
-    }
-    return origin;
+    return nearestEmptyCell(gridCellAt(lookTarget.x, lookTarget.z), null);
   }
 
   function spawnCatalogCard(cardId: string): void {
@@ -1224,6 +1382,43 @@ function makeCellHighlightTexture(): THREE.CanvasTexture {
   ctx.shadowBlur = 0;
   ctx.strokeStyle = "rgba(255, 248, 220, 0.9)";
   ctx.lineWidth = 2.5;
+  ctx.stroke();
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  return texture;
+}
+
+function makePickupMarkerTexture(): THREE.CanvasTexture {
+  const canvas = document.createElement("canvas");
+  canvas.width = 384;
+  canvas.height = 512;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) {
+    throw new Error("2D canvas context unavailable");
+  }
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  const inset = 18;
+  const radius = 22;
+  const x = inset;
+  const y = inset;
+  const w = canvas.width - inset * 2;
+  const h = canvas.height - inset * 2;
+  ctx.beginPath();
+  ctx.moveTo(x + radius, y);
+  ctx.arcTo(x + w, y, x + w, y + h, radius);
+  ctx.arcTo(x + w, y + h, x, y + h, radius);
+  ctx.arcTo(x, y + h, x, y, radius);
+  ctx.arcTo(x, y, x + w, y, radius);
+  ctx.closePath();
+  ctx.fillStyle = "rgba(255, 236, 196, 0.10)";
+  ctx.fill();
+  ctx.setLineDash([16, 12]);
+  ctx.strokeStyle = "rgba(255, 232, 186, 0.88)";
+  ctx.lineWidth = 7;
+  ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.strokeStyle = "rgba(255, 248, 228, 0.55)";
+  ctx.lineWidth = 2;
   ctx.stroke();
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;

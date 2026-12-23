@@ -1,3 +1,4 @@
+import { paperSrc, type CardQuality } from "../cardFrame";
 import {
   CARD_FONTS,
   CARD_INK,
@@ -32,6 +33,7 @@ function loadImage(src: string): Promise<HTMLImageElement> {
 export async function paintTypeFrameFace(
   label: string,
   frameSrc: string,
+  quality: CardQuality = "plain",
 ): Promise<HTMLCanvasElement> {
   const canvas = document.createElement("canvas");
   canvas.width = FACE_W * FACE_PAINT_SCALE;
@@ -42,9 +44,14 @@ export async function paintTypeFrameFace(
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = "high";
 
-  const [, frame] = await Promise.all([ensureCardFonts(), loadImage(frameSrc)]);
+  const [, frame, paper] = await Promise.all([
+    ensureCardFonts(),
+    loadImage(frameSrc),
+    loadImage(paperSrc(quality)),
+  ]);
 
   ctx.clearRect(0, 0, FACE_W, FACE_H);
+  ctx.drawImage(paper, 0, 0, FACE_W, FACE_H);
   ctx.drawImage(frame, 0, 0, FACE_W, FACE_H);
 
   const box = FRAME_NAME_BOX;

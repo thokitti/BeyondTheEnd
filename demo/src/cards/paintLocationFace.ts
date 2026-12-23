@@ -2,7 +2,9 @@ import {
   FRAME_FACE,
   FRAME_LAYOUT,
   allFrameSrcs,
+  allPaperSrcs,
   frameSrc,
+  paperSrc,
 } from "../cardFrame";
 import {
   CARD_FONTS,
@@ -77,6 +79,7 @@ export async function preloadLocationArt(
 ): Promise<void> {
   const urls = new Set<string>([
     ...allFrameSrcs(),
+    ...allPaperSrcs(),
     ...locations.map((l) => plateSrc(l)),
     ...Object.values(ICON_META).map((m) => m.src),
   ]);
@@ -103,9 +106,10 @@ export async function paintLocationFace(
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = "high";
 
-  const [, frame, plate, ...iconImgs] = await Promise.all([
+  const [, frame, paper, plate, ...iconImgs] = await Promise.all([
     ensureCardFonts(),
     loadImage(frameSrc("location", loc.quality)),
+    loadImage(paperSrc(loc.quality)),
     loadImage(plateSrc(loc)),
     ...(["food", "metal", "fabric", "cells", "item"] as ResourceIconId[]).map(
       (id) => loadImage(ICON_META[id].src),
@@ -120,6 +124,7 @@ export async function paintLocationFace(
   };
 
   ctx.clearRect(0, 0, FACE_W, FACE_H);
+  ctx.drawImage(paper, 0, 0, FACE_W, FACE_H);
 
   const aw = FRAME_LAYOUT.art.right - FRAME_LAYOUT.art.left;
   const ah = FRAME_LAYOUT.art.bottom - FRAME_LAYOUT.art.top;

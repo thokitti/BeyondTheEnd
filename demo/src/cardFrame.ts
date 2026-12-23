@@ -1,13 +1,16 @@
 /**
  * Shared mat-frame set.
  *
- * Cards store type + quality. Frame art and layout boxes are resolved here,
- * so swapping the master set updates every face that inherits this catalog.
+ * Cards store type + quality. Frame art, paper, and layout boxes are resolved
+ * here, so swapping the master set updates every face that inherits this catalog.
+ *
+ * Face stack: paper (quality) → plate → punched frame (type + quality) → text.
  *
  * To replace the frames later:
  * 1. Drop new keyed PNGs at `type-{type}-{quality}-keyed.png`
- * 2. Remeasure FRAME_LAYOUT on the 768×1024 master
- * 3. Leave card data unchanged
+ * 2. Drop matching papers at `paper-{quality}-keyed.png`
+ * 3. Remeasure FRAME_LAYOUT on the 768×1024 master
+ * 4. Leave card data unchanged
  */
 
 export type CardQuality = "crude" | "plain" | "good" | "superior" | "pristine";
@@ -31,6 +34,7 @@ export const FRAME_SET = {
   face: { width: 768, height: 1024 },
   assetRoot: "/art/frame",
   filePattern: "type-{type}-{quality}-keyed.png",
+  paperPattern: "paper-{quality}-keyed.png",
 } as const;
 
 export const FRAME_FACE = FRAME_SET.face;
@@ -87,11 +91,34 @@ export function frameSrc(typeId: CardTypeId, quality: CardQuality): string {
   return `${FRAME_SET.assetRoot}/type-${typeId}-${quality}-keyed.png`;
 }
 
+export function paperSrc(quality: CardQuality): string {
+  return `${FRAME_SET.assetRoot}/paper-${quality}-keyed.png`;
+}
+
 export function allFrameSrcs(): string[] {
   return CARD_TYPE_STEPS.flatMap((type) =>
     QUALITY_STEPS.map((quality) => frameSrc(type.id, quality.id)),
   );
 }
+
+export function allPaperSrcs(): string[] {
+  return QUALITY_STEPS.map((quality) => paperSrc(quality.id));
+}
+
+/**
+ * Transparent margin of the keyed master, in 768×1024 pixels.
+ * Hover chrome should follow this silhouette, not the full face plane.
+ */
+export const FRAME_VISUAL_INSET: Record<
+  CardQuality,
+  { left: number; top: number; right: number; bottom: number }
+> = {
+  crude: { left: 20, top: 9, right: 12, bottom: 19 },
+  plain: { left: 8, top: 14, right: 5, bottom: 10 },
+  good: { left: 16, top: 18, right: 13, bottom: 13 },
+  superior: { left: 14, top: 16, right: 11, bottom: 16 },
+  pristine: { left: 17, top: 18, right: 13, bottom: 17 },
+};
 
 /** CSS % helpers for absolute boxes on the 3:4 face. */
 export function frameBoxCss(box: FrameBox): {

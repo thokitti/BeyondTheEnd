@@ -89,7 +89,7 @@ Only types needed to express the loop later. Everything else is cut or deferred.
 | **Blueprint** *(working)* | Scarce plans. Research / assemble into Locations, recipes, enhancements, or story — [`design/technology.md`](design/technology.md). | Khaki body; plan face |
 | **Story** | Intro + lore. Not board adjacency. | Narrative A3 card; not a mat frame |
 
-Shared mat chrome: **name on top**; one master frame; type currently from painted body color. Every play card has one quality: Crude, Plain, Good, Superior, or Pristine. Quality reads from wear and corner metal. Bulk goods are mat cards; type vs Item still open. Full table: [`design/overview.md`](design/overview.md#card-types-mvp). Frame inherit: [`design/gui.md`](design/gui.md#frame-inherit).
+Shared mat chrome: **name on top**; one master frame; type currently from painted body color. Every play card has one quality: Crude, Plain, Good, Superior, or Pristine. Quality reads from wear, corner metal, and paper. Papers sit under punched frames. Bulk goods are mat cards; type vs Item still open. Full table: [`design/overview.md`](design/overview.md#card-types-mvp). Frame inherit: [`design/gui.md`](design/gui.md#frame-inherit).
 
 Canon: [`design/cards/colonist.md`](design/cards/colonist.md), [`design/production.md`](design/production.md).
 

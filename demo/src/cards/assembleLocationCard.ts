@@ -1,4 +1,4 @@
-import { FRAME_LAYOUT, frameBoxCss, frameSrc } from "../cardFrame";
+import { FRAME_LAYOUT, frameBoxCss, frameSrc, paperSrc } from "../cardFrame";
 import {
   ICON_META,
   chancePoolTooltipDetail,
@@ -29,6 +29,7 @@ export function assembleLocationCard(loc: StarterLocation): HTMLElement {
 
   root.innerHTML = `
     <div class="loc-card-visual">
+      <img class="loc-card-paper" alt="" draggable="false" />
       <div class="loc-card-art-window">
         <img class="loc-card-plate" alt="" draggable="false" />
       </div>
@@ -51,6 +52,7 @@ export function assembleLocationCard(loc: StarterLocation): HTMLElement {
 
   const artWindow = root.querySelector<HTMLElement>(".loc-card-art-window");
   const plate = root.querySelector<HTMLImageElement>(".loc-card-plate");
+  const paper = root.querySelector<HTMLImageElement>(".loc-card-paper");
   const frame = root.querySelector<HTMLImageElement>(".loc-card-frame");
   const nameplate = root.querySelector<HTMLElement>(".loc-card-nameplate");
   const themeEl = root.querySelector<HTMLElement>(".loc-card-theme");
@@ -62,6 +64,7 @@ export function assembleLocationCard(loc: StarterLocation): HTMLElement {
   if (
     !artWindow ||
     !plate ||
+    !paper ||
     !frame ||
     !nameplate ||
     !themeEl ||
@@ -98,6 +101,7 @@ export function assembleLocationCard(loc: StarterLocation): HTMLElement {
     height: ioCss.height,
   });
 
+  paper.src = paperSrc(loc.quality);
   plate.src = plateSrc(loc);
   frame.src = frameSrc("location", loc.quality);
   nameEl.textContent = loc.cardLabel;

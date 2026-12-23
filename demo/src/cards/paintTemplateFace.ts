@@ -1,4 +1,4 @@
-import { FRAME_FACE, FRAME_LAYOUT, frameSrc } from "../cardFrame";
+import { FRAME_FACE, FRAME_LAYOUT, frameSrc, paperSrc } from "../cardFrame";
 import { CARD_FONTS, CARD_INK } from "../locationData";
 import type { TemplateCard } from "../templateData";
 import {
@@ -31,7 +31,7 @@ function loadImage(src: string): Promise<HTMLImageElement> {
   });
 }
 
-/** Paint a type-template face: quality frame, name, type/quality readout. */
+/** Paint a type-template face: paper, punched quality frame, name, type/quality readout. */
 export async function paintTemplateFace(
   card: TemplateCard,
   canvas?: HTMLCanvasElement,
@@ -45,12 +45,14 @@ export async function paintTemplateFace(
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = "high";
 
-  const [, frame] = await Promise.all([
+  const [, frame, paper] = await Promise.all([
     ensureCardFonts(),
     loadImage(frameSrc(card.typeId, card.quality)),
+    loadImage(paperSrc(card.quality)),
   ]);
 
   ctx.clearRect(0, 0, FACE_W, FACE_H);
+  ctx.drawImage(paper, 0, 0, FACE_W, FACE_H);
   ctx.drawImage(frame, 0, 0, FACE_W, FACE_H);
 
   const nameSize = cq(5.6);

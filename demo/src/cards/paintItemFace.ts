@@ -1,4 +1,4 @@
-import { FRAME_FACE, FRAME_LAYOUT, frameSrc } from "../cardFrame";
+import { FRAME_FACE, FRAME_LAYOUT, frameSrc, paperSrc } from "../cardFrame";
 import { CARD_FONTS, CARD_INK } from "../locationData";
 import { type WeaponItem } from "../itemData";
 import {
@@ -31,7 +31,7 @@ function loadImage(src: string): Promise<HTMLImageElement> {
   });
 }
 
-/** Paint an Item face: plate in the window, quality frame, name, quality readout. */
+/** Paint an Item face: paper, plate in the window, quality frame, name, quality readout. */
 export async function paintItemFace(
   item: WeaponItem,
   canvas?: HTMLCanvasElement,
@@ -45,13 +45,15 @@ export async function paintItemFace(
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = "high";
 
-  const [, frame, plate] = await Promise.all([
+  const [, frame, paper, plate] = await Promise.all([
     ensureCardFonts(),
     loadImage(frameSrc("item", item.quality)),
+    loadImage(paperSrc(item.quality)),
     loadImage(item.plateSrc),
   ]);
 
   ctx.clearRect(0, 0, FACE_W, FACE_H);
+  ctx.drawImage(paper, 0, 0, FACE_W, FACE_H);
 
   const aw = FRAME_LAYOUT.art.right - FRAME_LAYOUT.art.left;
   const ah = FRAME_LAYOUT.art.bottom - FRAME_LAYOUT.art.top;
