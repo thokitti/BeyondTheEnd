@@ -34,7 +34,8 @@ function resetGameHost(): void {
   const hint = document.createElement("p");
   hint.id = "hint";
   const inspectKey = formatBindCode(getBinding("inspectCard"));
-  hint.textContent = `Scroll to zoom · Drag empty mat to pan · Drag a card to lift it and those above · Drop snaps to a cell · Drop on a stack to pile · Click a lone card to flip · Hold ${inspectKey} and hover a card to inspect · Esc / Menu`;
+  const selectKey = formatBindCode(getBinding("multiSelect"));
+  hint.textContent = `Scroll to zoom · Right-drag empty mat to pan · Drag empty mat to select · Hold ${selectKey} and click to add cards · Drag a selection to move the group · Drop snaps to a cell · Drop on a stack to pile · Click a lone card to flip · Hold ${inspectKey} and hover a card to inspect · Esc / Menu`;
   game.appendChild(hint);
 }
 

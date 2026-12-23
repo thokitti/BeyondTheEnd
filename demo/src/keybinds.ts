@@ -14,10 +14,16 @@ export const KEYBIND_ACTIONS: {
     label: "Inspect card",
     help: "Hold while hovering a card to zoom it",
   },
+  {
+    id: "multiSelect",
+    label: "Multi-select",
+    help: "Hold to add cards to the selection, or drag a rectangle",
+  },
 ];
 
 export const DEFAULT_KEYBINDS: Keybinds = {
   inspectCard: "AltLeft",
+  multiSelect: "ShiftLeft",
 };
 
 const RESERVED_CODES = new Set([

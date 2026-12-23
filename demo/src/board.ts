@@ -9,6 +9,12 @@ import { paintTemplateFace } from "./cards/paintTemplateFace";
 import { mountDebugHud, type DebugHudHandles } from "./debugHud";
 import { isActionHeld, subscribeKeybinds } from "./keybinds";
 import type { StarterLocation } from "./locationData";
+import {
+  createPlayMat,
+  PLAY_MAT_CELL_X,
+  PLAY_MAT_CELL_Z,
+  type PlayMatHandles,
+} from "./playMat";
 
 const TABLE_Y = 0;
 const CARD_THICKNESS = 0.04;
@@ -23,14 +29,16 @@ const cardWidth = 1.5;
 const cardHeight = 2.0; // 1.5 / 2.0 === 0.75
 const CARD_FLIP_Y = TABLE_Y + cardWidth / 2 + 0.08;
 /** Playtest cell: one portrait card plus a small gutter. Cards snap to cell centers. */
-const GRID_CELL_X = 1.7;
-const GRID_CELL_Z = 2.2;
-const GRID_DIVISIONS = 48;
+const GRID_CELL_X = PLAY_MAT_CELL_X;
+const GRID_CELL_Z = PLAY_MAT_CELL_Z;
 /** Vertical peek so a stack stays countable. */
 const STACK_OFFSET_Z = 0.06;
 /** Slight yaw so stacked cards fan instead of blending into one silhouette. */
 const STACK_FAN_STEP = THREE.MathUtils.degToRad(3.2);
 const CARD_LIFT_CLEARANCE = CARD_LIFT_Y - CARD_REST_Y;
+/** Illegal drop: card shoots home, then settles onto the origin. */
+const SNAP_BACK_MS = 190;
+const SNAP_BACK_ARC = 0.52;
 const STACK_MAX = 5;
 const DROP_EMPTY = 0xffe2a0;
 const DROP_STACK_OK = 0x9fd4ff;
@@ -80,6 +88,7 @@ type BoardHandles = {
   onPointerMove: (e: PointerEvent) => void;
   onPointerUp: (e: PointerEvent) => void;
   onPointerLeave: () => void;
+  onContextMenu: (e: Event) => void;
   onWheel: (e: WheelEvent) => void;
   onResize: () => void;
   onKeyDown: (e: KeyboardEvent) => void;
@@ -156,47 +165,34 @@ export function startBoard(
   scene.add(keyLight.target);
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
-  /** Large felt that recenters under the view — board feels endless. */
-  const matSize = 80;
-  const mat = new THREE.Mesh(
-    new THREE.PlaneGeometry(matSize, matSize),
-    new THREE.MeshStandardMaterial({
-      color: 0x6a8264,
-      roughness: 0.92,
-      metalness: 0.05,
-    }),
+  const groundFallback = new THREE.Mesh(
+    new THREE.PlaneGeometry(48, 48),
+    new THREE.MeshBasicMaterial({ color: 0x3a3428 }),
   );
-  mat.rotation.x = -Math.PI / 2;
-  mat.position.y = TABLE_Y;
-  mat.receiveShadow = true;
-  scene.add(mat);
+  groundFallback.rotation.x = -Math.PI / 2;
+  groundFallback.position.y = TABLE_Y;
+  scene.add(groundFallback);
 
-  const grid = new THREE.GridHelper(
-    GRID_DIVISIONS,
-    GRID_DIVISIONS,
-    0x314338,
-    0x314338,
-  );
-  grid.scale.set(GRID_CELL_X, 1, GRID_CELL_Z);
-  grid.position.y = 0.004;
-  const gridMaterials = Array.isArray(grid.material)
-    ? grid.material
-    : [grid.material];
-  for (const material of gridMaterials) {
-    material.transparent = true;
-    material.opacity = 0.42;
-    material.depthWrite = false;
+  let playMat: PlayMatHandles | null = null;
+  void createPlayMat(options.startingLocation?.id)
+    .then((mat) => {
+      if (generation !== boardGeneration) {
+        mat.dispose();
+        return;
+      }
+      playMat = mat;
+      scene.add(mat.group);
+      groundFallback.visible = false;
+    })
+    .catch((error: unknown) => {
+      console.error(error);
+    });
+
+  function cellAllowsDrop(x: number, z: number): boolean {
+    return playMat ? playMat.canPlaceAt(x, z) : true;
   }
-  scene.add(grid);
 
   function syncMatUnderView(): void {
-    mat.position.x = lookTarget.x;
-    mat.position.z = lookTarget.z;
-    // Keep cell centers on the world lattice while the felt follows the view.
-    grid.position.x =
-      Math.round(lookTarget.x / GRID_CELL_X) * GRID_CELL_X + GRID_CELL_X * 0.5;
-    grid.position.z =
-      Math.round(lookTarget.z / GRID_CELL_Z) * GRID_CELL_Z + GRID_CELL_Z * 0.5;
     keyLight.position.set(lookTarget.x + 6, 18, lookTarget.z + 4);
     keyLight.target.position.copy(lookTarget);
   }
@@ -215,40 +211,63 @@ export function startBoard(
   const cards: TableCard[] = [];
   let nextInstanceId = 1;
   let nextStackId = 1;
-  let snapTargetStackId: number | null = null;
-  let snapJoinAllowed = false;
+  const snapJoinByStack = new Map<number, boolean>();
   const cellHighlightTex = makeCellHighlightTexture();
-  const cellHighlightMat = new THREE.MeshBasicMaterial({
-    map: cellHighlightTex,
-    transparent: true,
-    depthWrite: false,
-    opacity: 0.92,
-  });
-  const cellHighlight = new THREE.Mesh(
-    new THREE.PlaneGeometry(GRID_CELL_X, GRID_CELL_Z),
-    cellHighlightMat,
-  );
-  cellHighlight.rotation.x = -Math.PI / 2;
-  cellHighlight.position.y = 0.012;
-  cellHighlight.renderOrder = 2;
-  cellHighlight.visible = false;
-  cellHighlight.raycast = () => {};
-  scene.add(cellHighlight);
+  const cellHighlightGeo = new THREE.PlaneGeometry(GRID_CELL_X, GRID_CELL_Z);
+  type CellMark = {
+    mesh: THREE.Mesh;
+    mat: THREE.MeshBasicMaterial;
+  };
+  const cellMarks: CellMark[] = [];
+
+  function ensureCellMark(index: number): CellMark {
+    const existing = cellMarks[index];
+    if (existing) return existing;
+    const mat = new THREE.MeshBasicMaterial({
+      map: cellHighlightTex,
+      transparent: true,
+      depthWrite: false,
+      opacity: 0.92,
+    });
+    const mesh = new THREE.Mesh(cellHighlightGeo, mat);
+    mesh.rotation.x = -Math.PI / 2;
+    mesh.position.y = 0.012;
+    mesh.renderOrder = 2;
+    mesh.visible = false;
+    mesh.raycast = () => {};
+    scene.add(mesh);
+    const mark = { mesh, mat };
+    cellMarks[index] = mark;
+    return mark;
+  }
 
   const pickupMarkerTex = makePickupMarkerTexture();
-  const pickupMarkerMat = new THREE.MeshBasicMaterial({
-    map: pickupMarkerTex,
-    transparent: true,
-    depthWrite: false,
-    opacity: 0.88,
-  });
-  const pickupMarker = new THREE.Mesh(faceGeo, pickupMarkerMat);
-  pickupMarker.rotation.x = -Math.PI / 2;
-  pickupMarker.position.y = 0.018;
-  pickupMarker.renderOrder = 3;
-  pickupMarker.visible = false;
-  pickupMarker.raycast = () => {};
-  scene.add(pickupMarker);
+  type PickupMark = {
+    mesh: THREE.Mesh;
+    mat: THREE.MeshBasicMaterial;
+  };
+  const pickupMarks: PickupMark[] = [];
+
+  function ensurePickupMark(index: number): PickupMark {
+    const existing = pickupMarks[index];
+    if (existing) return existing;
+    const mat = new THREE.MeshBasicMaterial({
+      map: pickupMarkerTex,
+      transparent: true,
+      depthWrite: false,
+      opacity: 0.88,
+    });
+    const mesh = new THREE.Mesh(faceGeo, mat);
+    mesh.rotation.x = -Math.PI / 2;
+    mesh.position.y = 0.018;
+    mesh.renderOrder = 3;
+    mesh.visible = false;
+    mesh.raycast = () => {};
+    scene.add(mesh);
+    const mark = { mesh, mat };
+    pickupMarks[index] = mark;
+    return mark;
+  }
 
   type PickupOrigin = {
     stackId: number;
@@ -258,9 +277,34 @@ export function startBoard(
   };
   let pickupOrigin: PickupOrigin | null = null;
 
-  function anyFlipActive(): boolean {
-    return cards.some((c) => c.flipActive);
-  }
+  type DragOrigin = {
+    instanceId: number;
+    stackId: number;
+    stackIndex: number;
+    stackX: number;
+    stackZ: number;
+  };
+  let dragOrigins: DragOrigin[] = [];
+  let groupMove = false;
+  const selectedCardIds = new Set<number>();
+
+  type SnapBackCard = {
+    card: TableCard;
+    fromX: number;
+    fromZ: number;
+    fromY: number;
+    fromRotY: number;
+    toX: number;
+    toZ: number;
+    toY: number;
+    toRotY: number;
+  };
+  type SnapBackState = {
+    slice: TableCard[];
+    cards: SnapBackCard[];
+    startMs: number;
+  };
+  let snapBack: SnapBackState | null = null;
 
   function cardsInStack(stackId: number): TableCard[] {
     return cards
@@ -369,11 +413,17 @@ export function startBoard(
   function stackIdOnCell(
     x: number,
     z: number,
-    ignoreStackId: number | null,
+    ignoreStackId: number | ReadonlySet<number> | null,
   ): number | null {
     const seen = new Set<number>();
     for (const other of cards) {
-      if (ignoreStackId !== null && other.stackId === ignoreStackId) continue;
+      if (ignoreStackId !== null) {
+        if (typeof ignoreStackId === "number") {
+          if (other.stackId === ignoreStackId) continue;
+        } else if (ignoreStackId.has(other.stackId)) {
+          continue;
+        }
+      }
       if (seen.has(other.stackId)) continue;
       seen.add(other.stackId);
       const base = stackBase(other.stackId);
@@ -384,14 +434,94 @@ export function startBoard(
   }
 
   function hideDropTarget(): void {
-    snapTargetStackId = null;
-    snapJoinAllowed = false;
-    cellHighlight.visible = false;
+    snapJoinByStack.clear();
+    for (const mark of cellMarks) {
+      mark.mesh.visible = false;
+    }
   }
 
   function hidePickupMarker(): void {
-    pickupMarker.visible = false;
+    for (const mark of pickupMarks) {
+      mark.mesh.visible = false;
+    }
     pickupOrigin = null;
+    dragOrigins = [];
+    groupMove = false;
+  }
+
+  function isCardSelected(card: TableCard): boolean {
+    return selectedCardIds.has(card.instanceId);
+  }
+
+  function selectedStacks(): number[] {
+    const ids = new Set<number>();
+    for (const card of cards) {
+      if (selectedCardIds.has(card.instanceId)) ids.add(card.stackId);
+    }
+    return [...ids];
+  }
+
+  function cardsInSelectedStacks(): TableCard[] {
+    const stackIds = new Set(selectedStacks());
+    return cards.filter((card) => stackIds.has(card.stackId));
+  }
+
+  function clearSelection(): void {
+    selectedCardIds.clear();
+  }
+
+  function selectStack(stackId: number, additive: boolean): void {
+    if (!additive) selectedCardIds.clear();
+    for (const card of cardsInStack(stackId)) {
+      selectedCardIds.add(card.instanceId);
+    }
+  }
+
+  function toggleStackSelection(stackId: number): void {
+    const members = cardsInStack(stackId);
+    const allSelected =
+      members.length > 0 && members.every((card) => isCardSelected(card));
+    if (allSelected) {
+      for (const card of members) selectedCardIds.delete(card.instanceId);
+      return;
+    }
+    for (const card of members) selectedCardIds.add(card.instanceId);
+  }
+
+  function rememberDragOrigins(slice: TableCard[]): void {
+    dragOrigins = slice.map((card) => ({
+      instanceId: card.instanceId,
+      stackId: card.stackId,
+      stackIndex: card.stackIndex,
+      stackX: card.stackX,
+      stackZ: card.stackZ,
+    }));
+  }
+
+  function originForCard(card: TableCard): DragOrigin | undefined {
+    return dragOrigins.find((origin) => origin.instanceId === card.instanceId);
+  }
+
+  function isSnapping(card: TableCard): boolean {
+    return snapBack !== null && snapBack.slice.includes(card);
+  }
+
+  function placePickupMark(index: number, lead: TableCard): void {
+    const mark = ensurePickupMark(index);
+    const entry = catalogEntry(lead);
+    if (entry) {
+      const inset = FRAME_VISUAL_INSET[catalogQuality(entry)];
+      const visW =
+        cardWidth * (1 - (inset.left + inset.right) / FRAME_FACE.width);
+      const visH =
+        cardHeight * (1 - (inset.top + inset.bottom) / FRAME_FACE.height);
+      mark.mesh.scale.set(visW / cardWidth, visH / cardHeight, 1);
+    } else {
+      mark.mesh.scale.set(1, 1, 1);
+    }
+    mark.mesh.position.x = lead.stackX;
+    mark.mesh.position.z = lead.stackZ;
+    mark.mesh.visible = true;
   }
 
   function showPickupMarker(lead: TableCard): void {
@@ -401,23 +531,44 @@ export function startBoard(
       x: lead.stackX,
       z: lead.stackZ,
     };
-    const entry = catalogEntry(lead);
-    if (entry) {
-      const inset = FRAME_VISUAL_INSET[catalogQuality(entry)];
-      const visW =
-        cardWidth * (1 - (inset.left + inset.right) / FRAME_FACE.width);
-      const visH =
-        cardHeight * (1 - (inset.top + inset.bottom) / FRAME_FACE.height);
-      pickupMarker.scale.set(visW / cardWidth, visH / cardHeight, 1);
-    } else {
-      pickupMarker.scale.set(1, 1, 1);
+    rememberDragOrigins(heldCards);
+    placePickupMark(0, lead);
+    for (let i = 1; i < pickupMarks.length; i++) {
+      pickupMarks[i].mesh.visible = false;
     }
-    pickupMarker.position.x = lead.stackX;
-    pickupMarker.position.z = lead.stackZ;
-    pickupMarker.visible = true;
+  }
+
+  function showGroupPickupMarkers(slice: TableCard[]): void {
+    rememberDragOrigins(slice);
+    const seen = new Set<number>();
+    let index = 0;
+    for (const card of slice) {
+      if (seen.has(card.stackId)) continue;
+      seen.add(card.stackId);
+      const lead = cardsInStack(card.stackId)[0] ?? card;
+      placePickupMark(index, lead);
+      index += 1;
+    }
+    for (let i = index; i < pickupMarks.length; i++) {
+      pickupMarks[i].mesh.visible = false;
+    }
   }
 
   function restoreSliceToOrigin(slice: TableCard[]): void {
+    if (groupMove || dragOrigins.length > 1) {
+      const stackIds = new Set<number>();
+      for (const card of slice) {
+        const origin = originForCard(card);
+        if (!origin) continue;
+        card.stackId = origin.stackId;
+        card.stackIndex = origin.stackIndex;
+        card.stackX = origin.stackX;
+        card.stackZ = origin.stackZ;
+        stackIds.add(origin.stackId);
+      }
+      for (const stackId of stackIds) layoutStack(stackId);
+      return;
+    }
     const origin = pickupOrigin;
     const lead = slice[0];
     if (!lead) return;
@@ -430,12 +581,181 @@ export function startBoard(
     layoutStack(lead.stackId);
   }
 
+  function snapBackTargets(slice: TableCard[]): SnapBackCard[] {
+    if (groupMove || dragOrigins.length > 1) {
+      const stackCounts = new Map<number, number>();
+      for (const origin of dragOrigins) {
+        stackCounts.set(
+          origin.stackId,
+          Math.max(stackCounts.get(origin.stackId) ?? 0, origin.stackIndex + 1),
+        );
+      }
+      return slice.map((card) => {
+        const origin = originForCard(card);
+        const index = origin?.stackIndex ?? card.stackIndex;
+        const count = origin
+          ? (stackCounts.get(origin.stackId) ?? 1)
+          : cardsInStack(card.stackId).length;
+        return {
+          card,
+          fromX: card.group.position.x,
+          fromZ: card.group.position.z,
+          fromY: card.group.position.y,
+          fromRotY: card.group.rotation.y,
+          toX: origin?.stackX ?? card.stackX,
+          toZ: (origin?.stackZ ?? card.stackZ) + index * STACK_OFFSET_Z,
+          toY: CARD_REST_Y + index * CARD_THICKNESS,
+          toRotY: stackFanYaw(index, count),
+        };
+      });
+    }
+    const origin = pickupOrigin;
+    const remaining =
+      origin && cardsInStack(origin.stackId).length > 0
+        ? cardsInStack(origin.stackId)
+        : [];
+    const joinRemaining = remaining.length > 0;
+    const originX = origin?.x ?? slice[0]?.stackX ?? 0;
+    const originZ = origin?.z ?? slice[0]?.stackZ ?? 0;
+    const startIndex = joinRemaining ? remaining.length : 0;
+    const count = startIndex + slice.length;
+    return slice.map((card, i) => {
+      const index = startIndex + i;
+      return {
+        card,
+        fromX: card.group.position.x,
+        fromZ: card.group.position.z,
+        fromY: card.group.position.y,
+        fromRotY: card.group.rotation.y,
+        toX: originX,
+        toZ: originZ + index * STACK_OFFSET_Z,
+        toY: CARD_REST_Y + index * CARD_THICKNESS,
+        toRotY: stackFanYaw(index, count),
+      };
+    });
+  }
+
+  function startSnapBack(slice: TableCard[]): void {
+    if (slice.length === 0) return;
+    bringToTop(slice);
+    snapBack = {
+      slice,
+      cards: snapBackTargets(slice),
+      startMs: performance.now(),
+    };
+  }
+
+  function finishSnapBack(): void {
+    if (!snapBack) return;
+    const slice = snapBack.slice;
+    snapBack = null;
+    restoreSliceToOrigin(slice);
+    hidePickupMarker();
+  }
+
+  function updateSnapBack(now: number): void {
+    if (!snapBack) return;
+    const t = Math.min(1, (now - snapBack.startMs) / SNAP_BACK_MS);
+    const fly = easeOutCubic(t);
+    const landStart = 0.78;
+    const land = t < landStart ? 0 : easeInCubic((t - landStart) / (1 - landStart));
+    const arc =
+      Math.sin(Math.min(1, t / landStart) * Math.PI) * SNAP_BACK_ARC * (1 - land);
+
+    for (const item of snapBack.cards) {
+      const card = item.card;
+      card.group.position.x = THREE.MathUtils.lerp(item.fromX, item.toX, fly);
+      card.group.position.z = THREE.MathUtils.lerp(item.fromZ, item.toZ, fly);
+      const airY =
+        THREE.MathUtils.lerp(item.fromY, CARD_LIFT_Y + 0.18, Math.min(1, fly * 1.6)) +
+        arc;
+      card.group.position.y = THREE.MathUtils.lerp(airY, item.toY, land);
+      card.group.rotation.y = THREE.MathUtils.lerp(
+        item.fromRotY,
+        item.toRotY,
+        fly,
+      );
+    }
+
+    if (t >= 1) finishSnapBack();
+  }
+
   function dropIsBlocked(slice: TableCard[]): boolean {
     const lead = slice[0];
     if (!lead) return false;
     const cell = gridCellAt(lead.group.position.x, lead.group.position.z);
+    if (!cellAllowsDrop(cell.x, cell.z)) return true;
     const occupied = stackIdOnCell(cell.x, cell.z, lead.stackId);
     return occupied !== null && !canJoinStacks(slice, occupied);
+  }
+
+  type GroupDropMove = {
+    stackId: number;
+    cards: TableCard[];
+    destX: number;
+    destZ: number;
+    joinId: number | null;
+    allowed: boolean;
+  };
+
+  function movingStackIds(slice: TableCard[]): Set<number> {
+    return new Set(slice.map((card) => card.stackId));
+  }
+
+  function planGroupDrop(slice: TableCard[], lead: TableCard): GroupDropMove[] {
+    const leadOrigin = originForCard(lead);
+    const from = gridCellAt(
+      leadOrigin?.stackX ?? lead.stackX,
+      leadOrigin?.stackZ ?? lead.stackZ,
+    );
+    const to = gridCellAt(lead.group.position.x, lead.group.position.z);
+    const dx = to.x - from.x;
+    const dz = to.z - from.z;
+    const ignore = movingStackIds(slice);
+    const seen = new Set<number>();
+    const moves: GroupDropMove[] = [];
+    for (const card of slice) {
+      if (seen.has(card.stackId)) continue;
+      seen.add(card.stackId);
+      const origin = originForCard(card);
+      const originCell = gridCellAt(
+        origin?.stackX ?? card.stackX,
+        origin?.stackZ ?? card.stackZ,
+      );
+      const destX = originCell.x + dx;
+      const destZ = originCell.z + dz;
+      const stackCards = slice
+        .filter((member) => member.stackId === card.stackId)
+        .sort((a, b) => a.stackIndex - b.stackIndex);
+      const occupied = stackIdOnCell(destX, destZ, ignore);
+      const joinOk =
+        occupied !== null && canJoinStacks(stackCards, occupied);
+      moves.push({
+        stackId: card.stackId,
+        cards: stackCards,
+        destX,
+        destZ,
+        joinId: joinOk ? occupied : null,
+        allowed:
+          cellAllowsDrop(destX, destZ) && (occupied === null || joinOk),
+      });
+    }
+    return moves;
+  }
+
+  function applyGroupDrop(moves: GroupDropMove[]): void {
+    for (const move of moves) {
+      if (move.joinId !== null) {
+        joinSlice(move.cards, move.joinId);
+        continue;
+      }
+      if (move.cards.length === 0) continue;
+      for (const member of move.cards) {
+        member.stackX = move.destX;
+        member.stackZ = move.destZ;
+      }
+      layoutStack(move.stackId);
+    }
   }
 
   function catalogEntry(card: TableCard): CatalogCard | undefined {
@@ -464,6 +784,7 @@ export function startBoard(
   function canJoinStacks(slice: TableCard[], stackId: number): boolean {
     const target = cardsInStack(stackId);
     if (slice.length === 0 || target.length === 0) return false;
+    if (target.some((card) => card.flipActive)) return false;
     if (target.length + slice.length > STACK_MAX) return false;
     const kinds = [...target, ...slice].map(stackKind);
     if (kinds.some((kind) => kind === "unique")) return false;
@@ -474,14 +795,24 @@ export function startBoard(
     origin: { x: number; z: number },
     ignoreStackId: number | null,
   ): { x: number; z: number } {
-    if (stackIdOnCell(origin.x, origin.z, ignoreStackId) === null) return origin;
+    if (
+      cellAllowsDrop(origin.x, origin.z) &&
+      stackIdOnCell(origin.x, origin.z, ignoreStackId) === null
+    ) {
+      return origin;
+    }
     for (let ring = 1; ring < 24; ring++) {
       for (let dz = -ring; dz <= ring; dz++) {
         for (let dx = -ring; dx <= ring; dx++) {
           if (Math.max(Math.abs(dx), Math.abs(dz)) !== ring) continue;
           const x = origin.x + dx * GRID_CELL_X;
           const z = origin.z + dz * GRID_CELL_Z;
-          if (stackIdOnCell(x, z, ignoreStackId) === null) return { x, z };
+          if (
+            cellAllowsDrop(x, z) &&
+            stackIdOnCell(x, z, ignoreStackId) === null
+          ) {
+            return { x, z };
+          }
         }
       }
     }
@@ -502,26 +833,71 @@ export function startBoard(
     card.aimRing.scale.set(visW / cardWidth, visH / cardHeight, 1);
   }
 
+  function showCellMark(
+    index: number,
+    x: number,
+    z: number,
+    color: number,
+  ): void {
+    const mark = ensureCellMark(index);
+    mark.mesh.position.x = x;
+    mark.mesh.position.z = z;
+    mark.mesh.visible = true;
+    mark.mat.color.setHex(color);
+  }
+
   function updateDropTarget(slice: TableCard[]): void {
     const lead = slice[0];
     if (!lead) {
       hideDropTarget();
       return;
     }
+    if (groupMove) {
+      const moves = planGroupDrop(slice, lead);
+      snapJoinByStack.clear();
+      moves.forEach((move, index) => {
+        showCellMark(
+          index,
+          move.destX,
+          move.destZ,
+          move.allowed ? DROP_STACK_OK : DROP_STACK_BLOCKED,
+        );
+        if (move.joinId !== null) {
+          snapJoinByStack.set(move.joinId, true);
+        } else if (!move.allowed) {
+          const occupied = stackIdOnCell(
+            move.destX,
+            move.destZ,
+            movingStackIds(slice),
+          );
+          if (occupied !== null) snapJoinByStack.set(occupied, false);
+        }
+      });
+      for (let i = moves.length; i < cellMarks.length; i++) {
+        cellMarks[i].mesh.visible = false;
+      }
+      return;
+    }
     const cell = gridCellAt(lead.group.position.x, lead.group.position.z);
-    cellHighlight.position.x = cell.x;
-    cellHighlight.position.z = cell.z;
-    cellHighlight.visible = true;
     const occupied = stackIdOnCell(cell.x, cell.z, lead.stackId);
-    snapTargetStackId = occupied;
-    snapJoinAllowed = occupied !== null && canJoinStacks(slice, occupied);
-    cellHighlightMat.color.setHex(
-      occupied === null
-        ? DROP_EMPTY
-        : snapJoinAllowed
-          ? DROP_STACK_OK
-          : DROP_STACK_BLOCKED,
+    const joinAllowed = occupied !== null && canJoinStacks(slice, occupied);
+    snapJoinByStack.clear();
+    if (occupied !== null) snapJoinByStack.set(occupied, joinAllowed);
+    showCellMark(
+      0,
+      cell.x,
+      cell.z,
+      !cellAllowsDrop(cell.x, cell.z)
+        ? DROP_STACK_BLOCKED
+        : occupied === null
+          ? DROP_EMPTY
+          : joinAllowed
+            ? DROP_STACK_OK
+            : DROP_STACK_BLOCKED,
     );
+    for (let i = 1; i < cellMarks.length; i++) {
+      cellMarks[i].mesh.visible = false;
+    }
   }
 
   function placeSliceAsOwnStack(slice: TableCard[]): void {
@@ -795,6 +1171,11 @@ export function startBoard(
   let heldCards: TableCard[] = [];
   let hoveredCard: TableCard | null = null;
   let panning = false;
+  let marqueePending = false;
+  let marqueeBoxing = false;
+  let marqueeAdditive = false;
+  const marqueeBase = new Set<number>();
+  let grabbedCard: TableCard | null = null;
 
   function isHeld(card: TableCard): boolean {
     return heldCards.includes(card);
@@ -803,6 +1184,86 @@ export function startBoard(
   let downX = 0;
   let downY = 0;
   const panLastHit = new THREE.Vector3();
+
+  const marqueeEl = document.createElement("div");
+  marqueeEl.id = "board-marquee";
+  container.appendChild(marqueeEl);
+
+  function hideMarquee(): void {
+    marqueeEl.style.display = "none";
+    marqueePending = false;
+    marqueeBoxing = false;
+  }
+
+  function paintMarquee(x1: number, y1: number): void {
+    const left = Math.min(downX, x1);
+    const top = Math.min(downY, y1);
+    marqueeEl.style.display = "block";
+    marqueeEl.style.left = `${left}px`;
+    marqueeEl.style.top = `${top}px`;
+    marqueeEl.style.width = `${Math.abs(x1 - downX)}px`;
+    marqueeEl.style.height = `${Math.abs(y1 - downY)}px`;
+  }
+
+  function cardScreenAabb(card: TableCard): {
+    minX: number;
+    minY: number;
+    maxX: number;
+    maxY: number;
+  } {
+    camera.updateMatrixWorld();
+    card.group.updateMatrixWorld(true);
+    const hw = cardWidth * 0.5;
+    const hh = cardHeight * 0.5;
+    const corners = [
+      new THREE.Vector3(-hw, 0, -hh),
+      new THREE.Vector3(hw, 0, -hh),
+      new THREE.Vector3(-hw, 0, hh),
+      new THREE.Vector3(hw, 0, hh),
+    ];
+    let minX = Infinity;
+    let minY = Infinity;
+    let maxX = -Infinity;
+    let maxY = -Infinity;
+    for (const corner of corners) {
+      corner.applyMatrix4(card.group.matrixWorld);
+      corner.project(camera);
+      const sx = (corner.x * 0.5 + 0.5) * window.innerWidth;
+      const sy = (-corner.y * 0.5 + 0.5) * window.innerHeight;
+      minX = Math.min(minX, sx);
+      minY = Math.min(minY, sy);
+      maxX = Math.max(maxX, sx);
+      maxY = Math.max(maxY, sy);
+    }
+    return { minX, minY, maxX, maxY };
+  }
+
+  function applyMarqueeSelection(x1: number, y1: number): void {
+    const left = Math.min(downX, x1);
+    const right = Math.max(downX, x1);
+    const top = Math.min(downY, y1);
+    const bottom = Math.max(downY, y1);
+    selectedCardIds.clear();
+    if (marqueeAdditive) {
+      for (const id of marqueeBase) selectedCardIds.add(id);
+    }
+    const hitStacks = new Set<number>();
+    for (const card of cards) {
+      if (card.flipActive) continue;
+      const box = cardScreenAabb(card);
+      const overlaps =
+        box.minX <= right &&
+        box.maxX >= left &&
+        box.minY <= bottom &&
+        box.maxY >= top;
+      if (overlaps) hitStacks.add(card.stackId);
+    }
+    for (const stackId of hitStacks) {
+      for (const member of cardsInStack(stackId)) {
+        selectedCardIds.add(member.instanceId);
+      }
+    }
+  }
 
   function setPointerFromEvent(event: PointerEvent): void {
     pointer.x = (event.clientX / window.innerWidth) * 2 - 1;
@@ -814,11 +1275,13 @@ export function startBoard(
     return raycaster.ray.intersectPlane(tablePlane, hitPoint) !== null;
   }
 
-  function hitCard(): TableCard | null {
+  function hitCard(skipFlipping = false): TableCard | null {
     camera.updateMatrixWorld();
     scene.updateMatrixWorld(true);
     raycaster.setFromCamera(pointer, camera);
-    const meshes = cards.flatMap((c) => [c.frontMesh, c.backMesh]);
+    const meshes = cards
+      .filter((c) => !skipFlipping || !c.flipActive)
+      .flatMap((c) => [c.frontMesh, c.backMesh]);
     const hits = raycaster.intersectObjects(meshes, false);
     if (hits.length === 0) return null;
     const card = hits[0].object.userData.tableCard as TableCard | undefined;
@@ -835,17 +1298,6 @@ export function startBoard(
     );
   }
 
-  function clearPointerGesture(): void {
-    heldCards = [];
-    dragging = false;
-    panning = false;
-    panMoved = false;
-    hideDropTarget();
-    hidePickupMarker();
-    hoveredCard = null;
-    hideCardZoom();
-  }
-
   function easeOutQuad(t: number): number {
     return 1 - (1 - t) * (1 - t);
   }
@@ -854,13 +1306,21 @@ export function startBoard(
     return t * t;
   }
 
+  function easeOutCubic(t: number): number {
+    return 1 - (1 - t) * (1 - t) * (1 - t);
+  }
+
+  function easeInCubic(t: number): number {
+    return t * t * t;
+  }
+
   function startFlip(card: TableCard): void {
     card.flipActive = true;
     card.flipStartMs = performance.now();
     card.flipFromY = card.group.position.y;
     card.flipFromRotZ = card.group.rotation.z;
     card.flipTargetRotZ = card.flipFromRotZ + Math.PI;
-    renderer.domElement.style.cursor = "default";
+    renderer.domElement.style.cursor = "grab";
   }
 
   function updateFlip(now: number): void {
@@ -899,27 +1359,70 @@ export function startBoard(
     }
   }
 
+  function beginPan(): void {
+    heldCards = [];
+    grabbedCard = null;
+    hoveredCard = null;
+    hideCardZoom();
+    hideMarquee();
+    panning = true;
+    panMoved = false;
+    panLastHit.copy(hitPoint);
+    renderer.domElement.style.cursor = "grabbing";
+  }
+
   function onPointerDown(event: PointerEvent): void {
-    if (event.button !== 0 || anyFlipActive()) return;
+    const panButton = event.button === 1 || event.button === 2;
+    if (event.button !== 0 && !panButton) return;
+    if (snapBack) return;
     setPointerFromEvent(event);
     if (!projectOntoTable()) return;
 
     downX = event.clientX;
     downY = event.clientY;
+
     try {
       renderer.domElement.setPointerCapture(event.pointerId);
     } catch {
       // Synthetic / already-captured pointers still drag via window listeners.
     }
 
-    const hit = hitCard();
+    if (panButton) {
+      event.preventDefault();
+      beginPan();
+      return;
+    }
+
+    const hit = hitCard(true);
+    // A click that only lands on a card mid-flip should not start a marquee.
+    if (!hit && hitCard()?.flipActive) return;
+
+    const additive = isActionHeld("multiSelect");
+
     if (hit) {
-      heldCards = cardsFromHereUp(hit);
       hoveredCard = null;
       hideCardZoom();
       dragging = false;
       panning = false;
+      hideMarquee();
       hideDropTarget();
+      grabbedCard = hit;
+      if (additive) {
+        toggleStackSelection(hit.stackId);
+        heldCards = [];
+        renderer.domElement.style.cursor = "grab";
+        return;
+      }
+      const selected = selectedStacks();
+      if (selected.length > 1 && isCardSelected(hit)) {
+        const group = cardsInSelectedStacks();
+        heldCards = [hit, ...group.filter((card) => card !== hit)];
+        groupMove = true;
+      } else {
+        selectStack(hit.stackId, false);
+        heldCards = cardsFromHereUp(hit);
+        groupMove = false;
+      }
       bringToTop(heldCards);
       dragOffset.set(
         hit.group.position.x - hitPoint.x,
@@ -930,25 +1433,41 @@ export function startBoard(
       return;
     }
 
-    // Empty mat: pan the endless board
+    // Empty mat: drag a rectangle to select. Right/middle-drag still pans.
     heldCards = [];
+    grabbedCard = null;
     hoveredCard = null;
     hideCardZoom();
-    panning = true;
-    panMoved = false;
-    panLastHit.copy(hitPoint);
-    renderer.domElement.style.cursor = "grabbing";
+    panning = false;
+    marqueePending = true;
+    marqueeBoxing = false;
+    marqueeAdditive = additive;
+    marqueeBase.clear();
+    if (additive) {
+      for (const id of selectedCardIds) marqueeBase.add(id);
+    }
+    renderer.domElement.style.cursor = "crosshair";
   }
 
   function onPointerMove(event: PointerEvent): void {
     setPointerFromEvent(event);
 
-    if ((heldCards.length > 0 || panning) && event.buttons === 0) {
+    if (
+      (heldCards.length > 0 || panning || marqueePending || marqueeBoxing) &&
+      event.buttons === 0
+    ) {
       onPointerUp(event);
     }
 
-    if (anyFlipActive()) {
-      renderer.domElement.style.cursor = "default";
+    if (marqueePending || marqueeBoxing) {
+      const dx = event.clientX - downX;
+      const dy = event.clientY - downY;
+      if (!marqueeBoxing && Math.hypot(dx, dy) < DRAG_THRESHOLD_PX) return;
+      marqueeBoxing = true;
+      marqueePending = false;
+      paintMarquee(event.clientX, event.clientY);
+      applyMarqueeSelection(event.clientX, event.clientY);
+      renderer.domElement.style.cursor = "crosshair";
       return;
     }
 
@@ -971,7 +1490,12 @@ export function startBoard(
     }
 
     if (heldCards.length === 0) {
-      hoveredCard = pointerOverCanvas(event) ? hitCard() : null;
+      if (snapBack) {
+        hoveredCard = null;
+        hideCardZoom();
+        return;
+      }
+      hoveredCard = pointerOverCanvas(event) ? hitCard(true) : null;
       renderer.domElement.style.cursor = "grab";
       syncCardZoom();
       return;
@@ -983,8 +1507,12 @@ export function startBoard(
       dragging = true;
       hideCardZoom();
       const lead = heldCards[0];
-      if (lead) showPickupMarker(lead);
-      detachSlice(heldCards);
+      if (groupMove) {
+        showGroupPickupMarkers(heldCards);
+      } else {
+        if (lead) showPickupMarker(lead);
+        detachSlice(heldCards);
+      }
       renderer.domElement.style.cursor = "grabbing";
     }
 
@@ -1010,9 +1538,10 @@ export function startBoard(
       // already released
     }
 
-    if (anyFlipActive()) {
-      clearPointerGesture();
-      renderer.domElement.style.cursor = "default";
+    if (marqueePending || marqueeBoxing) {
+      if (!marqueeBoxing && !marqueeAdditive) clearSelection();
+      hideMarquee();
+      renderer.domElement.style.cursor = "grab";
       return;
     }
 
@@ -1026,19 +1555,36 @@ export function startBoard(
     if (heldCards.length === 0) return;
 
     const slice = heldCards;
-    const lead = slice[0];
+    const lead = grabbedCard ?? slice[0];
     const wasDragging = dragging;
     const stacked = cardsInStack(lead.stackId).length > 1;
+    const movingGroup = groupMove;
     heldCards = [];
     dragging = false;
+    grabbedCard = null;
 
     if (wasDragging) {
+      hideDropTarget();
+      if (movingGroup) {
+        const moves = planGroupDrop(slice, lead);
+        if (moves.some((move) => !move.allowed)) {
+          startSnapBack(slice);
+          renderer.domElement.style.cursor = "grab";
+          return;
+        }
+        applyGroupDrop(moves);
+        hidePickupMarker();
+        renderer.domElement.style.cursor = "grab";
+        return;
+      }
       const blocked = dropIsBlocked(slice);
       const snapId = blocked ? null : findSnapStackId(slice);
-      hideDropTarget();
       if (blocked) {
-        restoreSliceToOrigin(slice);
-      } else if (snapId !== null) {
+        startSnapBack(slice);
+        renderer.domElement.style.cursor = "grab";
+        return;
+      }
+      if (snapId !== null) {
         joinSlice(slice, snapId);
       } else {
         placeSliceAsOwnStack(slice);
@@ -1051,7 +1597,7 @@ export function startBoard(
     hideDropTarget();
     hidePickupMarker();
     layoutStack(lead.stackId);
-    if (!stacked) {
+    if (!stacked && selectedStacks().length <= 1) {
       startFlip(lead);
     }
   }
@@ -1063,7 +1609,7 @@ export function startBoard(
 
   function updateCardLift(): void {
     for (const card of cards) {
-      if (card.flipActive) continue;
+      if (card.flipActive || isSnapping(card)) continue;
       const target = cardTargetY(card);
       card.group.position.y = THREE.MathUtils.lerp(
         card.group.position.y,
@@ -1083,7 +1629,7 @@ export function startBoard(
   function syncCardShadow(): void {
     // Resting cards touch the felt — no contact shade. Hold / drag / flip cast the rounded face.
     for (const card of cards) {
-      const lift = isHeld(card) || card.flipActive;
+      const lift = isHeld(card) || card.flipActive || isSnapping(card);
       card.frontMesh.castShadow = lift;
       card.backMesh.castShadow = lift;
     }
@@ -1101,18 +1647,24 @@ export function startBoard(
         ? THREE.MathUtils.lerp(card.holdLight.intensity, 2.2, 0.15)
         : THREE.MathUtils.lerp(card.holdLight.intensity, 0, 0.2);
 
-      const snapHot =
-        snapTargetStackId !== null && card.stackId === snapTargetStackId;
+      const joinTint = snapJoinByStack.get(card.stackId);
+      const snapHot = joinTint !== undefined;
+      const selected = isCardSelected(card);
       const hoverAim =
-        hoveredCard === card && !held && !card.flipActive && heldCards.length === 0;
+        (hoveredCard === card || selected) &&
+        !held &&
+        !card.flipActive &&
+        heldCards.length === 0;
       faceTint.setHex(
         held
           ? 0xfff1d6
           : snapHot
-            ? snapJoinAllowed
+            ? joinTint
               ? FACE_STACK_OK
               : FACE_STACK_BLOCKED
-            : 0xffffff,
+            : selected
+              ? 0xfff4dc
+              : 0xffffff,
       );
       card.frontMat.color.lerp(faceTint, 0.15);
       card.backMat.color.lerp(faceTint, 0.15);
@@ -1237,8 +1789,13 @@ export function startBoard(
     hideCardZoom();
   }
 
+  function onContextMenu(event: Event): void {
+    event.preventDefault();
+  }
+
   renderer.domElement.addEventListener("pointerdown", onPointerDown);
   renderer.domElement.addEventListener("pointerleave", onPointerLeave);
+  renderer.domElement.addEventListener("contextmenu", onContextMenu);
   renderer.domElement.addEventListener("wheel", onWheel, { passive: false });
   window.addEventListener("pointermove", onPointerMove);
   window.addEventListener("pointerup", onPointerUp);
@@ -1251,6 +1808,7 @@ export function startBoard(
   function frame(now: number): void {
     try {
       updateFlip(now);
+      updateSnapBack(now);
       updateCardLift();
       updateHoldFx(now);
       syncCardShadow();
@@ -1273,6 +1831,7 @@ export function startBoard(
     onPointerMove,
     onPointerUp,
     onPointerLeave,
+    onContextMenu,
     onWheel,
     onResize,
     onKeyDown,
@@ -1295,7 +1854,12 @@ export function stopBoard(): void {
     "pointerleave",
     active.onPointerLeave,
   );
+  active.renderer.domElement.removeEventListener(
+    "contextmenu",
+    active.onContextMenu,
+  );
   active.renderer.domElement.removeEventListener("wheel", active.onWheel);
+  document.getElementById("board-marquee")?.remove();
   window.removeEventListener("pointermove", active.onPointerMove);
   window.removeEventListener("pointerup", active.onPointerUp);
   window.removeEventListener("pointercancel", active.onPointerUp);

@@ -3,10 +3,12 @@ const SETTINGS_KEY = "bte.settings.v1";
 
 export type Keybinds = {
   inspectCard: string;
+  multiSelect: string;
 };
 
 const DEFAULT_KEYBINDS: Keybinds = {
   inspectCard: "AltLeft",
+  multiSelect: "ShiftLeft",
 };
 
 export type SaveEnvelope = {
@@ -29,8 +31,11 @@ function parseKeybinds(raw: unknown): Keybinds {
   const next = { ...DEFAULT_KEYBINDS };
   if (!raw || typeof raw !== "object") return next;
   const parsed = raw as Partial<Keybinds>;
-  if (typeof parsed.inspectCard === "string" && parsed.inspectCard.length > 0) {
-    next.inspectCard = parsed.inspectCard;
+  for (const id of Object.keys(DEFAULT_KEYBINDS) as (keyof Keybinds)[]) {
+    const value = parsed[id];
+    if (typeof value === "string" && value.length > 0) {
+      next[id] = value;
+    }
   }
   return next;
 }

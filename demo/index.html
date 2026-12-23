@@ -291,6 +291,14 @@
       #game.active #hint {
         display: block;
       }
+      #board-marquee {
+        position: fixed;
+        z-index: 8;
+        border: 1px solid rgba(159, 212, 255, 0.95);
+        background: rgba(159, 212, 255, 0.16);
+        pointer-events: none;
+        display: none;
+      }
       #btn-menu {
         position: absolute;
         top: 12px;
@@ -1184,7 +1192,7 @@
       </div>
 
       <div id="game">
-        <p id="hint">Scroll to zoom · Drag empty mat to pan · Drag a card to lift it and those above · Drop snaps to a cell · Drop on a stack to pile · Click a lone card to flip · Esc / Menu</p>
+        <p id="hint">Scroll to zoom · Right-drag empty mat to pan · Drag empty mat to select · Hold Shift and click to add cards · Drag a selection to move the group · Drop snaps to a cell · Drop on a stack to pile · Click a lone card to flip · Esc / Menu</p>
       </div>
       <button type="button" id="btn-menu">Menu</button>
     </div>

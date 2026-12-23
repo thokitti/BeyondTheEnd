@@ -191,7 +191,7 @@ Per-type notes in [cards/](cards/).
 
 ## Interaction cues (prototype → game)
 
-- Lift / drag / drop on mat ([`demo/`](../demo/)).
+- Lift / drag / drop on mat ([`demo/`](../demo/)). Illegal stack drops shoot the card back to a dashed origin marker.
 - Flip / reveal FX as juice — not required for rules.
 - Hold-up glow/sparkle = juice only unless we later tie to “activated” or “powered.”
 
