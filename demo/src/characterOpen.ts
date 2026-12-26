@@ -2,6 +2,8 @@
 
 import {
   FRAME_FACE,
+  FRAME_LAYOUT,
+  frameBoxCss,
   frameSrc,
   paperSrc,
   type CardQuality,
@@ -21,10 +23,17 @@ export const CHARACTER_KIT_SLOTS = [
 
 export type CharacterKitSlotId = (typeof CHARACTER_KIT_SLOTS)[number]["id"];
 
+export type CharacterOpenFaceText = {
+  name: string;
+  quality: string;
+  slot: string;
+};
+
 export type CharacterOpenSlotView = {
   id: CharacterKitSlotId;
   label: string;
   canvas: HTMLCanvasElement | null;
+  faceText?: CharacterOpenFaceText | null;
 };
 
 type CharacterOpenHandles = {
@@ -39,10 +48,11 @@ const FRAME_RAIL = {
   top: 68,
   bottom: 74,
 } as const;
+const KIT_DESIGN_W = 560;
+const KIT_VIEW_MARGIN = 36;
 
 let root: HTMLElement | null = null;
 let panelEl: HTMLElement | null = null;
-let headEl: HTMLElement | null = null;
 let titleEl: HTMLElement | null = null;
 let gridEl: HTMLElement | null = null;
 let frameCanvas: HTMLCanvasElement | null = null;
@@ -76,6 +86,29 @@ function loadImage(src: string): Promise<HTMLImageElement> {
     img.onerror = () => reject(new Error(`Failed to load ${src}`));
     img.src = src;
   });
+}
+
+function kitScale(): number {
+  const raw = panelEl
+    ? getComputedStyle(panelEl).getPropertyValue("--kit-scale").trim()
+    : "1";
+  const scale = Number(raw);
+  return Number.isFinite(scale) && scale > 0 ? scale : 1;
+}
+
+function layoutKitPanel(): void {
+  const panel = panelEl;
+  if (!panel) return;
+  panel.style.setProperty("--kit-scale", "1");
+  panel.style.width = `${KIT_DESIGN_W}px`;
+  panel.style.height = "auto";
+  const designH = Math.max(1, panel.offsetHeight);
+  const availW = Math.max(1, window.innerWidth - KIT_VIEW_MARGIN * 2);
+  const availH = Math.max(1, window.innerHeight - KIT_VIEW_MARGIN * 2);
+  const scale = Math.min(1, availW / KIT_DESIGN_W, availH / designH);
+  panel.style.setProperty("--kit-scale", String(scale));
+  panel.style.width = `${KIT_DESIGN_W * scale}px`;
+  panel.style.height = `${designH * scale}px`;
 }
 
 function clampPanel(left: number, top: number): { left: number; top: number } {
@@ -125,16 +158,17 @@ function drawMaskedCorner(
   dy: number,
   size: number,
   outer: { left?: boolean; right?: boolean; top?: boolean; bottom?: boolean },
+  sourceSize = size,
 ): void {
   const off = document.createElement("canvas");
   off.width = size;
   off.height = size;
   const octx = off.getContext("2d");
   if (!octx) return;
-  octx.drawImage(frame, sx, sy, size, size, 0, 0, size, size);
+  octx.drawImage(frame, sx, sy, sourceSize, sourceSize, 0, 0, size, size);
   const img = octx.getImageData(0, 0, size, size);
   const data = img.data;
-  const rail = 68;
+  const rail = Math.max(1, Math.round(68 * (size / sourceSize)));
   for (let y = 0; y < size; y++) {
     for (let x = 0; x < size; x++) {
       const i = (y * size + x) * 4;
@@ -158,49 +192,134 @@ function drawNineSlice(
   frame: HTMLImageElement,
   dw: number,
   dh: number,
+  scale: number,
 ): void {
   const sw = FRAME_FACE.width;
   const sh = FRAME_FACE.height;
-  const c = FRAME_CORNER;
-  const topRail = FRAME_RAIL.top;
-  const botRail = FRAME_RAIL.bottom;
-  const leftRail = FRAME_RAIL.left;
-  const rightRail = FRAME_RAIL.right;
+  const srcC = FRAME_CORNER;
+  const c = Math.max(1, Math.round(FRAME_CORNER * scale));
+  const topRail = Math.max(1, Math.round(FRAME_RAIL.top * scale));
+  const botRail = Math.max(1, Math.round(FRAME_RAIL.bottom * scale));
+  const leftRail = Math.max(1, Math.round(FRAME_RAIL.left * scale));
+  const rightRail = Math.max(1, Math.round(FRAME_RAIL.right * scale));
 
   // Rails and corners share the same source origin, so the copper caps
   // meet the green bands instead of sitting on a shifted slice.
-  ctx.drawImage(frame, c, 0, sw - c * 2, topRail, c, 0, dw - c * 2, topRail);
+  ctx.drawImage(frame, srcC, 0, sw - srcC * 2, FRAME_RAIL.top, c, 0, dw - c * 2, topRail);
   ctx.drawImage(
     frame,
-    c,
-    sh - botRail,
-    sw - c * 2,
-    botRail,
+    srcC,
+    sh - FRAME_RAIL.bottom,
+    sw - srcC * 2,
+    FRAME_RAIL.bottom,
     c,
     dh - botRail,
     dw - c * 2,
     botRail,
   );
-  ctx.drawImage(frame, 0, c, leftRail, sh - c * 2, 0, c, leftRail, dh - c * 2);
   ctx.drawImage(
     frame,
-    sw - rightRail,
+    0,
+    srcC,
+    FRAME_RAIL.left,
+    sh - srcC * 2,
+    0,
     c,
-    rightRail,
-    sh - c * 2,
+    leftRail,
+    dh - c * 2,
+  );
+  ctx.drawImage(
+    frame,
+    sw - FRAME_RAIL.right,
+    srcC,
+    FRAME_RAIL.right,
+    sh - srcC * 2,
     dw - rightRail,
     c,
     rightRail,
     dh - c * 2,
   );
 
-  drawMaskedCorner(ctx, frame, 0, 0, 0, 0, c, { left: true, top: true });
-  drawMaskedCorner(ctx, frame, sw - c, 0, dw - c, 0, c, { right: true, top: true });
-  drawMaskedCorner(ctx, frame, 0, sh - c, 0, dh - c, c, { left: true, bottom: true });
-  drawMaskedCorner(ctx, frame, sw - c, sh - c, dw - c, dh - c, c, {
+  drawMaskedCorner(ctx, frame, 0, 0, 0, 0, c, { left: true, top: true }, srcC);
+  drawMaskedCorner(ctx, frame, sw - srcC, 0, dw - c, 0, c, { right: true, top: true }, srcC);
+  drawMaskedCorner(ctx, frame, 0, sh - srcC, 0, dh - c, c, { left: true, bottom: true }, srcC);
+  drawMaskedCorner(ctx, frame, sw - srcC, sh - srcC, dw - c, dh - c, c, {
     right: true,
     bottom: true,
-  });
+  }, srcC);
+}
+
+function paintSlotWells(
+  ctx: CanvasRenderingContext2D,
+  paper: HTMLImageElement | null,
+  panel: HTMLElement,
+): void {
+  if (!gridEl) return;
+  const panelRect = panel.getBoundingClientRect();
+  for (const slot of gridEl.querySelectorAll<HTMLElement>(".character-open-slot")) {
+    const rect = slot.getBoundingClientRect();
+    const x = rect.left - panelRect.left;
+    const y = rect.top - panelRect.top;
+    const w = rect.width;
+    const h = rect.height;
+    if (w < 8 || h < 8) continue;
+    const scale = kitScale();
+    const radius = 9 * scale;
+    ctx.save();
+    ctx.beginPath();
+    ctx.roundRect(x, y, w, h, radius);
+    ctx.clip();
+    ctx.fillStyle = "#c4b08a";
+    ctx.fillRect(x, y, w, h);
+    if (paper) {
+      ctx.globalAlpha = 0.92;
+      ctx.drawImage(
+        paper,
+        90,
+        520,
+        FRAME_FACE.width - 180,
+        280,
+        x,
+        y,
+        w,
+        h,
+      );
+      ctx.globalAlpha = 1;
+    }
+    const shade = ctx.createLinearGradient(x, y, x, y + h);
+    shade.addColorStop(0, "rgba(62, 40, 18, 0.28)");
+    shade.addColorStop(0.18, "rgba(62, 40, 18, 0.08)");
+    shade.addColorStop(0.82, "rgba(255, 244, 220, 0.08)");
+    shade.addColorStop(1, "rgba(255, 248, 230, 0.16)");
+    ctx.fillStyle = shade;
+    ctx.fillRect(x, y, w, h);
+    ctx.restore();
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.roundRect(x + 1.5 * scale, y + 1.5 * scale, w - 3 * scale, h - 3 * scale, Math.max(1, radius - scale));
+    ctx.strokeStyle = "rgba(92, 62, 32, 0.78)";
+    ctx.lineWidth = 2.4 * scale;
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.roundRect(x + 4 * scale, y + 4 * scale, w - 8 * scale, h - 8 * scale, Math.max(1, radius - 2 * scale));
+    ctx.strokeStyle = "rgba(214, 176, 112, 0.55)";
+    ctx.lineWidth = 1.2 * scale;
+    ctx.stroke();
+    ctx.restore();
+
+    const cap = 11 * scale;
+    const tick = 3 * scale;
+    ctx.fillStyle = "rgba(138, 98, 52, 0.88)";
+    ctx.fillRect(x + tick, y + tick, cap, tick);
+    ctx.fillRect(x + tick, y + tick, tick, cap);
+    ctx.fillRect(x + w - cap - tick, y + tick, cap, tick);
+    ctx.fillRect(x + w - tick * 2, y + tick, tick, cap);
+    ctx.fillRect(x + tick, y + h - tick * 2, cap, tick);
+    ctx.fillRect(x + tick, y + h - cap - tick, tick, cap);
+    ctx.fillRect(x + w - cap - tick, y + h - tick * 2, cap, tick);
+    ctx.fillRect(x + w - tick * 2, y + h - cap - tick, tick, cap);
+  }
 }
 
 async function paintKitChrome(): Promise<void> {
@@ -220,11 +339,12 @@ async function paintKitChrome(): Promise<void> {
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.clearRect(0, 0, width, height);
 
+  const scale = kitScale();
   const inner = {
-    left: 60,
-    top: 62,
-    right: width - 60,
-    bottom: height - 58,
+    left: 60 * scale,
+    top: 62 * scale,
+    right: width - 60 * scale,
+    bottom: height - 58 * scale,
   };
 
   const paintPaper = (paper: HTMLImageElement | null, rounded = false) => {
@@ -236,7 +356,7 @@ async function paintKitChrome(): Promise<void> {
         inner.top,
         inner.right - inner.left,
         inner.bottom - inner.top,
-        22,
+        22 * scale,
       );
     } else {
       ctx.rect(
@@ -278,25 +398,26 @@ async function paintKitChrome(): Promise<void> {
     if (token !== paintToken) return;
     // Paper sits under the frame so masked corner interiors stay parchment.
     paintPaper(paper);
-    drawNineSlice(ctx, frame, width, height);
+    drawNineSlice(ctx, frame, width, height, scale);
     // Rounded parchment covers leftover inner-corner art and follows the rail curve.
     paintPaper(paper, true);
+    paintSlotWells(ctx, paper, panel);
   } catch {
     if (token !== paintToken) return;
     paintPaper(null);
     ctx.strokeStyle = "#3f6a2c";
-    ctx.lineWidth = 18;
-    ctx.strokeRect(10, 10, width - 20, height - 20);
+    ctx.lineWidth = 18 * scale;
+    ctx.strokeRect(10 * scale, 10 * scale, width - 20 * scale, height - 20 * scale);
   }
 }
 
-function onHeadPointerDown(event: PointerEvent): void {
+function onPanelPointerDown(event: PointerEvent): void {
   if (event.button !== 0) return;
   const target = event.target as HTMLElement | null;
   if (target?.closest(".character-open-close")) return;
+  if (target?.closest(".character-open-slot.is-filled")) return;
   const panel = panelEl;
-  const head = headEl;
-  if (!panel || !head) return;
+  if (!panel) return;
   event.preventDefault();
   placePanelAbsolute();
   drag = {
@@ -306,31 +427,107 @@ function onHeadPointerDown(event: PointerEvent): void {
     startLeft: panelLeft ?? 0,
     startTop: panelTop ?? 0,
   };
-  head.setPointerCapture(event.pointerId);
-  head.classList.add("is-dragging");
+  try {
+    panel.setPointerCapture(event.pointerId);
+  } catch {
+    // Synthetic pointers still drag through the window listeners.
+  }
+  panel.classList.add("is-dragging");
 }
 
-function onHeadPointerMove(event: PointerEvent): void {
+function onPanelPointerMove(event: PointerEvent): void {
   if (!drag || event.pointerId !== drag.pointerId) return;
   panelLeft = drag.startLeft + (event.clientX - drag.grabX);
   panelTop = drag.startTop + (event.clientY - drag.grabY);
   applyPanelPosition();
 }
 
-function onHeadPointerUp(event: PointerEvent): void {
+function onPanelPointerUp(event: PointerEvent): void {
   if (!drag || event.pointerId !== drag.pointerId) return;
   drag = null;
-  headEl?.classList.remove("is-dragging");
+  panelEl?.classList.remove("is-dragging");
   try {
-    headEl?.releasePointerCapture(event.pointerId);
+    panelEl?.releasePointerCapture(event.pointerId);
   } catch {
     // Capture may already be gone.
   }
 }
 
+function opaqueBounds(
+  canvas: HTMLCanvasElement,
+): { x: number; y: number; w: number; h: number } | null {
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+  const { width, height } = canvas;
+  const data = ctx.getImageData(0, 0, width, height).data;
+  let minX = width;
+  let minY = height;
+  let maxX = -1;
+  let maxY = -1;
+  for (let y = 0; y < height; y += 2) {
+    for (let x = 0; x < width; x += 2) {
+      if ((data[(y * width + x) * 4 + 3] ?? 0) < 24) continue;
+      if (x < minX) minX = x;
+      if (y < minY) minY = y;
+      if (x > maxX) maxX = x;
+      if (y > maxY) maxY = y;
+    }
+  }
+  if (maxX < minX || maxY < minY) return null;
+  return {
+    x: Math.max(0, minX - 1),
+    y: Math.max(0, minY - 1),
+    w: Math.min(width, maxX + 2) - Math.max(0, minX - 1),
+    h: Math.min(height, maxY + 2) - Math.max(0, minY - 1),
+  };
+}
+
+function fitFilledSlotFaces(): void {
+  if (!gridEl) return;
+  for (const slot of gridEl.querySelectorAll<HTMLElement>(
+    ".character-open-slot.is-filled",
+  )) {
+    const face = slot.querySelector<HTMLCanvasElement>(".character-open-slot-face");
+    if (!face) continue;
+    const bounds = opaqueBounds(face);
+    const slotW = slot.clientWidth;
+    const slotH = slot.clientHeight;
+    if (!bounds || slotW < 1 || slotH < 1 || bounds.w < 1 || bounds.h < 1) {
+      continue;
+    }
+    const cover = Math.max(slotW / bounds.w, slotH / bounds.h);
+    const width = face.width * cover;
+    const height = face.height * cover;
+    const left = (slotW - bounds.w * cover) / 2 - bounds.x * cover;
+    const top = (slotH - bounds.h * cover) / 2 - bounds.y * cover;
+    face.style.width = `${width}px`;
+    face.style.height = `${height}px`;
+    face.style.left = `${left}px`;
+    face.style.top = `${top}px`;
+    const type = slot.querySelector<HTMLElement>(".character-open-slot-type");
+    if (!type) continue;
+    type.style.width = `${width}px`;
+    type.style.height = `${height}px`;
+    type.style.left = `${left}px`;
+    type.style.top = `${top}px`;
+    const name = type.querySelector<HTMLElement>(".character-open-slot-type-name");
+    const quality = type.querySelector<HTMLElement>(
+      ".character-open-slot-type-quality",
+    );
+    const slotLine = type.querySelector<HTMLElement>(
+      ".character-open-slot-type-slot",
+    );
+    if (name) name.style.fontSize = `${width * 0.074}px`;
+    if (quality) quality.style.fontSize = `${width * 0.044}px`;
+    if (slotLine) slotLine.style.fontSize = `${width * 0.038}px`;
+  }
+}
+
 function onWindowResize(): void {
   if (!isCharacterOpen()) return;
+  layoutKitPanel();
   applyPanelPosition();
+  fitFilledSlotFaces();
   void paintKitChrome();
 }
 
@@ -350,16 +547,15 @@ function ensureRoot(): HTMLElement {
     </div>
   `;
   panelEl = root.querySelector(".character-open-panel");
-  headEl = root.querySelector(".character-open-head");
   titleEl = root.querySelector(".character-open-title");
   gridEl = root.querySelector(".character-open-grid");
   frameCanvas = root.querySelector(".character-open-frame");
   const closeBtn = root.querySelector(".character-open-close");
   closeBtn?.addEventListener("click", () => handles?.onClose());
-  headEl?.addEventListener("pointerdown", onHeadPointerDown);
-  headEl?.addEventListener("pointermove", onHeadPointerMove);
-  headEl?.addEventListener("pointerup", onHeadPointerUp);
-  headEl?.addEventListener("pointercancel", onHeadPointerUp);
+  panelEl?.addEventListener("pointerdown", onPanelPointerDown);
+  window.addEventListener("pointermove", onPanelPointerMove);
+  window.addEventListener("pointerup", onPanelPointerUp);
+  window.addEventListener("pointercancel", onPanelPointerUp);
   window.addEventListener("resize", onWindowResize);
   document.body.appendChild(root);
   return root;
@@ -382,7 +578,7 @@ export function hideCharacterOpen(): void {
   drag = null;
   panelLeft = null;
   panelTop = null;
-  headEl?.classList.remove("is-dragging");
+  panelEl?.classList.remove("is-dragging");
   document.querySelector(".character-open-held-card")?.remove();
   setCharacterOpenDropTarget(null, null);
   if (!root) return;
@@ -426,6 +622,28 @@ export function showCharacterOpen(
         const ctx = face.getContext("2d");
         ctx?.drawImage(slot.canvas, 0, 0);
         cell.appendChild(face);
+        if (slot.faceText) {
+          const type = document.createElement("div");
+          type.className = "character-open-slot-type";
+          const nameBox = frameBoxCss(FRAME_LAYOUT.name);
+          const name = document.createElement("span");
+          name.className = "character-open-slot-type-name";
+          name.textContent = slot.faceText.name;
+          name.style.left = nameBox.left;
+          name.style.top = nameBox.top;
+          name.style.width = nameBox.width;
+          name.style.height = nameBox.height;
+          const quality = document.createElement("span");
+          quality.className = "character-open-slot-type-quality";
+          quality.textContent = slot.faceText.quality;
+          quality.style.top = `${(((FRAME_LAYOUT.rules.top + 36) / FRAME_FACE.height) * 100).toFixed(3)}%`;
+          const slotLine = document.createElement("span");
+          slotLine.className = "character-open-slot-type-slot";
+          slotLine.textContent = slot.faceText.slot;
+          slotLine.style.top = `${(((FRAME_LAYOUT.rules.top + 78) / FRAME_FACE.height) * 100).toFixed(3)}%`;
+          type.append(name, quality, slotLine);
+          cell.appendChild(type);
+        }
         cell.addEventListener("pointerdown", (event) => {
           if (event.button !== 0) return;
           event.preventDefault();
@@ -438,8 +656,17 @@ export function showCharacterOpen(
   }
   overlay.classList.add("is-on");
   overlay.setAttribute("aria-hidden", "false");
+  layoutKitPanel();
   applyPanelPosition();
+  fitFilledSlotFaces();
   void paintKitChrome();
+  requestAnimationFrame(() => {
+    if (!isCharacterOpen()) return;
+    layoutKitPanel();
+    applyPanelPosition();
+    fitFilledSlotFaces();
+    void paintKitChrome();
+  });
 }
 
 export function setCharacterOpenDropTarget(
@@ -464,6 +691,7 @@ export function clearCharacterOpenSlot(slotId: CharacterKitSlotId): void {
   if (!cell) return;
   cell.classList.remove("is-filled");
   cell.querySelector(".character-open-slot-face")?.remove();
+  cell.querySelector(".character-open-slot-type")?.remove();
 }
 
 export function characterOpenSlotAt(

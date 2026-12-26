@@ -16,7 +16,7 @@ import {
   type ResourceIconId,
   type StarterLocation,
 } from "../locationData";
-import { cardBoldText, cardContentSizeCqw } from "./cardTextStyle";
+import { paintCardContent, paintCardTitle } from "./paintCardTitle";
 
 const FACE_W = FRAME_FACE.width;
 const FACE_H = FRAME_FACE.height;
@@ -26,7 +26,6 @@ export const FACE_PAINT_SCALE = 2;
 /** Match `.loc-card` cqw sizes (1 cqw = 1% of face width). */
 const cq = (n: number) => (FACE_W * n) / 100;
 
-const FONT_DISPLAY = `"${CARD_FONTS.display}", sans-serif`;
 const FONT_BODY = `"${CARD_FONTS.body}", sans-serif`;
 
 const imageCache = new Map<string, HTMLImageElement>();
@@ -167,21 +166,17 @@ export async function paintLocationFace(
 
   ctx.drawImage(frame, 0, 0, FACE_W, FACE_H);
 
-  // Name rail — Bebas Neue (matches .loc-card-name ~7.4cqw)
+  // Name rail — Titillium Bold with the kit-slot stamp treatment.
   const nameSize = cq(7.4);
   const nameCx = (FRAME_LAYOUT.name.left + FRAME_LAYOUT.name.right) / 2;
-  // +0.08em: Bebas sits optically high in its em box (same as CSS translateY)
-  const nameCy =
-    (FRAME_LAYOUT.name.top + FRAME_LAYOUT.name.bottom) / 2 + nameSize * 0.08;
-  ctx.fillStyle = CARD_INK.title;
-  ctx.font = `400 ${nameSize}px ${FONT_DISPLAY}`;
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
-  ctx.fillText(
-    loc.cardLabel.toUpperCase(),
+  const nameCy = (FRAME_LAYOUT.name.top + FRAME_LAYOUT.name.bottom) / 2;
+  paintCardTitle(
+    ctx,
+    loc.cardLabel,
     nameCx,
     nameCy,
     FRAME_LAYOUT.name.right - FRAME_LAYOUT.name.left,
+    nameSize,
   );
 
   paintRules(ctx, loc, icons);
@@ -246,24 +241,26 @@ function paintRules(
 ): void {
   const chip = cq(20);
   const chipGap = cq(1.5);
-  const themeSize = cq(cardContentSizeCqw());
+  // 10px on the default mat card (~168px wide at the starting camera).
+  const themeSize = (10 * FACE_W) / 168;
   const arrowSize = cq(6.5);
   const arrowGap = cq(2.8);
 
   // Theme — fixed upper band
   const themeLeft = FRAME_LAYOUT.theme.left;
   const themeRight = FRAME_LAYOUT.theme.right;
-  const themeBottom = FRAME_LAYOUT.theme.bottom;
+  const themeBottom = FRAME_LAYOUT.io.top + 10;
   let y = FRAME_LAYOUT.theme.top;
-  ctx.fillStyle = CARD_INK.theme;
-  ctx.font = `${cardBoldText() ? 700 : 600} ${themeSize}px ${FONT_BODY}`;
+  ctx.font = `700 ${themeSize}px ${FONT_BODY}`;
+  ctx.letterSpacing = `${themeSize * 0.08}px`;
   ctx.textAlign = "left";
   ctx.textBaseline = "top";
   const themeLines = wrapText(ctx, loc.theme, themeRight - themeLeft);
+  ctx.letterSpacing = "0px";
   for (const line of themeLines) {
     if (y + themeSize > themeBottom) break;
-    ctx.fillText(line, themeLeft, y);
-    y += themeSize * 1.25;
+    paintCardContent(ctx, line, themeLeft, y, themeSize);
+    y += themeSize;
   }
 
   // Icons — fixed lower band (same Y on every card)

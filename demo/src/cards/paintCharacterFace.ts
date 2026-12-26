@@ -4,8 +4,11 @@ import {
   CHARACTER_SKILL_GROUPS,
   FRONT_SKILLS,
   type CharacterCard,
+  type CharacterGroupId,
+  type CharacterSkillId,
 } from "../characterData";
 import { CARD_FONTS, CARD_INK } from "../locationData";
+import { paintCardHeading, paintCardTitle } from "./paintCardTitle";
 import { cardBoldText, cardContentSizeCqw } from "./cardTextStyle";
 import {
   FACE_PAINT_SCALE,
@@ -16,7 +19,6 @@ import {
 const FACE_W = FRAME_FACE.width;
 const FACE_H = FRAME_FACE.height;
 const cq = (n: number) => (FACE_W * n) / 100;
-const FONT_DISPLAY = `"${CARD_FONTS.display}", sans-serif`;
 const FONT_BODY = `"${CARD_FONTS.body}", sans-serif`;
 const INK_SOFT = "#5c4834";
 const TYPE_MARK_BOX = { left: 80, top: 92, size: 52 };
@@ -41,6 +43,81 @@ export function characterOpenIconHit(u: number, v: number): boolean {
 }
 /** Inner parchment that covers the front's punched windows and divider bars. */
 const BACK_FIELD = { left: 50, top: 62, right: 718, bottom: 950 };
+const BACK_SKILL_LAYOUT = (() => {
+  const pairCount = 3;
+  const rowsPerGroup = 4;
+  const groupGap = 36;
+  const fieldPadY = 42;
+  const contentTop = BACK_FIELD.top + fieldPadY;
+  const contentBottom = BACK_FIELD.bottom - fieldPadY;
+  const lineStep =
+    (contentBottom - contentTop - groupGap * (pairCount - 1)) /
+    (pairCount * rowsPerGroup);
+  const left = BACK_FIELD.left + 36;
+  const right = BACK_FIELD.right - 36;
+  const mid = (left + right) / 2;
+  const colGap = 34;
+  return {
+    pairCount,
+    rowsPerGroup,
+    groupGap,
+    contentTop,
+    lineStep,
+    left,
+    right,
+    mid,
+    colGap,
+  };
+})();
+
+export type CharacterBackSkillHit = {
+  skillId: CharacterSkillId;
+  groupId: CharacterGroupId;
+};
+
+/** Skill row under the pointer, in face pixels from the top-left of the back. */
+export function characterBackSkillAtFace(
+  x: number,
+  y: number,
+): CharacterBackSkillHit | null {
+  const layout = BACK_SKILL_LAYOUT;
+  const leftGroups = CHARACTER_SKILL_GROUPS.filter((group) => group.column === 0);
+  const rightGroups = CHARACTER_SKILL_GROUPS.filter((group) => group.column === 1);
+  for (let i = 0; i < layout.pairCount; i++) {
+    const blockTop =
+      layout.contentTop + i * (layout.rowsPerGroup * layout.lineStep + layout.groupGap);
+    for (let s = 0; s < 3; s++) {
+      const rowTop = blockTop + (s + 1) * layout.lineStep;
+      const rowBottom = rowTop + layout.lineStep;
+      if (y < rowTop || y > rowBottom) continue;
+      const leftSkill = leftGroups[i]?.skills[s];
+      const rightSkill = rightGroups[i]?.skills[s];
+      if (
+        leftSkill &&
+        x >= layout.left &&
+        x <= layout.mid - layout.colGap
+      ) {
+        return { skillId: leftSkill.id, groupId: leftGroups[i].id };
+      }
+      if (
+        rightSkill &&
+        x >= layout.mid + layout.colGap &&
+        x <= layout.right
+      ) {
+        return { skillId: rightSkill.id, groupId: rightGroups[i].id };
+      }
+    }
+  }
+  return null;
+}
+
+/** Same hit test from a mesh UV. Back faces use the same upright mapping as the front. */
+export function characterBackSkillAtUv(
+  u: number,
+  v: number,
+): CharacterBackSkillHit | null {
+  return characterBackSkillAtFace(u * FACE_W, (1 - v) * FACE_H);
+}
 
 const imageCache = new Map<string, HTMLImageElement>();
 
@@ -105,17 +182,14 @@ function paintName(
   const nameSize = cq(7.4);
   const nameCx =
     (FRAME_LAYOUT.name.left + FRAME_LAYOUT.name.right) / 2 + shiftX;
-  const nameCy =
-    (FRAME_LAYOUT.name.top + FRAME_LAYOUT.name.bottom) / 2 + nameSize * 0.08;
-  ctx.fillStyle = CARD_INK.title;
-  ctx.font = `400 ${nameSize}px ${FONT_DISPLAY}`;
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
-  ctx.fillText(
+  const nameCy = (FRAME_LAYOUT.name.top + FRAME_LAYOUT.name.bottom) / 2;
+  paintCardTitle(
+    ctx,
     label,
     nameCx,
     nameCy,
     FRAME_LAYOUT.name.right - FRAME_LAYOUT.name.left,
+    nameSize,
   );
 }
 
@@ -357,20 +431,19 @@ function paintBackSkills(
   const fontSize = cq(cardContentSizeCqw());
   const leftGroups = CHARACTER_SKILL_GROUPS.filter((group) => group.column === 0);
   const rightGroups = CHARACTER_SKILL_GROUPS.filter((group) => group.column === 1);
-  const pairCount = Math.min(leftGroups.length, rightGroups.length);
-  const rowsPerGroup = 4;
-  const groupGap = 36;
-  const fieldPadY = 42;
-  const contentTop = BACK_FIELD.top + fieldPadY;
-  const contentBottom = BACK_FIELD.bottom - fieldPadY;
-  const lineStep =
-    (contentBottom - contentTop - groupGap * (pairCount - 1)) /
-    (pairCount * rowsPerGroup);
-  const left = BACK_FIELD.left + 36;
-  const right = BACK_FIELD.right - 36;
-  const mid = (left + right) / 2;
-  const colGap = 34;
+  const {
+    pairCount,
+    rowsPerGroup,
+    groupGap,
+    contentTop,
+    lineStep,
+    left,
+    right,
+    mid,
+    colGap,
+  } = BACK_SKILL_LAYOUT;
   const skillIndent = 18;
+  const contentBottom = BACK_FIELD.bottom - 42;
 
   ctx.strokeStyle = INK_SOFT;
   ctx.lineWidth = 1;
@@ -381,24 +454,85 @@ function paintBackSkills(
 
   ctx.textBaseline = "middle";
 
+  const headingGap = 14;
+  const columnWidth = mid - colGap - left;
+  const fitHeading = (label: string, score: string, maxWidth: number) => {
+    let drawSize = fontSize;
+    let tracking = drawSize * 0.08;
+    const headingFits = () => {
+      ctx.font = `700 ${drawSize}px ${FONT_BODY}`;
+      ctx.letterSpacing = `${tracking}px`;
+      const labelW = ctx.measureText(label).width;
+      ctx.letterSpacing = "0px";
+      const scoreW = ctx.measureText(score).width;
+      return labelW + headingGap + scoreW <= maxWidth;
+    };
+    // Titillium Bold is wider than the old Bebas headers, so tighten tracking
+    // first and only drop size if the score still will not fit.
+    while (!headingFits() && tracking > 0) {
+      tracking = Math.max(0, tracking - drawSize * 0.004);
+    }
+    while (!headingFits() && drawSize > fontSize * 0.72) {
+      drawSize -= 0.5;
+      tracking = drawSize * 0.08;
+      while (!headingFits() && tracking > 0) {
+        tracking = Math.max(0, tracking - drawSize * 0.004);
+      }
+    }
+    return { drawSize, tracking };
+  };
+  let headingSize = fontSize;
+  for (const group of CHARACTER_SKILL_GROUPS) {
+    const fitted = fitHeading(
+      group.label.toUpperCase(),
+      String(card.groups[group.id]),
+      columnWidth,
+    );
+    headingSize = Math.min(headingSize, fitted.drawSize);
+  }
+  let headingTracking = headingSize * 0.08;
+  const headingsFit = () => {
+    ctx.font = `700 ${headingSize}px ${FONT_BODY}`;
+    ctx.letterSpacing = `${headingTracking}px`;
+    for (const group of CHARACTER_SKILL_GROUPS) {
+      const labelW = ctx.measureText(group.label.toUpperCase()).width;
+      ctx.letterSpacing = "0px";
+      const scoreW = ctx.measureText(String(card.groups[group.id])).width;
+      ctx.letterSpacing = `${headingTracking}px`;
+      if (labelW + headingGap + scoreW > columnWidth) return false;
+    }
+    ctx.letterSpacing = "0px";
+    return true;
+  };
+  while (!headingsFit() && headingTracking > 0) {
+    headingTracking = Math.max(0, headingTracking - headingSize * 0.004);
+  }
+
   const paintHeader = (
     group: (typeof CHARACTER_SKILL_GROUPS)[number],
     x0: number,
     x1: number,
     y: number,
   ) => {
-    ctx.font = `400 ${fontSize}px ${FONT_DISPLAY}`;
-    ctx.fillStyle = INK_SOFT;
-    ctx.textAlign = "left";
-    ctx.fillText(group.label, x0, y + fontSize * 0.06, x1 - x0 - 40);
+    paintCardHeading(
+      ctx,
+      group.label.toUpperCase(),
+      x0,
+      y,
+      headingSize,
+      headingTracking,
+    );
+    ctx.font = `700 ${headingSize}px ${FONT_BODY}`;
     ctx.fillStyle = CARD_INK.title;
     ctx.textAlign = "right";
-    ctx.fillText(String(card.groups[group.id]), x1, y + fontSize * 0.06);
+    ctx.textBaseline = "middle";
+    ctx.letterSpacing = "0px";
+    ctx.fillText(String(card.groups[group.id]), x1, y);
     ctx.strokeStyle = INK_SOFT;
     ctx.lineWidth = 1;
     ctx.beginPath();
-    ctx.moveTo(x0, y + fontSize * 0.5);
-    ctx.lineTo(x1, y + fontSize * 0.5);
+    ctx.moveTo(x0, y + headingSize * 0.5);
+    ctx.lineTo(x1, y + headingSize * 0.5);
     ctx.stroke();
   };
 

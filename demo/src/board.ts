@@ -8,9 +8,12 @@ import {
 } from "./cardCatalog";
 import { FRAME_FACE, FRAME_VISUAL_INSET } from "./cardFrame";
 import { hideCardZoom, showCardZoomCanvas } from "./cardZoom";
+import { hideCardTooltip, showCardTooltipAt } from "./cards/tooltip";
+import { characterSkillBreakdown } from "./characterData";
 import { resetCardTextStyle } from "./cards/cardTextStyle";
 import { paintBlueprintFace } from "./cards/paintBlueprintFace";
 import {
+  characterBackSkillAtUv,
   characterOpenIconHit,
   paintCharacterBack,
   paintCharacterFace,
@@ -136,6 +139,7 @@ type TableCard = {
   paintSerial: number;
   faceSerial: number;
   frontCanvas: HTMLCanvasElement | null;
+  kitCanvas: HTMLCanvasElement | null;
   openIconHover: boolean;
 };
 
@@ -966,7 +970,20 @@ export function startBoard(
       CHARACTER_KIT_SLOTS.map((slot, index) => ({
         id: slot.id,
         label: slot.label,
-        canvas: slots[index] ? canvasFromCard(slots[index]!) : null,
+        canvas: slots[index]
+        ? (slots[index]!.kitCanvas ?? canvasFromCard(slots[index]!))
+        : null,
+      faceText: (() => {
+        const item = slots[index];
+        if (!item?.kitCanvas) return null;
+        const entry = catalogEntry(item);
+        if (!entry || entry.kind !== "item") return null;
+        return {
+          name: entry.item.cardLabel,
+          quality: entry.item.qualityLabel,
+          slot: entry.item.slotLabel,
+        };
+      })(),
       })),
       quality,
     );
@@ -1467,6 +1484,47 @@ export function startBoard(
     return index >= 0 ? slots[index] : null;
   }
 
+  function hitBackFace(): { card: TableCard; u: number; v: number } | null {
+    camera.updateMatrixWorld();
+    scene.updateMatrixWorld(true);
+    raycaster.setFromCamera(pointer, camera);
+    const meshes = cards
+      .filter((card) => !card.flipActive && cardShowsBack(card))
+      .map((card) => card.backMesh);
+    const hit = raycaster.intersectObjects(meshes, false)[0];
+    if (!hit?.uv) return null;
+    const card = hit.object.userData.tableCard as TableCard | undefined;
+    if (!card) return null;
+    return { card, u: hit.uv.x, v: hit.uv.y };
+  }
+
+  function syncCharacterSkillTooltip(): void {
+    if (
+      heldCards.length > 0 ||
+      dragging ||
+      panning ||
+      snapBack ||
+      !hoveredCard ||
+      !cardShowsBack(hoveredCard)
+    ) {
+      hideCardTooltip();
+      return;
+    }
+    const face = hitBackFace();
+    const entry = face ? catalogEntry(face.card) : undefined;
+    if (!face || face.card !== hoveredCard || entry?.kind !== "character") {
+      hideCardTooltip();
+      return;
+    }
+    const hit = characterBackSkillAtUv(face.u, face.v);
+    const tip = hit ? characterSkillBreakdown(entry.character, hit.skillId) : null;
+    if (!tip) {
+      hideCardTooltip();
+      return;
+    }
+    showCardTooltipAt(lastClientX, lastClientY, tip.title, tip.detail);
+  }
+
   function syncCardZoom(): void {
     const inspectTarget = hoveredCard ?? kitItemAtPointer();
     if (
@@ -1637,6 +1695,7 @@ export function startBoard(
       paintSerial: 0,
       faceSerial: 0,
       frontCanvas: null,
+      kitCanvas: null,
       openIconHover: false,
     };
     frontMesh.userData.tableCard = card;
@@ -1669,15 +1728,21 @@ export function startBoard(
       entry.kind === "character"
         ? paintCharacterBack(entry.character)
         : Promise.resolve(null);
-    return Promise.all([paint, paintBack])
-      .then(([canvas, backCanvas]) => {
+    const paintKit =
+      entry.kind === "item"
+        ? paintItemFace(entry.item, undefined, { labels: false })
+        : Promise.resolve(null);
+    return Promise.all([paint, paintBack, paintKit])
+      .then(([canvas, backCanvas, kitCanvas]) => {
         if (generation !== boardGeneration) return;
         if (card.paintSerial !== serial) return;
         card.frontCanvas = canvas;
+        card.kitCanvas = kitCanvas;
         card.openIconHover = false;
         applyCanvasTexture(card.frontMat, canvas);
         if (backCanvas) applyCanvasTexture(card.backMat, backCanvas);
         card.faceSerial += 1;
+        if (isCharacterOpen()) refreshCharacterOpen();
       })
       .catch((error: unknown) => {
         console.error(error);
@@ -2031,6 +2096,7 @@ export function startBoard(
     hoveredCard = hitCard(true);
     setOpenIconHover(hitOpenIconCard());
     syncCardZoom();
+    syncCharacterSkillTooltip();
   }
 
   function projectOntoTable(): boolean {
@@ -2288,11 +2354,13 @@ export function startBoard(
         hoveredCard = null;
         setOpenIconHover(null);
         hideCardZoom();
+        hideCardTooltip(0);
         return;
       }
       hoveredCard = pointerOverCanvas(event) ? hitCard(true) : null;
       setOpenIconHover(pointerOverCanvas(event) ? hitOpenIconCard() : null);
       syncCardZoom();
+      syncCharacterSkillTooltip();
       return;
     }
 
@@ -2301,6 +2369,7 @@ export function startBoard(
     if (!dragging && Math.hypot(dx, dy) >= DRAG_THRESHOLD_PX) {
       dragging = true;
       hideCardZoom();
+      hideCardTooltip(0);
       const lead = heldCards[0];
       if (groupMove) {
         showGroupPickupMarkers(heldCards);
@@ -2710,6 +2779,7 @@ export function startBoard(
     hoveredCard = null;
     setOpenIconHover(null);
     hideCardZoom();
+    hideCardTooltip(0);
   }
 
   function onPointerOutWindow(event: PointerEvent): void {

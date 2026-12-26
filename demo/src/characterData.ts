@@ -36,7 +36,7 @@ export const CHARACTER_SKILL_GROUPS = [
   },
   {
     id: "handicraft",
-    label: "Handicraft",
+    label: "Crafting",
     column: 1,
     skills: [
       { id: "smithing", label: "Smithing" },
@@ -102,6 +102,22 @@ export type CharacterCard = {
   groups: Record<CharacterGroupId, number>;
   skills: Record<CharacterSkillId, number>;
 };
+
+/** Group score plus the skill score, e.g. Survival 2 + Animals 2. */
+export function characterSkillBreakdown(
+  card: CharacterCard,
+  skillId: CharacterSkillId,
+): { title: string; detail: string } | null {
+  for (const group of CHARACTER_SKILL_GROUPS) {
+    const skill = group.skills.find((entry) => entry.id === skillId);
+    if (!skill) continue;
+    return {
+      title: skill.label,
+      detail: `${group.label} ${card.groups[group.id]} + ${skill.label} ${card.skills[skill.id]}`,
+    };
+  }
+  return null;
+}
 
 const GLYPH_ROOT = "/art/characters/glyphs";
 

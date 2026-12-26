@@ -1,5 +1,14 @@
-import type { CharacterCard } from "../characterData";
-import { paintCharacterBack, paintCharacterFace } from "./paintCharacterFace";
+import {
+  characterSkillBreakdown,
+  type CharacterCard,
+} from "../characterData";
+import { FRAME_FACE } from "../cardFrame";
+import {
+  characterBackSkillAtFace,
+  paintCharacterBack,
+  paintCharacterFace,
+} from "./paintCharacterFace";
+import { hideCardTooltip, showCardTooltipAt } from "./tooltip";
 
 function makeFaceCard(
   card: CharacterCard,
@@ -14,7 +23,33 @@ function makeFaceCard(
   root.appendChild(canvas);
   const paint = face === "back" ? paintCharacterBack : paintCharacterFace;
   void paint(card, canvas);
+  if (face === "back") bindBackSkillTips(root, canvas, card);
   return root;
+}
+
+function bindBackSkillTips(
+  root: HTMLElement,
+  canvas: HTMLCanvasElement,
+  card: CharacterCard,
+): void {
+  const sync = (event: PointerEvent) => {
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) {
+      hideCardTooltip(0);
+      return;
+    }
+    const x = ((event.clientX - rect.left) / rect.width) * FRAME_FACE.width;
+    const y = ((event.clientY - rect.top) / rect.height) * FRAME_FACE.height;
+    const hit = characterBackSkillAtFace(x, y);
+    const tip = hit ? characterSkillBreakdown(card, hit.skillId) : null;
+    if (!tip) {
+      hideCardTooltip();
+      return;
+    }
+    showCardTooltipAt(event.clientX, event.clientY, tip.title, tip.detail);
+  };
+  root.addEventListener("pointermove", sync);
+  root.addEventListener("pointerleave", () => hideCardTooltip());
 }
 
 /** Runtime character front: paper, portrait, frame, vitals, six face skills. */

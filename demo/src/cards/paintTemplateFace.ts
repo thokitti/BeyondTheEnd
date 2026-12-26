@@ -2,6 +2,7 @@ import { FRAME_FACE, paperSrc } from "../cardFrame";
 import { layoutForSeries, seriesById } from "../cardLibrary";
 import { CARD_FONTS, CARD_INK } from "../locationData";
 import type { TemplateCard } from "../templateData";
+import { paintCardTitle } from "./paintCardTitle";
 import {
   FACE_PAINT_SCALE,
   bleedTransparentRgb,
@@ -11,7 +12,6 @@ import {
 const FACE_W = FRAME_FACE.width;
 const FACE_H = FRAME_FACE.height;
 const cq = (n: number) => (FACE_W * n) / 100;
-const FONT_DISPLAY = `"${CARD_FONTS.display}", sans-serif`;
 const FONT_BODY = `"${CARD_FONTS.body}", sans-serif`;
 
 const imageCache = new Map<string, HTMLImageElement>();
@@ -62,21 +62,19 @@ export async function paintTemplateFace(
 
   const nameSize = cq(7.4);
   const nameCx = (layout.name.left + layout.name.right) / 2;
-  const nameCy =
-    (layout.name.top + layout.name.bottom) / 2 + nameSize * 0.08;
+  const nameCy = (layout.name.top + layout.name.bottom) / 2;
   const lightInk =
     card.seriesId === "blueprint.cyanotype" ||
     card.seriesId === "blueprint.found" ||
     card.seriesId === "blueprint.soft";
-  ctx.fillStyle = lightInk ? "#e8f2f6" : CARD_INK.title;
-  ctx.font = `400 ${nameSize}px ${FONT_DISPLAY}`;
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
-  ctx.fillText(
+  paintCardTitle(
+    ctx,
     card.cardLabel,
     nameCx,
     nameCy,
     layout.name.right - layout.name.left,
+    nameSize,
+    lightInk ? "#e8f2f6" : undefined,
   );
 
   const rulesCx = (layout.rules.left + layout.rules.right) / 2;

@@ -14,11 +14,19 @@ function ensureTip(): HTMLElement {
   return tipEl;
 }
 
-export function showCardTooltip(
-  anchor: HTMLElement,
-  title: string,
-  detail: string,
-): void {
+function placeTip(tip: HTMLElement, left: number, top: number): void {
+  const tipRect = tip.getBoundingClientRect();
+  const x = Math.max(8, Math.min(left, window.innerWidth - tipRect.width - 8));
+  let y = top;
+  if (y < 8) y = 8;
+  if (y + tipRect.height > window.innerHeight - 8) {
+    y = Math.max(8, window.innerHeight - tipRect.height - 8);
+  }
+  tip.style.left = `${x}px`;
+  tip.style.top = `${y}px`;
+}
+
+function revealTip(title: string, detail: string): HTMLElement {
   if (hideTimer != null) {
     window.clearTimeout(hideTimer);
     hideTimer = null;
@@ -26,17 +34,34 @@ export function showCardTooltip(
   const tip = ensureTip();
   tip.innerHTML = `<strong>${escapeHtml(title)}</strong><span>${escapeHtml(detail)}</span>`;
   tip.hidden = false;
+  return tip;
+}
 
+export function showCardTooltip(
+  anchor: HTMLElement,
+  title: string,
+  detail: string,
+): void {
+  const tip = revealTip(title, detail);
   const rect = anchor.getBoundingClientRect();
   const tipRect = tip.getBoundingClientRect();
-  let left = rect.left + rect.width / 2 - tipRect.width / 2;
   let top = rect.top - tipRect.height - 10;
-  left = Math.max(8, Math.min(left, window.innerWidth - tipRect.width - 8));
-  if (top < 8) {
-    top = rect.bottom + 10;
-  }
-  tip.style.left = `${left}px`;
-  tip.style.top = `${top}px`;
+  if (top < 8) top = rect.bottom + 10;
+  placeTip(tip, rect.left + rect.width / 2 - tipRect.width / 2, top);
+}
+
+/** Tooltip anchored to the pointer, for canvas skill rows. */
+export function showCardTooltipAt(
+  clientX: number,
+  clientY: number,
+  title: string,
+  detail: string,
+): void {
+  const tip = revealTip(title, detail);
+  const tipRect = tip.getBoundingClientRect();
+  let top = clientY - tipRect.height - 14;
+  if (top < 8) top = clientY + 18;
+  placeTip(tip, clientX - tipRect.width / 2, top);
 }
 
 export function hideCardTooltip(delayMs = 80): void {

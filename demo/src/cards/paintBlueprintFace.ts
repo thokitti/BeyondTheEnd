@@ -1,6 +1,7 @@
 import { FRAME_FACE, FRAME_LAYOUT, frameSrc, paperSrc } from "../cardFrame";
 import type { BlueprintCard } from "../blueprintData";
 import { CARD_FONTS, CARD_INK } from "../locationData";
+import { paintCardTitle } from "./paintCardTitle";
 import {
   FACE_PAINT_SCALE,
   bleedTransparentRgb,
@@ -10,7 +11,6 @@ import {
 const FACE_W = FRAME_FACE.width;
 const FACE_H = FRAME_FACE.height;
 const cq = (n: number) => (FACE_W * n) / 100;
-const FONT_DISPLAY = `"${CARD_FONTS.display}", sans-serif`;
 const FONT_BODY = `"${CARD_FONTS.body}", sans-serif`;
 
 const imageCache = new Map<string, HTMLImageElement>();
@@ -78,17 +78,14 @@ export async function paintBlueprintFace(
 
   const nameSize = cq(7.4);
   const nameCx = (FRAME_LAYOUT.name.left + FRAME_LAYOUT.name.right) / 2;
-  const nameCy =
-    (FRAME_LAYOUT.name.top + FRAME_LAYOUT.name.bottom) / 2 + nameSize * 0.08;
-  ctx.fillStyle = CARD_INK.title;
-  ctx.font = `400 ${nameSize}px ${FONT_DISPLAY}`;
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
-  ctx.fillText(
+  const nameCy = (FRAME_LAYOUT.name.top + FRAME_LAYOUT.name.bottom) / 2;
+  paintCardTitle(
+    ctx,
     card.cardLabel,
     nameCx,
     nameCy,
     FRAME_LAYOUT.name.right - FRAME_LAYOUT.name.left,
+    nameSize,
   );
 
   const rulesLeft = FRAME_LAYOUT.rules.left;
