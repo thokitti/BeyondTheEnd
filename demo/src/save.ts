@@ -17,14 +17,21 @@ export type SaveEnvelope = {
   run: Record<string, unknown>;
 };
 
+export const EDGE_PAN_DISTANCE_DEFAULT_PX = 108;
+export const EDGE_PAN_DISTANCE_MAX_PX = 240;
+const EDGE_PAN_DISTANCE_LEGACY_DEFAULTS_PX = new Set([28, 72]);
+
 export type Settings = {
   skipIntro: boolean;
   keybinds: Keybinds;
+  /** Pixel band at the window edge that starts a pan. 0 disables. */
+  edgePanDistancePx: number;
 };
 
 const defaultSettings: Settings = {
   skipIntro: false,
   keybinds: { ...DEFAULT_KEYBINDS },
+  edgePanDistancePx: EDGE_PAN_DISTANCE_DEFAULT_PX,
 };
 
 function parseKeybinds(raw: unknown): Keybinds {
@@ -77,6 +84,16 @@ export function clearSave(): void {
   localStorage.removeItem(SAVE_KEY);
 }
 
+export function parseEdgePanDistancePx(raw: unknown): number {
+  if (typeof raw !== "number" || !Number.isFinite(raw)) {
+    return EDGE_PAN_DISTANCE_DEFAULT_PX;
+  }
+  return Math.min(
+    EDGE_PAN_DISTANCE_MAX_PX,
+    Math.max(0, Math.round(raw)),
+  );
+}
+
 export function loadSettings(): Settings {
   try {
     const raw = localStorage.getItem(SETTINGS_KEY);
@@ -85,6 +102,11 @@ export function loadSettings(): Settings {
     return {
       skipIntro: Boolean(parsed.skipIntro),
       keybinds: parseKeybinds(parsed.keybinds),
+      edgePanDistancePx:
+        typeof parsed.edgePanDistancePx === "number" &&
+        EDGE_PAN_DISTANCE_LEGACY_DEFAULTS_PX.has(parsed.edgePanDistancePx)
+          ? EDGE_PAN_DISTANCE_DEFAULT_PX
+          : parseEdgePanDistancePx(parsed.edgePanDistancePx),
     };
   } catch {
     return { ...defaultSettings, keybinds: { ...DEFAULT_KEYBINDS } };
@@ -99,6 +121,10 @@ export function saveSettings(patch: Partial<Settings>): Settings {
     keybinds: patch.keybinds
       ? parseKeybinds({ ...current.keybinds, ...patch.keybinds })
       : current.keybinds,
+    edgePanDistancePx:
+      patch.edgePanDistancePx === undefined
+        ? current.edgePanDistancePx
+        : parseEdgePanDistancePx(patch.edgePanDistancePx),
   };
   localStorage.setItem(SETTINGS_KEY, JSON.stringify(next));
   return next;

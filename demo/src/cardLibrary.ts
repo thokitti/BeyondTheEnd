@@ -1,0 +1,288 @@
+/**
+ * Card library: components form templates; cards use a template setup.
+ *
+ * Face stack for standard series: paper (quality) → plate → punched frame → text.
+ * Paper blueprint series currently ship as composed faces until those layers split.
+ */
+
+import {
+  CARD_TYPE_COLOR,
+  CARD_TYPE_STEPS,
+  FRAME_FACE,
+  FRAME_LAYOUT,
+  QUALITY_STEPS,
+  frameSrc,
+  paperSrc,
+  qualityLabel,
+  type CardQuality,
+  type CardTypeId,
+  type FrameBox,
+} from "./cardFrame";
+
+export type TemplateSeriesId =
+  | "standard.character"
+  | "standard.location"
+  | "standard.item"
+  | "standard.event"
+  | "standard.blueprint"
+  | "blueprint.cyanotype"
+  | "blueprint.whiteprint"
+  | "blueprint.found"
+  | "blueprint.soft";
+
+export type TemplateCompose = "standard" | "paper-face";
+
+export type TemplateSeries = {
+  id: TemplateSeriesId;
+  name: string;
+  family: "standard" | "blueprint-paper";
+  typeId: CardTypeId;
+  compose: TemplateCompose;
+  /** Working default for this card type until a series is chosen. */
+  liveDefault: boolean;
+};
+
+export type GalleryBackground = {
+  id: string;
+  name: string;
+  cssColor: string;
+  imageSrc?: string;
+};
+
+export type LibraryComponent = {
+  id: string;
+  name: string;
+  kind: "mat" | "paper" | "cornerCap" | "frame";
+  src?: string;
+  cssColor?: string;
+  caption: string;
+};
+
+export const TEMPLATE_ASSET_ROOT = "/art/templates";
+
+export const TEMPLATE_SERIES: TemplateSeries[] = [
+  {
+    id: "standard.character",
+    name: "Olive standard",
+    family: "standard",
+    typeId: "character",
+    compose: "standard",
+    liveDefault: true,
+  },
+  {
+    id: "standard.location",
+    name: "Brown standard",
+    family: "standard",
+    typeId: "location",
+    compose: "standard",
+    liveDefault: true,
+  },
+  {
+    id: "standard.item",
+    name: "Yellow standard",
+    family: "standard",
+    typeId: "item",
+    compose: "standard",
+    liveDefault: true,
+  },
+  {
+    id: "standard.event",
+    name: "Rust standard",
+    family: "standard",
+    typeId: "event",
+    compose: "standard",
+    liveDefault: true,
+  },
+  {
+    id: "standard.blueprint",
+    name: "Blue standard",
+    family: "standard",
+    typeId: "blueprint",
+    compose: "standard",
+    liveDefault: true,
+  },
+  {
+    id: "blueprint.cyanotype",
+    name: "Blueprint cyanotype paper",
+    family: "blueprint-paper",
+    typeId: "blueprint",
+    compose: "paper-face",
+    liveDefault: false,
+  },
+  {
+    id: "blueprint.whiteprint",
+    name: "Blueprint whiteprint paper",
+    family: "blueprint-paper",
+    typeId: "blueprint",
+    compose: "paper-face",
+    liveDefault: false,
+  },
+  {
+    id: "blueprint.found",
+    name: "Blueprint found cyanotype",
+    family: "blueprint-paper",
+    typeId: "blueprint",
+    compose: "paper-face",
+    liveDefault: false,
+  },
+  {
+    id: "blueprint.soft",
+    name: "Blueprint soft cyanotype",
+    family: "blueprint-paper",
+    typeId: "blueprint",
+    compose: "paper-face",
+    liveDefault: false,
+  },
+];
+
+export const GALLERY_BACKGROUNDS: GalleryBackground[] = [
+  { id: "dark", name: "Dark lab", cssColor: "#0e1010" },
+  {
+    id: "grass",
+    name: "Grass",
+    cssColor: "#2a3324",
+    imageSrc: "/art/mat/ground/grass-v1.png",
+  },
+  {
+    id: "dirt",
+    name: "Dirt",
+    cssColor: "#3a2e24",
+    imageSrc: "/art/mat/ground/dirt-v1.png",
+  },
+  {
+    id: "asphalt",
+    name: "Asphalt",
+    cssColor: "#2c2e30",
+    imageSrc: "/art/mat/ground/asphalt-v1.png",
+  },
+  {
+    id: "apron",
+    name: "Ruin apron",
+    cssColor: "#3a3834",
+    imageSrc: "/art/mat/apron/apron-base-v1.png",
+  },
+];
+
+/** Working layout for paper-face series until each master is measured. */
+export const PAPER_FACE_LAYOUT = {
+  art: { left: 72, top: 188, right: 696, bottom: 548 },
+  name: { left: 96, top: 78, right: 672, bottom: 162 },
+  rules: { left: 96, top: 620, right: 672, bottom: 930 },
+} as const satisfies Record<string, FrameBox>;
+
+export function seriesById(id: TemplateSeriesId): TemplateSeries {
+  const series = TEMPLATE_SERIES.find((entry) => entry.id === id);
+  if (!series) throw new Error(`Unknown template series ${id}`);
+  return series;
+}
+
+export function defaultSeriesForType(typeId: CardTypeId): TemplateSeries {
+  const series = TEMPLATE_SERIES.find(
+    (entry) => entry.liveDefault && entry.typeId === typeId,
+  );
+  if (!series) throw new Error(`No live template series for ${typeId}`);
+  return series;
+}
+
+export function paperFaceSrc(
+  seriesId: TemplateSeriesId,
+  quality: CardQuality,
+): string {
+  const slug = seriesId.replace("blueprint.", "");
+  return `${TEMPLATE_ASSET_ROOT}/${slug}-${quality}-keyed.png`;
+}
+
+export function cornerCapSrc(
+  seriesId: TemplateSeriesId,
+  quality: CardQuality,
+): string {
+  if (seriesId.startsWith("blueprint.")) {
+    const slug = seriesId.replace("blueprint.", "");
+    return `${TEMPLATE_ASSET_ROOT}/${slug}-${quality}-corners.png`;
+  }
+  return `${TEMPLATE_ASSET_ROOT}/standard-${quality}-corners.png`;
+}
+
+export function templateFaceSrc(
+  series: TemplateSeries,
+  quality: CardQuality,
+): string {
+  if (series.compose === "paper-face") {
+    return paperFaceSrc(series.id, quality);
+  }
+  return frameSrc(series.typeId, quality);
+}
+
+export function layoutForSeries(series: TemplateSeries): {
+  art: FrameBox;
+  name: FrameBox;
+  rules: FrameBox;
+} {
+  if (series.compose === "paper-face") return PAPER_FACE_LAYOUT;
+  return {
+    art: FRAME_LAYOUT.art,
+    name: FRAME_LAYOUT.name,
+    rules: FRAME_LAYOUT.rules,
+  };
+}
+
+export function backgroundById(id: string): GalleryBackground {
+  return (
+    GALLERY_BACKGROUNDS.find((entry) => entry.id === id) ?? GALLERY_BACKGROUNDS[0]
+  );
+}
+
+export const MAT_COMPONENTS: LibraryComponent[] = GALLERY_BACKGROUNDS.map(
+  (bg) => ({
+    id: `component.background.${bg.id}`,
+    name: bg.name,
+    kind: "mat",
+    src: bg.imageSrc,
+    cssColor: bg.cssColor,
+    caption: bg.id,
+  }),
+);
+
+export const PAPER_COMPONENTS: LibraryComponent[] = QUALITY_STEPS.map(
+  (step) => ({
+    id: `component.paper.${step.id}`,
+    name: `${step.label} paper`,
+    kind: "paper",
+    src: paperSrc(step.id),
+    caption: `paper-${step.id}`,
+  }),
+);
+
+export const CORNER_CAP_COMPONENTS: LibraryComponent[] = [
+  ...QUALITY_STEPS.map((step) => ({
+    id: `component.corner.standard.${step.id}`,
+    name: `Standard ${step.label}`,
+    kind: "cornerCap" as const,
+    src: cornerCapSrc("standard.location", step.id),
+    caption: qualityLabel(step.id),
+  })),
+  ...TEMPLATE_SERIES.filter((series) => series.family === "blueprint-paper").flatMap(
+    (series) =>
+      QUALITY_STEPS.map((step) => ({
+        id: `component.corner.${series.id}.${step.id}`,
+        name: `${series.name} · ${step.label}`,
+        kind: "cornerCap" as const,
+        src: cornerCapSrc(series.id, step.id),
+        caption: `${series.id}.${step.id}`,
+      })),
+  ),
+];
+
+export const FRAME_COMPONENTS: LibraryComponent[] = TEMPLATE_SERIES.filter(
+  (series) => series.family === "standard",
+).flatMap((series) =>
+  QUALITY_STEPS.map((step) => ({
+    id: `component.frame.${series.typeId}.${step.id}`,
+    name: `${series.name} · ${step.label}`,
+    kind: "frame" as const,
+    src: frameSrc(series.typeId, step.id),
+    caption: `${series.typeId}-${step.id}`,
+  })),
+);
+
+export { CARD_TYPE_COLOR, CARD_TYPE_STEPS, FRAME_FACE, QUALITY_STEPS };

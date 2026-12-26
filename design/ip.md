@@ -65,14 +65,14 @@ This title is the camp chapter:
 
 - scarce named people, then a larger tribe
 - shore encampment, adjacency, survival, growth
-- research and unlocks that keep a long run alive
+- engineering and unlocks that keep a long run alive
 - several finishes of equal weight
 
 Working late-game tribe size: **about 20–40 people**. Early play stays small and personal. The frigate’s ~100 berths are capacity in the fiction, not a roster target.
 
-Long-run fantasy: keep building, expanding, optimizing. Not literally endless. Long enough that research, unlocks, neighbors, and layout still matter after the first landmark.
+Long-run fantasy: keep building, expanding, optimizing. Not literally endless. Long enough that engineering, unlocks, neighbors, and layout still matter after the first landmark.
 
-Research in this IP is largely **recovery and finishing**: scarce blueprints, sealed tech, restoring what the old world already built. People research or assemble a find before it has value. A Civ-style tech screen or traditional build menu is not required — [technology.md](technology.md).
+Engineering in this IP is **recovery and finishing**: scarce blueprints, sealed tech, restoring what the old world already built. People engineer a find before it has value. A Civ-style tech screen or traditional build menu is not required — [technology.md](technology.md).
 
 ---
 
@@ -86,7 +86,7 @@ Working goal shapes, names still flexible:
 |-------|--------|
 | **Force** | Destroy or break rival neighbors |
 | **Diplomatic** | Alliance / accord with the neighbors that matter |
-| **Tech** | Complete a major restoration or research project |
+| **Tech** | Complete a major restoration or engineering project |
 | **Exploration** | Reach and finish a far find |
 | **Endure / rebuild** | Make the colony last; survival and a working camp |
 | **Departure** | The tribe leaves on the boat |
@@ -126,5 +126,5 @@ First-scenario win/lose (survive **N**, landmark, leader down, Food collapse) st
 - Win / lose and loop: [gameplay.md](gameplay.md)
 - Neighbors, late roster: [production.md](production.md)
 - Stacks, storage, carts: [logistics.md](logistics.md)
-- Blueprints, research, scarcity: [technology.md](technology.md)
+- Blueprints, engineering, scarcity: [technology.md](technology.md)
 - Story unlocks later: [cards/story.md](cards/story.md#2-in-run-unlocks)

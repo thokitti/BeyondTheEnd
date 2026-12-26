@@ -73,7 +73,7 @@ export async function paintItemFace(
 
   ctx.drawImage(frame, 0, 0, FACE_W, FACE_H);
 
-  const nameSize = cq(5.6);
+  const nameSize = cq(7.4);
   const nameCx = (FRAME_LAYOUT.name.left + FRAME_LAYOUT.name.right) / 2;
   const nameCy =
     (FRAME_LAYOUT.name.top + FRAME_LAYOUT.name.bottom) / 2 + nameSize * 0.08;

@@ -65,6 +65,11 @@
         background: var(--bg);
         color: var(--text);
         font-family: "Segoe UI", system-ui, sans-serif;
+        user-select: none;
+      }
+      input,
+      textarea {
+        user-select: text;
       }
       #app {
         width: 100%;
@@ -84,6 +89,7 @@
         width: 100%;
         height: 100%;
         touch-action: none;
+        user-select: none;
       }
       .screen {
         position: absolute;
@@ -106,6 +112,8 @@
       }
       .panel-settings {
         width: min(440px, 92vw);
+        max-height: 92vh;
+        overflow-y: auto;
       }
       .title {
         font-size: 1.75rem;
@@ -216,6 +224,33 @@
         border-color: var(--accent-dim);
         color: var(--accent);
       }
+      .settings-slider-block {
+        margin-bottom: 1.25rem;
+      }
+      .settings-slider-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 0.75rem;
+        color: var(--text);
+        font-size: 0.95rem;
+      }
+      .settings-slider-value {
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
+        font-size: 0.85rem;
+      }
+      .settings-slider-help {
+        margin: 0.25rem 0 0.55rem;
+        color: var(--muted);
+        font-size: 0.75rem;
+        line-height: 1.35;
+      }
+      .settings-slider {
+        width: 100%;
+        accent-color: var(--accent);
+        cursor: pointer;
+      }
       #card-zoom {
         position: fixed;
         inset: 0;
@@ -278,6 +313,153 @@
         height: 100%;
         filter: none;
       }
+      #character-open {
+        position: fixed;
+        inset: 0;
+        z-index: 55;
+        pointer-events: none;
+        display: none;
+      }
+      #character-open.is-on {
+        display: block;
+      }
+      .character-open-panel {
+        pointer-events: auto;
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: min(48vw, 560px);
+        height: min(74vh, 740px);
+        display: flex;
+        flex-direction: column;
+        padding: 62px 64px 68px;
+        background: transparent;
+        filter: drop-shadow(0 16px 22px rgba(0, 0, 0, 0.45));
+        color: var(--card-ink-title);
+      }
+      .character-open-frame {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 0;
+      }
+      .character-open-head {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 10px;
+        flex: 0 0 auto;
+        cursor: grab;
+        touch-action: none;
+      }
+      .character-open-head.is-dragging {
+        cursor: grabbing;
+      }
+      .character-open-title {
+        font-family: var(--font-card-display);
+        font-size: 32px;
+        letter-spacing: 0.04em;
+        font-weight: 400;
+        color: var(--card-ink-title);
+      }
+      .character-open-close {
+        border: 1px solid #6a5438;
+        background: linear-gradient(#efe4cc, #d2be96);
+        color: var(--card-ink-title);
+        padding: 5px 10px;
+        cursor: pointer;
+        font-family: var(--font-card-body);
+        font-weight: 700;
+        letter-spacing: 0.03em;
+      }
+      .character-open-grid {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: repeat(3, 1fr);
+        gap: 8px;
+        flex: 1 1 auto;
+        min-height: 0;
+      }
+      .character-open-slot {
+        position: relative;
+        min-height: 0;
+        border: 1px dashed rgba(74, 52, 32, 0.55);
+        background: rgba(255, 248, 230, 0.28);
+        color: var(--card-ink-label);
+        cursor: default;
+        padding: 0;
+        overflow: hidden;
+        touch-action: none;
+      }
+      .character-open-slot.is-filled {
+        border-style: solid;
+        border-color: rgba(62, 48, 30, 0.7);
+        background: transparent;
+        cursor: grab;
+      }
+      .character-open-slot.is-filled:active {
+        cursor: grabbing;
+      }
+      .character-open-slot.is-drop-ok,
+      .character-open-slot.is-drop-blocked {
+        overflow: visible;
+        z-index: 3;
+      }
+      .character-open-slot.is-drop-ok::after,
+      .character-open-slot.is-drop-blocked::after {
+        content: "";
+        position: absolute;
+        inset: 3px;
+        border-radius: 10px;
+        pointer-events: none;
+        z-index: 4;
+      }
+      .character-open-slot.is-drop-ok::after {
+        background: rgba(255, 226, 150, 0.16);
+        box-shadow:
+          0 0 0 2px rgba(255, 248, 220, 0.9),
+          0 0 0 5px rgba(255, 232, 170, 0.95),
+          0 0 18px rgba(255, 214, 120, 0.9);
+      }
+      .character-open-slot.is-drop-blocked::after {
+        background: rgba(255, 109, 98, 0.16);
+        box-shadow:
+          0 0 0 2px rgba(255, 214, 208, 0.9),
+          0 0 0 5px rgba(255, 109, 98, 0.95),
+          0 0 18px rgba(255, 90, 80, 0.75);
+      }
+      .character-open-held-card {
+        position: fixed;
+        z-index: 62;
+        pointer-events: none;
+        object-fit: contain;
+        filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.42));
+      }
+      .character-open-slot-label {
+        position: absolute;
+        left: 8px;
+        top: 8px;
+        z-index: 2;
+        font-size: 12px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: #3a2a18;
+        text-shadow: 0 1px 0 rgba(255, 248, 230, 0.7);
+      }
+      .character-open-slot-face {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
       #hint {
         position: absolute;
         left: 16px;
@@ -290,6 +472,9 @@
       }
       #game.active #hint {
         display: block;
+      }
+      #game.opening #hint {
+        display: none;
       }
       #board-marquee {
         position: fixed;
@@ -311,6 +496,7 @@
         font-size: 0.85rem;
         cursor: pointer;
         z-index: 2;
+        user-select: none;
       }
       #btn-menu[hidden] {
         display: none !important;
@@ -321,15 +507,26 @@
         left: 12px;
         z-index: 3;
         display: flex;
+        flex-wrap: wrap;
         align-items: flex-start;
         gap: 8px;
+        width: fit-content;
+        max-width: calc(100vw - 160px);
+        pointer-events: none;
+        user-select: none;
+      }
+      #debug-spawn,
+      #btn-ground-cycle,
+      #btn-stack-cap,
+      #btn-debug-stats {
+        pointer-events: auto;
       }
       #debug-spawn {
         display: flex;
         flex-direction: column;
         align-items: flex-start;
         gap: 8px;
-        max-width: min(260px, calc(100vw - 24px));
+        max-width: min(320px, calc(100vw - 24px));
       }
       #debug-zoom {
         display: inline-flex;
@@ -363,7 +560,9 @@
         text-transform: uppercase;
       }
       #btn-spawn-card,
-      #btn-ground-cycle {
+      #btn-ground-cycle,
+      #btn-stack-cap,
+      #btn-debug-stats {
         appearance: none;
         border: 1px solid var(--border);
         background: rgba(30, 36, 32, 0.92);
@@ -381,6 +580,11 @@
       #btn-spawn-card.is-open,
       #btn-ground-cycle:hover,
       #btn-ground-cycle:focus-visible,
+      #btn-stack-cap:hover,
+      #btn-stack-cap:focus-visible,
+      #btn-debug-stats:hover,
+      #btn-debug-stats:focus-visible,
+      #btn-debug-stats.is-on,
       #btn-sharp-sample:hover,
       #btn-sharp-sample:focus-visible,
       #btn-sharp-sample.is-on,
@@ -414,7 +618,7 @@
         padding: 0.08rem 0.32rem;
       }
       .debug-spawn-panel {
-        width: min(260px, calc(100vw - 24px));
+        width: min(320px, calc(100vw - 24px));
         background: rgba(20, 24, 22, 0.94);
         border: 1px solid var(--border);
         padding: 0.65rem 0.55rem 0.7rem;
@@ -425,38 +629,98 @@
         display: none !important;
       }
       .debug-spawn-heading {
-        margin: 0 0.2rem 0.55rem;
+        margin: 0 0.2rem 0.4rem;
         font-size: 0.72rem;
         letter-spacing: 0.08em;
         text-transform: uppercase;
         color: var(--muted);
       }
-      .debug-spawn-group {
-        margin-bottom: 0.65rem;
+      .debug-spawn-search-label {
+        display: block;
+        margin-bottom: 0.55rem;
       }
-      .debug-spawn-group:last-child {
-        margin-bottom: 0;
+      .debug-spawn-search {
+        width: 100%;
+        box-sizing: border-box;
+        border: 1px solid var(--border);
+        background: #1a201c;
+        color: var(--text);
+        padding: 0.4rem 0.5rem;
+        font: inherit;
+        font-size: 0.82rem;
+        user-select: text;
       }
-      .debug-spawn-group h2 {
-        margin: 0 0.2rem 0.3rem;
-        font-size: 0.72rem;
+      .debug-spawn-search:focus {
+        outline: none;
+        border-color: var(--accent-dim);
+      }
+      .debug-spawn-tree {
+        display: flex;
+        flex-direction: column;
+        gap: 0.12rem;
+      }
+      .debug-spawn-tree[hidden],
+      .debug-spawn-empty[hidden] {
+        display: none !important;
+      }
+      .debug-spawn-tree-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.15rem;
+      }
+      .debug-spawn-tree-twist,
+      .debug-spawn-tree-branch {
+        appearance: none;
+        border: 0;
+        background: transparent;
+        color: var(--text);
+        cursor: pointer;
+        font: inherit;
+      }
+      .debug-spawn-tree-twist {
+        width: 1.1rem;
+        color: var(--muted);
+        padding: 0.28rem 0 0;
+        flex-shrink: 0;
+      }
+      .debug-spawn-tree-twist-spacer {
+        width: 1.1rem;
+        flex-shrink: 0;
+      }
+      .debug-spawn-tree-branch {
+        flex: 1;
+        text-align: left;
+        padding: 0.28rem 0.3rem;
+        font-size: 0.8rem;
         font-weight: 650;
         color: var(--accent);
       }
-      .debug-spawn-items {
-        display: flex;
-        flex-direction: column;
-        gap: 0.28rem;
+      .debug-spawn-tree-branch:hover,
+      .debug-spawn-tree-twist:hover {
+        color: var(--text);
       }
       .debug-spawn-item {
         appearance: none;
+        flex: 1;
         width: 100%;
         border: 1px solid var(--border);
         background: #252c27;
         color: var(--text);
-        padding: 0.4rem 0.5rem;
+        padding: 0.35rem 0.5rem;
         text-align: left;
-        cursor: pointer;
+        cursor: grab;
+        touch-action: none;
+      }
+      .debug-spawn-ghost {
+        position: fixed;
+        z-index: 80;
+        pointer-events: none;
+        padding: 0.35rem 0.55rem;
+        border: 1px solid #c4a574;
+        background: rgba(37, 44, 39, 0.94);
+        color: #e8d4b0;
+        font-size: 0.84rem;
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
       }
       .debug-spawn-item:hover,
       .debug-spawn-item:focus-visible {
@@ -466,13 +730,65 @@
       }
       .debug-spawn-name {
         display: block;
-        font-size: 0.88rem;
+        font-size: 0.84rem;
       }
       .debug-spawn-id {
         display: block;
         margin-top: 0.12rem;
-        font-size: 0.68rem;
+        font-size: 0.66rem;
         color: var(--muted);
+        word-break: break-all;
+      }
+      .debug-spawn-empty {
+        margin: 0.35rem 0.2rem 0;
+        color: var(--muted);
+        font-size: 0.8rem;
+      }
+      #debug-stats {
+        position: absolute;
+        top: 52px;
+        right: 12px;
+        z-index: 3;
+        min-width: 228px;
+        padding: 0.55rem 0.7rem 0.6rem;
+        border: 1px solid var(--border);
+        background: rgba(30, 36, 32, 0.92);
+        color: var(--text);
+        pointer-events: none;
+        user-select: none;
+      }
+      #debug-stats[hidden] {
+        display: none !important;
+      }
+      .debug-stats-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        margin-bottom: 0.4rem;
+        font-size: 0.78rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .debug-stats-grid {
+        display: grid;
+        grid-template-columns: 4.6rem 1fr;
+        gap: 0.12rem 0.55rem;
+        margin: 0;
+        font-size: 0.75rem;
+        font-variant-numeric: tabular-nums;
+      }
+      .debug-stats-grid dt {
+        color: var(--muted);
+      }
+      .debug-stats-grid dd {
+        margin: 0;
+        text-align: right;
+        white-space: nowrap;
+      }
+      #debug-stats-fps {
+        color: var(--accent);
       }
 
       /* Intro story — massive A3-ish portrait card */
@@ -639,11 +955,28 @@
         justify-content: center;
         padding: 1.5rem;
         overflow: auto;
+        background: transparent;
+      }
+      .location-pick-veil {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
         background:
           radial-gradient(ellipse at 50% 15%, #2a332c 0%, transparent 50%),
           var(--bg);
+        transition: opacity 0.52s ease;
+      }
+      .location-pick-root.is-revealing .location-pick-veil {
+        opacity: 0;
+      }
+      .location-pick-root.is-revealing {
+        overflow: visible;
+        pointer-events: none;
       }
       .location-pick-panel {
+        position: relative;
+        z-index: 1;
         width: min(1100px, 100%);
       }
       .location-pick-title {
@@ -652,6 +985,7 @@
         font-size: 1.6rem;
         font-weight: 650;
         margin-bottom: 0.35rem;
+        transition: opacity 0.45s ease;
       }
       .location-pick-sub {
         text-align: center;
@@ -660,6 +994,14 @@
         max-width: 36rem;
         margin: 0 auto 1.5rem;
         line-height: 1.4;
+        transition: opacity 0.45s ease;
+      }
+      .location-pick-root.is-choosing {
+        overflow: visible;
+      }
+      .location-pick-root.is-choosing .location-pick-title,
+      .location-pick-root.is-choosing .location-pick-sub {
+        opacity: 0;
       }
       .location-pick-grid {
         display: grid;
@@ -683,6 +1025,32 @@
         text-align: left;
         color: inherit;
         border-radius: 10px;
+        transition:
+          opacity 0.48s ease,
+          transform 0.48s ease;
+      }
+      button.location-pick-choice:disabled {
+        cursor: default;
+      }
+      button.location-pick-choice.is-rejected {
+        opacity: 0;
+        transform: scale(0.96);
+        pointer-events: none;
+      }
+      button.location-pick-choice.is-selected {
+        z-index: 2;
+      }
+      button.location-pick-choice.is-flying {
+        position: fixed;
+        z-index: 7;
+        margin: 0;
+        pointer-events: none;
+        transition: none;
+      }
+      button.location-pick-choice.is-flying .loc-card {
+        width: 100%;
+        height: 100%;
+        filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.55));
       }
       button.location-pick-choice:hover .loc-card,
       button.location-pick-choice:focus-visible .loc-card {
@@ -749,6 +1117,14 @@
         z-index: 0;
         background: transparent;
       }
+      .loc-card-canvas-face {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+        pointer-events: none;
+      }
       .loc-card-frame {
         position: absolute;
         inset: 0;
@@ -784,7 +1160,7 @@
       .loc-card-name {
         margin: 0;
         font-family: var(--font-card-display);
-        font-size: 5.6cqw;
+        font-size: 7.4cqw;
         font-weight: 400;
         letter-spacing: 0.04em;
         text-transform: uppercase;
@@ -986,6 +1362,97 @@
         background: #0e1010;
         color: var(--text);
       }
+      .card-gallery-body {
+        flex: 1;
+        min-height: 0;
+        display: flex;
+      }
+      .card-gallery-tree {
+        width: 16.5rem;
+        flex-shrink: 0;
+        overflow: auto;
+        padding: 0.75rem 0.55rem 1.5rem;
+        border-right: 1px solid var(--border);
+        background: rgba(22, 26, 24, 0.98);
+      }
+      .card-gallery-tree-row {
+        display: flex;
+        align-items: center;
+        gap: 0.15rem;
+        min-height: 1.55rem;
+      }
+      .card-gallery-tree-twist,
+      .card-gallery-tree-item {
+        appearance: none;
+        border: 0;
+        background: transparent;
+        color: var(--text);
+        cursor: pointer;
+        font: inherit;
+      }
+      .card-gallery-tree-twist {
+        width: 1.1rem;
+        color: var(--muted);
+        padding: 0;
+        flex-shrink: 0;
+      }
+      .card-gallery-tree-twist-spacer {
+        width: 1.1rem;
+        flex-shrink: 0;
+      }
+      .card-gallery-tree-item {
+        flex: 1;
+        text-align: left;
+        padding: 0.18rem 0.35rem;
+        border-radius: 3px;
+        font-size: 0.78rem;
+        color: #d7d1c4;
+      }
+      .card-gallery-tree-item:hover {
+        background: rgba(196, 165, 116, 0.12);
+      }
+      .card-gallery-tree-item.is-selected {
+        background: rgba(196, 165, 116, 0.22);
+        color: var(--accent);
+      }
+      .card-gallery-bar select {
+        appearance: none;
+        border: 1px solid var(--border);
+        background: #1a201c;
+        color: var(--text);
+        padding: 0.2rem 0.45rem;
+        font-size: 0.78rem;
+      }
+      .card-gallery-section-title {
+        font-size: 0.92rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin: 0.4rem 0 1rem;
+      }
+      .card-gallery-slot-component {
+        width: 180px;
+      }
+      .card-gallery-component {
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        border: 1px solid rgba(58, 67, 60, 0.9);
+        background-color: #1a1d1b;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: cover;
+      }
+      .card-gallery-component-paper,
+      .card-gallery-component-frame,
+      .card-gallery-component-cornerCap {
+        aspect-ratio: 3 / 4;
+        background-size: contain;
+      }
+      .card-gallery-component-cornerCap {
+        aspect-ratio: 1 / 1;
+        background-size: contain;
+      }
       .card-gallery-bar {
         flex-shrink: 0;
         display: flex;
@@ -1037,13 +1504,28 @@
       }
       .card-gallery-zoom {
         display: inline-flex;
-        align-items: baseline;
+        align-items: center;
         gap: 0.4rem;
-        padding: 0.25rem 0.65rem;
+        padding: 0.2rem 0.4rem;
         border: 1px solid var(--border);
         background: #1a201c;
         font-size: 0.85rem;
         user-select: none;
+      }
+      .card-gallery-zoom-btn {
+        appearance: none;
+        width: 1.4rem;
+        height: 1.4rem;
+        border: 1px solid var(--border);
+        background: #252c27;
+        color: var(--text);
+        cursor: pointer;
+        line-height: 1;
+        padding: 0;
+      }
+      .card-gallery-zoom-btn:hover {
+        border-color: var(--accent-dim);
+        color: var(--accent);
       }
       .card-gallery-zoom-key {
         color: var(--muted);
@@ -1060,6 +1542,7 @@
       }
       .card-gallery-viewport {
         flex: 1;
+        min-width: 0;
         min-height: 0;
         overflow: auto;
         padding: 1.25rem 1.5rem 2.5rem;
@@ -1185,6 +1668,25 @@
             <input type="checkbox" id="setting-skip-intro" />
             Skip intro story
           </label>
+          <h2 class="settings-section-title">Camera</h2>
+          <div class="settings-slider-block">
+            <div class="settings-slider-head">
+              <label for="setting-edge-pan">Edge pan distance</label>
+              <span class="settings-slider-value" id="setting-edge-pan-value">108 px</span>
+            </div>
+            <p class="settings-slider-help">
+              Pan when the mouse nears the window edge. 0 turns it off.
+            </p>
+            <input
+              class="settings-slider"
+              type="range"
+              id="setting-edge-pan"
+              min="0"
+              max="240"
+              step="1"
+              value="108"
+            />
+          </div>
           <h2 class="settings-section-title">Keybindings</h2>
           <div id="settings-keybinds"></div>
           <div class="menu-actions">
@@ -1196,7 +1698,7 @@
       </div>
 
       <div id="game">
-        <p id="hint">Scroll to zoom · Right-drag empty mat to pan · Drag empty mat to select · Hold Shift and click to add cards · Drag a selection to move the group · Drop snaps to a cell · Drop on a stack to pile · Click a lone card to flip · Esc / Menu</p>
+        <p id="hint">Scroll to zoom · Right-drag empty mat to pan · Mouse at window edge pans · Drag empty mat to select · Hold Shift and click to add cards · Drag a selection to move the group · Drop snaps to a cell · Drop on a stack to pile · Click a lone card to flip · Click the kit mark by a character name to open · Drag a kit item out to the mat · Hold Alt and hover a card to inspect · Esc / Menu</p>
       </div>
       <button type="button" id="btn-menu">Menu</button>
     </div>

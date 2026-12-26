@@ -31,13 +31,13 @@ Tech demo reference: [`demo/`](../demo/) — 3D mat, pick/drop, flip FX (not fin
 | Element | Shows | Notes |
 |---------|--------|------|
 | **Stockpile bar** | Food, Metal, Fabric, Power Cells totals | Optional read of bulk cards in stacks + storage — [logistics.md](logistics.md) |
-| **Hand / staging** | Unplaced cards (cap ~3–5) | Scarce blueprints, new colonists, spare Items, finished Locations — [gameplay.md](gameplay.md#hand--staging-working) |
-| **Round / phase** | Whose step; fight vs production clarity | Make “fight before production” readable |
-| **Leader capacity** | How much board you can run | Tied to leader [colonist](cards/colonist.md) |
+| **Hand / staging** | Unplaced cards (cap ~3–5) | Scarce blueprints, new characters, spare Items, finished Locations — [gameplay.md](gameplay.md#hand--staging-working) |
+| **Clock / pause** | Running vs paused; optional speed | Make jobs, wounds, and stalled chains readable while time runs |
+| **Leader capacity** | How much board you can run | Tied to leader [character](cards/character.md) |
 | **Alerts** | Blocked recipes, full output stack, full storage, starved chain, fridge unpowered | Prefer spatial cues on board + light HUD toast |
 
 **Not in HUD:** Local goods (e.g. Raw Power) — shown on/between adjacent cards, not as a global counter.  
-**Board seats:** show **4** worker seats and **8** resource seats on producing Locations. Stacks of **1–5** must be countable. Open storage like an open colonist.
+**Board seats:** show **4** worker seats and **8** resource seats on producing Locations. Stacks of **1–6** must be countable. Open storage like an open character.
 **Open:** Schematics tray separate from hand; neighbor standing UI.
 
 ---
@@ -84,7 +84,7 @@ Audience for now: **you + early testers** — keep it simple, not cloud accounts
 | Slots | Start with **one primary slot** for Continue; may keep a short list later |
 | Timestamps | Every save records **`savedAt`** (ISO-8601 UTC) and show it on Continue / load UI |
 | Version | Include **`schemaVersion`** so we can migrate later |
-| Write timing | At least **end of round** + when pausing / leaving the run |
+| Write timing | On pause, on leaving the run, and on a short autosave interval |
 
 **Envelope shape (intent):**
 
@@ -96,7 +96,7 @@ Audience for now: **you + early testers** — keep it simple, not cloud accounts
 }
 ```
 
-`run` holds board, stockpile, round, intro flags, etc. (filled out when we implement).
+`run` holds board, stockpile, clock, intro flags, etc. (filled out when we implement).
 
 **Out of scope for now:** accounts, cloud sync, encrypted saves. Optional later: “Download JSON” for backup between machines.
 
@@ -123,7 +123,7 @@ Frame chrome is the source of truth. Character / Item / Event / Location / Bluep
 
 - **Name on top** — the band a stack still shows.
 - One blank master for every mat type. Type currently reads from **painted body color** on that shared frame. Per-type silhouette differences can come later.
-- Working type colors: Character olive, Location brown, Item teal / cobalt, Event rust red, Blueprint khaki. Bulk-goods color stays open.
+- Working type colors: Character olive, Location brown, Item yellow, Event rust red, Blueprint blue. Bulk-goods color stays open.
 - **Quality** uses the same five steps on every play card. Wear, corner metal, and paper carry the mark so it still reads when cards are stacked. Paper is a separate layer under the punched frame:
   - Crude — taped / scavenged, no corner caps
   - Plain — steel corners
@@ -132,8 +132,8 @@ Frame chrome is the source of truth. Character / Item / Event / Location / Bluep
   - Pristine — gold corners, highest finish
 - Color and icon stay loose pieces. The type mark is not baked into a unique silhouette yet.
 - Mid: art.
-- Lower face: short text, activate affordances, type-specific readouts.
-- Distinct **leader** treatment vs other Characters; **open Character** loadout: 1 melee + 1 ranged + 2 tools + 4 wear (cards in cards).
+- Lower face: short text, order / job affordances, type-specific readouts.
+- Distinct **leader** treatment vs other Characters; **open Character** loadout: nine kit slots, 3×3 — Goggles, Helmet, Rations / Tool, Armor, Backpack / Melee, Ranged, Ammo (cards in cards) — [cards/item.md](cards/item.md).
 - **Open storage** (Granary, locker, fridge): cards inside, fill count, fridge power state.
 
 ### Frame inherit

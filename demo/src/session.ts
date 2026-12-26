@@ -16,6 +16,9 @@ export type CardsUiState = {
   showEmptyLanes: boolean;
   scrollLeft: number;
   scrollTop: number;
+  selectedNode: string;
+  expandedNodes: string[];
+  galleryBackground: string;
 };
 
 const defaultCardsUi: CardsUiState = {
@@ -25,6 +28,15 @@ const defaultCardsUi: CardsUiState = {
   showEmptyLanes: true,
   scrollLeft: 0,
   scrollTop: 0,
+  selectedNode: "library",
+  expandedNodes: [
+    "components",
+    "templates",
+    "cards",
+    "cards.locations",
+    "cards.items",
+  ],
+  galleryBackground: "dark",
 };
 
 export function setUiScreen(screen: UiScreen): void {
@@ -57,7 +69,7 @@ export function getUiScreen(): UiScreen {
 export function loadCardsUi(): CardsUiState {
   try {
     const raw = sessionStorage.getItem(CARDS_UI_KEY);
-    if (!raw) return { ...defaultCardsUi };
+    if (!raw) return { ...defaultCardsUi, expandedNodes: [...defaultCardsUi.expandedNodes] };
     const parsed = JSON.parse(raw) as Partial<CardsUiState>;
     return {
       zoom:
@@ -76,9 +88,20 @@ export function loadCardsUi(): CardsUiState {
       scrollLeft:
         typeof parsed.scrollLeft === "number" ? parsed.scrollLeft : 0,
       scrollTop: typeof parsed.scrollTop === "number" ? parsed.scrollTop : 0,
+      selectedNode:
+        typeof parsed.selectedNode === "string" && parsed.selectedNode
+          ? parsed.selectedNode
+          : defaultCardsUi.selectedNode,
+      expandedNodes: Array.isArray(parsed.expandedNodes)
+        ? parsed.expandedNodes.filter((id): id is string => typeof id === "string")
+        : [...defaultCardsUi.expandedNodes],
+      galleryBackground:
+        typeof parsed.galleryBackground === "string" && parsed.galleryBackground
+          ? parsed.galleryBackground
+          : defaultCardsUi.galleryBackground,
     };
   } catch {
-    return { ...defaultCardsUi };
+    return { ...defaultCardsUi, expandedNodes: [...defaultCardsUi.expandedNodes] };
   }
 }
 

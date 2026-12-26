@@ -1,4 +1,5 @@
-import { FRAME_FACE, FRAME_LAYOUT, frameSrc, paperSrc } from "../cardFrame";
+import { FRAME_FACE, paperSrc } from "../cardFrame";
+import { layoutForSeries, seriesById } from "../cardLibrary";
 import { CARD_FONTS, CARD_INK } from "../locationData";
 import type { TemplateCard } from "../templateData";
 import {
@@ -31,7 +32,7 @@ function loadImage(src: string): Promise<HTMLImageElement> {
   });
 }
 
-/** Paint a type-template face: paper, punched quality frame, name, type/quality readout. */
+/** Paint a template face: layered standard set, or a paper-face series. */
 export async function paintTemplateFace(
   card: TemplateCard,
   canvas?: HTMLCanvasElement,
@@ -45,21 +46,29 @@ export async function paintTemplateFace(
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = "high";
 
-  const [, frame, paper] = await Promise.all([
-    ensureCardFonts(),
-    loadImage(frameSrc(card.typeId, card.quality)),
-    loadImage(paperSrc(card.quality)),
-  ]);
+  const series = seriesById(card.seriesId);
+  const layout = layoutForSeries(series);
+  const frame = await loadImage(card.frameSrc);
 
   ctx.clearRect(0, 0, FACE_W, FACE_H);
-  ctx.drawImage(paper, 0, 0, FACE_W, FACE_H);
+  if (card.compose === "standard") {
+    const paper = await loadImage(paperSrc(card.quality));
+    await ensureCardFonts();
+    ctx.drawImage(paper, 0, 0, FACE_W, FACE_H);
+  } else {
+    await ensureCardFonts();
+  }
   ctx.drawImage(frame, 0, 0, FACE_W, FACE_H);
 
-  const nameSize = cq(5.6);
-  const nameCx = (FRAME_LAYOUT.name.left + FRAME_LAYOUT.name.right) / 2;
+  const nameSize = cq(7.4);
+  const nameCx = (layout.name.left + layout.name.right) / 2;
   const nameCy =
-    (FRAME_LAYOUT.name.top + FRAME_LAYOUT.name.bottom) / 2 + nameSize * 0.08;
-  ctx.fillStyle = CARD_INK.title;
+    (layout.name.top + layout.name.bottom) / 2 + nameSize * 0.08;
+  const lightInk =
+    card.seriesId === "blueprint.cyanotype" ||
+    card.seriesId === "blueprint.found" ||
+    card.seriesId === "blueprint.soft";
+  ctx.fillStyle = lightInk ? "#e8f2f6" : CARD_INK.title;
   ctx.font = `400 ${nameSize}px ${FONT_DISPLAY}`;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
@@ -67,17 +76,17 @@ export async function paintTemplateFace(
     card.cardLabel,
     nameCx,
     nameCy,
-    FRAME_LAYOUT.name.right - FRAME_LAYOUT.name.left,
+    layout.name.right - layout.name.left,
   );
 
-  const rulesCx = (FRAME_LAYOUT.rules.left + FRAME_LAYOUT.rules.right) / 2;
-  ctx.fillStyle = CARD_INK.theme;
+  const rulesCx = (layout.rules.left + layout.rules.right) / 2;
+  ctx.fillStyle = lightInk ? "#d5e6ee" : CARD_INK.theme;
   ctx.font = `700 ${cq(4.4)}px ${FONT_BODY}`;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ctx.fillText(card.qualityLabel, rulesCx, FRAME_LAYOUT.rules.top + 36);
+  ctx.fillText(card.qualityLabel, rulesCx, layout.rules.top + 36);
   ctx.font = `600 ${cq(3.8)}px ${FONT_BODY}`;
-  ctx.fillText(card.typeLabel, rulesCx, FRAME_LAYOUT.rules.top + 78);
+  ctx.fillText(card.seriesName, rulesCx, layout.rules.top + 78);
 
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   bleedTransparentRgb(ctx, c.width, c.height, 4);

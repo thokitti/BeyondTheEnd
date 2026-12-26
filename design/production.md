@@ -12,8 +12,8 @@ Archive: `Old/production-chain-design/`, `Old/production-chain-breakdown/` — r
 ## Design intent
 
 - Adjacency chains = the assembly line (not Factorio belts).
-- Named [colonists](cards/colonist.md) are scarce staffing.
-- **Bulk goods** = stackable cards (max **5** per seat) and typed storage. HUD may show totals. **Items** = gear cards. **Local** = neighbor-only flows.
+- Named [characters](cards/character.md) are scarce staffing.
+- **Bulk goods** = stackable cards (stack cap starts at **3**, up to **6**) and typed storage. HUD may show totals. **Items** = gear cards. **Local** = neighbor-only flows.
 - Progression: day-one apples and bats, not ICBMs; deeper board setup → better quality. The camp stays a **mix** of crude and recovered work.
 - Constructed **buildings are Location cards**. They enter play by finishing scarce blueprints, not a build menu — [technology.md](technology.md).
 - **Scavenge world:** unique cards stay few. Scale-up adds diverse benches and storage, not eight smithies — [logistics.md](logistics.md).
@@ -26,7 +26,7 @@ Archive: `Old/production-chain-design/`, `Old/production-chain-breakdown/` — r
 |------|---------|
 | **Bulk goods** | Fungible stackable cards — Food, Metal, Fabric, Power Cells, later coal / fuel / ammo |
 | **Local** | Flows only between adjacent cards — e.g. Raw Power (not a HUD counter) |
-| **Items** | Named gear cards inside colonists — [item.md](cards/item.md) |
+| **Items** | Named gear cards inside characters; some Locations later — [item.md](cards/item.md) |
 | **Scrap** | Retired as a Resource name — split into **Metal** + **Fabric** |
 | **Stockpile** | Totals of bulk goods; cards live in stacks and storage |
 
@@ -38,7 +38,7 @@ Archive: `Old/production-chain-design/`, `Old/production-chain-breakdown/` — r
 |------|------|--------|
 | **Local** | Ephemeral, layout-forced | Between neighbors |
 | **Bulk goods** | Amount matters; identical cards stack | Resource seats, storage, HUD totals |
-| **Items** | Identity + choice | Inside colonist loadout |
+| **Items** | Identity + choice | Inside character loadout; some Locations later |
 
 **Decision rule**
 
@@ -77,7 +77,7 @@ Later bulk, not locked: coal, fuel, ammo, Parts, Chemicals. Rare unique salvage 
 
 ### Items
 
-Weapons / tools / wear — quality-marked cards. See [item.md](cards/item.md), loadout in [colonist.md](cards/colonist.md).
+Quality-marked cards in nine kit subcategories: Goggles, Helmet, Rations, Tool, Armor, Backpack, Melee, Ranged, Ammo. See [item.md](cards/item.md), loadout in [character.md](cards/character.md).
 
 ---
 
@@ -104,6 +104,46 @@ Quality is the shared measure on every play card. It says how well the thing is 
 
 Scavenge pattern: **Always** (reliable) + **independent chance outputs** on OUT (each % is per-cycle spawn chance, not a 100% exclusive table). Detail: [location.md](cards/location.md).
 
+### Quality formulas
+
+One ladder only: **Crude → Pristine**. There is no second tier or character-level track. Numbers hang off this ladder so a start-of-run weapon and a top-of-run weapon can be compared the way an RPG compares a low rank to a high rank.
+
+Working rank on the same ladder:
+
+| Quality | Rank |
+|---------|------|
+| Crude | 1 |
+| Plain | 2 |
+| Good | 3 |
+| Superior | 4 |
+| Pristine | 5 |
+
+Working curve (tune later):
+
+```
+qualityFactor(rank) = 1 + (rank - 1) * step
+```
+
+`step` is a global tune knob. Example with `step = 0.25`:
+
+| Quality | Rank | Factor |
+|---------|------|--------|
+| Crude | 1 | 1.00 |
+| Plain | 2 | 1.25 |
+| Good | 3 | 1.50 |
+| Superior | 4 | 1.75 |
+| Pristine | 5 | 2.00 |
+
+Attach the same factor to:
+
+- weapon **damage**
+- armor / wear **armor**
+- building **efficiency**
+
+Item identity still sets the base (pipe vs rifle). Quality scales that base. Character params multiply combat results as already designed. If a later pass needs a wider numeric spread, stretch `step` or add ranks **on this same ladder** — do not add a second independent scale.
+
+Exact damage / armor / efficiency tables stay open for playtest.
+
 ---
 
 ## Build buildings (cards)
@@ -111,7 +151,7 @@ Scavenge pattern: **Always** (reliable) + **independent chance outputs** on OUT 
 **External** Locations = claim/pick / explore (Rural, Suburbs, City…).  
 **Buildings** = finish a blueprint, spend bulk goods, place a Location card on the grid (Farm, Mine, Granary, Workshop, Generator, …).
 
-No traditional build menu. Unlocks come from recovered plans + people researching / assembling them — [technology.md](technology.md). Leader capacity still limits how much board you can run. Exact costs TBD.
+No traditional build menu. Unlocks come from recovered plans + people engineering them — [technology.md](technology.md). Leader capacity still limits how much board you can run. Exact costs TBD.
 
 Early useful order (working, once plans exist): **Granary / Storage** → **Farm** and/or **Mine** → **Workshop** / **Cook** → **Generator**.
 
@@ -121,7 +161,7 @@ Early useful order (working, once plans exist): **Granary / Storage** → **Farm
 
 Recipe triangle — [gameplay.md](gameplay.md#production-adjacency-recipes) · seats and stacks — [logistics.md](logistics.md):
 
-1. Source · 2. Colonist on a worker seat · 3. Output seat / storage / next step
+1. Source · 2. Character on a worker seat · 3. Output seat / storage / next step
 
 | Chain | Sketch |
 |-------|--------|
@@ -129,7 +169,7 @@ Recipe triangle — [gameplay.md](gameplay.md#production-adjacency-recipes) · s
 | Metal | City / Mine → Metal → Workshop Items or buildings |
 | Fabric | Suburbs / (later Pasture) → Fabric → wear |
 | Power | Generator → Raw Power (Local) → pack → Power Cells |
-| Gear | Find or Workshop (Metal and/or Fabric) → Item → equip colonist |
+| Gear | Find or Workshop (Metal and/or Fabric) → Item → equip character |
 
 Extractors lean **single output**. Fixed dual only when natural (later Pasture). Flexible crafters can gain selectable modes **later**.
 
@@ -144,15 +184,15 @@ Ideas we like; not required for first playable loop. Hand/staging rules that sup
 - **Pasture** + animal cards inside (cow/sheep — **instance-bound**, one building only)
 - **Field** + crop cards inside
 
-### Blueprints: learn vs sell
+### Blueprints: finish vs sell
 
 Canon path: [technology.md](technology.md).
 
-- Finding a blueprint → usually **hand** → **research** and/or **assemble**  
+- Finding a blueprint → usually **hand** → **engineer**  
 - Knowledge is **permanent**; you do not forget tracers because you traded the paper  
-- **Spare** blueprint card after learn → can **sell** to neighbors / wanderers  
-- Instance spares (extra cow, spare Item) → sell or keep; they are not “learned”
-- Learned recipes can live on Workshops once the colony knows them
+- **Spare** blueprint card after finish → can **sell** to neighbors / wanderers  
+- Instance spares (extra cow, spare Item) → sell or keep; they are not finished knowledge
+- Engineered recipes can live on Workshops once the colony knows them
 
 ### Neighbors & trade
 
@@ -168,14 +208,14 @@ Canon path: [technology.md](technology.md).
 - **Parts**, Chemicals, richer roster unlocked by buildings  
 - **Vehicles** + expedition Locations as adjacency hubs; cart / pickup as transporter — [logistics.md](logistics.md)
 - Endgame tribe **~20–40** people, expedition spares, multi-ending landmarks — [ip.md](ip.md)  
-- Research / unlocks: [technology.md](technology.md)
+- Engineering / unlocks: [technology.md](technology.md) · catalog [blueprints.md](blueprints.md)
 - Cook/Bakery multi-step Food quality line  
 
 ---
 
 ## What we are not doing (near term)
 
-- Uncapped piles; stack max is **5** on a seat  
+- Uncapped piles; stack cap starts at **3** and can rise to **6** — [logistics.md](logistics.md#stacks)  
 - Factorio belts, relays, continuous tick factories  
 - Eight copies of the same smithy as the growth path  
 - Shipping every nested idea before the core loop plays  
@@ -190,7 +230,8 @@ Canon path: [technology.md](technology.md).
 - Logistics opens: [logistics.md](logistics.md#open)
 - Ammo timing; Parts / Chem entry point  
 - Board-then-equip vs spawn-in-slot for crafted Items  
-- Blueprint research / assemble details — [technology.md](technology.md#open)  
+- Blueprint engineering details — [technology.md](technology.md#open)  
+- Quality formula `step` and the damage / armor / efficiency tables  
 - Neighbor standing meter vs discrete friendly/hostile tags  
 - Whether selling a blueprint gives the buyer knowledge only as flavor or a real rival buff  
 
@@ -198,4 +239,4 @@ Canon path: [technology.md](technology.md).
 
 ## Related
 
-- [gameplay.md](gameplay.md) · [logistics.md](logistics.md) · [technology.md](technology.md) · [gui.md](gui.md) · [ip.md](ip.md) · [cards/location.md](cards/location.md) · [cards/item.md](cards/item.md) · [cards/colonist.md](cards/colonist.md) · [cards/event.md](cards/event.md)
+- [gameplay.md](gameplay.md) · [logistics.md](logistics.md) · [technology.md](technology.md) · [blueprints.md](blueprints.md) · [gui.md](gui.md) · [ip.md](ip.md) · [cards/location.md](cards/location.md) · [cards/item.md](cards/item.md) · [cards/character.md](cards/character.md) · [cards/event.md](cards/event.md)

@@ -11,7 +11,7 @@ Anything that **occupies a cell on the mat** and takes part in **adjacency recip
 
 **Rebrand:** formerly “Building.” Constructed **buildings** are still the bulk of the catalog; they are now a **group** under Location, not the type name.
 
-Shared rules: production / combat-before-produce / stacks and storage — [gameplay.md](../gameplay.md#production-adjacency-recipes), [logistics.md](../logistics.md), goods in [production.md](../production.md).
+Shared rules: production while staffed / wounds cut work as they land / stacks and storage — [gameplay.md](../gameplay.md#production-adjacency-recipes), [logistics.md](../logistics.md), goods in [production.md](../production.md).
 
 **Seats:** **4** orthogonal worker seats; **8** resource in/out seats.
 
@@ -46,18 +46,18 @@ Frame: shared mat master, Location brown body, name on top; recipe / seat face. 
 
 Places you **encounter or claim**, not construct. Often the first Location after intro (pick 1 of 3). Multiple externals can sit on the mat over a run (“scavenge town,” “visit a neighbor,” “go down a cave”).
 
-**Explore** an unknown site: stand adjacent, activate. **Work** a known site: worker on a 4-seat, leave idle — [gameplay.md](../gameplay.md#board-verbs). Outputs land as bulk cards on a chosen resource seat (stack max 5) — [logistics.md](../logistics.md). Scavenge can also yield scarce cards (Item, later blueprint) — [technology.md](../technology.md).
+**Explore** an unknown site: stand adjacent until the timer finishes; leaving resets the timer. **Work** a known site: worker on a 4-seat, free to work — [gameplay.md](../gameplay.md#board-verbs). Outputs land as bulk cards on a chosen resource seat, up to the current stack cap — [logistics.md](../logistics.md). Scavenge can also yield scarce cards (Item, later blueprint) — [technology.md](../technology.md).
 
 Shared for the three starters (working):
 
-- Need a colonist on a **worker seat**; output needs a free resource seat or storage (early exception TBD).
+- Need a character on a **worker seat**; output needs a free resource seat or storage (early exception TBD).
 - Pattern: **Always** (reliable every work) + **independent chance outputs** on the same OUT row. Each % is the likelihood that output spawns **that cycle** — chances do **not** sum to 100% and are not mutually exclusive.
 - Prefer **Farming** (Rural), **Labor** (all), light **Crafting** on finds.
 - Reward tables below are still the early sketch. Play cards use the shared quality scale — [production.md](../production.md#progression--quality).
 - Face: if it’s not on OUT, it doesn’t drop here — no separate Never list on the card.
 - Face layout (runtime): up to **3 icons** (**1 IN + 2 OUT** typical); see [gui.md](../gui.md#card-chrome-shared).
 - **Exhaustion (open):** taper later so they don’t replace buildings forever.
-- Soft param: matching colonist param may bump Always by +1 (tune later).
+- Soft skill: matching character skill may bump Always by +1 (tune later).
 
 ### 1.1 Rural
 
@@ -113,14 +113,14 @@ Shared for the three starters (working):
 
 - **Id:** `location.external.neighbor` (or event-spawned — open)
 - **Role:** Persistent (or recurring) other enclave. **Relationship** friendly ↔ hostile gates trade, help, and whether the visit is opportunity or fight.
-- **Trade (intent):** sell Resources, spare Items, spare animals; sell **duplicate blueprints** after the colony has **learned** them. Blueprints are learned knowledge; cows/items are instance goods — see [production.md](../production.md#blueprints-learn-vs-sell).
+- **Trade (intent):** sell Resources, spare Items, spare animals; sell **duplicate blueprints** after the colony has **engineered** them. Blueprints are finished knowledge; cows/items are instance goods — see [production.md](../production.md#blueprints-learn-vs-sell).
 - **Status:** Parked — not required for starter three.
 
 ---
 
 ## 2. Buildings — production
 
-**Assembled** Location cards: finish a blueprint, spend bulk goods, place on the mat ([technology.md](../technology.md), [production.md](../production.md#build-buildings-cards)). Need worker seats, resource seats, and storage rules as designed — [logistics.md](../logistics.md). Nested occupants = **later**.
+**Engineered** Location cards: finish a blueprint, spend bulk goods, place on the mat ([technology.md](../technology.md), [production.md](../production.md#build-buildings-cards)). Need worker seats, resource seats, and storage rules as designed — [logistics.md](../logistics.md). **Some Locations** can hold nested cards (working lean: mostly Items); which slots exist is open. Nested animals / crops stay **later**.
 
 ### 2.1 Mine
 
@@ -181,7 +181,7 @@ Open like a character: closed = fill cue; open = cards inside. Detail: [logistic
 ### 3.4 Cart / Pickup
 
 - **Id:** `location.vehicle.cart` *(working id)*
-- **Role:** Transporter when a colonist stands on a worker seat beside it. Can take a store order (output → Granary).
+- **Role:** Transporter when a character stands on a worker seat beside it. Can take a store order (output → Granary).
 - **Status:** Working.
 
 ---
@@ -205,4 +205,4 @@ Open like a character: closed = fill cue; open = cards inside. Detail: [logistic
 
 ### Related
 
-- [production.md](../production.md) · [logistics.md](../logistics.md) · [technology.md](../technology.md) · [colonist.md](colonist.md) · [gui.md](../gui.md) · [event.md](event.md) · [story.md](story.md)
+- [production.md](../production.md) · [logistics.md](../logistics.md) · [technology.md](../technology.md) · [blueprints.md](../blueprints.md) · [character.md](character.md) · [gui.md](../gui.md) · [event.md](event.md) · [story.md](story.md)

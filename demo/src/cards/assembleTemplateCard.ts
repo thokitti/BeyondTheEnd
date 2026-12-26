@@ -1,45 +1,52 @@
-import { FRAME_LAYOUT, frameBoxCss, frameSrc, paperSrc } from "../cardFrame";
+import { frameBoxCss, paperSrc } from "../cardFrame";
+import { layoutForSeries, seriesById } from "../cardLibrary";
 import type { TemplateCard } from "../templateData";
 
-/** Runtime DOM template card: quality paper, punched type frame, name, quality readout. */
+/** Runtime DOM template card: layered standard set, or a paper-face series. */
 export function assembleTemplateCard(card: TemplateCard): HTMLElement {
   const root = document.createElement("article");
   root.className = "loc-card";
   root.dataset.templateId = card.id;
+  root.dataset.seriesId = card.seriesId;
 
-  const artCss = frameBoxCss(FRAME_LAYOUT.art);
-  const nameCss = frameBoxCss(FRAME_LAYOUT.name);
-  const rulesCss = frameBoxCss(FRAME_LAYOUT.rules);
+  const series = seriesById(card.seriesId);
+  const layout = layoutForSeries(series);
+  const artCss = frameBoxCss(layout.art);
+  const nameCss = frameBoxCss(layout.name);
+  const rulesCss = frameBoxCss(layout.rules);
 
-  root.innerHTML = `
-    <div class="loc-card-visual">
-      <img class="loc-card-paper" alt="" draggable="false" />
-      <div class="loc-card-art-window"></div>
-      <img class="loc-card-frame" alt="" draggable="false" />
-    </div>
-    <div class="loc-card-nameplate loc-card-nameplate-center">
-      <h2 class="loc-card-name loc-card-name-center"></h2>
-    </div>
-    <p class="loc-card-theme loc-card-item-rules"></p>
-  `;
+  if (card.compose === "paper-face") {
+    root.innerHTML = `
+      <div class="loc-card-visual">
+        <img class="loc-card-frame" alt="" draggable="false" />
+      </div>
+      <div class="loc-card-nameplate loc-card-nameplate-center">
+        <h2 class="loc-card-name loc-card-name-center"></h2>
+      </div>
+      <p class="loc-card-theme loc-card-item-rules"></p>
+    `;
+  } else {
+    root.innerHTML = `
+      <div class="loc-card-visual">
+        <img class="loc-card-paper" alt="" draggable="false" />
+        <div class="loc-card-art-window"></div>
+        <img class="loc-card-frame" alt="" draggable="false" />
+      </div>
+      <div class="loc-card-nameplate loc-card-nameplate-center">
+        <h2 class="loc-card-name loc-card-name-center"></h2>
+      </div>
+      <p class="loc-card-theme loc-card-item-rules"></p>
+    `;
+  }
 
-  const artWindow = root.querySelector<HTMLElement>(".loc-card-art-window");
-  const paper = root.querySelector<HTMLImageElement>(".loc-card-paper");
-  const frame = root.querySelector<HTMLImageElement>(".loc-card-frame");
   const nameplate = root.querySelector<HTMLElement>(".loc-card-nameplate");
   const nameEl = root.querySelector(".loc-card-name");
   const rulesEl = root.querySelector<HTMLElement>(".loc-card-item-rules");
-
-  if (!artWindow || !paper || !frame || !nameplate || !nameEl || !rulesEl) {
+  const frame = root.querySelector<HTMLImageElement>(".loc-card-frame");
+  if (!nameplate || !nameEl || !rulesEl || !frame) {
     throw new Error("template-card markup incomplete");
   }
 
-  Object.assign(artWindow.style, {
-    left: artCss.left,
-    top: artCss.top,
-    width: artCss.width,
-    height: artCss.height,
-  });
   Object.assign(nameplate.style, {
     left: nameCss.left,
     top: nameCss.top,
@@ -53,10 +60,32 @@ export function assembleTemplateCard(card: TemplateCard): HTMLElement {
     height: rulesCss.height,
   });
 
-  paper.src = paperSrc(card.quality);
-  frame.src = frameSrc(card.typeId, card.quality);
+  if (card.compose === "standard") {
+    const artWindow = root.querySelector<HTMLElement>(".loc-card-art-window");
+    const paper = root.querySelector<HTMLImageElement>(".loc-card-paper");
+    if (!artWindow || !paper) {
+      throw new Error("template-card markup incomplete");
+    }
+    Object.assign(artWindow.style, {
+      left: artCss.left,
+      top: artCss.top,
+      width: artCss.width,
+      height: artCss.height,
+    });
+    paper.src = paperSrc(card.quality);
+  }
+
+  frame.src = card.frameSrc;
   nameEl.textContent = card.cardLabel;
-  rulesEl.textContent = `${card.qualityLabel} · ${card.typeLabel}`;
+  rulesEl.textContent = `${card.qualityLabel} · ${card.seriesName}`;
+  if (
+    card.seriesId === "blueprint.cyanotype" ||
+    card.seriesId === "blueprint.found" ||
+    card.seriesId === "blueprint.soft"
+  ) {
+    root.style.setProperty("--card-ink-title", "#e8f2f6");
+    root.style.setProperty("--card-ink-theme", "#d5e6ee");
+  }
 
   return root;
 }

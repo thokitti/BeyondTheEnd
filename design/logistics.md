@@ -30,11 +30,15 @@ Melee / explore stay on the worker ring unless a later rule says otherwise.
 
 ## Stacks
 
-Identical bulk cards **stack**. Hard cap: **5** on one cell / seat, at any time.
+Identical bulk cards **stack**. The run **starts** with max **3** on one cell / seat.
 
-- Graphics must read 1–5 at a glance.
-- A 6th card needs another seat, a cart, or storage.
-- People, Locations, vehicles, blueprints, and unique Items **do not** stack.
+Three copies of [Stack Size](blueprints.md#11-stack-size) each raise that cap by **+1** when engineered. All three finished → max **6**. Same plan, same name: the copies are identical.
+
+The old cap of 5 came from a downward fan that covered the grid below. The current pile can show more; **6** is the visual ceiling for now.
+
+- Graphics must read 1–6 at a glance.
+- A card over the current cap needs another seat, a cart, or storage.
+- People, Locations, vehicles, and unique Items **do not** stack as bulk. Blueprint cards may pile in the demo for handling; unique plans stay scarce in play.
 
 Bulk examples: Food, Metal, Fabric, coal, fuel, ammo, Power Cells. Exact bulk list lives with [production.md](production.md).
 
@@ -48,7 +52,7 @@ A producing Location:
 2. **Consumes** required input cards from the **8** resource seats.
 3. **Outputs** to **one** chosen resource seat among those 8.
 
-If the output seat already holds a stack of 5, output **blocks**. Same offtaker idea, now physical.
+If the output seat already holds a stack at the current cap (start **3**, up to **6**), output **blocks**. Same offtaker idea, now physical.
 
 Consume pick-order among valid input stacks: **not random**. Working lean: player-set input seat, else a stable readable order. Tune later.
 
@@ -71,7 +75,7 @@ Typed storage, working examples:
 
 If a fridge loses power: capacity drops and/or Food spoils / quality drops. Exact timer TBD.
 
-Storage is how the colony beats the stack-of-5 cap without flooding the mat.
+Storage is how the colony beats the stack cap without flooding the mat.
 
 HUD may still show totals (Food 14). The cards themselves live in stacks, storage, hands, and loadouts.
 
@@ -102,15 +106,17 @@ Vehicles for visits (Chicago + person + tank) use the same hinge: site — perso
 
 ---
 
-## Round picture
+## Clock picture
+
+While the clock runs:
 
 1. Workers on the 4 side seats.
 2. Building eats inputs from the 8 resource seats.
-3. Output lands on the chosen seat, max stack 5.
-4. Driven cart moves overflow toward Granary / locker.
-5. Open storage to inspect; fridge checks power.
+3. Output lands on the chosen seat, up to the current stack cap, as each work cycle completes.
+4. Driven cart moves overflow toward Granary / locker over time.
+5. Open storage to inspect; fridge checks power on its own interval.
 
-Fight still resolves before production.
+Wounds and people pulled into a fight cut staffing immediately.
 
 ---
 
@@ -119,7 +125,7 @@ Fight still resolves before production.
 - Consume pick-order when several input stacks qualify.
 - Adjacent feed: always, bonus, or output-to-neighbor only.
 - Fridge power interval; spoil vs capacity drop.
-- Cart move amount per round; path length.
+- Cart move speed and haul size; path length.
 - Whether ammo is bulk cards or a small Resource face on cards.
 - HUD totals vs pure mat counting.
 
@@ -127,4 +133,4 @@ Fight still resolves before production.
 
 ## Related
 
-- [production.md](production.md) · [gameplay.md](gameplay.md) · [technology.md](technology.md) · [gui.md](gui.md) · [cards/location.md](cards/location.md) · [cards/colonist.md](cards/colonist.md)
+- [production.md](production.md) · [gameplay.md](gameplay.md) · [technology.md](technology.md) · [blueprints.md](blueprints.md) · [gui.md](gui.md) · [cards/location.md](cards/location.md) · [cards/character.md](cards/character.md)

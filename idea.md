@@ -4,6 +4,16 @@ Working notes. Partially chewed. **Not design canon.** Canon lives in [`design/`
 
 Captured 2026-12-23 from a design dump. Overlaps with current canon are flagged so later merge is easier.
 
+**Locked 2026-12-24** (now in canon):
+
+- **Engineering** is the finish verb and a character skill. Research is out.
+- People are **characters**. Colonist as the name for everyone is retired.
+- Characters and some Locations can hold cards in cards. Nested contents lean toward Items. Character kit is nine slots: Goggles, Helmet, Rations, Tool, Armor, Backpack, Melee, Ranged, Ammo — [design/cards/item.md](design/cards/item.md). Location slots still open.
+- Stack cap starts at **3**. Three +1 blueprints raise it to **6**. See [design/blueprints.md](design/blueprints.md).
+- One ladder only: quality. Formulas hang off Crude–Pristine — [design/production.md](design/production.md#quality-formulas).
+- Work skills are being reworked. Names beside Engineering are not locked.
+- Explore stays on the grid: stand adjacent until the timer finishes; leaving resets it.
+
 ---
 
 ## How these notes fit
@@ -17,11 +27,11 @@ Current canon already covers a lot of the *shape*:
 | Blueprints, people finishing plans, no build menu | [design/technology.md](design/technology.md) |
 | Goods, quality (Crude–Pristine), early chains | [design/production.md](design/production.md) |
 | Storage as openable Location cards | [design/logistics.md](design/logistics.md) |
-| Gear nested in characters | [design/cards/colonist.md](design/cards/colonist.md), [design/cards/item.md](design/cards/item.md) |
+| Gear nested in characters; some Locations later | [design/cards/character.md](design/cards/character.md), [design/cards/item.md](design/cards/item.md) |
 | Explore / work / fight as board verbs | [design/gameplay.md](design/gameplay.md) |
-| Turn-based rounds | [SPEC.md](SPEC.md) — older realtime notes are superseded |
+| Realtime clock, pause available | [SPEC.md](SPEC.md) · [design/gameplay.md](design/gameplay.md) |
 
-What is **new or still loose** here: richer production sinks (chem, herbs, steel, vehicles, explosives), enhancements that nest in **buildings as well as people**, engineering as the finish verb (instead of “research”), GUI buffs, discard / recycle, multi-turn exploration trips, and an explicit level/tier math.
+What is **new or still loose** here: richer production sinks (chem, herbs, steel, vehicles, explosives), enhancements that nest in **buildings as well as people**, engineering as the finish verb (instead of “research”), GUI buffs, discard / recycle, longer exploration trips, and an explicit level/tier math.
 
 ---
 
@@ -137,7 +147,7 @@ That is close to canon “people adjacent + spend goods,” with a stronger pict
 - Rename Research → Engineering, or keep both words and just drop a separate research phase?
 - Is the unfinished blueprint placed on the mat immediately, or does it stay in hand until work starts?
 - One character vs several: more people = faster finish, or a minimum crew?
-- Does finishing spend **activate**, idle labor, or several rounds of adjacency?
+- Does finishing lock the worker for the whole labor duration, or can they step away and resume?
 - After finish, is knowledge permanent (current lean) even if the spare plan is sold?
 - What is a **buff** physically: a card, a colony flag, or a GUI rule change?
 
@@ -200,9 +210,8 @@ Exploration or an event: **visit another place**.
 
 ### Duration
 
-- Turn-based: a trip may take **more than one turn**.
-- Realtime (if that path returns): a trip takes **longer time**.
-- Canon is turn-based today; first playable explore is “stand adjacent, activate, resolve this round.” Multi-round trips would be a later layer.
+- Canon play is **realtime**: a trip takes **time**. Longer destinations take longer.
+- First playable explore is still the on-mat verb: stand adjacent, order explore, resolve over a duration. Off-mat trips that occupy people for a longer stretch are the later layer this dump describes.
 
 ### Who and how
 
@@ -242,7 +251,7 @@ Short list of things to decide later, in a useful order:
 6. **Deeper goods** — Chem, Herbs, Steel, explosives, vehicles: which enter after MVP.
 7. **Storage for spare Items** — typed locker vs mixed crate.
 8. **Discard economy** — sell, scrap, combine; whether buildings can be broken down.
-9. **Exploration as a multi-turn trip** — crew, transport, rations, always vs random loot.
+9. **Exploration as a timed trip** — crew, transport, rations, always vs random loot.
 10. **Explore as the find engine** — events, new destinations, blueprints mostly come from going out.
 
 ---

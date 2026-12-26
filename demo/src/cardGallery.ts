@@ -1,6 +1,23 @@
+import { assembleBlueprintCard } from "./cards/assembleBlueprintCard";
+import {
+  assembleCharacterBack,
+  assembleCharacterCard,
+} from "./cards/assembleCharacterCard";
 import { assembleItemCard } from "./cards/assembleItemCard";
 import { assembleLocationCard } from "./cards/assembleLocationCard";
 import { assembleTemplateCard } from "./cards/assembleTemplateCard";
+import { BLUEPRINT_CARDS } from "./blueprintData";
+import {
+  CORNER_CAP_COMPONENTS,
+  FRAME_COMPONENTS,
+  GALLERY_BACKGROUNDS,
+  MAT_COMPONENTS,
+  PAPER_COMPONENTS,
+  TEMPLATE_SERIES,
+  backgroundById,
+  type LibraryComponent,
+} from "./cardLibrary";
+import { CHARACTER_CARDS } from "./characterData";
 import { IRON_PIPE_CARDS } from "./itemData";
 import { preloadLocationArt } from "./cards/paintLocationFace";
 import {
@@ -8,11 +25,7 @@ import {
   BUILDING_LOCATIONS,
   STARTER_LOCATIONS,
 } from "./locationData";
-import {
-  CARD_TYPE_STEPS,
-  templatesForType,
-  type TemplateCard,
-} from "./templateData";
+import { templatesForSeries, type TemplateCard } from "./templateData";
 import { bindDomCardInspect } from "./cardZoom";
 import { formatBindCode, getBinding } from "./keybinds";
 import { loadCardsUi, saveCardsUi, type CardsUiState } from "./session";
@@ -21,11 +34,10 @@ export type CardGalleryOptions = {
   onClose: () => void;
 };
 
-type SwimlaneDef = {
+type TreeNode = {
   id: string;
-  title: string;
-  /** Build cards into the lane row; empty = placeholder. */
-  populate: (row: HTMLElement) => void;
+  label: string;
+  children?: TreeNode[];
 };
 
 const ZOOM_MIN = 0.35;
@@ -33,88 +45,351 @@ const ZOOM_MAX = 2.75;
 const ZOOM_STEP = 0.08;
 
 let rootEl: HTMLElement | null = null;
-let viewportEl: HTMLElement | null = null;
 let onKey: ((e: KeyboardEvent) => void) | null = null;
 let onWheel: ((e: WheelEvent) => void) | null = null;
 let persistTimer: number | null = null;
 let unbindInspect: (() => void) | null = null;
 
-const SWIMLANES: SwimlaneDef[] = [
+const TREE: TreeNode[] = [
   {
-    id: "locations-external",
-    title: "Locations — external",
-    populate: (row) => {
-      for (const loc of STARTER_LOCATIONS) {
-        row.appendChild(makeLocationSlot(loc));
-      }
-    },
+    id: "components",
+    label: "Components",
+    children: [
+      { id: "components.backgrounds", label: "Backgrounds" },
+      { id: "components.papers", label: "Papers" },
+      { id: "components.corners", label: "Corner caps" },
+      { id: "components.frames", label: "Frames" },
+    ],
   },
   {
-    id: "locations-buildings",
-    title: "Locations — buildings",
-    populate: (row) => {
-      for (const loc of BUILDING_LOCATIONS) {
-        row.appendChild(makeLocationSlot(loc));
-      }
-    },
+    id: "templates",
+    label: "Templates",
+    children: TEMPLATE_SERIES.map((series) => ({
+      id: `templates.${series.id}`,
+      label: series.name,
+    })),
   },
-  ...CARD_TYPE_STEPS.map((type) => ({
-    id: `templates-${type.id}`,
-    title: `Templates — ${type.label}`,
-    populate: (row: HTMLElement) => {
-      for (const card of templatesForType(type.id)) {
-        row.appendChild(makeTemplateSlot(card));
-      }
-    },
-  })),
   {
-    id: "items-iron-pipe",
-    title: "Items — Iron Pipe",
-    populate: (row) => {
-      for (const item of IRON_PIPE_CARDS) {
-        row.appendChild(makeItemSlot(item));
-      }
-    },
+    id: "cards",
+    label: "Cards",
+    children: [
+      {
+        id: "cards.characters",
+        label: "Characters",
+        children: CHARACTER_CARDS.map((card) => ({
+          id: `cards.characters.${card.id}`,
+          label: card.name,
+        })),
+      },
+      {
+        id: "cards.locations",
+        label: "Locations",
+        children: [
+          {
+            id: "cards.locations.external",
+            label: "External",
+            children: STARTER_LOCATIONS.map((loc) => ({
+              id: `cards.locations.external.${loc.id}`,
+              label: loc.name,
+            })),
+          },
+          {
+            id: "cards.locations.buildings",
+            label: "Buildings",
+            children: BUILDING_LOCATIONS.map((loc) => ({
+              id: `cards.locations.buildings.${loc.id}`,
+              label: loc.name,
+            })),
+          },
+        ],
+      },
+      {
+        id: "cards.items",
+        label: "Items",
+        children: [
+          {
+            id: "cards.items.weapons",
+            label: "Weapons",
+            children: [
+              {
+                id: "cards.items.weapons.iron-pipe",
+                label: "Iron pipe",
+                children: IRON_PIPE_CARDS.map((item) => ({
+                  id: `cards.items.weapons.iron-pipe.${item.quality}`,
+                  label: item.name,
+                })),
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: "cards.blueprints",
+        label: "Blueprints",
+        children: BLUEPRINT_CARDS.map((card) => ({
+          id: `cards.blueprints.${card.id}`,
+          label: card.name,
+        })),
+      },
+    ],
   },
 ];
 
-function makeLocationSlot(loc: (typeof STARTER_LOCATIONS)[number]): HTMLElement {
+function makeSlot(cardEl: HTMLElement, caption: string): HTMLElement {
   const slot = document.createElement("div");
   slot.className = "card-gallery-slot";
-  slot.appendChild(assembleLocationCard(loc));
+  slot.appendChild(cardEl);
   const cap = document.createElement("p");
   cap.className = "card-gallery-caption";
-  cap.textContent = loc.id;
+  cap.textContent = caption;
   slot.appendChild(cap);
   return slot;
 }
 
-function makeItemSlot(item: (typeof IRON_PIPE_CARDS)[number]): HTMLElement {
+function makeComponentSlot(component: LibraryComponent): HTMLElement {
   const slot = document.createElement("div");
-  slot.className = "card-gallery-slot";
-  slot.appendChild(assembleItemCard(item));
+  slot.className = "card-gallery-slot card-gallery-slot-component";
+  const preview = document.createElement("div");
+  preview.className = `card-gallery-component card-gallery-component-${component.kind}`;
+  if (component.cssColor) preview.style.backgroundColor = component.cssColor;
+  if (component.src) {
+    preview.style.backgroundImage = `url("${component.src}")`;
+  }
+  slot.appendChild(preview);
   const cap = document.createElement("p");
   cap.className = "card-gallery-caption";
-  cap.textContent = item.id;
+  cap.textContent = component.name;
   slot.appendChild(cap);
   return slot;
 }
 
-function makeTemplateSlot(card: TemplateCard): HTMLElement {
-  const slot = document.createElement("div");
-  slot.className = "card-gallery-slot";
-  slot.appendChild(assembleTemplateCard(card));
-  const cap = document.createElement("p");
-  cap.className = "card-gallery-caption";
-  cap.textContent = card.id;
-  slot.appendChild(cap);
-  return slot;
+function makeLane(title: string, populate: (row: HTMLElement) => void): HTMLElement {
+  const section = document.createElement("section");
+  section.className = "card-gallery-lane";
+  const heading = document.createElement("h2");
+  heading.className = "card-gallery-lane-title";
+  heading.textContent = title;
+  const row = document.createElement("div");
+  row.className = "card-gallery-lane-row";
+  populate(row);
+  if (!row.childElementCount) {
+    const empty = document.createElement("p");
+    empty.className = "card-gallery-empty";
+    empty.textContent = "No entries yet";
+    row.appendChild(empty);
+  }
+  section.appendChild(heading);
+  section.appendChild(row);
+  return section;
+}
+
+function addTemplateLane(stage: HTMLElement, seriesId: TemplateCard["seriesId"], title: string): void {
+  stage.appendChild(
+    makeLane(title, (row) => {
+      for (const card of templatesForSeries(seriesId)) {
+        row.appendChild(makeSlot(assembleTemplateCard(card), card.id));
+      }
+    }),
+  );
+}
+
+function addLocationLane(
+  stage: HTMLElement,
+  title: string,
+  locations: typeof STARTER_LOCATIONS,
+): void {
+  stage.appendChild(
+    makeLane(title, (row) => {
+      for (const loc of locations) {
+        row.appendChild(makeSlot(assembleLocationCard(loc), loc.id));
+      }
+    }),
+  );
+}
+
+function populateStage(stage: HTMLElement, selected: string): void {
+  stage.replaceChildren();
+
+  const showLibrary = selected === "library";
+  const showComponents =
+    showLibrary || selected === "components" || selected.startsWith("components.");
+  const showTemplates =
+    showLibrary || selected === "templates" || selected.startsWith("templates.");
+  const showCards = showLibrary || selected === "cards" || selected.startsWith("cards.");
+
+  if (showLibrary) {
+    const templatesHead = document.createElement("h2");
+    templatesHead.className = "card-gallery-section-title";
+    templatesHead.textContent = "Template series";
+    stage.appendChild(templatesHead);
+  }
+
+  if (showTemplates) {
+    for (const series of TEMPLATE_SERIES) {
+      if (
+        selected.startsWith("templates.") &&
+        selected !== `templates.${series.id}`
+      ) {
+        continue;
+      }
+      addTemplateLane(stage, series.id, series.name);
+    }
+  }
+
+  if (showLibrary) {
+    const cardsHead = document.createElement("h2");
+    cardsHead.className = "card-gallery-section-title";
+    cardsHead.textContent = "Cards";
+    stage.appendChild(cardsHead);
+  }
+
+  if (showCards) {
+    const characters = CHARACTER_CARDS.filter(
+      (card) =>
+        selected === "library" ||
+        selected === "cards" ||
+        selected === "cards.characters" ||
+        selected === `cards.characters.${card.id}`,
+    );
+    if (characters.length) {
+      stage.appendChild(
+        makeLane("Characters", (row) => {
+          for (const card of characters) {
+            row.appendChild(makeSlot(assembleCharacterCard(card), card.id));
+            row.appendChild(
+              makeSlot(assembleCharacterBack(card), `${card.id} back`),
+            );
+          }
+        }),
+      );
+    }
+
+    const locExternal = STARTER_LOCATIONS.filter(
+      (loc) =>
+        selected === "library" ||
+        selected === "cards" ||
+        selected === "cards.locations" ||
+        selected === "cards.locations.external" ||
+        selected === `cards.locations.external.${loc.id}`,
+    );
+    if (locExternal.length) {
+      addLocationLane(stage, "Locations — external", locExternal);
+    }
+
+    const locBuildings = BUILDING_LOCATIONS.filter(
+      (loc) =>
+        selected === "library" ||
+        selected === "cards" ||
+        selected === "cards.locations" ||
+        selected === "cards.locations.buildings" ||
+        selected === `cards.locations.buildings.${loc.id}`,
+    );
+    if (locBuildings.length) {
+      addLocationLane(stage, "Locations — buildings", locBuildings);
+    }
+
+    const items = IRON_PIPE_CARDS.filter(
+      (item) =>
+        selected === "library" ||
+        selected === "cards" ||
+        selected === "cards.items" ||
+        selected === "cards.items.weapons" ||
+        selected === "cards.items.weapons.iron-pipe" ||
+        selected === `cards.items.weapons.iron-pipe.${item.quality}`,
+    );
+    if (items.length) {
+      stage.appendChild(
+        makeLane("Items — Iron pipe", (row) => {
+          for (const item of items) {
+            row.appendChild(makeSlot(assembleItemCard(item), item.id));
+          }
+        }),
+      );
+    }
+
+    const blueprints = BLUEPRINT_CARDS.filter(
+      (card) =>
+        selected === "library" ||
+        selected === "cards" ||
+        selected === "cards.blueprints" ||
+        selected === `cards.blueprints.${card.id}`,
+    );
+    if (blueprints.length) {
+      stage.appendChild(
+        makeLane("Blueprints — stack size", (row) => {
+          for (const card of blueprints) {
+            row.appendChild(makeSlot(assembleBlueprintCard(card), card.id));
+          }
+        }),
+      );
+    }
+  }
+
+  if (showComponents && (showLibrary || selected === "components" || selected.startsWith("components."))) {
+    if (showLibrary) {
+      const componentsHead = document.createElement("h2");
+      componentsHead.className = "card-gallery-section-title";
+      componentsHead.textContent = "Components";
+      stage.appendChild(componentsHead);
+    }
+    if (showLibrary || selected === "components" || selected === "components.backgrounds") {
+      stage.appendChild(
+        makeLane("Backgrounds", (row) => {
+          for (const component of MAT_COMPONENTS) {
+            row.appendChild(makeComponentSlot(component));
+          }
+        }),
+      );
+    }
+    if (showLibrary || selected === "components" || selected === "components.papers") {
+      stage.appendChild(
+        makeLane("Papers", (row) => {
+          for (const component of PAPER_COMPONENTS) {
+            row.appendChild(makeComponentSlot(component));
+          }
+        }),
+      );
+    }
+    if (showLibrary || selected === "components" || selected === "components.corners") {
+      stage.appendChild(
+        makeLane("Corner caps", (row) => {
+          for (const component of CORNER_CAP_COMPONENTS) {
+            row.appendChild(makeComponentSlot(component));
+          }
+        }),
+      );
+    }
+    if (showLibrary || selected === "components" || selected === "components.frames") {
+      stage.appendChild(
+        makeLane("Frames", (row) => {
+          for (const component of FRAME_COMPONENTS) {
+            row.appendChild(makeComponentSlot(component));
+          }
+        }),
+      );
+    }
+  }
+}
+
+function findNode(nodes: TreeNode[], id: string): TreeNode | undefined {
+  for (const node of nodes) {
+    if (node.id === id) return node;
+    if (node.children) {
+      const hit = findNode(node.children, id);
+      if (hit) return hit;
+    }
+  }
+  return undefined;
 }
 
 export function startCardGallery(options: CardGalleryOptions): void {
   stopCardGallery();
 
   const saved = loadCardsUi();
+  let selectedNode = findNode(TREE, saved.selectedNode) || saved.selectedNode === "library"
+    ? saved.selectedNode
+    : "library";
+  const expanded = new Set(saved.expandedNodes);
 
   const root = document.createElement("div");
   root.id = "card-gallery";
@@ -123,10 +398,16 @@ export function startCardGallery(options: CardGalleryOptions): void {
     <header class="card-gallery-bar">
       <button type="button" class="card-gallery-back" id="card-gallery-back">← Menu</button>
       <h1 class="card-gallery-title">Cards</h1>
-      <div class="card-gallery-zoom" id="cg-zoom-label" title="Wheel to change · note the % when cards become readable">
+      <div class="card-gallery-zoom" id="cg-zoom-label" title="Ctrl+wheel to zoom · note the % when cards become readable">
+        <button type="button" class="card-gallery-zoom-btn" id="cg-zoom-out" aria-label="Zoom out">−</button>
         <span class="card-gallery-zoom-key">Zoom</span>
         <span class="card-gallery-zoom-value">100%</span>
+        <button type="button" class="card-gallery-zoom-btn" id="cg-zoom-in" aria-label="Zoom in">+</button>
       </div>
+      <label class="card-gallery-toggle">
+        Background
+        <select id="cg-background"></select>
+      </label>
       <div class="card-gallery-toggles">
         <label class="card-gallery-toggle">
           <input type="checkbox" id="cg-debug-regions" />
@@ -142,47 +423,59 @@ export function startCardGallery(options: CardGalleryOptions): void {
         </label>
       </div>
     </header>
-    <div class="card-gallery-viewport" id="card-gallery-viewport">
-      <div class="card-gallery-stage" id="card-gallery-stage"></div>
+    <div class="card-gallery-body">
+      <nav class="card-gallery-tree" id="card-gallery-tree" aria-label="Card library"></nav>
+      <div class="card-gallery-viewport" id="card-gallery-viewport">
+        <div class="card-gallery-stage" id="card-gallery-stage"></div>
+      </div>
     </div>
-    <p class="card-gallery-hint">Scroll wheel to zoom · Hold ${formatBindCode(getBinding("inspectCard"))} and hover a card to inspect · Esc / Menu to leave</p>
+    <p class="card-gallery-hint">Scroll to move · Ctrl+wheel to zoom · Hold ${formatBindCode(getBinding("inspectCard"))} and hover a card to inspect · Esc / Menu to leave</p>
   `;
 
   const stage = root.querySelector<HTMLElement>("#card-gallery-stage");
   const viewport = root.querySelector<HTMLElement>("#card-gallery-viewport");
+  const treeEl = root.querySelector<HTMLElement>("#card-gallery-tree");
   const back = root.querySelector<HTMLButtonElement>("#card-gallery-back");
   const togRegions = root.querySelector<HTMLInputElement>("#cg-debug-regions");
   const togCaptions = root.querySelector<HTMLInputElement>("#cg-debug-captions");
   const togEmpty = root.querySelector<HTMLInputElement>("#cg-debug-empty-lanes");
   const zoomLabel = root.querySelector<HTMLElement>("#cg-zoom-label");
+  const zoomOut = root.querySelector<HTMLButtonElement>("#cg-zoom-out");
+  const zoomIn = root.querySelector<HTMLButtonElement>("#cg-zoom-in");
+  const bgSelect = root.querySelector<HTMLSelectElement>("#cg-background");
   if (
     !stage ||
     !viewport ||
+    !treeEl ||
     !back ||
     !togRegions ||
     !togCaptions ||
     !togEmpty ||
-    !zoomLabel
+    !zoomLabel ||
+    !zoomOut ||
+    !zoomIn ||
+    !bgSelect
   ) {
     throw new Error("card-gallery markup incomplete");
   }
 
-  for (const lane of SWIMLANES) {
-    const section = document.createElement("section");
-    section.className = "card-gallery-lane";
-    section.dataset.lane = lane.id;
-    const heading = document.createElement("h2");
-    heading.className = "card-gallery-lane-title";
-    heading.textContent = lane.title;
-    const row = document.createElement("div");
-    row.className = "card-gallery-lane-row";
-    lane.populate(row);
-    section.appendChild(heading);
-    section.appendChild(row);
-    stage.appendChild(section);
+  for (const bg of GALLERY_BACKGROUNDS) {
+    const opt = document.createElement("option");
+    opt.value = bg.id;
+    opt.textContent = bg.name;
+    bgSelect.appendChild(opt);
   }
 
   let zoom = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, saved.zoom));
+  let galleryBackground = backgroundById(saved.galleryBackground).id;
+
+  const applyBackground = () => {
+    const bg = backgroundById(galleryBackground);
+    viewport.style.backgroundColor = bg.cssColor;
+    viewport.style.backgroundImage = bg.imageSrc ? `url("${bg.imageSrc}")` : "none";
+    viewport.style.backgroundSize = bg.imageSrc ? "512px 512px" : "auto";
+    viewport.style.backgroundRepeat = bg.imageSrc ? "repeat" : "no-repeat";
+  };
 
   const readState = (): CardsUiState => ({
     zoom,
@@ -191,6 +484,9 @@ export function startCardGallery(options: CardGalleryOptions): void {
     showEmptyLanes: togEmpty.checked,
     scrollLeft: viewport.scrollLeft,
     scrollTop: viewport.scrollTop,
+    selectedNode,
+    expandedNodes: [...expanded],
+    galleryBackground,
   });
 
   const persistSoon = () => {
@@ -201,6 +497,69 @@ export function startCardGallery(options: CardGalleryOptions): void {
     }, 80);
   };
 
+  const renderTree = () => {
+    treeEl.replaceChildren();
+    const libraryBtn = document.createElement("button");
+    libraryBtn.type = "button";
+    libraryBtn.className = "card-gallery-tree-item";
+    libraryBtn.dataset.node = "library";
+    libraryBtn.textContent = "Library";
+    libraryBtn.classList.toggle("is-selected", selectedNode === "library");
+    libraryBtn.addEventListener("click", () => {
+      selectedNode = "library";
+      renderTree();
+      populateStage(stage, selectedNode);
+      persistSoon();
+    });
+    treeEl.appendChild(libraryBtn);
+
+    const walk = (nodes: TreeNode[], depth: number) => {
+      for (const node of nodes) {
+        const row = document.createElement("div");
+        row.className = "card-gallery-tree-row";
+        row.style.paddingLeft = `${0.35 + depth * 0.7}rem`;
+        if (node.children?.length) {
+          const twist = document.createElement("button");
+          twist.type = "button";
+          twist.className = "card-gallery-tree-twist";
+          twist.setAttribute("aria-label", expanded.has(node.id) ? "Collapse" : "Expand");
+          twist.textContent = expanded.has(node.id) ? "▾" : "▸";
+          twist.addEventListener("click", (event) => {
+            event.stopPropagation();
+            if (expanded.has(node.id)) expanded.delete(node.id);
+            else expanded.add(node.id);
+            renderTree();
+            persistSoon();
+          });
+          row.appendChild(twist);
+        } else {
+          const spacer = document.createElement("span");
+          spacer.className = "card-gallery-tree-twist-spacer";
+          row.appendChild(spacer);
+        }
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "card-gallery-tree-item";
+        btn.dataset.node = node.id;
+        btn.textContent = node.label;
+        btn.classList.toggle("is-selected", selectedNode === node.id);
+        btn.addEventListener("click", () => {
+          selectedNode = node.id;
+          if (node.children?.length) expanded.add(node.id);
+          renderTree();
+          populateStage(stage, selectedNode);
+          persistSoon();
+        });
+        row.appendChild(btn);
+        treeEl.appendChild(row);
+        if (node.children?.length && expanded.has(node.id)) {
+          walk(node.children, depth + 1);
+        }
+      }
+    };
+    walk(TREE, 0);
+  };
+
   const applyZoom = () => {
     stage.style.transform = `scale(${zoom})`;
     const pct = Math.round(zoom * 100);
@@ -209,6 +568,15 @@ export function startCardGallery(options: CardGalleryOptions): void {
     else zoomLabel.textContent = `Zoom ${pct}%`;
     persistSoon();
   };
+  const nudgeZoom = (dir: number) => {
+    zoom = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, zoom + dir * ZOOM_STEP));
+    applyZoom();
+  };
+
+  bgSelect.value = galleryBackground;
+  applyBackground();
+  renderTree();
+  populateStage(stage, selectedNode);
   applyZoom();
 
   togRegions.checked = saved.debugRegions;
@@ -220,15 +588,20 @@ export function startCardGallery(options: CardGalleryOptions): void {
 
   onWheel = (e: WheelEvent) => {
     if (!rootEl?.isConnected) return;
+    if (!(e.ctrlKey || e.metaKey)) return;
     e.preventDefault();
-    const dir = e.deltaY > 0 ? -1 : 1;
-    zoom = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, zoom + dir * ZOOM_STEP));
-    applyZoom();
+    nudgeZoom(e.deltaY > 0 ? -1 : 1);
   };
-  viewportEl = viewport;
-  viewport.addEventListener("wheel", onWheel, { passive: false });
+  root.addEventListener("wheel", onWheel, { passive: false });
   viewport.addEventListener("scroll", persistSoon, { passive: true });
+  zoomOut.addEventListener("click", () => nudgeZoom(-1));
+  zoomIn.addEventListener("click", () => nudgeZoom(1));
 
+  bgSelect.addEventListener("change", () => {
+    galleryBackground = backgroundById(bgSelect.value).id;
+    applyBackground();
+    persistSoon();
+  });
   togRegions.addEventListener("change", () => {
     root.classList.toggle("debug-regions", togRegions.checked);
     persistSoon();
@@ -260,7 +633,6 @@ export function startCardGallery(options: CardGalleryOptions): void {
   document.querySelector("#app")?.appendChild(root);
   unbindInspect = bindDomCardInspect(root);
 
-  // Restore scroll after layout
   requestAnimationFrame(() => {
     viewport.scrollLeft = saved.scrollLeft;
     viewport.scrollTop = saved.scrollTop;
@@ -278,11 +650,10 @@ export function stopCardGallery(): void {
     window.removeEventListener("keydown", onKey);
     onKey = null;
   }
-  if (onWheel && viewportEl) {
-    viewportEl.removeEventListener("wheel", onWheel as EventListener);
+  if (onWheel && rootEl) {
+    rootEl.removeEventListener("wheel", onWheel as EventListener);
     onWheel = null;
   }
-  viewportEl = null;
   unbindInspect?.();
   unbindInspect = null;
   rootEl?.remove();

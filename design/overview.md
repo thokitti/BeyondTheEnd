@@ -10,12 +10,12 @@ Hub for the game design spec. **This folder is canon for design.**
 
 ## Pillars
 
-1. **Adjacency is the game** — sources, output seats, storage, and colonists around producers.
-2. **Turn-based** — activate once per card per round; production at round end if idle.
+1. **Adjacency is the game** — sources, output seats, storage, and characters around producers.
+2. **Realtime** — the clock runs; people work, fight, and explore over time. Pause is available. Pace stays calm.
 3. **Colony rebuild** — start small; grow the playable board.
-4. **Cards as systems** — people and places on the mat; gear inside colonists; bulk goods as stackable cards and storage — [logistics.md](logistics.md).
-5. **Strategic, not twitchy** — scarce named colonists and layout, not APM or faceless armies.
-6. **Scavenge world** — cards are scarce finds. No traditional build menu; blueprints must be researched or assembled — [technology.md](technology.md).
+4. **Cards as systems** — people and places on the mat; gear inside characters and some Locations; bulk goods as stackable cards and storage — [logistics.md](logistics.md).
+5. **Strategic colony play** — scarce named characters and layout. Pace stays calm; click speed is not the skill.
+6. **Scavenge world** — cards are scarce finds. No traditional build menu; blueprints must be engineered — [technology.md](technology.md).
 
 **Playtest:** text-only cards for now; art is planned, not required — see [gui.md](gui.md#playtest-art-policy).
 
@@ -28,15 +28,17 @@ Hub for the game design spec. **This folder is canon for design.**
 | [overview.md](overview.md) | This hub — pillars, index, cross-cutting status |
 | [gameplay.md](gameplay.md) | Loop, board, combat, production, win/lose |
 | [production.md](production.md) | Goods, quality, chains, finished Locations, later-parked ideas |
-| [logistics.md](logistics.md) | Stacks of 5, 4 worker / 8 resource seats, storage, carts |
-| [technology.md](technology.md) | Scarcity, blueprints, research / assemble, unlocks |
+| [logistics.md](logistics.md) | Stack cap 3→6, 4 worker / 8 resource seats, storage, carts |
+| [technology.md](technology.md) | Scarcity, blueprints, engineering, unlocks |
+| [blueprints.md](blueprints.md) | Blueprint card catalog |
 | [gui.md](gui.md) | Menus, HUD, stockpile UI, presentation |
 | [ip.md](ip.md) | Shared IP, frigate, trilogy, long-game endings — intro cards stay as written |
-| [cards/colonist.md](cards/colonist.md) | Characters (named people; Colonist / Leader are statuses) |
+| [cards/character.md](cards/character.md) | Characters (named people; Leader is a tag) |
+| [cards/colonist.md](cards/colonist.md) | Redirect → Character |
 | [cards/location.md](cards/location.md) | Locations (buildings + external/scavenge sites) |
-| [cards/item.md](cards/item.md) | Items / gear (cards inside colonists) |
-| [cards/hero.md](cards/hero.md) | Redirect → Colonist |
-| [cards/unit.md](cards/unit.md) | Redirect → Colonist |
+| [cards/item.md](cards/item.md) | Items / gear (cards inside characters; some Locations later) |
+| [cards/hero.md](cards/hero.md) | Redirect → Character |
+| [cards/unit.md](cards/unit.md) | Redirect → Character |
 | [cards/event.md](cards/event.md) | Events / actions (in-run) |
 | [cards/story.md](cards/story.md) | Story / intro lore (not the play mat) |
 | [cards/_structure.md](cards/_structure.md) | Shared layout: intro → catalog `1` / `1.1` → write-ups |
@@ -52,11 +54,11 @@ Shared mat chrome: **name on top**, so a stack still reads. Mat types share one 
 
 | Type | Doc | One-line role | Frame stands out by |
 |------|-----|---------------|---------------------|
-| **Character** | [cards/colonist.md](cards/colonist.md) | Named person on the mat. **Colonist** is a status (plus Leader, wanderer, hostile, …). Staff by adjacency; fight when activated. | Olive body on the shared frame; portrait window; status mark later |
-| **Location** | [cards/location.md](cards/location.md) | Mat cells with recipes — buildings, storage, external/scavenge sites | Brown body; recipe / seat face; reads as a place |
-| **Item** | [cards/item.md](cards/item.md) | Portable gear. Lives in a Character loadout when equipped; can sit in a haul stack | Teal / cobalt body; object plate; hold / stack / equip |
+| **Character** | [cards/character.md](cards/character.md) | Named person on the mat. **Leader** is a tag. Staff by adjacency; fight when ordered. | Olive body on the shared frame; portrait window; status mark later |
+| **Location** | [cards/location.md](cards/location.md) | Mat cells with recipes — buildings, storage, external/scavenge sites. Some can hold nested cards. | Brown body; recipe / seat face; reads as a place |
+| **Item** | [cards/item.md](cards/item.md) | Portable gear in one of nine kit subcategories. Lives in the matching Character slot when equipped; can sit in a haul stack | Yellow body; object plate; hold / stack / equip |
 | **Event / Action** | [cards/event.md](cards/event.md) | Pressure, opportunity, one-shots | Rust-red body; reads as a beat sitting on the board |
-| **Blueprint** *(working)* | [technology.md](technology.md) | Scarce plans; research / assemble into Locations, recipes, enhancements, story | Khaki body; plan face; looks unfinished until people finish it |
+| **Blueprint** *(working)* | [blueprints.md](blueprints.md) | Scarce plans; engineer into Locations, recipes, enhancements, colony rules, story | Blue body; plan face; looks unfinished until people finish it |
 | **Story** | [cards/story.md](cards/story.md) | Intro + lore beats; **not** board adjacency | Narrative card: A3 layout; not a mat frame |
 
 **Bulk goods** (Food, Metal, Fabric, Power Cells) are already mat cards. Whether they stay their own type or fold into **Item** is still open. Either way they need a stack-readable name band.
@@ -71,21 +73,21 @@ Deferred (not MVP systems): deep faction kits, named items, rarity, procedural l
 
 ## Cross-cutting rules (pointers)
 
-- **Round order:** place → activate → **fight** → **production** → world — detail in [gameplay.md](gameplay.md).
+- **Time:** clock runs; production, fight, explore, and world pressure all advance together — detail in [gameplay.md](gameplay.md).
 - **Goods / stacks / storage / Items:** [production.md](production.md) · [logistics.md](logistics.md) · HUD totals in [gui.md](gui.md).
 - **Seats:** 4 orthogonal worker seats; 8 resource in/out seats — [logistics.md](logistics.md).
 - **People vs goods vs gear:** [gameplay.md](gameplay.md#what-is-a-card).
-- **Board verbs:** produce / craft adjacent + idle; explore adjacent + activate; melee adjacent; ranged over multiple fields — [gameplay.md](gameplay.md#board-verbs).
-- **Buildings** enter as finished blueprint Locations, not a build menu — [technology.md](technology.md).
+- **Board verbs:** produce / craft while staffed; explore adjacent until the timer finishes (leave = reset); engineer a blueprint; melee adjacent; ranged over multiple fields — [gameplay.md](gameplay.md#board-verbs).
+- **Buildings** enter as engineered blueprint Locations, not a build menu — [technology.md](technology.md).
 - **Hand / staging:** finds land in hand before mat (working) — [gameplay.md](gameplay.md#hand--staging-working).
-- **Combat:** commit = activate; resolve = auto; 1 melee + 1 ranged by range — [gameplay.md](gameplay.md#combat).
-- **Per-card actions:** Attack / explore / special (activate) · Defense (passive) · Production (if not activated) — per type docs.
+- **Combat:** order a strike; resolve = auto; cooldown between hits; 1 melee + 1 ranged by range — [gameplay.md](gameplay.md#combat).
+- **Per-card actions:** Attack / explore / special (order) · Defense (passive) · Production (while staffed and free to work) — per type docs.
 
 ---
 
 ## Open / tune later
 
-Tracked in detail under [gameplay.md](gameplay.md#open--tune): survive-N, food-fail rounds, staffing caps, combat variance, six colonist params + HP/damage from gear.
+Tracked in detail under [gameplay.md](gameplay.md#open--tune): survive duration, food-fail grace, staffing caps, combat variance, clock / pause / speed, work-skill names, quality formulas, HP/damage from gear.
 
 ---
 

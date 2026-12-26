@@ -1,4 +1,10 @@
-import { startBoard, stopBoard } from "./board";
+import {
+  playStartingCardDrop,
+  startBoard,
+  startingCardScreenRect,
+  stopBoard,
+  whenBoardOpeningReady,
+} from "./board";
 import { startCardGallery, stopCardGallery } from "./cardGallery";
 import { startIntro, stopIntro } from "./intro";
 import {
@@ -35,18 +41,24 @@ function resetGameHost(): void {
   hint.id = "hint";
   const inspectKey = formatBindCode(getBinding("inspectCard"));
   const selectKey = formatBindCode(getBinding("multiSelect"));
-  hint.textContent = `Scroll to zoom · Right-drag empty mat to pan · Drag empty mat to select · Hold ${selectKey} and click to add cards · Drag a selection to move the group · Drop snaps to a cell · Drop on a stack to pile · Click a lone card to flip · Hold ${inspectKey} and hover a card to inspect · Esc / Menu`;
+  hint.textContent = `Scroll to zoom · Right-drag empty mat to pan · Mouse at window edge pans · Drag empty mat to select · Hold ${selectKey} and click to add cards · Drag a selection to move the group · Drop snaps to a cell · Drop on a stack to pile · Click a lone card to flip · Click the kit mark by a character name to open · Drag a kit item out to the mat · Hold ${inspectKey} and hover a card to inspect · Esc / Menu`;
   game.appendChild(hint);
 }
 
-function enterBoard(location?: StarterLocation): void {
+function enterBoard(
+  location?: StarterLocation,
+  opts: { openingDrop?: boolean } = {},
+): void {
   stopIntro();
-  stopLocationPick();
+  if (!opts.openingDrop) {
+    stopLocationPick();
+  }
   stopCardGallery();
   hideCardZoom();
   menu.hideAll();
   game.classList.add("active");
-  btnMenu.hidden = false;
+  game.classList.toggle("opening", Boolean(opts.openingDrop));
+  btnMenu.hidden = Boolean(opts.openingDrop);
   if (location) {
     chosenLocation = location;
   }
@@ -55,7 +67,13 @@ function enterBoard(location?: StarterLocation): void {
   startBoard(game, {
     onRequestMenu: returnToMenu,
     startingLocation: loc,
+    openingDrop: opts.openingDrop,
   });
+}
+
+function finishOpening(): void {
+  game.classList.remove("opening");
+  btnMenu.hidden = false;
 }
 
 function returnToMenu(): void {
@@ -65,6 +83,7 @@ function returnToMenu(): void {
   stopCardGallery();
   hideCardZoom();
   chosenLocation = undefined;
+  game.classList.remove("opening");
   resetGameHost();
   btnMenu.hidden = true;
   menu.showMenu();
@@ -90,7 +109,13 @@ function startLocationThenBoard(): void {
   // Mid-flow screens aren't restored yet — landing on pick after reload is ok later.
   setUiScreen({ name: "menu" });
   startLocationPick({
-    onPick: (loc) => enterBoard(loc),
+    onPick: (loc) => {
+      enterBoard(loc, { openingDrop: true });
+      return whenBoardOpeningReady();
+    },
+    landingRect: () => startingCardScreenRect(),
+    onLand: () => playStartingCardDrop(),
+    onSettled: () => finishOpening(),
     onAbort: () => returnToMenu(),
   });
 }

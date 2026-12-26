@@ -59,9 +59,9 @@ export const CARD_TYPE_STEPS: { id: CardTypeId; label: string }[] = [
 export const CARD_TYPE_COLOR: Record<CardTypeId, string> = {
   character: "olive",
   location: "brown",
-  item: "teal / cobalt",
+  item: "yellow",
   event: "rust red",
-  blueprint: "khaki",
+  blueprint: "blue",
 };
 
 /**

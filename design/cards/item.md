@@ -9,56 +9,126 @@ Structure: [_structure.md](_structure.md)
 
 Gear with **identity** — a pistol vs an assault rifle is a choice, not a HUD counter.
 
-Items are **cards in cards**: they live in slots **inside** a [colonist](colonist.md). Open the person → swap loadout. Closed on the mat, the colonist may show a small cue; the Item is not a separate board tile while equipped.
+Items are **cards in cards**: they live in slots **inside** a [character](character.md). Open the person → swap loadout. Closed on the mat, the character may show a small cue; the Item is not a separate board tile while equipped.
 
-**Not nested:** other colonists, Locations, Events — those stay on the mat. Fungible colony goods are **bulk cards** (Food, Metal, Fabric, Power Cells) that stack and store — see [production.md](../production.md), [logistics.md](../logistics.md).
+**Also nested later:** some Locations can hold cards in cards. Working lean: mostly Item cards. Which Locations and slots are not decided yet.
 
-MVP: **simple attach**. Named items and rarity come later. Each Item has one **quality**: Crude, Plain, Good, Superior, or Pristine — [production.md](../production.md#progression--quality).
+**Not nested:** other characters and Events — those stay on the mat. Fungible colony goods are **bulk cards** (Food, Metal, Fabric, Power Cells) that stack and store — see [production.md](../production.md), [logistics.md](../logistics.md).
 
-Frame: shared mat master, Item teal / cobalt body, name on top, object plate. Quality uses the same mark as every other play card — [overview.md](../overview.md#card-types-mvp), [gui.md](../gui.md#card-chrome-shared).
+Each Item belongs to **one** of the nine kit subcategories below. That subcategory is the character slot it fits. MVP: **simple attach**. Named items and rarity come later. Each Item has one **quality**: Crude, Plain, Good, Superior, or Pristine — [production.md](../production.md#progression--quality).
+
+Frame: shared mat master, Item yellow body, name on top, object plate. Quality uses the same mark as every other play card — [overview.md](../overview.md#card-types-mvp), [gui.md](../gui.md#card-chrome-shared).
+
+Open character kit, 3×3:
+
+| | | |
+|--|--|--|
+| **Goggles** | **Helmet** | **Rations** |
+| **Tool** | **Armor** | **Backpack** |
+| **Melee** | **Ranged** | **Ammo** |
 
 ---
 
 ## Catalog
 
-1. Weapons  
-  *(no cards yet — melee vs ranged)*  
-2. Tools  
+1. Goggles  
   *(no cards yet)*  
-3. Wear  
+2. Helmet  
   *(no cards yet)*  
-4. Consumables  
+3. Rations  
+  *(no cards yet)*  
+4. Tool  
+  *(no cards yet)*  
+5. Armor  
+  *(no cards yet)*  
+6. Backpack  
+  *(no cards yet)*  
+7. Melee  
+  *(no cards yet)*  
+8. Ranged  
+  *(no cards yet)*  
+9. Ammo  
   *(no cards yet)*  
 
 ---
 
-## 1. Weapons
+## 1. Goggles
 
-Fit **one melee slot** or **one ranged slot** on a colonist ([colonist.md](colonist.md#41-weapons-2)).
+Eyewear slot. Working job: scout and ranged identity — sight, dust, glare, later night or Location needs. Empty is legal.
+
+Exact bonus TBD. Catalog TBD.
+
+---
+
+## 2. Helmet
+
+Head slot, separate from **Armor**. Working job: head protection and fight / explore identity.
+
+How much it feeds **Defence** vs Armor TBD. Catalog TBD.
+
+---
+
+## 3. Rations
+
+Personal food slot on the character. Working job: the person carries a meal for work, rest, or a trip.
+
+Colony **Food** stays a bulk card — [production.md](../production.md). Whether a Rations card is a unique Item, a small Food stack, or both is open. Catalog TBD.
+
+---
+
+## 4. Tool
+
+**One** work-tool slot. Soft production bonuses when staffing. Work-skill names are under revision; Engineering is locked as a skill — [character.md](character.md#22-work-skills-under-revision).
+
+If an Item is both tool and weapon, assign **one** primary subcategory (or dual-tag rules later). Catalog TBD.
+
+---
+
+## 5. Armor
+
+Body slot. Support **Defence** / mitigation and survival flavor. Most characters start with few pieces filled.
+
+Helmet stays its own slot. Catalog TBD.
+
+---
+
+## 6. Backpack
+
+Worn pack. Working job: personal capacity on a trip — how prepared the person is, and how much of a site’s yield they can bring home. The destination still decides **what** can be found.
+
+Working lean: kit cap first (rations, later healing), haul bonus as quality rises. Exact numbers TBD. Catalog TBD.
+
+---
+
+## 7. Melee
+
+Fits the **melee** slot. Adjacent / close fight — [character.md](character.md#47-melee).
 
 - Define **damage** for that attack mode.
-- Scale with colonist **Melee** or **Ranged**.
-- Combat **commit** = activate colonist; **resolve** = auto + light RNG; which weapon applies = range/context (adjacent → melee slot, farther → ranged slot).
+- Scale with character **Melee**, and with the shared quality formula — [production.md](../production.md#quality-formulas).
+- Combat **commit** = order the character to strike; **resolve** = auto + light RNG; cooldown between hits; adjacent → melee slot.
+
+Catalog TBD.
 
 ---
 
-## 2. Tools
+## 8. Ranged
 
-Fit the **two tool slots**. Soft production bonuses when staffing (Farming / Crafting / Labor). Catalog TBD.
+Fits the **ranged** slot. Farther targets over multiple fields — [character.md](character.md#48-ranged).
+
+- Define **damage** for that attack mode.
+- Scale with character **Ranged**, and with the shared quality formula — [production.md](../production.md#quality-formulas).
+- Combat picks this slot from range/context. Exact ranged reach still open.
+
+Catalog TBD.
 
 ---
 
-## 3. Wear
+## 9. Ammo
 
-Fit the **four wear slots**. Support **Defence** / mitigation and flavor. Catalog TBD.
+Feeds the equipped **Ranged** weapon. Working lean: a stack or charge card in the ammo slot, spent by shots — not one unique card per bullet.
 
----
-
-## 4. Consumables
-
-*(No cards listed yet.)*
-
-One-shot or charge items in a slot, **or** spent from bulk stores without a unique Item card — decide per item. Bulk **ammo** is stacked / locker cards spent by the equipped weapon, not one unique card per bullet.
+Colony ammo as bulk locker cards is still listed as later bulk — [production.md](../production.md), [logistics.md](../logistics.md). How personal Ammo and colony ammo meet is open. Catalog TBD.
 
 ---
 
@@ -68,8 +138,11 @@ One-shot or charge items in a slot, **or** spent from bulk stores without a uniq
 
 - Craft flow: Scrap → Workshop → Item on board, then equip **vs** spawn into a free slot (lean: board-then-equip).
 - Crowbar dual-tag (tool vs melee).
+- Goggles job on the board; Helmet vs Armor Defence split.
+- Rations and Ammo: unique Item, nested stack, or both; link to colony Food / ammo bulk.
+- Backpack numbers: haul cap, ration cap, quality steps.
 - Concrete catalog (pipe, pistol, rifle, jacket, …).
 
 ### Related
 
-- [colonist.md](colonist.md) · [location.md](location.md) · [production.md](../production.md) · [gameplay.md](../gameplay.md)
+- [character.md](character.md) · [location.md](location.md) · [production.md](../production.md) · [gameplay.md](../gameplay.md) · [logistics.md](../logistics.md)

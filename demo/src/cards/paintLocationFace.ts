@@ -167,8 +167,8 @@ export async function paintLocationFace(
 
   ctx.drawImage(frame, 0, 0, FACE_W, FACE_H);
 
-  // Name rail — Bebas Neue (matches .loc-card-name ~5.6cqw)
-  const nameSize = cq(5.6);
+  // Name rail — Bebas Neue (matches .loc-card-name ~7.4cqw)
+  const nameSize = cq(7.4);
   const nameCx = (FRAME_LAYOUT.name.left + FRAME_LAYOUT.name.right) / 2;
   // +0.08em: Bebas sits optically high in its em box (same as CSS translateY)
   const nameCy =

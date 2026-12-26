@@ -2,18 +2,18 @@
 
 Parent: [overview.md](overview.md)
 
-How a session plays: board, rounds, combat, production, win/lose.  
+How a session plays: board, clock, combat, production, win/lose.  
 Card specifics live under [cards/](cards/).
 
 ---
 
 ## Player fantasy
 
-Survivor-leader after an asteroid collapse. Grow an outpost through card placement and adjacency. **Named colonists** are scarce — relationship with each inhabitant matters (RimWorld-shaped). Story via cards over time. This is a **scavenge world**: useful cards stay few — [technology.md](technology.md).
+Survivor-leader after an asteroid collapse. Grow an outpost through card placement and adjacency. **Named characters** are scarce — relationship with each inhabitant matters (RimWorld-shaped). Story via cards over time. This is a **scavenge world**: useful cards stay few — [technology.md](technology.md).
 
 **Introduction:** ten narrative [story cards](cards/story.md) (2034 Discovery → ~2063 New Dawn) before the board — not part of adjacency play. Keep that sequence as written.
 
-**Long game (direction, not MVP):** keep building, expanding, optimizing; research and unlocks; tribe toward **~20–40**. Multiple peer endings — [ip.md](ip.md). The boat / departure finish is one of those, not the featured path.
+**Long game (direction, not MVP):** keep building, expanding, optimizing; engineering and unlocks; tribe toward **~20–40**. Multiple peer endings — [ip.md](ip.md). The boat / departure finish is one of those, not the featured path.
 
 ---
 
@@ -21,12 +21,12 @@ Survivor-leader after an asteroid collapse. Grow an outpost through card placeme
 
 | On the mat / nested | Not a board card |
 |---------------------|------------------|
-| [Colonists](cards/colonist.md) — people you place | **Local** flows (e.g. Raw Power) — neighbors only |
-| [Locations](cards/location.md) — sites, buildings, **storage** | HUD **totals** of bulk goods (optional read) |
-| [Items](cards/item.md) — gear **inside** a colonist | |
+| [Characters](cards/character.md) — people you place | **Local** flows (e.g. Raw Power) — neighbors only |
+| [Locations](cards/location.md) — sites, buildings, **storage**; some hold nested cards | HUD **totals** of bulk goods (optional read) |
+| [Items](cards/item.md) — gear **inside** a character; some Locations later | |
 | Events / threats as designed | |
-| [Blueprints](technology.md) — plans in hand until researched / assembled | |
-| **Bulk goods** — Food, Metal, Fabric, Cells, … stack max 5; storage holds more | |
+| [Blueprints](blueprints.md) — plans in hand until engineered | |
+| **Bulk goods** — Food, Metal, Fabric, Cells, … stack cap starts at 3, up to 6; storage holds more | |
 | Cart / pickup — transporter when a person stands beside it | |
 
 **Rule of thumb:** place / fight / choose-which / stack-or-store → card. Local flow → neighbor link. Assembly lines = **adjacent card chains**. Detail: [production.md](production.md), [logistics.md](logistics.md).
@@ -42,37 +42,53 @@ Survivor-leader after an asteroid collapse. Grow an outpost through card placeme
 
 ### Board verbs
 
-| Act | Spatial rule | Round cost |
-|-----|----------------|------------|
-| **Produce / craft / work** a known Location | Worker on a **4**-seat, leave idle | Consume / output on **8** resource seats at round end |
-| **Explore** an unknown Event or Location | Adjacent, activate | Reveal / resolve; no produce that round |
-| **Research / assemble** a blueprint | Adjacent to the work (lean) | Occupies the person; activate vs idle still open |
-| **Melee** | Adjacent to the target, activate | Fight |
-| **Ranged** | Over **multiple fields**, activate | Fight; exact reach open |
+| Act | Spatial rule | Time cost |
+|-----|----------------|-----------|
+| **Produce / craft / work** a known Location | Worker on a **4**-seat, free to work | Consume / output on **8** resource seats as the work cycle completes |
+| **Explore** an unknown Event or Location | Adjacent; stay until the timer finishes | Timed job; leaving **resets** the timer; that person does not produce while exploring |
+| **Engineer** a blueprint | Adjacent to the work (lean) | Occupies the person for a duration; farm can idle |
+| **Melee** | Adjacent to the target, order strike | Fight; person leaves work while fighting |
+| **Ranged** | Over **multiple fields**, order strike | Fight; exact reach open |
 
 Crafting and production are the same spatial act: stand next to the building, produce the result. Ranged is the combat exception to adjacency.
 
+A person holds **one job** at a time: work, fight, explore, or engineer a plan. Moving them is the assignment.
+
+Explore stays **on the grid**. The destination is a Location or Event card. A character stands adjacent until the timer hits zero, then the reward lands.
+
 ---
 
-## Core loop (one round)
+## Clock
+
+Play is **realtime**. The mat keeps running while you place, open cards, and give orders.
+
+- **Calm pace.** Strategy is layout and scarce people. Click speed is not the skill.
+- **Pause** stops the clock so you can read the board, open a card, or change assignments. Resume continues from the same state.
+- Speed controls (1× / faster) stay **open**.
+- Production, recovery, explore, blueprint labor, carts, and world pressure use **durations**. Exact times are tuned in playtest.
+
+Working picture while the clock runs:
 
 ```mermaid
-flowchart TD
-  startRound[StartRound] --> evaluate[Evaluate board and threats]
-  evaluate --> placeOrDraw[Place and or draw]
-  placeOrDraw --> activate[Activate cards once each]
-  activate --> resolveCombat[Resolve fight]
-  resolveCombat --> production[Production if idle]
-  production --> world[World step]
-  world --> startRound
+flowchart LR
+  clock[Clock running] --> jobs[People on jobs]
+  jobs --> produce[Staffed Locations produce]
+  jobs --> fight[Ordered fights resolve]
+  jobs --> explore[Explore and labor advance]
+  produce --> world[World pressure]
+  fight --> world
+  explore --> world
+  world --> clock
 ```
 
-1. Read board (adjacency, threats, stocks, hand).
-2. Place / draw (from hand and/or small deck).
-3. Activate cards (max once each) — attack, explore, or special.
-4. **Fight resolves before production.**
-5. Idle eligible cards produce (if recipes satisfied; colonists still fit after combat).
-6. World / enemy residual step → next round.
+1. Read board (adjacency, threats, stocks, hand, timers).
+2. Place / draw / reassign people.
+3. Order attacks, explore, or specials.
+4. Wounds apply **as they happen** and immediately cut staffing.
+5. Staffed Locations keep producing while their workers stay fit and free.
+6. World pressure (raids, hunger, fridge power) advances on the same clock.
+
+A worker hurt or pulled to the wall stops or slows the chain **now**. Raids are production sabotage, not a separate battle phase.
 
 ---
 
@@ -82,21 +98,21 @@ A **small hand** (or staging tray) holds cards **not yet committed** to the mat.
 
 | Zone | Holds |
 |------|--------|
-| **Mat** | Active adjacency — colonists, Locations, stacks, carts, threats |
-| **Hand** | Not yet placed / learned / equipped |
+| **Mat** | Active adjacency — characters, Locations, stacks, carts, threats |
+| **Hand** | Not yet placed / engineered / equipped |
 | **Storage** | Bulk cards inside Granary / locker / fridge |
 | **HUD** | Optional totals |
-| **Known schematics** *(when blueprints exist)* | Learned recipes — not hand clutter |
+| **Known schematics** *(when blueprints exist)* | Engineered recipes — not hand clutter |
 
-**Typical hand contents:** unlearned blueprint; Item not yet equipped; finished Location not yet placed; newly found colonist or animal not yet dropped onto the grid.
+**Typical hand contents:** unfinished blueprint; Item not yet equipped; finished Location not yet placed; newly found character or animal not yet dropped onto the grid.
 
 ### Arrival rules (working lean)
 
 | Find | Where it goes |
 |------|----------------|
-| **Colonist** (explore / recruit) | → **Hand** (or “incoming” slot), then place when ready — capacity / Food check before they hit the grid |
-| **Blueprint** | → Hand until **research** and/or **assemble**; after learn, spare card may be **sold** |
-| **Item** | → Hand or straight into colonist slot (open) |
+| **Character** (explore / recruit) | → **Hand** (or “incoming” slot), then place when ready — capacity / Food check before they hit the grid |
+| **Blueprint** | → Hand until **engineered**; after finish, spare card may be **sold** |
+| **Item** | → Hand or straight into character slot (open) |
 | **Finished Location** | → Hand or place when a cell is ready |
 | Forced story beat | May land **on board** immediately (“they stumble into camp”) |
 
@@ -113,19 +129,19 @@ Typical producer needs neighbors:
 | Need | Neighbor role |
 |------|----------------|
 | Input stacks | On the **8** resource seats |
-| Colonist | Staffing on a **4** worker seat (shared hinge OK) |
-| Output seat / storage | Chosen of the 8 seats; stack max 5, or cart into storage |
+| Character | Staffing on a **4** worker seat (shared hinge OK) |
+| Output seat / storage | Chosen of the 8 seats; current stack cap, or cart into storage |
 
 People are the scarce staffing resource — not anonymous worker tokens.
 
 - **Workers on a mine, output seat full** → nowhere for goods to go.
-- **One colonist between two buildings** → can staff both; fragile if hurt/downed.
+- **One character between two buildings** → can staff both; fragile if hurt/downed.
 - Staffing cap per building: start at **2** (tune later). Four worker seats exist; cap is not automatically 4.
-- Full output stack (5) or full storage: **hard stop**.
-- Missing / downed colonist: crawl or zero; **wounded ≈ half staffing**.
-- **Activate to fight** vs **idle to produce** — same person; raids force hard choices.
+- Full output stack (current cap) or full storage: **hard stop**.
+- Missing / downed character: crawl or zero; **wounded ≈ half staffing**.
+- **Fight / explore** vs **keep working** — same person; raids force hard choices. Pulling someone off a seat stalls that chain for as long as they are gone.
 
-Detail: [logistics.md](logistics.md), [cards/location.md](cards/location.md), [cards/colonist.md](cards/colonist.md).
+Detail: [logistics.md](logistics.md), [cards/location.md](cards/location.md), [cards/character.md](cards/character.md).
 
 ### Local vs bulk (summary)
 
@@ -136,44 +152,50 @@ Detail: [logistics.md](logistics.md), [cards/location.md](cards/location.md), [c
 
 No Local relay hop for MVP. Full goods rules: [production.md](production.md). Seats, stacks, storage, carts: [logistics.md](logistics.md).
 
-**Place buildings:** finish a blueprint (research / assemble), spend bulk goods as asked → put the Location on the grid. Not a catalog build menu — [technology.md](technology.md).
+**Place buildings:** engineer a blueprint, spend bulk goods as asked → put the Location on the grid. Not a catalog build menu — [technology.md](technology.md).
 
 ---
 
 ## Combat
 
-- **Commit (player):** activate a colonist to attack (max once per card per round); choose target on the board.
+- **Commit (player):** order a character to attack; choose target on the board. After a strike, that fighter waits a **cooldown** before the next hit. Cooldown length is open.
 - **Resolve (auto):** light randomness on Melee/Ranged/Defence + gear — no aiming minigame.
-- **Weapon used:** from loadout by range — adjacent/close → **melee slot**; farther, over multiple fields → **ranged slot** ([cards/colonist.md](cards/colonist.md#41-weapons-2)). Exact ranged reach still open; lean limited fields, not automatically the whole mat.
-- Defence passive when hit; wounds/downs apply **before** production — raids sabotage chains.
-- Recovery (MVP): wounded recovers at **start of next round** if still on board and not downed.
+- **Weapon used:** from loadout by range — adjacent/close → **melee slot**; farther, over multiple fields → **ranged slot** ([cards/character.md](cards/character.md#47-melee)). Ranged shots spend the **ammo** slot when that rule is on. Exact ranged reach still open; lean limited fields, not automatically the whole mat.
+- Defence passive when hit; wounds/downs apply **as they land** and immediately cut production.
+- Recovery (MVP): wounded recovers after a **short rest duration** if still on board and not downed. Exact time open.
+- Whether defenders auto-engage adjacent hostiles, or wait for a player order, stays **open**. Lean: adjacent threat can pull a free guard into the fight so a raid is readable without click-spam.
 
-**Params vs vitals:** six parameters (Melee, Ranged, Defence / Farming, Crafting, Labor). **HP** and **damage** outside that set — HP = wound pool; damage mainly from equipped weapon Item × matching param.
+**Params vs vitals:** fight uses Melee, Ranged, Defence. Work skills are under revision; **Engineering** is locked as a skill. **HP** and **damage** outside that set — HP = wound pool; damage mainly from equipped weapon Item × matching param × quality factor — [production.md](production.md#quality-formulas).
 
-Colonists are **sibling cards on the board** — never retinue inside the leader. Loadout: 1 melee + 1 ranged + 2 tools + 4 wear. See [cards/colonist.md](cards/colonist.md), [cards/item.md](cards/item.md).
+Characters are **sibling cards on the board** — never retinue inside the leader. Loadout: nine kit slots — Goggles, Helmet, Rations, Tool, Armor, Backpack, Melee, Ranged, Ammo. See [cards/character.md](cards/character.md), [cards/item.md](cards/item.md).
 
 ---
 
 ## Win / lose (first scenario, working)
 
-- **Lose:** **leader** colonist downed, or Food at 0 for **2** consecutive round ends.
-- **Win:** survive **N** rounds and/or complete a landmark (e.g. Workshop online) — exact N open.
+- **Lose:** **leader** character downed, or Food at 0 for a **grace duration** (exact time open).
+- **Win:** survive a duration **T** and/or complete a landmark (e.g. Workshop online) — exact T open.
 
-First playable stays on this short rule. Later runs can last much longer: research, unlocks, neighbors, and several peer endings. Detail: [ip.md](ip.md). Workshop online is a chapter beat, not the whole IP finish.
+First playable stays on this short rule. Later runs can last much longer: engineering, unlocks, neighbors, and several peer endings. Detail: [ip.md](ip.md). Workshop online is a chapter beat, not the whole IP finish.
 
 ---
 
 ## Open / tune
 
-- Survive **N** and win structure (survive vs landmark vs both).
-- Food-0 fail: 1 vs 2 rounds (leaning 2).
+- Survive duration **T** and win structure (survive vs landmark vs both).
+- Food-0 fail grace length (leaning long enough that one raid is not an instant game over).
 - Staffing cap 2 vs 3.
 - Wounded = 50% vs −1 staffing step.
-- Combat variance numbers.
-- Food upkeep per colonist; how new colonists arrive.
+- Combat variance numbers; strike cooldown.
+- Auto-defend vs order-only fight.
+- Clock speed controls; auto-pause on raid or alert.
+- Production cycle length; explore / labor / recovery durations.
+- Food upkeep interval per character; how new characters arrive.
+- Work-skill names beside Engineering.
+- Quality formula tables.
 - Endgame population **~20–40** / expeditions / nested Location cards — see [production.md](production.md#later-parked--do-not-block-mvp) and [ip.md](ip.md).
 - Long-game ending projects (force, diplomatic, tech, exploration, endure, departure) — after the first loop plays.
-- Ranged reach in fields; research/assemble activate vs idle; starter known plans vs pure finds.
+- Ranged reach in fields; engineer as timed labor; starter known plans vs pure finds.
 
 ---
 
@@ -181,7 +203,7 @@ First playable stays on this short rule. Later runs can last much longer: resear
 
 - Resources & materials: [production.md](production.md)
 - Stacks, seats, storage, carts: [logistics.md](logistics.md)
-- Blueprints, research, scarcity: [technology.md](technology.md)
+- Blueprints, engineering, scarcity: [technology.md](technology.md) · catalog [blueprints.md](blueprints.md)
 - UI for stocks and feedback: [gui.md](gui.md)
 - Card types: [overview.md](overview.md#card-types-mvp)
 - IP, trilogy, peer endings: [ip.md](ip.md)

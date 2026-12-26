@@ -168,7 +168,7 @@ Your journey starts here. Resources are scarce, danger is close, and how you pla
 ## 2. In-run unlocks
 
 Unlockable story beats during play (milestones, factions, endings). Empty for MVP.  
-A researched **blueprint / story fragment** can open an arc — [technology.md](../technology.md).  
+An engineered **blueprint / story fragment** can open an arc — [technology.md](../technology.md).  
 Collectible “fuse three story cards” arcs stay **out of scope** for v1.
 
 *(No cards listed yet.)*

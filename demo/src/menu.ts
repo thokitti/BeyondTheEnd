@@ -9,7 +9,15 @@ import {
   canonicalBindCode,
   type KeybindId,
 } from "./keybinds";
-import { formatSavedAt, hasSave, loadSave, loadSettings, saveSettings } from "./save";
+import {
+  EDGE_PAN_DISTANCE_MAX_PX,
+  formatSavedAt,
+  hasSave,
+  loadSave,
+  loadSettings,
+  parseEdgePanDistancePx,
+  saveSettings,
+} from "./save";
 import { setUiScreen } from "./session";
 
 export type MenuCallbacks = {
@@ -33,7 +41,17 @@ export function initMenu(callbacks: MenuCallbacks): {
   const btnSettings = requireEl<HTMLButtonElement>("#btn-settings");
   const btnSettingsBack = requireEl<HTMLButtonElement>("#btn-settings-back");
   const skipIntro = requireEl<HTMLInputElement>("#setting-skip-intro");
+  const edgePan = requireEl<HTMLInputElement>("#setting-edge-pan");
+  const edgePanValue = requireEl<HTMLElement>("#setting-edge-pan-value");
   const keybindList = requireEl<HTMLElement>("#settings-keybinds");
+
+  edgePan.max = String(EDGE_PAN_DISTANCE_MAX_PX);
+
+  function paintEdgePan(px: number): void {
+    const distance = parseEdgePanDistancePx(px);
+    edgePan.value = String(distance);
+    edgePanValue.textContent = distance === 0 ? "Off" : `${distance} px`;
+  }
 
   let capturingId: KeybindId | null = null;
 
@@ -147,6 +165,7 @@ export function initMenu(callbacks: MenuCallbacks): {
   function showSettings(): void {
     const s = loadSettings();
     skipIntro.checked = s.skipIntro;
+    paintEdgePan(s.edgePanDistancePx);
     menu.hidden = true;
     settings.hidden = false;
     setUiScreen({ name: "settings" });
@@ -169,6 +188,11 @@ export function initMenu(callbacks: MenuCallbacks): {
   btnSettingsBack.addEventListener("click", () => showMenu());
   skipIntro.addEventListener("change", () => {
     saveSettings({ skipIntro: skipIntro.checked });
+  });
+  edgePan.addEventListener("input", () => {
+    const distance = parseEdgePanDistancePx(Number(edgePan.value));
+    paintEdgePan(distance);
+    saveSettings({ edgePanDistancePx: distance });
   });
   window.addEventListener("keydown", onCaptureKey, true);
 

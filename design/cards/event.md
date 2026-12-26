@@ -10,7 +10,7 @@ Structure: [_structure.md](_structure.md)
 One-shot or timed **in-run** pressures and opportunities. Not persistent colony structure.  
 Long-form lore / intro reel → [story.md](story.md).
 
-**Explore:** stand adjacent to an Event card and activate to resolve it — [gameplay.md](../gameplay.md#board-verbs). Finds (including scarce blueprints) usually go to hand.
+**Explore:** stand adjacent to an Event card until the timer finishes. Leaving resets the timer — [gameplay.md](../gameplay.md#board-verbs). Finds (including scarce blueprints) usually go to hand.
 
 Frame: shared mat master, Event rust-red body, name on top; reads as a temporary beat on the mat — [overview.md](../overview.md#card-types-mvp). Quality uses the same five steps as every other play card — [production.md](../production.md#progression--quality), [gui.md](../gui.md#card-chrome-shared).
 
@@ -33,7 +33,7 @@ Frame: shared mat master, Event rust-red body, name on top; reads as a temporary
 ### 1.1 Raider strike
 
 - **Id:** `event.raiders`
-- **Role:** Damages / wounds board pieces; sabotages production via fight-before-produce.
+- **Role:** Damages / wounds board pieces; sabotages production by pulling people into the fight and cutting staffing as wounds land.
 - **Status:** Stub.
 
 ---
@@ -65,9 +65,9 @@ Frame: shared mat master, Event rust-red body, name on top; reads as a temporary
 ### Open
 
 - Hand vs world deck for event draws.
-- Enemy as colonist/hostile tag vs separate type.
+- Enemy as character/hostile tag vs separate type.
 - Wanderer vs neighbor: when is standing remembered?
 
 ### Related
 
-- [story.md](story.md) · [gameplay.md](../gameplay.md) · [technology.md](../technology.md) · [production.md](../production.md) · [colonist.md](colonist.md) · [location.md](location.md) · [gui.md](../gui.md)
+- [story.md](story.md) · [gameplay.md](../gameplay.md) · [technology.md](../technology.md) · [production.md](../production.md) · [character.md](character.md) · [location.md](location.md) · [gui.md](../gui.md)
