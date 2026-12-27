@@ -163,7 +163,7 @@ Open like a character: closed = fill cue; open = cards inside. Detail: [logistic
 ### 3.1 Granary / Food storage
 
 - **Id:** `location.building.granary`
-- **Role:** Hold Food cards. Working cap **20**. How granary storage affects a food card’s rot timer stays open.
+- **Role:** Hold Food cards. Working cap **20**. Food parameters live on the consumable card — [consumables.md](consumables.md#1-food). How granary storage affects a food card’s rot timer stays open.
 - **Status:** Working.
 
 ### 3.2 Ammo locker

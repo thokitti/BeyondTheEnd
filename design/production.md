@@ -26,7 +26,7 @@ Archive: `Old/production-chain-design/`, `Old/production-chain-breakdown/` — r
 |------|---------|
 | **Bulk goods** | Stackable cards — Metal, Fabric, Power Cells, later coal / fuel / ammo. Food cards stack and store too, and each food also carries its own feed and rot parameters |
 | **Local** | Flows only between adjacent cards — e.g. Raw Power (not a HUD counter) |
-| **Items** | Named gear cards inside characters; some Locations later — [item.md](cards/item.md) |
+| **Items** | Named gear cards inside characters; some Locations later — [item.md](cards/item.md). Consumables are the spent-by-use branch — [consumables.md](cards/consumables.md) |
 | **Scrap** | Retired as a Resource name — split into **Metal** + **Fabric** |
 | **Stockpile** | Totals of bulk goods; cards live in stacks and storage |
 
@@ -66,7 +66,7 @@ No relay hops for now (direct neighbors only).
 
 | Name | Role |
 |------|------|
-| **Food** | Fills character hunger bars; colony lose pressure at Food 0; each food card has a **feed value** and a **rot timer** — [Food cards](#food-cards) |
+| **Food** | Fills character hunger bars; colony lose pressure at Food 0; each food card has a **feed value** and a **rot timer** — [consumables.md](cards/consumables.md#1-food) |
 | **Metal** | Structure, weapons, craft sink |
 | **Fabric** | Wear, soft goods, cloth/leather sink |
 | **Power Cells** | Packed portable power; fridge and machines spend these |
@@ -77,51 +77,15 @@ Later bulk, not locked: coal, fuel, ammo, Parts, Chemicals. Rare unique salvage 
 
 ### Items
 
-Quality-marked cards in nine kit subcategories: Goggles, Helmet, Rations, Tool, Armor, Backpack, Melee, Ranged, Ammo. See [item.md](cards/item.md), loadout in [character.md](cards/character.md).
+Quality-marked cards. Kit gear uses nine subcategories: Goggles, Helmet, Rations, Tool, Armor, Backpack, Melee, Ranged, Ammo. Consumables are food and healing — [item.md](cards/item.md), [consumables.md](cards/consumables.md), loadout in [character.md](cards/character.md).
 
 ---
 
-## Food cards
+## Consumables
 
-Food is a family of cards. Different foods can exist, each with its own parameters. Fruit, dried meat, a cooked meal, and a packed ration can sit in the same economy and still play differently.
+Food and healing cards are **Item consumables**. Catalog, feed, rot, heal value, and apply time live in [cards/consumables.md](cards/consumables.md).
 
-Every food card carries at least:
-
-| Parameter | Job |
-|-----------|-----|
-| **Feed value** | How much hunger the card restores when eaten |
-| **Rot timer** | How long the card stays food before it rots |
-
-- The rot timer runs on the realtime clock. **Pause** stops it.
-- Identical food cards still **stack** and store — [logistics.md](logistics.md#stacks).
-- A meal refills a character’s hunger bar by that card’s **feed value** — [gameplay.md](gameplay.md#hunger).
-- Food cards still use the shared **quality** scale. Feed and rot are the extra food parameters on top of that scale.
-- Starter sites can keep yielding Food in the early sketch. Named food cards with their own feed and rot land as the catalog is written.
-- Fridge / cold store already ties power to spoil. How storage changes the rot timer stays open — [logistics.md](logistics.md).
-
-Exact feed values, rot lengths, the first food catalog, and what a fully rotten card becomes stay open for playtest.
-
----
-
-## Healing cards
-
-Healing is a family of cards, in the same shape as food. First aid, a med kit, and later treatments can differ by parameters.
-
-Every healing card carries at least:
-
-| Parameter | Job |
-|-----------|-----|
-| **Heal value** | How much HP the card restores when the treatment finishes |
-| **Apply time** | How long the treatment takes |
-
-- Healing cards have **no rot timer**. They stay usable until spent.
-- Apply time runs on the realtime clock. **Pause** stops it.
-- Identical healing cards still **stack** and store — [logistics.md](logistics.md#stacks).
-- A finished treatment restores HP by that card’s **heal value** — [cards/character.md](cards/character.md#31-hp), [gameplay.md](gameplay.md#combat).
-- Healing cards still use the shared **quality** scale. Heal value and apply time are the extra healing parameters on top of that scale.
-- Fridge notes already allow meds in cold store. Healing cards do not use food’s spoil clock.
-
-Exact heal values, apply times, the first healing catalog, who applies the card, and how this sits beside rest recovery stay open for playtest.
+Production still owns how those cards are made and moved: Farm / Rural → food, later Cook, storage, and the Food chain below.
 
 ---
 
@@ -269,9 +233,7 @@ Canon path: [technology.md](technology.md).
 ## Open / tune
 
 - Exact build costs and storage caps
-- First food catalog; feed values; rot lengths; what a fully rotten card becomes
-- Whether two food cards stack only when name, quality, and remaining rot all match
-- First healing catalog; heal values; apply times; who applies a healing card
+- Consumable catalogs and parameters — [cards/consumables.md](cards/consumables.md#open)
 - Quality mark on the card, readable in a stack  
 - Early storage: must Granary exist vs starter site drops stacks on a seat  
 - Logistics opens: [logistics.md](logistics.md#open)
@@ -286,4 +248,4 @@ Canon path: [technology.md](technology.md).
 
 ## Related
 
-- [gameplay.md](gameplay.md) · [logistics.md](logistics.md) · [technology.md](technology.md) · [blueprints.md](blueprints.md) · [gui.md](gui.md) · [ip.md](ip.md) · [cards/location.md](cards/location.md) · [cards/item.md](cards/item.md) · [cards/character.md](cards/character.md) · [cards/event.md](cards/event.md)
+- [gameplay.md](gameplay.md) · [logistics.md](logistics.md) · [technology.md](technology.md) · [blueprints.md](blueprints.md) · [gui.md](gui.md) · [ip.md](ip.md) · [cards/location.md](cards/location.md) · [cards/item.md](cards/item.md) · [cards/consumables.md](cards/consumables.md) · [cards/character.md](cards/character.md) · [cards/event.md](cards/event.md)

@@ -30,7 +30,7 @@ Tech demo reference: [`demo/`](../demo/) — 3D mat, pick/drop, flip FX (not fin
 
 | Element | Shows | Notes |
 |---------|--------|------|
-| **Stockpile bar** | Food, Metal, Fabric, Power Cells totals | Optional read of bulk cards in stacks + storage. Food cards still need feed value and remaining rot readable on the card — [production.md](production.md#food-cards) |
+| **Stockpile bar** | Food, Metal, Fabric, Power Cells totals | Optional read of bulk cards in stacks + storage. Food cards still need feed value and remaining rot readable on the card — [cards/consumables.md](cards/consumables.md#1-food) |
 | **Hand / staging** | Unplaced cards (cap ~3–5) | Scarce blueprints, new characters, spare Items, finished Locations — [gameplay.md](gameplay.md#hand--staging-working) |
 | **Clock / pause** | Running vs paused; optional speed | Make jobs, wounds, and stalled chains readable while time runs |
 | **Leader capacity** | How much board you can run | Tied to leader [character](cards/character.md) |
@@ -135,7 +135,7 @@ Frame chrome is the source of truth. Character / Item / Event / Location / Bluep
 - Lower face: short text, order / job affordances, type-specific readouts.
 - Distinct **leader** treatment vs other Characters; **open Character** loadout: nine kit slots, 3×3 — Goggles, Helmet, Rations / Tool, Armor, Backpack / Melee, Ranged, Ammo (cards in cards) — [cards/item.md](cards/item.md).
 - Character **hunger bar** readable on the person. Carried Rations stay a separate kit read — [cards/character.md](cards/character.md#33-hunger).
-- Healing cards show **heal value** and **apply time**. No rot readout on healing — [production.md](production.md#healing-cards).
+- Healing cards show **heal value** and **apply time**. No rot readout on healing — [cards/consumables.md](cards/consumables.md#2-healing).
 - **Open storage** (Granary, locker, fridge): cards inside, fill count, fridge power state.
 
 ### Frame inherit

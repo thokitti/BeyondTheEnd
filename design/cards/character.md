@@ -61,7 +61,7 @@ Frame: shared mat master, Character olive body, portrait window, name on top. St
   - Shared staffing: one character between two buildings may staff both; fragile if wounded/downed.
   - Wounded ≈ half staffing; downed = 0 for production while down.
   - Recovery (MVP): wounded recovers after a **short rest duration** if still on board and not downed — see [gameplay.md](../gameplay.md).
-  - Healing cards can restore HP. Each card has **heal value** and **apply time**, and does not rot — [production.md](../production.md#healing-cards).
+  - Healing cards can restore HP. Each card has **heal value** and **apply time**, and does not rot — [consumables.md](consumables.md#2-healing).
 - **Status:** Canon.
 
 ### 1.2 Leader (tag)
@@ -112,7 +112,7 @@ Outside the named parameters.
 - Current / max pool. Wounded / downed thresholds drive staffing and lose checks.
 - Not a “build” param like Melee; it changes in play.
 - Optional later: max HP nudged by traits or gear — not required for MVP.
-- Healing cards restore HP by **heal value** after **apply time** — [production.md](../production.md#healing-cards). Rest recovery stays the current wounded rule until a later call joins the two.
+- Healing cards restore HP by **heal value** after **apply time** — [consumables.md](consumables.md#2-healing). Rest recovery stays the current wounded rule until a later call joins the two.
 
 ### 3.2 Damage
 
@@ -126,7 +126,7 @@ Outside the named parameters.
 - Each character has a **hunger bar**. Hunger is personal: one bar per person.
 - Vital, like HP. It changes in play. It is not a build param.
 - The bar drains while the realtime clock runs. **Pause** stops the drain — [gameplay.md](../gameplay.md#hunger).
-- A meal refills that person’s bar by the eaten food card’s **feed value**. Food cards also rot on a timer — [production.md](../production.md#food-cards). Colony Food-0 remains a lose.
+- A meal refills that person’s bar by the eaten food card’s **feed value**. Food cards also rot on a timer — [consumables.md](consumables.md#1-food). Colony Food-0 remains a lose.
 - Carried **Rations** stay the personal food slot — [item.md](item.md#3-rations). Whether a meal spends Rations, colony Food, or both is open.
 - Drain rate, refill amount, and what a low or empty bar does stay open for playtest.
 
@@ -199,5 +199,5 @@ Feeds the equipped ranged weapon — [item.md](item.md#9-ammo).
 
 ### Related
 
-- [item.md](item.md) · [location.md](location.md) · [gameplay.md](../gameplay.md) · [technology.md](../technology.md) · [blueprints.md](../blueprints.md) · [gui.md](../gui.md)  
+- [item.md](item.md) · [consumables.md](consumables.md) · [location.md](location.md) · [gameplay.md](../gameplay.md) · [technology.md](../technology.md) · [blueprints.md](../blueprints.md) · [gui.md](../gui.md)  
 - Legacy redirects: [colonist.md](colonist.md) · [hero.md](hero.md) · [unit.md](unit.md)

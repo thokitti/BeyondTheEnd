@@ -30,7 +30,7 @@ Melee / explore stay on the worker ring unless a later rule says otherwise.
 
 ## Stacks
 
-Identical bulk cards **stack**. The run **starts** with max **3** on one cell / seat. Feed value and rot timer live on the food card — [production.md](production.md#food-cards).
+Identical bulk cards **stack**. The run **starts** with max **3** on one cell / seat. Feed value and rot timer live on the food card — [cards/consumables.md](cards/consumables.md#1-food).
 
 Three copies of [Stack Size](blueprints.md#11-stack-size) each raise that cap by **+1** when engineered. All three finished → max **6**. Same plan, same name: the copies are identical.
 

@@ -23,7 +23,7 @@ Survivor-leader after an asteroid collapse. Grow an outpost through card placeme
 |---------------------|------------------|
 | [Characters](cards/character.md) — people you place | **Local** flows (e.g. Raw Power) — neighbors only |
 | [Locations](cards/location.md) — sites, buildings, **storage**; some hold nested cards | HUD **totals** of bulk goods (optional read) |
-| [Items](cards/item.md) — gear **inside** a character; some Locations later | |
+| [Items](cards/item.md) — gear **inside** a character; some Locations later. [Consumables](cards/consumables.md) are the spent-by-use Item branch | |
 | Events / threats as designed | |
 | [Blueprints](blueprints.md) — plans in hand until engineered | |
 | **Bulk goods** — Food, Metal, Fabric, Cells, … stack cap starts at 3, up to 6; storage holds more. Food cards also carry feed value and a rot timer | |
@@ -98,7 +98,7 @@ Each character has a **hunger bar**. Hunger is per person.
 
 - The bar drains while the realtime clock runs. Pause stops the drain.
 - A meal refills that person’s bar by the eaten food card’s **feed value**.
-- Food cards also have a **rot timer**. Rot runs on the same clock. Pause stops it — [production.md](production.md#food-cards).
+- Food cards also have a **rot timer**. Rot runs on the same clock. Pause stops it — [cards/consumables.md](cards/consumables.md#1-food).
 - Colony **Food** stays stock, storage, and the Food-0 lose. Personal **Rations** stay the kit slot — [cards/character.md](cards/character.md#33-hunger), [cards/item.md](cards/item.md#3-rations).
 - Hunger drain rate, meal source (Rations, colony Food, or both), and low / empty effects stay open for playtest. Feed values and rot lengths live with the food cards.
 
@@ -177,7 +177,7 @@ No Local relay hop for MVP. Full goods rules: [production.md](production.md). Se
 - **Weapon used:** from loadout by range — adjacent/close → **melee slot**; farther, over multiple fields → **ranged slot** ([cards/character.md](cards/character.md#47-melee)). Ranged shots spend the **ammo** slot when that rule is on. Exact ranged reach still open; lean limited fields, not automatically the whole mat.
 - Defence passive when hit; wounds/downs apply **as they land** and immediately cut production.
 - Recovery (MVP): wounded recovers after a **short rest duration** if still on board and not downed. Exact time open.
-- Healing cards restore HP by **heal value** after **apply time**. They do not rot. Apply time runs on the realtime clock; pause stops it — [production.md](production.md#healing-cards).
+- Healing cards restore HP by **heal value** after **apply time**. They do not rot. Apply time runs on the realtime clock; pause stops it — [cards/consumables.md](cards/consumables.md#2-healing).
 - Whether defenders auto-engage adjacent hostiles, or wait for a player order, stays **open**. Lean: adjacent threat can pull a free guard into the fight so a raid is readable without click-spam.
 
 **Params vs vitals:** fight uses Melee, Ranged, Defence. Work skills are under revision; **Engineering** is locked as a skill. **HP**, **damage**, and **hunger** sit outside that set — HP = wound pool; hunger = per-person bar; damage mainly from equipped weapon Item × matching param × quality factor — [production.md](production.md#quality-formulas), [cards/character.md](cards/character.md#33-hunger).
@@ -205,9 +205,8 @@ First playable stays on this short rule. Later runs can last much longer: engine
 - Auto-defend vs order-only fight.
 - Clock speed controls; auto-pause on raid or alert.
 - Production cycle length; explore / labor / recovery durations.
-- Healing catalog; heal values; apply times; who applies treatment; healing beside rest recovery.
 - Hunger drain rate; whether a meal spends Rations, colony Food, or both; low / empty hunger effects.
-- Food catalog; feed values; rot lengths; fully rotten outcome; storage effect on rot.
+- Consumable catalogs and parameters — [cards/consumables.md](cards/consumables.md#open).
 - How new characters arrive.
 - Work-skill names beside Engineering.
 - Quality formula tables.

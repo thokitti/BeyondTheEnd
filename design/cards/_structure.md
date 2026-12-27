@@ -1,6 +1,6 @@
 # Card doc structure
 
-Shared layout for every file under [`design/cards/`](.).
+Shared layout for every file under [`design/cards/`](.). Item-tree branch docs such as [consumables.md](consumables.md) use the same catalog and write-up shape.
 
 1. **Title** — `Card type: …` + parent links  
 2. **Intro** — what this type is / is not (short)  

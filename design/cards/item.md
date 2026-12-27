@@ -7,15 +7,22 @@ Structure: [_structure.md](_structure.md)
 
 ## Intro
 
-Gear with **identity** — a pistol vs an assault rifle is a choice, not a HUD counter.
+Gear with **identity** — a pistol vs an assault rifle is a choice, not a HUD counter. Consumables are the spent-by-use branch of the same Item tree.
 
 Items are **cards in cards**: they live in slots **inside** a [character](character.md). Open the person → swap loadout. Closed on the mat, the character may show a small cue; the Item is not a separate board tile while equipped.
 
 **Also nested later:** some Locations can hold cards in cards. Working lean: mostly Item cards. Which Locations and slots are not decided yet.
 
-**Not nested:** other characters and Events — those stay on the mat. Fungible colony goods are **bulk cards** (Food, Metal, Fabric, Power Cells) that stack and store — see [production.md](../production.md), [logistics.md](../logistics.md).
+**Not nested:** other characters and Events — those stay on the mat. Metal, Fabric, and Power Cells stay **bulk cards** that stack and store. Food and healing live on the consumable branch — [consumables.md](consumables.md). Whether colony Food stacks stay bulk or fold fully into Item consumables is open — [overview.md](../overview.md#card-types-mvp).
 
-Each Item belongs to **one** of the nine kit subcategories below. That subcategory is the character slot it fits. MVP: **simple attach**. Named items and rarity come later. Each Item has one **quality**: Crude, Plain, Good, Superior, or Pristine — [production.md](../production.md#progression--quality).
+The item tree has two branches:
+
+| Branch | Doc | Job |
+|--------|-----|-----|
+| **Kit / gear** | this file | Worn or held gear in the nine character slots |
+| **Consumables** | [consumables.md](consumables.md) | Spent-by-use cards: food and healing |
+
+Each kit Item belongs to **one** of the nine kit subcategories below. That subcategory is the character slot it fits. MVP: **simple attach**. Named items and rarity come later. Each Item has one **quality**: Crude, Plain, Good, Superior, or Pristine — [production.md](../production.md#progression--quality).
 
 Frame: shared mat master, Item yellow body, name on top, object plate. Quality uses the same mark as every other play card — [overview.md](../overview.md#card-types-mvp), [gui.md](../gui.md#card-chrome-shared).
 
@@ -30,6 +37,8 @@ Open character kit, 3×3:
 ---
 
 ## Catalog
+
+Kit / gear:
 
 1. Goggles  
   *(no cards yet)*  
@@ -49,6 +58,11 @@ Open character kit, 3×3:
   *(no cards yet)*  
 9. Ammo  
   *(no cards yet)*  
+
+Consumables — [consumables.md](consumables.md):
+
+1. Food  
+2. Healing  
 
 ---
 
@@ -74,7 +88,7 @@ Personal food slot on the character. Working job: the person carries a meal for 
 
 Each character also has a **hunger bar** — [character.md](character.md#33-hunger). The slot is carried food. The bar is current hunger.
 
-Food cards carry **feed value** and a **rot timer** — [production.md](../production.md#food-cards). Whether a Rations card is a unique Item, a food card in the slot, or both is open. Whether a meal spends this slot, colony Food, or both is open. Catalog TBD.
+Food cards carry **feed value** and a **rot timer** — [consumables.md](consumables.md#1-food). Whether a Rations card is a unique Item, a food card in the slot, or both is open. Whether a meal spends this slot, colony Food, or both is open. Catalog TBD.
 
 ---
 
@@ -98,7 +112,7 @@ Helmet stays its own slot. Catalog TBD.
 
 Worn pack. Working job: personal capacity on a trip — how prepared the person is, and how much of a site’s yield they can bring home. The destination still decides **what** can be found.
 
-Working lean: kit cap first (rations, later healing), haul bonus as quality rises. Healing cards use **heal value** and **apply time**, with no rot — [production.md](../production.md#healing-cards). Exact numbers TBD. Catalog TBD.
+Working lean: kit cap first (rations, later healing), haul bonus as quality rises. Healing cards use **heal value** and **apply time**, with no rot — [consumables.md](consumables.md#2-healing). Exact numbers TBD. Catalog TBD.
 
 ---
 
@@ -144,7 +158,8 @@ Colony ammo as bulk locker cards is still listed as later bulk — [production.m
 - Rations and Ammo: unique Item, nested stack, or both; link to colony Food / ammo bulk.
 - Backpack numbers: haul cap, ration cap, quality steps.
 - Concrete catalog (pipe, pistol, rifle, jacket, …).
+- Consumable catalogs and parameters — [consumables.md](consumables.md).
 
 ### Related
 
-- [character.md](character.md) · [location.md](location.md) · [production.md](../production.md) · [gameplay.md](../gameplay.md) · [logistics.md](../logistics.md)
+- [consumables.md](consumables.md) · [character.md](character.md) · [location.md](location.md) · [production.md](../production.md) · [gameplay.md](../gameplay.md) · [logistics.md](../logistics.md)
