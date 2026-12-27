@@ -29,9 +29,11 @@ Frame: shared mat master, Location brown body, name on top; recipe / seat face. 
   1.5 *(later: cave, scavenge town, …)*  
 2. Buildings — production  
   2.1 Mine  
-  2.2 Farm  
-  2.3 Generator  
-  2.4 Workshop  
+  2.2 Field  
+  2.3 Pasture  
+  2.4 Generator  
+  2.5 Workshop  
+  2.6 Smelter  
 3. Buildings — logistics  
   3.1 Granary / Food storage  
   3.2 Ammo locker  
@@ -120,7 +122,7 @@ Shared for the three starters (working):
 
 ## 2. Buildings — production
 
-**Engineered** Location cards: finish a blueprint, spend bulk goods, place on the mat ([technology.md](../technology.md), [production.md](../production.md#build-buildings-cards)). Need worker seats, resource seats, and storage rules as designed — [logistics.md](../logistics.md). **Some Locations** can hold nested cards (working lean: mostly Items); which slots exist is open. Nested animals / crops stay **later**.
+**Engineered** Location cards: finish a blueprint, spend bulk goods, place on the mat ([technology.md](../technology.md), [production.md](../production.md#build-buildings-cards)). Need worker seats, resource seats, and storage rules as designed — [logistics.md](../logistics.md). **Field** and **Pasture** hold nested production cards, up to **9** inside — [farming.md](farming.md). Other Locations may take nested cards later.
 
 ### 2.1 Mine
 
@@ -128,25 +130,32 @@ Shared for the three starters (working):
 - **Role:** Stable **Metal** source.
 - **Status:** Stub — recipe numbers TBD.
 
-### 2.2 Farm
+### 2.2 Field
 
-- **Id:** `location.building.farm`
-- **Role:** Stable **Food** (crops abstracted — no crop cards yet).
-- **Status:** Stub.
+- **Id:** `location.building.field`
+- **Role:** Crop production. Open the Field and plant up to **9** crop cards. Those crops set the resources it grows — [farming.md](farming.md#11-field).
+- **Replaces:** the old abstracted **Farm** stub (`location.building.farm`).
+- **Status:** Working framework.
 
-### 2.3 Generator
+### 2.3 Pasture
+
+- **Id:** `location.building.pasture`
+- **Role:** Livestock production. Open the Pasture and keep up to **9** animal cards. Needs **animal food adjacent**. Two or more of the same kind have a low chance to produce offspring — [farming.md](farming.md#12-pasture).
+- **Status:** Working framework.
+
+### 2.4 Generator
 
 - **Id:** `location.building.generator`
 - **Role:** Emits **Local** Raw Power to adjacent consumers.
 - **Status:** Stub.
 
-### 2.4 Workshop
+### 2.5 Workshop
 
 - **Id:** `location.building.workshop`
 - **Role:** Spend **Metal** and/or **Fabric** → **Items** (quality-capped); possible win landmark.
 - **Status:** Stub.
 
-### 2.5 Smelter
+### 2.6 Smelter
 
 - **Id:** `location.building.smelter`
 - **Role:** Camp melt. Concentrate scrap metal into bars (**Metal ×2 → Metal ×1** working). Fiction: scraps in, poured metal out. Output is Metal cards on a resource seat.
@@ -163,19 +172,19 @@ Open like a character: closed = fill cue; open = cards inside. Detail: [logistic
 ### 3.1 Granary / Food storage
 
 - **Id:** `location.building.granary`
-- **Role:** Hold Food cards. Working cap **20**.
+- **Role:** Hold Food cards. Working cap **20**. Food parameters live on the consumable card — [consumables.md](consumables.md#1-food). How granary storage affects a food card’s rot timer stays open.
 - **Status:** Working.
 
 ### 3.2 Ammo locker
 
 - **Id:** `location.building.ammo-locker`
-- **Role:** Hold ammo cards off the open mat.
+- **Role:** Hold ammunition cartridge cards off the open mat — [ammunition.md](ammunition.md).
 - **Status:** Working — catalog later.
 
 ### 3.3 Fridge / cold store
 
 - **Id:** `location.building.fridge`
-- **Role:** Hold Food (maybe meds). Working cap **20**. Spends a **Power Cell** every now and then; unpowered → capacity drop and/or spoil.
+- **Role:** Hold Food (maybe meds). Working cap **20**. Spends a **Power Cell** every now and then; unpowered → capacity drop and/or spoil. Food rot timers are the spoil clock; how fridge power changes that timer stays open.
 - **Status:** Working.
 
 ### 3.4 Cart / Pickup
@@ -202,7 +211,8 @@ Open like a character: closed = fill cue; open = cards inside. Detail: [logistic
 - Neighbor: keep as Location vs Event that spawns a Location; how standing is tracked and shown.
 - Early output exception for starter externals.
 - Storage caps; fridge power interval.
+- Field and Pasture catalogs, yields, and animal-food identity — [farming.md](farming.md#open).
 
 ### Related
 
-- [production.md](../production.md) · [logistics.md](../logistics.md) · [technology.md](../technology.md) · [blueprints.md](../blueprints.md) · [character.md](character.md) · [gui.md](../gui.md) · [event.md](event.md) · [story.md](story.md)
+- [production.md](../production.md) · [farming.md](farming.md) · [logistics.md](../logistics.md) · [technology.md](../technology.md) · [blueprints.md](../blueprints.md) · [character.md](character.md) · [gui.md](../gui.md) · [event.md](event.md) · [story.md](story.md)

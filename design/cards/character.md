@@ -15,7 +15,7 @@ Characters are the **staffing currency** for production: a Location runs when a 
 
 **Same card type for everyone.** “Hero / leader” is a **tag** (or the starting character), not a separate species. Other characters are **sibling cards on the board** — never tucked into the leader as retinue.
 
-**Cards in cards:** open a character to see gear slots; [Item](item.md) cards live **inside** that person. Some Locations can also hold nested cards — working lean: mostly Items. Which Location slots exist is still open. Other people stay flat on the mat.
+**Cards in cards:** open a character to see gear slots; [Item](item.md) cards live **inside** that person. **Field** and **Pasture** also open and hold up to **9** nested production cards — [farming.md](farming.md). Other people stay flat on the mat.
 
 Frame: shared mat master, Character olive body, portrait window, name on top. Status mark (Leader / wanderer / …) can sit on that band later. Quality uses the same five steps as every other play card — [production.md](../production.md#progression--quality), [gui.md](../gui.md#card-chrome-shared).
 
@@ -32,6 +32,7 @@ Frame: shared mat master, Character olive body, portrait window, name on top. St
 3. Vitals & combat output *(not parameters)*  
   3.1 HP  
   3.2 Damage  
+  3.3 Hunger  
 4. Loadout slots *(open character)*  
   4.1 Medkit  
   4.2 Helmet  
@@ -60,6 +61,7 @@ Frame: shared mat master, Character olive body, portrait window, name on top. St
   - Shared staffing: one character between two buildings may staff both; fragile if wounded/downed.
   - Wounded ≈ half staffing; downed = 0 for production while down.
   - Recovery (MVP): wounded recovers after a **short rest duration** if still on board and not downed — see [gameplay.md](../gameplay.md).
+  - Healing cards can restore HP. Each card has **heal value** and **apply time**, and does not rot — [consumables.md](consumables.md#2-healing).
 - **Status:** Canon.
 
 ### 1.2 Leader (tag)
@@ -94,7 +96,7 @@ Working lean: **Farming**, **Labor**, and **Engineering**.
 | Skill | Linked to |
 |-------|-----------|
 | **Engineering** | Finish blueprints; technical work. This is both a **verb** and a **skill**. |
-| **Farming** | Farm / food sites *(name still open)* |
+| **Farming** | Field, Pasture, and food sites *(name still open)* |
 | **Labor** | Mine, haul, cart / storage, general staffing *(name still open)* |
 
 **Research** is out. Capacity stays on the **leader** tag.
@@ -110,6 +112,7 @@ Outside the named parameters.
 - Current / max pool. Wounded / downed thresholds drive staffing and lose checks.
 - Not a “build” param like Melee; it changes in play.
 - Optional later: max HP nudged by traits or gear — not required for MVP.
+- Healing cards restore HP by **heal value** after **apply time** — [consumables.md](consumables.md#2-healing). Rest recovery stays the current wounded rule until a later call joins the two.
 
 ### 3.2 Damage
 
@@ -117,6 +120,15 @@ Outside the named parameters.
 - **Primary driver: equipped [Item](item.md)** in the matching weapon slot. Unarmed / improvised = weak baseline.
 - Conflict params **modify** effectiveness (ranged weapon × **Ranged**; melee weapon × **Melee**). Defence + wear reduce incoming damage — they are not the damage stat.
 - Quality formulas sit on the shared ladder — [production.md](../production.md#quality-formulas).
+
+### 3.3 Hunger
+
+- Each character has a **hunger bar**. Hunger is personal: one bar per person.
+- Vital, like HP. It changes in play. It is not a build param.
+- The bar drains while the realtime clock runs. **Pause** stops the drain — [gameplay.md](../gameplay.md#hunger).
+- A meal refills that person’s bar by the eaten food card’s **feed value**. Food cards also rot on a timer — [consumables.md](consumables.md#1-food). Colony Food-0 remains a lose.
+- Carried **Rations** stay the personal food slot — [item.md](item.md#3-rations). Whether a meal spends Rations, colony Food, or both is open.
+- Drain rate, refill amount, and what a low or empty bar does stay open for playtest.
 
 ---
 
@@ -140,7 +152,7 @@ Head protection, separate from Armor — [item.md](item.md#2-helmet).
 
 ### 4.3 Rations
 
-Personal food on the person. Colony Food stays bulk — [item.md](item.md#3-rations).
+Personal food on the person. Colony Food stays bulk. Hunger itself is the per-person bar — [item.md](item.md#3-rations), [§3.3 Hunger](#33-hunger).
 
 ### 4.4 Tool
 
@@ -166,7 +178,7 @@ Farther targets over multiple fields — [item.md](item.md#8-ranged).
 
 ### 4.9 Ammo
 
-Feeds the equipped ranged weapon — [item.md](item.md#9-ammo).
+Holds ammunition for the equipped ranged weapon. Each cartridge card is spent by the gun in use — [item.md](item.md#9-ammo), [ammunition.md](ammunition.md).
 
 ---
 
@@ -178,11 +190,14 @@ Feeds the equipped ranged weapon — [item.md](item.md#9-ammo).
 - Numeric ranges for params; soft bonus formulas per Location.
 - How many characters at start; new arrivals → **hand then place** (working lean) — [gameplay.md](../gameplay.md#hand--staging-working).
 - Exact damage formula (Item value × param × quality); ranged reach in fields (lean: multiple fields, not automatically the whole mat).
-- Food upkeep per character (likely yes); whether that spends personal Rations, colony Food, or both.
+- Hunger drain rate.
+- Whether a meal spends personal Rations, colony Food, or both.
+- What a low or empty hunger bar does to staffing, HP, and the Food-0 lose.
+- Healing apply: self vs another character; whether apply occupies the person; rest recovery beside healing cards.
 - Medkit, Helmet, Backpack, and Ammo numbers — [item.md](item.md#open).
-- Which Locations take nested cards, and which Item slots they use.
+- Which other Locations take nested cards, and which Item slots they use. Field and Pasture nesting lives in [farming.md](farming.md).
 
 ### Related
 
-- [item.md](item.md) · [location.md](location.md) · [gameplay.md](../gameplay.md) · [technology.md](../technology.md) · [blueprints.md](../blueprints.md) · [gui.md](../gui.md)  
+- [item.md](item.md) · [consumables.md](consumables.md) · [location.md](location.md) · [farming.md](farming.md) · [gameplay.md](../gameplay.md) · [technology.md](../technology.md) · [blueprints.md](../blueprints.md) · [gui.md](../gui.md)  
 - Legacy redirects: [colonist.md](colonist.md) · [hero.md](hero.md) · [unit.md](unit.md)

@@ -30,7 +30,7 @@ Melee / explore stay on the worker ring unless a later rule says otherwise.
 
 ## Stacks
 
-Identical bulk cards **stack**. The run **starts** with max **3** on one cell / seat.
+Identical bulk cards **stack**. The run **starts** with max **3** on one cell / seat. Feed value and rot timer live on the food card — [cards/consumables.md](cards/consumables.md#1-food).
 
 Three copies of [Stack Size](blueprints.md#11-stack-size) each raise that cap by **+1** when engineered. All three finished → max **6**. Same plan, same name: the copies are identical.
 
@@ -40,7 +40,7 @@ The old cap of 5 came from a downward fan that covered the grid below. The curre
 - A card over the current cap needs another seat, a cart, or storage.
 - People, Locations, vehicles, and unique Items **do not** stack as bulk. Blueprint cards may pile in the demo for handling; unique plans stay scarce in play.
 
-Bulk examples: Food, Metal, Fabric, coal, fuel, ammo, Power Cells. Exact bulk list lives with [production.md](production.md).
+Bulk examples: Food, Metal, Fabric, coal, fuel, Power Cells. Ammunition is a consumable cartridge card — [cards/ammunition.md](cards/ammunition.md). Exact bulk list lives with [production.md](production.md).
 
 ---
 
@@ -49,7 +49,7 @@ Bulk examples: Food, Metal, Fabric, coal, fuel, ammo, Power Cells. Exact bulk li
 A producing Location:
 
 1. Needs workers on the **4** worker seats (staffing cap still applies).
-2. **Consumes** required input cards from the **8** resource seats.
+2. **Consumes** required input cards from the **8** resource seats. A **Pasture** needs **animal food** on one of those seats — [cards/farming.md](cards/farming.md#12-pasture).
 3. **Outputs** to **one** chosen resource seat among those 8.
 
 If the output seat already holds a stack at the current cap (start **3**, up to **6**), output **blocks**. Same offtaker idea, now physical.
@@ -70,14 +70,14 @@ Typed storage, working examples:
 |------|--------|------|
 | **Granary / Food storage** | Food | Working cap **20** |
 | **Ammo locker** | Ammo | Keeps rounds off the open mat |
-| **Fridge / cold store** | Food, maybe meds | Working cap **20**; needs a **Power Cell** every now and then |
+| **Fridge / cold store** | Food, maybe meds | Working cap **20**; needs a **Power Cell** every now and then. Food rot is the spoil clock; healing cards do not rot |
 | **Crate / general store** | Early mixed or typed stash | Smaller cap |
 
-If a fridge loses power: capacity drops and/or Food spoils / quality drops. Exact timer TBD.
+If a fridge loses power: capacity drops and/or Food spoils / quality drops. Food cards already have a **rot timer**; how Granary vs fridge changes that timer stays open. Exact fridge interval TBD.
 
 Storage is how the colony beats the stack cap without flooding the mat.
 
-HUD may still show totals (Food 14). The cards themselves live in stacks, storage, hands, and loadouts.
+HUD may still show totals (Food 14). The cards themselves live in stacks, storage, hands, and loadouts. A Food total is a count of food cards; feed value and remaining rot stay on the cards.
 
 ---
 
@@ -124,13 +124,14 @@ Wounds and people pulled into a fight cut staffing immediately.
 
 - Consume pick-order when several input stacks qualify.
 - Adjacent feed: always, bonus, or output-to-neighbor only.
-- Fridge power interval; spoil vs capacity drop.
+- Fridge power interval; spoil vs capacity drop; how storage changes a food card’s rot timer.
+- Food stack identity once cards can differ by remaining rot.
 - Cart move speed and haul size; path length.
-- Whether ammo is bulk cards or a small Resource face on cards.
+- Ammunition is one cartridge card — [cards/ammunition.md](cards/ammunition.md). Locker vs personal slot handling stays open.
 - HUD totals vs pure mat counting.
 
 ---
 
 ## Related
 
-- [production.md](production.md) · [gameplay.md](gameplay.md) · [technology.md](technology.md) · [blueprints.md](blueprints.md) · [gui.md](gui.md) · [cards/location.md](cards/location.md) · [cards/character.md](cards/character.md)
+- [production.md](production.md) · [gameplay.md](gameplay.md) · [technology.md](technology.md) · [blueprints.md](blueprints.md) · [gui.md](gui.md) · [cards/location.md](cards/location.md) · [cards/farming.md](cards/farming.md) · [cards/character.md](cards/character.md)
