@@ -22,11 +22,12 @@ Survivor-leader after an asteroid collapse. Grow an outpost through card placeme
 | On the mat / nested | Not a board card |
 |---------------------|------------------|
 | [Characters](cards/character.md) — people you place | **Local** flows (e.g. Raw Power) — neighbors only |
-| [Locations](cards/location.md) — sites, buildings, **storage**; some hold nested cards | HUD **totals** of bulk goods (optional read) |
-| [Items](cards/item.md) — gear **inside** a character; some Locations later | |
+| [Locations](cards/location.md) — sites, buildings, **storage**; Field and Pasture hold nested production cards | HUD **totals** of bulk goods (optional read) |
+| [Items](cards/item.md) — gear **inside** a character; some Locations later. [Consumables](cards/consumables.md) are the spent-by-use Item branch | |
+| Crop and animal cards **inside** Field or Pasture, up to 9 — [cards/farming.md](cards/farming.md) | |
 | Events / threats as designed | |
 | [Blueprints](blueprints.md) — plans in hand until engineered | |
-| **Bulk goods** — Food, Metal, Fabric, Cells, … stack cap starts at 3, up to 6; storage holds more | |
+| **Bulk goods** — Food, Metal, Fabric, Cells, … stack cap starts at 3, up to 6; storage holds more. Food cards also carry feed value and a rot timer | |
 | Cart / pickup — transporter when a person stands beside it | |
 
 **Rule of thumb:** place / fight / choose-which / stack-or-store → card. Local flow → neighbor link. Assembly lines = **adjacent card chains**. Detail: [production.md](production.md), [logistics.md](logistics.md).
@@ -92,6 +93,20 @@ A worker hurt or pulled to the wall stops or slows the chain **now**. Raids are 
 
 ---
 
+## Hunger
+
+Each character has a **hunger bar**. Hunger is per person.
+
+- The bar drains while the realtime clock runs. Pause stops the drain.
+- A meal refills that person’s bar by the eaten food card’s **feed value**.
+- Food cards also have a **rot timer**. Rot runs on the same clock. Pause stops it — [cards/consumables.md](cards/consumables.md#1-food).
+- Colony **Food** stays stock, storage, and the Food-0 lose. Personal **Rations** stay the kit slot — [cards/character.md](cards/character.md#33-hunger), [cards/item.md](cards/item.md#3-rations).
+- Hunger drain rate, meal source (Rations, colony Food, or both), and low / empty effects stay open for playtest. Feed values and rot lengths live with the food cards.
+
+World pressure already lists hunger on this clock. The bar is how that pressure shows on each inhabitant.
+
+---
+
 ## Hand / staging (working)
 
 A **small hand** (or staging tray) holds cards **not yet committed** to the mat. Not a big CCG grip — working cap **~3–5** (tune).
@@ -104,7 +119,7 @@ A **small hand** (or staging tray) holds cards **not yet committed** to the mat.
 | **HUD** | Optional totals |
 | **Known schematics** *(when blueprints exist)* | Engineered recipes — not hand clutter |
 
-**Typical hand contents:** unfinished blueprint; Item not yet equipped; finished Location not yet placed; newly found character or animal not yet dropped onto the grid.
+**Typical hand contents:** unfinished blueprint; Item not yet equipped; finished Location not yet placed; newly found character or animal not yet dropped into a Pasture.
 
 ### Arrival rules (working lean)
 
@@ -113,6 +128,7 @@ A **small hand** (or staging tray) holds cards **not yet committed** to the mat.
 | **Character** (explore / recruit) | → **Hand** (or “incoming” slot), then place when ready — capacity / Food check before they hit the grid |
 | **Blueprint** | → Hand until **engineered**; after finish, spare card may be **sold** |
 | **Item** | → Hand or straight into character slot (open) |
+| **Crop / animal** | → Hand, then into a Field or Pasture with a free nested slot — [cards/farming.md](cards/farming.md) |
 | **Finished Location** | → Hand or place when a cell is ready |
 | Forced story beat | May land **on board** immediately (“they stumble into camp”) |
 
@@ -141,7 +157,7 @@ People are the scarce staffing resource — not anonymous worker tokens.
 - Missing / downed character: crawl or zero; **wounded ≈ half staffing**.
 - **Fight / explore** vs **keep working** — same person; raids force hard choices. Pulling someone off a seat stalls that chain for as long as they are gone.
 
-Detail: [logistics.md](logistics.md), [cards/location.md](cards/location.md), [cards/character.md](cards/character.md).
+Detail: [logistics.md](logistics.md), [cards/location.md](cards/location.md), [cards/character.md](cards/character.md). Field and Pasture also need their nested cards; Pasture needs adjacent animal food — [cards/farming.md](cards/farming.md).
 
 ### Local vs bulk (summary)
 
@@ -160,12 +176,13 @@ No Local relay hop for MVP. Full goods rules: [production.md](production.md). Se
 
 - **Commit (player):** order a character to attack; choose target on the board. After a strike, that fighter waits a **cooldown** before the next hit. Cooldown length is open.
 - **Resolve (auto):** light randomness on Melee/Ranged/Defence + gear — no aiming minigame.
-- **Weapon used:** from loadout by range — adjacent/close → **melee slot**; farther, over multiple fields → **ranged slot** ([cards/character.md](cards/character.md#47-melee)). Ranged shots spend the **ammo** slot when that rule is on. Exact ranged reach still open; lean limited fields, not automatically the whole mat.
+- **Weapon used:** from loadout by range — adjacent/close → **melee slot**; farther, over multiple fields → **ranged slot** ([cards/character.md](cards/character.md#47-melee)). Ranged shots spend one matching **cartridge** card from the ammo slot — [cards/ammunition.md](cards/ammunition.md). Exact ranged reach still open; lean limited fields, not automatically the whole mat.
 - Defence passive when hit; wounds/downs apply **as they land** and immediately cut production.
 - Recovery (MVP): wounded recovers after a **short rest duration** if still on board and not downed. Exact time open.
+- Healing cards restore HP by **heal value** after **apply time**. They do not rot. Apply time runs on the realtime clock; pause stops it — [cards/consumables.md](cards/consumables.md#2-healing).
 - Whether defenders auto-engage adjacent hostiles, or wait for a player order, stays **open**. Lean: adjacent threat can pull a free guard into the fight so a raid is readable without click-spam.
 
-**Params vs vitals:** fight uses Melee, Ranged, Defence. Work skills are under revision; **Engineering** is locked as a skill. **HP** and **damage** outside that set — HP = wound pool; damage mainly from equipped weapon Item × matching param × quality factor — [production.md](production.md#quality-formulas).
+**Params vs vitals:** fight uses Melee, Ranged, Defence. Work skills are under revision; **Engineering** is locked as a skill. **HP**, **damage**, and **hunger** sit outside that set — HP = wound pool; hunger = per-person bar; damage mainly from equipped weapon Item × matching param × quality factor — [production.md](production.md#quality-formulas), [cards/character.md](cards/character.md#33-hunger).
 
 Characters are **sibling cards on the board** — never retinue inside the leader. Loadout: nine kit slots — Goggles, Helmet, Rations, Tool, Armor, Backpack, Melee, Ranged, Ammo. See [cards/character.md](cards/character.md), [cards/item.md](cards/item.md).
 
@@ -190,10 +207,14 @@ First playable stays on this short rule. Later runs can last much longer: engine
 - Auto-defend vs order-only fight.
 - Clock speed controls; auto-pause on raid or alert.
 - Production cycle length; explore / labor / recovery durations.
-- Food upkeep interval per character; how new characters arrive.
+- Hunger drain rate; whether a meal spends Rations, colony Food, or both; low / empty hunger effects.
+- Consumable catalogs and parameters — [cards/consumables.md](cards/consumables.md#open).
+- Field / Pasture catalogs, animal food identity, and offspring chance — [cards/farming.md](cards/farming.md#open).
+- How new characters arrive.
 - Work-skill names beside Engineering.
 - Quality formula tables.
-- Endgame population **~20–40** / expeditions / nested Location cards — see [production.md](production.md#later-parked--do-not-block-mvp) and [ip.md](ip.md).
+- Endgame population **~20–40** / expeditions — see [production.md](production.md#later-parked--do-not-block-mvp) and [ip.md](ip.md).
+- Farming framework: [cards/farming.md](cards/farming.md).
 - Long-game ending projects (force, diplomatic, tech, exploration, endure, departure) — after the first loop plays.
 - Ranged reach in fields; engineer as timed labor; starter known plans vs pure finds.
 
