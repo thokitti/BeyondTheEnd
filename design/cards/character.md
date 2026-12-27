@@ -61,6 +61,7 @@ Frame: shared mat master, Character olive body, portrait window, name on top. St
   - Shared staffing: one character between two buildings may staff both; fragile if wounded/downed.
   - Wounded ≈ half staffing; downed = 0 for production while down.
   - Recovery (MVP): wounded recovers after a **short rest duration** if still on board and not downed — see [gameplay.md](../gameplay.md).
+  - Healing cards can restore HP. Each card has **heal value** and **apply time**, and does not rot — [production.md](../production.md#healing-cards).
 - **Status:** Canon.
 
 ### 1.2 Leader (tag)
@@ -111,6 +112,7 @@ Outside the named parameters.
 - Current / max pool. Wounded / downed thresholds drive staffing and lose checks.
 - Not a “build” param like Melee; it changes in play.
 - Optional later: max HP nudged by traits or gear — not required for MVP.
+- Healing cards restore HP by **heal value** after **apply time** — [production.md](../production.md#healing-cards). Rest recovery stays the current wounded rule until a later call joins the two.
 
 ### 3.2 Damage
 
@@ -191,6 +193,7 @@ Feeds the equipped ranged weapon — [item.md](item.md#9-ammo).
 - Hunger drain rate.
 - Whether a meal spends personal Rations, colony Food, or both.
 - What a low or empty hunger bar does to staffing, HP, and the Food-0 lose.
+- Healing apply: self vs another character; whether apply occupies the person; rest recovery beside healing cards.
 - Goggles, Helmet, Backpack, and Ammo numbers — [item.md](item.md#open).
 - Which Locations take nested cards, and which Item slots they use.
 

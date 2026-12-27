@@ -103,6 +103,28 @@ Exact feed values, rot lengths, the first food catalog, and what a fully rotten 
 
 ---
 
+## Healing cards
+
+Healing is a family of cards, in the same shape as food. First aid, a med kit, and later treatments can differ by parameters.
+
+Every healing card carries at least:
+
+| Parameter | Job |
+|-----------|-----|
+| **Heal value** | How much HP the card restores when the treatment finishes |
+| **Apply time** | How long the treatment takes |
+
+- Healing cards have **no rot timer**. They stay usable until spent.
+- Apply time runs on the realtime clock. **Pause** stops it.
+- Identical healing cards still **stack** and store — [logistics.md](logistics.md#stacks).
+- A finished treatment restores HP by that card’s **heal value** — [cards/character.md](cards/character.md#31-hp), [gameplay.md](gameplay.md#combat).
+- Healing cards still use the shared **quality** scale. Heal value and apply time are the extra healing parameters on top of that scale.
+- Fridge notes already allow meds in cold store. Healing cards do not use food’s spoil clock.
+
+Exact heal values, apply times, the first healing catalog, who applies the card, and how this sits beside rest recovery stay open for playtest.
+
+---
+
 ## Progression & quality
 
 Quality is the shared measure on every play card. It says how well the thing is made and how well it holds together: scavenged and taped-together at the bottom, carefully kept work at the top.
@@ -249,6 +271,7 @@ Canon path: [technology.md](technology.md).
 - Exact build costs and storage caps
 - First food catalog; feed values; rot lengths; what a fully rotten card becomes
 - Whether two food cards stack only when name, quality, and remaining rot all match
+- First healing catalog; heal values; apply times; who applies a healing card
 - Quality mark on the card, readable in a stack  
 - Early storage: must Granary exist vs starter site drops stacks on a seat  
 - Logistics opens: [logistics.md](logistics.md#open)

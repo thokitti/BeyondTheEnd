@@ -87,7 +87,7 @@ Deferred (not MVP systems): deep faction kits, named items, rarity, procedural l
 
 ## Open / tune later
 
-Tracked in detail under [gameplay.md](gameplay.md#open--tune): survive duration, food-fail grace, hunger drain, food feed and rot, staffing caps, combat variance, clock / pause / speed, work-skill names, quality formulas, HP/damage from gear.
+Tracked in detail under [gameplay.md](gameplay.md#open--tune): survive duration, food-fail grace, hunger drain, food feed and rot, healing apply time, staffing caps, combat variance, clock / pause / speed, work-skill names, quality formulas, HP/damage from gear.
 
 ---
 

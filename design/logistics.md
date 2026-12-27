@@ -70,7 +70,7 @@ Typed storage, working examples:
 |------|--------|------|
 | **Granary / Food storage** | Food | Working cap **20** |
 | **Ammo locker** | Ammo | Keeps rounds off the open mat |
-| **Fridge / cold store** | Food, maybe meds | Working cap **20**; needs a **Power Cell** every now and then |
+| **Fridge / cold store** | Food, maybe meds | Working cap **20**; needs a **Power Cell** every now and then. Food rot is the spoil clock; healing cards do not rot |
 | **Crate / general store** | Early mixed or typed stash | Smaller cap |
 
 If a fridge loses power: capacity drops and/or Food spoils / quality drops. Food cards already have a **rot timer**; how Granary vs fridge changes that timer stays open. Exact fridge interval TBD.

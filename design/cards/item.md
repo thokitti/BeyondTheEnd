@@ -98,7 +98,7 @@ Helmet stays its own slot. Catalog TBD.
 
 Worn pack. Working job: personal capacity on a trip — how prepared the person is, and how much of a site’s yield they can bring home. The destination still decides **what** can be found.
 
-Working lean: kit cap first (rations, later healing), haul bonus as quality rises. Exact numbers TBD. Catalog TBD.
+Working lean: kit cap first (rations, later healing), haul bonus as quality rises. Healing cards use **heal value** and **apply time**, with no rot — [production.md](../production.md#healing-cards). Exact numbers TBD. Catalog TBD.
 
 ---
 

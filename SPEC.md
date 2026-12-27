@@ -217,7 +217,7 @@ Revisited against the locked design. Defaults below are **working decisions** fo
 | **Output full** | If the chosen output seat is at the current stack cap (start **3**, up to **6**), production **does not add** until space opens. No silent overflow. |
 | **Worker scaling** | Each fit adjacent worker adds staffing up to a **per-building cap** (start at **2**). Shared worker counts toward **each** adjacent building’s cap. |
 | **Missing recipe piece** | **Hard stop** if inputs missing or output seat / storage full. **Crawl or zero** if no fit worker. **Hurt worker** = partial staffing (see below). |
-| **Hurt / recovery** | **Wounded ≈ half staffing.** **Downed = 0.** Recovery: after a short rest duration if still on board and not downed (no extra action for MVP). Exact time open. |
+| **Hurt / recovery** | **Wounded ≈ half staffing.** **Downed = 0.** Recovery: after a short rest duration if still on board and not downed (no extra action for MVP). Exact time open. Healing cards restore HP by **heal value** after **apply time**, and they do not rot. |
 | **Naming** | Keep **Local**. Bulk goods are stackable cards; HUD may show totals. |
 | **MVP goods list** | **Local:** Raw Power. **Bulk:** Food, Metal, Fabric, Power Cells. Food cards have feed value and a rot timer, so different foods can exist. Add Parts only if a second chain needs it. |
 | **Local hop / relays** | **Direct neighbors only** for MVP. No cable/relay chaining yet. |
@@ -232,6 +232,7 @@ Revisited against the locked design. Defaults below are **working decisions** fo
 - **Food-0 lose** grace duration (leaning long enough that one raid isn’t an instant game over).
 - Hunger drain rate, meal source (Rations / colony Food / both), and low / empty hunger effects.
 - Food catalog, feed values, rot lengths, fully rotten outcome, and how storage changes rot.
+- Healing catalog, heal values, apply times, who applies treatment, and healing beside rest recovery.
 - Clock speed, auto-pause on raid, strike cooldown, auto-defend vs order-only.
 - Building **worker cap** 2 vs 3 once numbers feel flat or swingy.
 - Whether wounded is strictly **50%** or a discrete “−1 staffing” step.
@@ -269,4 +270,4 @@ Useful `Old/` material when revisiting a section — still not canon:
 
 ---
 
-*Last updated: food cards with feed value and rot timer (`design/production.md`).*
+*Last updated: healing cards with heal value and apply time (`design/production.md`).*
