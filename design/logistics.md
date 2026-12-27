@@ -9,7 +9,7 @@ No Factorio belts. Distribution is stacks, seats, storage cards, and driven cart
 
 ## Design intent
 
-- Bulk goods are **cards**. Identity gear stays Item cards inside people.
+- Bulk goods are **cards**. Identity gear stays Item cards. An Item can sit on the mat or in a stack, and nests in a person only while equipped.
 - Scale-up should add **kinds** of work (granary, locker, fridge, cart, new benches), not eight copies of the same smithy.
 - Graphics teach the seat split: **4** worker seats, **8** resource seats.
 
@@ -30,7 +30,7 @@ Melee / explore stay on the worker ring unless a later rule says otherwise.
 
 ## Stacks
 
-Identical bulk cards **stack**. The run **starts** with max **3** on one cell / seat. Feed value and rot timer live on the food card — [cards/consumables.md](cards/consumables.md#1-food).
+Identical bulk cards **stack**. The run **starts** with max **3** on one cell / seat. Feed value and rot timer live on the food card — [cards/item.md](cards/item.md#10-food).
 
 Three copies of [Stack Size](blueprints.md#11-stack-size) each raise that cap by **+1** when engineered. All three finished → max **6**. Same plan, same name: the copies are identical.
 
@@ -40,7 +40,7 @@ The old cap of 5 came from a downward fan that covered the grid below. The curre
 - A card over the current cap needs another seat, a cart, or storage.
 - People, Locations, vehicles, and unique Items **do not** stack as bulk. Blueprint cards may pile in the demo for handling; unique plans stay scarce in play.
 
-Bulk examples: Food, Metal, Fabric, coal, fuel, Power Cells. Ammunition is a consumable cartridge card — [cards/ammunition.md](cards/ammunition.md). Exact bulk list lives with [production.md](production.md).
+Bulk examples: Meat, Wood, Iron ore, Metal, Fabric, coal, fuel, Power Cells. **Food** is the resource group for edible cards such as Meat. Ammunition is a consumable cartridge card — [cards/item.md](cards/item.md#12-ammunition). Exact bulk list lives with [production.md](production.md#inventory).
 
 ---
 
@@ -49,7 +49,7 @@ Bulk examples: Food, Metal, Fabric, coal, fuel, Power Cells. Ammunition is a con
 A producing Location:
 
 1. Needs workers on the **4** worker seats (staffing cap still applies).
-2. **Consumes** required input cards from the **8** resource seats. A **Pasture** needs **animal food** on one of those seats — [cards/farming.md](cards/farming.md#12-pasture).
+2. **Consumes** required input cards from the **8** resource seats. A **Pasture** needs **animal food** on one of those seats — [cards/location.md](cards/location.md#pasture).
 3. **Outputs** to **one** chosen resource seat among those 8.
 
 If the output seat already holds a stack at the current cap (start **3**, up to **6**), output **blocks**. Same offtaker idea, now physical.
@@ -68,12 +68,12 @@ Typed storage, working examples:
 
 | Card | Holds | Notes |
 |------|--------|------|
-| **Granary / Food storage** | Food | Working cap **20** |
+| **Granary / Food storage** | Food, Meat | Working cap **20** |
 | **Ammo locker** | Ammo | Keeps rounds off the open mat |
-| **Fridge / cold store** | Food, maybe meds | Working cap **20**; needs a **Power Cell** every now and then. Food rot is the spoil clock; healing cards do not rot |
+| **Fridge / cold store** | Food, Meat, maybe meds | Working cap **20**; needs a **Power Cell** every now and then. Food and Meat rot is the spoil clock; healing cards do not rot |
 | **Crate / general store** | Early mixed or typed stash | Smaller cap |
 
-If a fridge loses power: capacity drops and/or Food spoils / quality drops. Food cards already have a **rot timer**; how Granary vs fridge changes that timer stays open. Exact fridge interval TBD.
+If a fridge loses power: capacity drops and/or Food spoils / quality drops. Food-group cards already have a **rot timer**; how Granary vs fridge changes that timer stays open. Exact fridge interval TBD.
 
 Storage is how the colony beats the stack cap without flooding the mat.
 
@@ -112,7 +112,7 @@ While the clock runs:
 
 1. Workers on the 4 side seats.
 2. Building eats inputs from the 8 resource seats.
-3. Output lands on the chosen seat, up to the current stack cap, as each work cycle completes.
+3. Output lands on the chosen seat, up to the current stack cap, as each work cycle completes. Producing and harvesting Locations start at **1 minute** per cycle — [cards/location.md](cards/location.md#work-time).
 4. Driven cart moves overflow toward Granary / locker over time.
 5. Open storage to inspect; fridge checks power on its own interval.
 
@@ -127,11 +127,11 @@ Wounds and people pulled into a fight cut staffing immediately.
 - Fridge power interval; spoil vs capacity drop; how storage changes a food card’s rot timer.
 - Food stack identity once cards can differ by remaining rot.
 - Cart move speed and haul size; path length.
-- Ammunition is one cartridge card — [cards/ammunition.md](cards/ammunition.md). Locker vs personal slot handling stays open.
+- Ammunition is one cartridge card — [cards/item.md](cards/item.md#12-ammunition). Locker vs personal slot handling stays open.
 - HUD totals vs pure mat counting.
 
 ---
 
 ## Related
 
-- [production.md](production.md) · [gameplay.md](gameplay.md) · [technology.md](technology.md) · [blueprints.md](blueprints.md) · [gui.md](gui.md) · [cards/location.md](cards/location.md) · [cards/farming.md](cards/farming.md) · [cards/character.md](cards/character.md)
+- [production.md](production.md) · [gameplay.md](gameplay.md) · [technology.md](technology.md) · [blueprints.md](blueprints.md) · [gui.md](gui.md) · [cards/location.md](cards/location.md) · [cards/character.md](cards/character.md)

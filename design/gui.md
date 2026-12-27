@@ -30,14 +30,14 @@ Tech demo reference: [`demo/`](../demo/) — 3D mat, pick/drop, flip FX (not fin
 
 | Element | Shows | Notes |
 |---------|--------|------|
-| **Stockpile bar** | Food, Metal, Fabric, Power Cells totals | Optional read of bulk cards in stacks + storage. Food cards still need feed value and remaining rot readable on the card — [cards/consumables.md](cards/consumables.md#1-food) |
+| **Stockpile bar** | Food, Meat, Wood, Iron ore, Metal, Fabric, Power Cells totals | Optional read of bulk cards in stacks + storage. **Food** is the resource-group total. Food-group cards still need feed value and remaining rot readable on the card — [cards/item.md](cards/item.md#10-food) |
 | **Hand / staging** | Unplaced cards (cap ~3–5) | Scarce blueprints, new characters, spare Items, finished Locations — [gameplay.md](gameplay.md#hand--staging-working) |
 | **Clock / pause** | Running vs paused; optional speed | Make jobs, wounds, and stalled chains readable while time runs |
 | **Leader capacity** | How much board you can run | Tied to leader [character](cards/character.md) |
 | **Alerts** | Blocked recipes, full output stack, full storage, starved chain, fridge unpowered, low hunger | Prefer spatial cues on board + light HUD toast |
 
 **Not in HUD:** Local goods (e.g. Raw Power) — shown on/between adjacent cards, not as a global counter.  
-**Board seats:** show **4** worker seats and **8** resource seats on producing Locations. Stacks of **1–6** must be countable. Open storage like an open character. Open **Field** and **Pasture** to see up to **9** nested crop or animal cards — [cards/farming.md](cards/farming.md).
+**Board seats:** show **4** worker seats and **8** resource seats on producing Locations. Stacks of **1–6** must be countable. Open storage like an open character. Open **Field** and **Pasture** to see up to **9** nested crop or animal cards — [cards/location.md](cards/location.md#nested).
 **Open:** Schematics tray separate from hand; neighbor standing UI.
 
 ---
@@ -133,11 +133,11 @@ Frame chrome is the source of truth. Character / Item / Event / Location / Bluep
 - Color and icon stay loose pieces. The type mark is not baked into a unique silhouette yet.
 - Mid: art.
 - Lower face: short text, order / job affordances, type-specific readouts.
-- Distinct **leader** treatment vs other Characters; **open Character** loadout: nine kit slots, 3×3 — Medkit, Helmet, Rations / Tool, Armor, Backpack / Melee, Ranged, Ammo (cards in cards) — [cards/item.md](cards/item.md).
+- Distinct **leader** treatment vs other Characters; **open Character** loadout: nine kit slots, 3×3 — Medkit, Helmet, Rations / Tool, Armor, Backpack / Melee, Ranged, Ammo. Equipped Items nest in those slots. Unequipped Items can sit on the mat — [cards/item.md](cards/item.md).
 - Character **hunger bar** readable on the person. Carried Rations stay a separate kit read — [cards/character.md](cards/character.md#33-hunger).
-- Healing cards show **heal value** and **apply time**. No rot readout on healing — [cards/consumables.md](cards/consumables.md#2-healing).
+- Healing cards show **heal value** and **apply time**. No rot readout on healing — [cards/item.md](cards/item.md#11-healing).
 - **Open storage** (Granary, locker, fridge): cards inside, fill count, fridge power state.
-- **Open Field / Pasture:** up to nine nested crop or animal cards, empty slots visible — [cards/farming.md](cards/farming.md).
+- **Open Field / Pasture:** up to nine nested crop or animal cards, empty slots visible — [cards/location.md](cards/location.md#nested).
 
 ### Frame inherit
 

@@ -77,7 +77,7 @@ Working path: finish the plan → Location on the mat — [cards/location.md](ca
 
 *(No blueprint cards listed yet.)*
 
-A finished enhancement or GUI buff can land here later. Nested cards on characters and some Locations lean toward Items — [cards/character.md](cards/character.md), [cards/item.md](cards/item.md).
+A finished enhancement or GUI buff can land here later. Equipped Items can nest in a character. Field and Pasture nest crop and animal cards. Other Locations may take nested Items later — [cards/character.md](cards/character.md), [cards/item.md](cards/item.md), [cards/location.md](cards/location.md#nested).
 
 ---
 

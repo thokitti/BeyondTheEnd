@@ -29,8 +29,8 @@ Cards are identities. They stay few.
 |--------|------|
 | People | Staff, engineer, explore, fight |
 | Locations | Claimed sites and assembled buildings |
-| Items | Gear inside a person; nested in some Locations later |
-| Crop and animal cards | Nested in Field or Pasture — [cards/farming.md](cards/farming.md) |
+| Items | Gear and consumables on the mat, in hand, or equipped in a person; nested in some Locations later |
+| Crop and animal cards | Nested in Field or Pasture — [cards/location.md](cards/location.md#nested) |
 | Blueprints | Plans waiting to be engineered |
 | Hand | Small; a new card must earn its place |
 

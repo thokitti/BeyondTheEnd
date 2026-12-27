@@ -5,63 +5,202 @@ Structure: [_structure.md](_structure.md)
 
 ---
 
-## Intro
+<a id="intro"></a>
 
-Anything that **occupies a cell on the mat** and takes part in **adjacency recipes** (inputs / worker seats / output seats) — whether you assembled it from a blueprint or found / claimed it.
+## 1. Intro
 
-**Rebrand:** formerly “Building.” Constructed **buildings** are still the bulk of the catalog; they are now a **group** under Location, not the type name.
+A **Location** is a play card. This document defines Location cards and lists the current roster.
 
-Shared rules: production while staffed / wounds cut work as they land / stacks and storage — [gameplay.md](../gameplay.md#production-adjacency-recipes), [logistics.md](../logistics.md), goods in [production.md](../production.md).
+A Location occupies a cell on the mat and takes part in adjacency recipes. It can be claimed, encountered, or engineered from a blueprint. Named cards sit in the tables below.
 
-**Seats:** **4** orthogonal worker seats; **8** resource in/out seats.
+Each Location has **4** worker seats and **8** resource seats. Each Location has one **quality**: Crude, Plain, Good, Superior, or Pristine — [production.md](../production.md#progression--quality). Producing and harvesting Locations start at a **1 minute** work cycle — [4.1 Work time](#work-time).
 
-Frame: shared mat master, Location brown body, name on top; recipe / seat face. Subtype icon for External vs Building can come later. Quality uses the same five steps as every other play card — [production.md](../production.md#progression--quality), [gui.md](../gui.md#card-chrome-shared).
+**Field** and **Pasture** hold nested production cards, up to **9** inside. Nested crop and animal cards live under [Nested farm cards](#nested).
 
----
-
-## Catalog
-
-1. External / scavenge sites  
-  1.1 Rural  
-  1.2 Suburbs  
-  1.3 City  
-  1.4 Visit a neighbor *(later)*  
-  1.5 *(later: cave, scavenge town, …)*  
-2. Buildings — production  
-  2.1 Mine  
-  2.2 Field  
-  2.3 Pasture  
-  2.4 Generator  
-  2.5 Workshop  
-  2.6 Smelter  
-3. Buildings — logistics  
-  3.1 Granary / Food storage  
-  3.2 Ammo locker  
-  3.3 Fridge / cold store  
-  3.4 Cart / Pickup *(transporter; needs a driver)*  
-4. Buildings — defense / shelter  
-  *(no cards yet)*  
+Frame: shared mat master, Location brown body, name on top, recipe / seat face — [overview.md](../overview.md#card-types-mvp), [gui.md](../gui.md#card-chrome-shared).
 
 ---
 
-## 1. External / scavenge sites
+<a id="toc"></a>
 
-Places you **encounter or claim**, not construct. Often the first Location after intro (pick 1 of 3). Multiple externals can sit on the mat over a run (“scavenge town,” “visit a neighbor,” “go down a cave”).
+## 2. TOC
+
+1. [Intro](#intro)
+2. [TOC](#toc)
+3. [Tables](#tables)
+  3.1 [External](#tables-external)
+  3.2 [Production](#tables-production)
+  3.3 [Nested farm cards](#tables-nested)
+  3.4 [Logistics](#tables-logistics)
+  3.5 [Defense](#tables-defense)
+  3.6 [Later](#tables-later)
+4. [External](#external)
+  4.1 [Work time](#work-time)
+  4.2 [Starter pick](#starter-pick)
+  4.3 [Rural](#rural)
+  4.4 [Suburbs](#suburbs)
+  4.5 [City](#city)
+  4.6 [Forest](#forest)
+  4.7 [Visit a neighbor](#visit-a-neighbor)
+5. [Production](#production)
+  5.1 [Mine](#mine)
+  5.2 [Field](#field)
+  5.3 [Pasture](#pasture)
+  5.4 [Generator](#generator)
+  5.5 [Workshop](#workshop)
+  5.6 [Smelter](#smelter)
+6. [Nested farm cards](#nested)
+  6.1 [Crop](#crop)
+  6.2 [Animal](#animal)
+7. [Logistics](#logistics)
+  7.1 [Granary](#granary)
+  7.2 [Ammo locker](#ammo-locker)
+  7.3 [Fridge](#fridge)
+  7.4 [Cart / Pickup](#cart-pickup)
+8. [Defense](#defense)
+9. [Later](#later)
+10. [Notes](#notes)
+  10.1 [Open](#open)
+  10.2 [Related](#related)
+
+---
+
+<a id="tables"></a>
+<a id="inventory"></a>
+<a id="catalog"></a>
+
+## 3. Tables
+
+One row is one **card**. Click the card name to jump to that segment. Each category keeps its own table, so the columns can match that category. Every table carries **Availability** and **Frequency**.
+
+<a id="tables-external"></a>
+
+### 3.1 External
+
+| # | Card | Id | Availability | Frequency | Job | Time | Out / hold | Status |
+|---|------|----|--------------|-----------|-----|------|------------|--------|
+| 4.3 | [Rural](#rural) | `location.external.rural` | Claim / starter pick | TBD | Scavenge | **1 min** | Always **+2 Food**. 15% Fabric. 15% Item | Working |
+| 4.4 | [Suburbs](#suburbs) | `location.external.suburbs` | Claim / starter pick | TBD | Scavenge | **1 min** | Always **+1 Food** and **+1 Fabric**. 15% Food. 15% Metal. 15% Item | Working |
+| 4.5 | [City](#city) | `location.external.city` | Claim / starter pick | TBD | Scavenge | **1 min** | Always **+2 Metal**. 15% Metal. 15% Food. 10% Power Cell. 10% Item | Working |
+| 4.6 | [Forest](#forest) | `location.external.forest` | Claim / encounter | TBD | Harvest | **1 min** | Always **Wood**. Chance Meat and odd finds | Working |
+| 4.7 | [Visit a neighbor](#visit-a-neighbor) | `location.external.neighbor` | Encounter | TBD | Trade / relation | — | Trade, help, or fight | Parked |
+
+Chance percents on externals are **independent** per work cycle. They do not sum to 100%. **Time** is the base work cycle. Worked Locations start at **1 min**.
+
+<a id="tables-production"></a>
+
+### 3.2 Production
+
+| # | Card | Id | Availability | Frequency | Job | Time | In | Out | Nested | Status |
+|---|------|----|--------------|-----------|-----|------|----|-----|--------|--------|
+| 5.1 | [Mine](#mine) | `location.building.mine` | Blueprint | TBD | Extract Iron ore | **1 min** | — | Iron ore | — | Stub |
+| 5.2 | [Field](#field) | `location.building.field` | Blueprint | TBD | Grow crops | **1 min** | Crop cards inside | Crop goods | Up to 9 crops | Framework |
+| 5.3 | [Pasture](#pasture) | `location.building.pasture` | Blueprint | TBD | Keep animals | **1 min** | Animal food adjacent | Meat, wool, other animal yield | Up to 9 animals | Framework |
+| 5.4 | [Generator](#generator) | `location.building.generator` | Blueprint | TBD | Emit power | **1 min** | Open | Local Raw Power | — | Stub |
+| 5.5 | [Workshop](#workshop) | `location.building.workshop` | Blueprint | TBD | Craft Items | **1 min** | Metal and/or Fabric | Items | — | Stub |
+| 5.6 | [Smelter](#smelter) | `location.building.smelter` | Blueprint | TBD | Smelt ore | **1 min** | **Iron ore ×2** | **Metal ×1** | — | Working |
+
+<a id="tables-nested"></a>
+
+### 3.3 Nested farm cards
+
+Crop and animal cards live inside Field or Pasture. They set production. Named crop and animal lists stay TBD.
+
+| # | Card | Id | Host | Availability | Frequency | Job | Nested cap | Status |
+|---|------|----|------|--------------|-----------|-----|------------|--------|
+| 6.1 | [Crop](#crop) | `farming.crop.*` | [Field](#field) | TBD | TBD | One planted crop; kind sets the slot yield | Up to 9 in a Field | Framework |
+| 6.2 | [Animal](#animal) | `farming.animal.*` | [Pasture](#pasture) | TBD | TBD | One kept animal; kind sets yield; same-kind pairs can breed | Up to 9 in a Pasture | Framework |
+
+<a id="tables-logistics"></a>
+
+### 3.4 Logistics
+
+| # | Card | Id | Availability | Frequency | Job | In | Hold | Nested | Status |
+|---|------|----|--------------|-----------|-----|----|------|--------|--------|
+| 7.1 | [Granary](#granary) | `location.building.granary` | Blueprint | TBD | Store Food | Food cards | Hold, cap **20** | Open storage | Working |
+| 7.2 | [Ammo locker](#ammo-locker) | `location.building.ammo-locker` | Blueprint | TBD | Store ammo | Cartridge cards | Hold cartridges | Open storage | Working |
+| 7.3 | [Fridge](#fridge) | `location.building.fridge` | Blueprint | TBD | Cold store | Food; Power Cell over time | Hold, cap **20** | Open storage | Working |
+| 7.4 | [Cart / Pickup](#cart-pickup) | `location.vehicle.cart` | Find / place | TBD | Haul | Driver on a worker seat | Move stacks | — | Working |
+
+<a id="tables-defense"></a>
+
+### 3.5 Defense
+
+| # | Card | Availability | Frequency | Job | Status |
+|---|------|--------------|-----------|-----|--------|
+| — | *(no named defense cards yet)* | — | — | — | No named cards yet |
+
+<a id="tables-later"></a>
+
+### 3.6 Later
+
+Named in other docs, not Location cards in this inventory yet.
+
+| Name | Where it appears | Note |
+|------|------------------|------|
+| Cave, scavenge town | [External](#external) | Later externals |
+| Cook / Bakery | [production.md](../production.md) | Later food line: feed value, rot, quality |
+| Armory | [production.md](../production.md) | Later ammunition recipes |
+| Crate / general store | [logistics.md](../logistics.md) | Early mixed stash, smaller cap |
+| Smithy | [technology.md](../technology.md) | Plan example; Workshop is the current craft bench |
+
+Promote a row into a category table when the card is real.
+
+---
+
+<a id="external"></a>
+<a id="1-external--scavenge-sites"></a>
+
+## 4. External
+
+Places you **encounter or claim**. Often the first Location after intro. Multiple externals can sit on the mat over a run. Forest is a harvest site, with odd finds on the chance row.
 
 **Explore** an unknown site: stand adjacent until the timer finishes; leaving resets the timer. **Work** a known site: worker on a 4-seat, free to work — [gameplay.md](../gameplay.md#board-verbs). Outputs land as bulk cards on a chosen resource seat, up to the current stack cap — [logistics.md](../logistics.md). Scavenge can also yield scarce cards (Item, later blueprint) — [technology.md](../technology.md).
 
-Shared for the three starters (working):
+Shared starter pattern: **Always** every successful work, plus independent chance outputs on the same OUT row. Each % is the likelihood that output spawns **that cycle**. Face: if it is not on OUT, it does not drop here. Runtime face budget: up to **3** icons — [gui.md](../gui.md#card-chrome-shared).
 
 - Need a character on a **worker seat**; output needs a free resource seat or storage (early exception TBD).
-- Pattern: **Always** (reliable every work) + **independent chance outputs** on the same OUT row. Each % is the likelihood that output spawns **that cycle** — chances do **not** sum to 100% and are not mutually exclusive.
 - Prefer **Farming** (Rural), **Labor** (all), light **Crafting** on finds.
-- Reward tables below are still the early sketch. Play cards use the shared quality scale — [production.md](../production.md#progression--quality).
-- Face: if it’s not on OUT, it doesn’t drop here — no separate Never list on the card.
-- Face layout (runtime): up to **3 icons** (**1 IN + 2 OUT** typical); see [gui.md](../gui.md#card-chrome-shared).
-- **Exhaustion (open):** taper later so they don’t replace buildings forever.
+- Play cards use the shared quality scale — [production.md](../production.md#progression--quality).
+- **Exhaustion (open):** taper later so they do not replace buildings forever.
 - Soft skill: matching character skill may bump Always by +1 (tune later).
 
-### 1.1 Rural
+<a id="work-time"></a>
+
+### 4.1 Work time
+
+Every producing or harvesting Location starts at **1 minute** per work cycle.
+
+- The cycle runs while a fit character staffs a worker seat and the clock runs.
+- **Pause** stops the cycle.
+- When the minute completes, Always output lands, then each chance rolls.
+- Skill, extra workers, tools, or later card identity can shorten or lengthen a cycle. The start value stays **1 minute**.
+- Storage holds cards and does not run this cycle. Cart haul time stays open. Explore of an unknown site is a separate timer.
+
+| Kind | Base time |
+|------|-----------|
+| External scavenge / harvest | **1 min** |
+| Production building | **1 min** |
+| Storage | none |
+| Cart / Pickup | haul time TBD |
+| Visit a neighbor | encounter, not a work cycle |
+
+<a id="starter-pick"></a>
+
+### 4.2 Starter pick
+
+Post-intro, pick 1 of 3:
+
+| Card | One-line pick |
+|------|----------------|
+| [Rural](#rural) | Food, with Fabric spice. Hunt can also turn up Meat |
+| [Suburbs](#suburbs) | Food and Fabric, with Metal spice |
+| [City](#city) | Metal and kit; accept food pressure |
+
+<a id="rural"></a>
+<a id="11-rural"></a>
+
+### 4.3 Rural
 
 - **Id:** `location.external.rural`
 - **Theme:** Orchards, game, timber. Eat well, poor tech.
@@ -74,9 +213,16 @@ Shared for the three starters (working):
 | 15% | **+1 Fabric** |
 | 15% | **Random Item** (`?`) |
 
+Hunt can also turn up **Meat**. That chance stays TBD beside the table above.
+
+- **Demo:** `plate-rural-krea-style-v1.png`
+- **Time:** **1 min**
 - **Status:** Working — post-intro choice.
 
-### 1.2 Suburbs
+<a id="suburbs"></a>
+<a id="12-suburbs"></a>
+
+### 4.4 Suburbs
 
 - **Id:** `location.external.suburbs`
 - **Theme:** Houses, sheds, garage. Flexible start.
@@ -90,9 +236,14 @@ Shared for the three starters (working):
 | 15% | **+1 Metal** |
 | 15% | **Random Item** (`?`) |
 
+- **Demo:** `plate-suburbs-krea-style-v1.png`
+- **Time:** **1 min**
 - **Status:** Working — post-intro choice.
 
-### 1.3 City
+<a id="city"></a>
+<a id="13-city"></a>
+
+### 4.5 City
 
 - **Id:** `location.external.city`
 - **Theme:** Wrecks and shops. Metal rich, hungry.
@@ -107,112 +258,264 @@ Shared for the three starters (working):
 | 10% | **+1 Power Cell** |
 | 10% | **Random Item** (`?`) |
 
+- **Demo:** `plate-city-krea-style-v1.png`
+- **Time:** **1 min**
 - **Status:** Working — post-intro choice.
 
-**Pick in one line:** Rural = Food (+Fabric spice); Suburbs = Food+Fabric (+Metal spice); City = Metal / kit, accept food pressure.
+<a id="forest"></a>
+<a id="14-forest"></a>
 
-### 1.4 Visit a neighbor *(later)*
+### 4.6 Forest
+
+- **Id:** `location.external.forest`
+- **Role:** External harvest site. Same job shape as [Mine](#mine): a stable extractor you staff. Forest is claimed or encountered, not built from a blueprint.
+- **Theme:** Timber, forage, undergrowth. Mainly harvest. Odd finds also turn up.
+- **Prefer:** Farming, Labor.
+- **Time:** **1 min**
+- **Always:** **Wood**. Exact count TBD.
+- **Chances (independent):** **Meat** from hunt, plus odd stuff popping up. Table TBD. Working lean: Meat, a scarce Item, and a rarer odd find that is not the harvest line.
+- **Enter:** claim or encounter during a run. Not part of the post-intro pick of Rural / Suburbs / City.
+- **Status:** Working framework. Harvest numbers and odd-find table TBD.
+
+<a id="visit-a-neighbor"></a>
+<a id="15-visit-a-neighbor-later"></a>
+
+### 4.7 Visit a neighbor *(later)*
 
 - **Id:** `location.external.neighbor` (or event-spawned — open)
-- **Role:** Persistent (or recurring) other enclave. **Relationship** friendly ↔ hostile gates trade, help, and whether the visit is opportunity or fight.
-- **Trade (intent):** sell Resources, spare Items, spare animals; sell **duplicate blueprints** after the colony has **engineered** them. Blueprints are finished knowledge; cows/items are instance goods — see [production.md](../production.md#blueprints-learn-vs-sell).
-- **Status:** Parked — not required for starter three.
+- **Role:** Persistent or recurring other enclave. **Relationship** friendly ↔ hostile gates trade, help, and whether the visit is opportunity or fight.
+- **Trade (intent):** sell Resources, spare Items, spare animals; sell **duplicate blueprints** after the colony has engineered them — [production.md](../production.md#blueprints-learn-vs-sell).
+- **Status:** Parked — not required for the starter three.
 
 ---
 
-## 2. Buildings — production
+<a id="production"></a>
+<a id="2-buildings--production"></a>
 
-**Engineered** Location cards: finish a blueprint, spend bulk goods, place on the mat ([technology.md](../technology.md), [production.md](../production.md#build-buildings-cards)). Need worker seats, resource seats, and storage rules as designed — [logistics.md](../logistics.md). **Field** and **Pasture** hold nested production cards, up to **9** inside — [farming.md](farming.md). Other Locations may take nested cards later.
+## 5. Production
 
-### 2.1 Mine
+**Engineered** Location cards: finish a blueprint, spend bulk goods, place on the mat — [technology.md](../technology.md), [production.md](../production.md#build-buildings-cards). Need worker seats, resource seats, and storage rules as designed — [logistics.md](../logistics.md). Work cycle starts at **1 minute** — [4.1 Work time](#work-time).
+
+**Field** and **Pasture** hold nested production cards, up to **9** inside. Open the building the same way you open a person. The inside is a **3×3**. Empty slots are normal. Those nested cards are the production recipe. Nested card rules live under [Nested farm cards](#nested). Other Locations may take nested cards later.
+
+One Field or one Pasture is capped at nine. Growth means more buildings, or fuller buildings. Board space still matters.
+
+<a id="mine"></a>
+<a id="21-mine"></a>
+
+### 5.1 Mine
 
 - **Id:** `location.building.mine`
-- **Role:** Stable **Metal** source.
-- **Status:** Stub — recipe numbers TBD.
+- **Role:** Stable **Iron ore** source.
+- **In / out:** recipe numbers TBD. Output is Iron ore on a resource seat. Smelter turns Iron ore into Metal — [production.md](../production.md).
+- **Time:** **1 min**
+- **Status:** Stub.
 
-### 2.2 Field
+<a id="field"></a>
+<a id="22-field"></a>
+<a id="11-field"></a>
+
+### 5.2 Field
 
 - **Id:** `location.building.field`
-- **Role:** Crop production. Open the Field and plant up to **9** crop cards. Those crops set the resources it grows — [farming.md](farming.md#11-field).
+- **Role:** Crop production. Open the Field and plant up to **9** [crop](#crop) cards. Those crops set the resources it grows.
+- **Inside:** up to **9** crop cards.
 - **Replaces:** the old abstracted **Farm** stub (`location.building.farm`).
-- **Status:** Working framework.
+- **Output:** the planted crops set the resource. A Field can grow Food, plant fiber for Fabric, herbs for first aid, fodder for animal food, or another later crop good.
+- **Mix:** a Field can be a pure stand or a mixed plot. More of the same crop raises that output. Different crops split the Field’s yield.
+- **Time:** **1 min**
+- **Status:** Working framework. Crop catalog and numbers TBD.
 
-### 2.3 Pasture
+<a id="pasture"></a>
+<a id="23-pasture"></a>
+<a id="12-pasture"></a>
+
+### 5.3 Pasture
 
 - **Id:** `location.building.pasture`
-- **Role:** Livestock production. Open the Pasture and keep up to **9** animal cards. Needs **animal food adjacent**. Two or more of the same kind have a low chance to produce offspring — [farming.md](farming.md#12-pasture).
-- **Status:** Working framework.
+- **Role:** Livestock production. Open the Pasture and keep up to **9** [animal](#animal) cards.
+- **Inside:** up to **9** animal cards. Each animal stays bound to that one Pasture.
+- **In:** **animal food must be adjacent.** The Pasture consumes that feed from a resource seat, like any other input. No feed on a seat, no livestock work.
+- **Out:** each animal produces by its kind. Sheep lean wool, which can become Fabric. Cows lean Meat. A mixed Pasture gives a mixed yield.
+- **Breeding:** two or more animals of the **same kind** in the same Pasture have a **low chance** to produce offspring. One animal still works. A matching pair is what can grow the herd.
+- **Newborn:** needs a free slot inside that Pasture. At nine cards the Pasture is full, and a birth has nowhere to land.
+- **Time:** **1 min**
+- **Status:** Working framework. Animal catalog, offspring chance, and feed identity TBD.
 
-### 2.4 Generator
+<a id="generator"></a>
+<a id="24-generator"></a>
+
+### 5.4 Generator
 
 - **Id:** `location.building.generator`
-- **Role:** Emits **Local** Raw Power to adjacent consumers.
+- **Role:** Emits **Local** Raw Power to adjacent consumers — [production.md](../production.md#local).
+- **In / out:** recipe and fuel TBD. Raw Power is a neighbor link, not a HUD counter.
+- **Time:** **1 min**
 - **Status:** Stub.
 
-### 2.5 Workshop
+<a id="workshop"></a>
+<a id="25-workshop"></a>
+
+### 5.5 Workshop
 
 - **Id:** `location.building.workshop`
-- **Role:** Spend **Metal** and/or **Fabric** → **Items** (quality-capped); possible win landmark.
+- **Role:** Spend **Metal** and/or **Fabric** → **Items**, quality-capped. Possible win landmark.
+- **In / out:** exact recipes TBD. Crafted Items land as cards — [item.md](item.md).
+- **Time:** **1 min**
 - **Status:** Stub.
 
-### 2.6 Smelter
+<a id="smelter"></a>
+<a id="26-smelter"></a>
+
+### 5.6 Smelter
 
 - **Id:** `location.building.smelter`
-- **Role:** Camp melt. Concentrate scrap metal into bars (**Metal ×2 → Metal ×1** working). Fiction: scraps in, poured metal out. Output is Metal cards on a resource seat.
-- **Face (demo):** real IN chip (not empty); Always OUT ×1. **More recipes later** (other melts / combinations) — active recipe + live staffing overlays TBD.
+- **Role:** Smelt **Iron ore** into **Metal**. Scrap melts can stay a later recipe.
 - **Prefer:** Crafting, Labor.
-- **Status:** Demo card in Cards gallery; plate `plate-smelter-krea-style-v1.png`.
+- **In:** **Iron ore ×2** *(working)*
+- **Always:** **Metal ×1**
+- **Face (demo):** current demo card still shows the old Metal ×2 → Metal ×1 melt until the face is updated. More recipes later.
+- **Demo:** `plate-smelter-krea-style-v1.png`
+- **Time:** **1 min**
+- **Status:** Working recipe. Demo face still on the old melt.
 
 ---
 
-## 3. Buildings — logistics
+<a id="nested"></a>
+<a id="farming"></a>
 
-Open like a character: closed = fill cue; open = cards inside. Detail: [logistics.md](../logistics.md).
+## 6. Nested farm cards
 
-### 3.1 Granary / Food storage
+These cards live inside Field or Pasture. They set production. Nested animal and crop cards live **inside** that one building. They are instance cards. Other people and Events stay on the mat.
+
+The closed Field or Pasture still sits on the mat with the usual **4** worker seats and **8** resource seats. People staff it. Goods go in and out on the resource seats. The inside decides what those seats are working toward.
+
+Shared Location rules: worker seats, resource seats, stacks, and storage — [logistics.md](../logistics.md). Field and Pasture start at the shared **1 minute** Location cycle — [4.1 Work time](#work-time).
+
+<a id="crop"></a>
+<a id="21-crop"></a>
+
+### 6.1 Crop
+
+- **Id:** `farming.crop.*` *(catalog later)*
+- **Host:** [Field](#field)
+- **Role:** One planted crop. The crop kind sets what that slot contributes.
+- **Working examples:** Food crops, plant fiber, herbs, fodder.
+- **Availability / Frequency:** TBD
+- **Status:** Framework. First crop list TBD.
+
+<a id="animal"></a>
+<a id="22-animal"></a>
+
+### 6.2 Animal
+
+- **Id:** `farming.animal.*` *(catalog later)*
+- **Host:** [Pasture](#pasture)
+- **Role:** One kept animal. Kind sets yield. Same-kind pairs can breed.
+- **Working examples:** sheep, cow.
+- **Bound:** one Pasture only. A found animal goes to **hand**, then into a Pasture with a free slot — [gameplay.md](../gameplay.md#hand--staging-working).
+- **Availability / Frequency:** TBD
+- **Status:** Framework. First animal list TBD.
+
+---
+
+<a id="logistics"></a>
+<a id="3-buildings--logistics"></a>
+
+## 7. Logistics
+
+Open like a character: closed = fill cue; open = cards inside. Detail: [logistics.md](../logistics.md). Storage holds cards and does not run the work cycle — [4.1 Work time](#work-time).
+
+<a id="granary"></a>
+<a id="31-granary"></a>
+
+### 7.1 Granary
 
 - **Id:** `location.building.granary`
-- **Role:** Hold Food cards. Working cap **20**. Food parameters live on the consumable card — [consumables.md](consumables.md#1-food). How granary storage affects a food card’s rot timer stays open.
+- **Also called:** Granary / Food storage
+- **Role:** Hold Food and Meat cards. Working cap **20**.
+- **Food:** feed value and rot timer live on the consumable card — [item.md](item.md#10-food). How granary storage affects rot stays open.
 - **Status:** Working.
 
-### 3.2 Ammo locker
+<a id="ammo-locker"></a>
+<a id="32-ammo-locker"></a>
+
+### 7.2 Ammo locker
 
 - **Id:** `location.building.ammo-locker`
-- **Role:** Hold ammunition cartridge cards off the open mat — [ammunition.md](ammunition.md).
+- **Role:** Hold ammunition cartridge cards off the open mat — [item.md](item.md#12-ammunition).
+- **Cap:** TBD.
 - **Status:** Working — catalog later.
 
-### 3.3 Fridge / cold store
+<a id="fridge"></a>
+<a id="33-fridge"></a>
+
+### 7.3 Fridge
 
 - **Id:** `location.building.fridge`
-- **Role:** Hold Food (maybe meds). Working cap **20**. Spends a **Power Cell** every now and then; unpowered → capacity drop and/or spoil. Food rot timers are the spoil clock; how fridge power changes that timer stays open.
+- **Also called:** Fridge / cold store
+- **Role:** Hold Food and Meat, maybe meds. Working cap **20**.
+- **Power:** spends a **Power Cell** every now and then. Unpowered → capacity drop and/or spoil.
+- **Food:** rot timers are the spoil clock. How fridge power changes that timer stays open. Healing cards do not rot.
 - **Status:** Working.
 
-### 3.4 Cart / Pickup
+<a id="cart-pickup"></a>
+<a id="34-cart--pickup"></a>
+
+### 7.4 Cart / Pickup
 
 - **Id:** `location.vehicle.cart` *(working id)*
 - **Role:** Transporter when a character stands on a worker seat beside it. Can take a store order (output → Granary).
-- **Status:** Working.
+- **Haul:** move a stack from one resource seat / cell to another. Stop when the target storage is full.
+- **Status:** Working. Move speed and haul size TBD — [logistics.md](../logistics.md#carts--transport).
 
 ---
 
-## 4. Buildings — defense / shelter
+<a id="defense"></a>
+<a id="4-buildings--defense--shelter"></a>
 
-*(No cards listed yet.)*
+## 8. Defense
+
+Defense stays a per-card action on Locations that can be attacked. A wall, shelter, or watch post would land here when written.
+
+No named defense cards yet.
 
 ---
 
-## Notes
+<a id="later"></a>
 
-### Open
+## 9. Later
 
-- Exact MVP lists and recipe tables.
-- Exhaustion / taper for external scavenge so they don’t replace buildings forever.
-- Post-intro: force pick among 1.1–1.3 before board (see [gui.md](../gui.md) flow later).
+Named in other docs, not Location cards in this inventory yet. The roster sits in [3.6 Later](#tables-later). Promote a name when the card is real.
+
+---
+
+<a id="notes"></a>
+
+## 10. Notes
+
+<a id="open"></a>
+
+### 10.1 Open
+
+- Exact MVP recipe tables for Mine, Forest, Generator, Workshop, Field, and Pasture.
+- Forest Wood count, Meat chance, and odd-find table.
+- Mine Iron ore count; Smelter Iron ore → Metal numbers.
+- Whether any Location later leaves the **1 minute** base time.
+- Exhaustion / taper for external scavenge so they do not replace buildings forever.
+- Post-intro: force pick among Rural, Suburbs, and City before board.
 - Neighbor: keep as Location vs Event that spawns a Location; how standing is tracked and shown.
 - Early output exception for starter externals.
-- Storage caps; fridge power interval.
-- Field and Pasture catalogs, yields, and animal-food identity — [farming.md](farming.md#open).
+- Storage caps; fridge power interval; ammo locker cap.
+- Field and Pasture catalogs, yields, and animal-food identity.
+- Whether animal food is colony Food, or a Field crop such as fodder.
+- Exact offspring chance, and the breed check interval.
+- First crop and animal catalogs and yields.
+- Whether wool, milk, and fiber land as their own goods, or convert straight into Meat / Food / Fabric.
+- How a closed Field or Pasture shows its nine nested cards on the mat.
+- Whether crops stay planted across cycles, or a harvest spends the crop card.
+- First defense / shelter cards.
 
-### Related
+### 10.2 Related
 
-- [production.md](../production.md) · [farming.md](farming.md) · [logistics.md](../logistics.md) · [technology.md](../technology.md) · [blueprints.md](../blueprints.md) · [character.md](character.md) · [gui.md](../gui.md) · [event.md](event.md) · [story.md](story.md)
+- [item.md](item.md) · [production.md](../production.md) · [logistics.md](../logistics.md) · [technology.md](../technology.md) · [blueprints.md](../blueprints.md) · [character.md](character.md) · [gui.md](../gui.md) · [event.md](event.md) · [story.md](story.md)

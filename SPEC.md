@@ -14,7 +14,7 @@ Short working summary. **Expanded design lives in [`design/`](design/)** — sta
 1. **Adjacency is the game** — The table *is* the colony. Who sits next to whom is the main puzzle: sources, output seats, storage, and characters around a producer, not just “play a card for an effect.”
 2. **Realtime decisions** — The clock runs; people work, fight, and explore over time. Pause is available. Pace stays calm.
 3. **Colony rebuild** — Start small; expand the playable area and capability over time.
-4. **Cards as systems** — Characters and locations on the mat; gear inside characters and some Locations; bulk goods as stacks and storage — [`design/logistics.md`](design/logistics.md).
+4. **Cards as systems** — Characters, locations, and Items on the mat; equipped gear can nest in a character; Field and Pasture hold nested production cards; bulk goods as stacks and storage — [`design/logistics.md`](design/logistics.md).
 5. **Strategic colony play** — Scarce named characters and layout. Pace stays calm; click speed is not the skill.
 6. **Scavenge world** — Cards are scarce finds. No traditional build menu; blueprints must be engineered — [`design/technology.md`](design/technology.md).
 
@@ -85,8 +85,8 @@ Only types needed to express the loop later. Everything else is cut or deferred.
 | Type | Role on the board | Frame stands out by |
 |------|-------------------|---------------------|
 | **Character** | Named person. **Leader** is a tag. Staff by adjacency; fight when ordered. **Leader** tag = identity / capacity / lose anchor. Each person has a **hunger bar**. Loadout: nine kit slots — Medkit, Helmet, Rations, Tool, Armor, Backpack, Melee, Ranged, Ammo. | Olive body on the shared frame; portrait window |
-| **Location** | Sites, buildings, storage; producers that need the right neighbors to run; can be defended. Storage opens and holds cards. Field and Pasture hold up to 9 nested production cards — [`design/cards/farming.md`](design/cards/farming.md). | Brown body; recipe face |
-| **Item** | Portable gear and consumables. Equipped inside a Character. Consumables: food, healing, and ammunition — [`design/cards/consumables.md`](design/cards/consumables.md), [`design/cards/ammunition.md`](design/cards/ammunition.md). Damage from weapons; commit = order strike, resolve = auto by range, then cooldown. | Yellow body; object plate |
+| **Location** | Sites, buildings, storage; producers that need the right neighbors to run; can be defended. Storage opens and holds cards. Field and Pasture hold up to 9 nested production cards — [`design/cards/location.md`](design/cards/location.md#nested). | Brown body; recipe face |
+| **Item** | Portable gear and consumables. Equipped inside a Character. Consumables: food, healing, and ammunition — [`design/cards/item.md`](design/cards/item.md#consumables). Damage from weapons; commit = order strike, resolve = auto by range, then cooldown. | Yellow body; object plate |
 | **Event / Action** | One-shot or timed effects; pressure and opportunities. Explore adjacent; stay until the timer finishes. | Rust-red body; temporary beat |
 | **Blueprint** *(working)* | Scarce plans. Engineer into Locations, recipes, enhancements, colony rules, or story — [`design/blueprints.md`](design/blueprints.md). | Blue body; plan face |
 | **Story** | Intro + lore. Not board adjacency. | Narrative A3 card; not a mat frame |
@@ -126,11 +126,11 @@ Canon detail: [`design/production.md`](design/production.md).
 | Category | How it moves | Where you see it | Canon examples |
 |----------|--------------|------------------|--------------|
 | **Local** | Adjacency only | Links between neighbors | Raw Power |
-| **Bulk goods** | Stacks, carts, storage | Mat seats + optional HUD totals | Food, Metal, Fabric, Power Cells. Food cards also carry **feed value** and a **rot timer** |
-| **Item** | Equipped on a character; some Locations later | Nine kit slots, plus consumables | Medkit, Helmet, Rations, Tool, Armor, Backpack, Melee, Ranged, Ammo. Consumables: Food, Healing, Ammunition |
+| **Bulk goods** | Stacks, carts, storage | Mat seats + optional HUD totals | Meat, Wood, Iron ore, Metal, Fabric, Power Cells. **Food** is the resource group. Food-group cards also carry **feed value** and a **rot timer** |
+| **Item** | On the mat, in hand, in a stack, or equipped in a character slot; some Locations later | Board tile, haul stack, or nine kit slots, plus consumables | Kit slots: Medkit, Helmet, Rations, Tool, Armor, Backpack, Melee, Ranged, Ammo. Consumables: Food-group cards, Healing, Ammunition |
 | **Nested farm cards** | Crop and animal cards inside Field or Pasture | Open the building, up to 9 slots | Crops set Field output. Animals set Pasture output and can breed |
 
-**Design intent:** Local forces layout; bulk cards stack from 3 up to 6 and store in Granary / locker / fridge; Items are chosen objects. Buildings are Location cards you engineer. Chains = adjacency, not belts. Farming is **Field** and **Pasture**, each with up to **9** nested production cards. Pasture needs adjacent animal food; matching animal pairs can breed — [`design/cards/farming.md`](design/cards/farming.md), [`design/production.md`](design/production.md), [`design/logistics.md`](design/logistics.md).
+**Design intent:** Local forces layout; bulk cards stack from 3 up to 6 and store in Granary / locker / fridge; Items are chosen objects. Buildings are Location cards you engineer. Chains = adjacency, not belts. Farming is **Field** and **Pasture**, each with up to **9** nested production cards. Pasture needs adjacent animal food; matching animal pairs can breed — [`design/cards/location.md`](design/cards/location.md#nested), [`design/production.md`](design/production.md), [`design/logistics.md`](design/logistics.md).
 
 ### Adjacency recipe (the core production idea)
 
@@ -164,7 +164,8 @@ Working implications (still light on numbers):
 The board is a **spatial production graph**: rearrange to open or choke chains; killing a bridging worker or filling the only output seat hurts more than “lose 3 Metal.”
 
 **Example chains:**
-- Mine + workers + cart/Granary → **Metal** stacks / storage.
+- Mine + workers → **Iron ore**. Smelter + Iron ore → **Metal** stacks / storage.
+- Forest + workers → **Wood**. Hunt or Pasture → **Meat**.
 - Generator adjacent to Workshop → **raw power** (local only); pack → **Power Cells**.
 - Metal + worker + Workshop → Items / later Parts.
 - Field + crop cards inside + workers → the planted resources.
@@ -222,7 +223,7 @@ Revisited against the locked design. Defaults below are **working decisions** fo
 | **Missing recipe piece** | **Hard stop** if inputs missing or output seat / storage full. **Crawl or zero** if no fit worker. **Hurt worker** = partial staffing (see below). |
 | **Hurt / recovery** | **Wounded ≈ half staffing.** **Downed = 0.** Recovery: after a short rest duration if still on board and not downed (no extra action for MVP). Exact time open. Healing cards restore HP by **heal value** after **apply time**, and they do not rot. |
 | **Naming** | Keep **Local**. Bulk goods are stackable cards; HUD may show totals. |
-| **MVP goods list** | **Local:** Raw Power. **Bulk:** Food, Metal, Fabric, Power Cells. Food cards have feed value and a rot timer, so different foods can exist. Add Parts only if a second chain needs it. |
+| **MVP goods list** | **Local:** Raw Power. **Food** is the resource group. **Bulk cards:** Meat, Wood, Iron ore, Metal, Fabric, Power Cells. Food-group cards have feed value and a rot timer. Mine yields Iron ore; Smelter makes Metal. Forest harvests Wood. |
 | **Local hop / relays** | **Direct neighbors only** for MVP. No cable/relay chaining yet. |
 | **Terrain / location cards** | **Not MVP** — deferred. |
 | **Hybrid / real-time** | **Closed.** Realtime with pause. |
@@ -234,8 +235,7 @@ Revisited against the locked design. Defaults below are **working decisions** fo
 - Exact **N** for survive-win, and whether win is survive **or** landmark building (or both as alternate goals).
 - **Food-0 lose** grace duration (leaning long enough that one raid isn’t an instant game over).
 - Hunger drain rate, meal source (Rations / colony Food / both), and low / empty hunger effects.
-- Consumable catalogs and parameters — [`design/cards/consumables.md`](design/cards/consumables.md).
-- Ammunition types, level bonuses, and cartridge rules — [`design/cards/ammunition.md`](design/cards/ammunition.md).
+- Consumable catalogs, healing parameters, and ammunition rules — [`design/cards/item.md`](design/cards/item.md#consumables).
 - Clock speed, auto-pause on raid, strike cooldown, auto-defend vs order-only.
 - Building **worker cap** 2 vs 3 once numbers feel flat or swingy.
 - Whether wounded is strictly **50%** or a discrete “−1 staffing” step.
@@ -273,4 +273,4 @@ Useful `Old/` material when revisiting a section — still not canon:
 
 ---
 
-*Last updated: ammunition consumable branch (`design/cards/ammunition.md`).*
+*Last updated: weapon rules, named weapons, and consumables live in `design/cards/item.md`.*

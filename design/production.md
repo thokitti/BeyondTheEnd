@@ -5,7 +5,7 @@ Parent: [overview.md](overview.md) · Loop rules: [gameplay.md](gameplay.md)
 How goods move, what is a Resource vs an Item, quality, and early chains.  
 Archive: `Old/production-chain-design/`, `Old/production-chain-breakdown/` — reference only.
 
-**Steering line:** People and buildings on the mat; bulk as stackable cards and storage; gear in people. Farming uses **Field** and **Pasture**, each with up to **9** nested production cards — [cards/farming.md](cards/farming.md). Blueprints: [technology.md](technology.md). Stacks, seats, carts: [logistics.md](logistics.md).
+**Steering line:** People, buildings, and Items on the mat; bulk as stackable cards and storage; equipped gear can nest in a person. Farming uses **Field** and **Pasture**, each with up to **9** nested production cards — [cards/location.md](cards/location.md#nested). Blueprints: [technology.md](technology.md). Stacks, seats, carts: [logistics.md](logistics.md).
 
 ---
 
@@ -24,10 +24,10 @@ Archive: `Old/production-chain-design/`, `Old/production-chain-breakdown/` — r
 
 | Term | Meaning |
 |------|---------|
-| **Bulk goods** | Stackable cards — Metal, Fabric, Power Cells, later coal / fuel. Food cards stack and store too, and each food also carries its own feed and rot parameters. Ammunition is a consumable cartridge card |
+| **Bulk goods** | Stackable cards — Meat, Wood, Iron ore, Metal, Fabric, Power Cells, later coal / fuel. **Food** is the resource group for edible cards such as Meat. Those cards carry feed and rot parameters. Ammunition is a consumable cartridge card |
 | **Local** | Flows only between adjacent cards — e.g. Raw Power (not a HUD counter) |
-| **Items** | Named gear cards inside characters; some Locations later — [item.md](cards/item.md). Consumables are the spent-by-use branch — [consumables.md](cards/consumables.md) |
-| **Nested farm cards** | Crop and animal cards inside Field or Pasture. They set production. Cap **9** per building — [farming.md](cards/farming.md) |
+| **Items** | Named gear and consumable cards. They can sit on the mat, in hand, or in a stack. Equipped kit nests in a character slot — [item.md](cards/item.md). Consumables are the spent-by-use branch — [item.md](cards/item.md#consumables) |
+| **Nested farm cards** | Crop and animal cards inside Field or Pasture. They set production. Cap **9** per building — [location.md](cards/location.md#nested) |
 | **Scrap** | Retired as a Resource name — split into **Metal** + **Fabric** |
 | **Stockpile** | Totals of bulk goods; cards live in stacks and storage |
 
@@ -39,7 +39,7 @@ Archive: `Old/production-chain-design/`, `Old/production-chain-breakdown/` — r
 |------|------|--------|
 | **Local** | Ephemeral, layout-forced | Between neighbors |
 | **Bulk goods** | Amount matters; identical cards stack. Food also differs by card parameters | Resource seats, storage, HUD totals |
-| **Items** | Identity + choice | Inside character loadout; some Locations later |
+| **Items** | Identity + choice | Mat, hand, haul stack, or equipped character slot; some Locations later |
 
 **Decision rule**
 
@@ -63,30 +63,87 @@ Sites (Rural, Mine, …) are [Locations](cards/location.md); their output become
 
 No relay hops for now (direct neighbors only).
 
+<a id="inventory"></a>
+<a id="bulk-goods-stack--store"></a>
+
 ### Bulk goods (stack / store)
 
-| Name | Role |
-|------|------|
-| **Food** | Fills character hunger bars; colony lose pressure at Food 0; each food card has a **feed value** and a **rot timer** — [consumables.md](cards/consumables.md#1-food) |
-| **Metal** | Structure, weapons, craft sink |
-| **Fabric** | Wear, soft goods, cloth/leather sink |
-| **Power Cells** | Packed portable power; fridge and machines spend these |
+**Food** is the resource group for edible cards. Colony lose pressure still reads as Food 0. Cards in that group have a **feed value** and a **rot timer** — [item.md](cards/item.md#10-food).
 
-Later bulk, not locked: coal, fuel, Parts, Chemicals. Ammunition is a consumable Item cartridge — [cards/ammunition.md](cards/ammunition.md). Rare unique salvage stays an Item / blueprint card.
+One row is one bulk **card**. Click the card name to jump to that segment.
 
-**Dual-use:** eat Food now, or feed a Cook step that can change feed value, rot time, and quality; spend Metal/Fabric on buildings vs Items.
+| # | Card | Group | Availability | Frequency | Job | Source | Status |
+|---|------|-------|--------------|-----------|-----|--------|--------|
+| 1 | [Meat](cards/item.md#101-meat) | Food | TBD | TBD | Raw food; feed value and rot | Hunt on Rural or Forest; Pasture livestock | Working |
+| 2 | [Wood](cards/item.md#wood) | Timber | TBD | TBD | Build, craft, later fuel | [Forest](cards/location.md#forest) harvest | Working |
+| 3 | [Iron ore](cards/item.md#iron-ore) | Ore | TBD | TBD | Smelter input | [Mine](cards/location.md#mine) | Working |
+| 4 | [Metal](cards/item.md#metal) | Refined | TBD | TBD | Structure, weapons, craft | City salvage, or Smelter from Iron ore | Working |
+| 5 | [Fabric](cards/item.md#fabric) | Soft goods | TBD | TBD | Wear, cloth, leather sink | Suburbs; later Field fiber and Pasture wool | Working |
+| 6 | [Power Cells](cards/item.md#power-cells) | Power | TBD | TBD | Packed portable power | Pack from Raw Power | Working |
+
+Later bulk, not locked: coal, fuel, Parts, Chemicals. Ammunition is a consumable Item cartridge — [cards/item.md](cards/item.md#12-ammunition). Rare unique salvage stays an Item / blueprint card.
+
+**Dual-use:** eat a Food-group card such as Meat now, or feed a Cook step that can change feed value, rot time, and quality; spend Wood / Metal / Fabric on buildings vs Items. Iron ore waits for the Smelter.
+
+<a id="meat"></a>
+
+#### Meat
+
+Food-group card. Hunt or Pasture livestock yields Meat. Edible, with feed value and a rot timer. Cook later can raise feed, rot time, and quality. Detail: [item.md](cards/item.md#101-meat).
+
+**Status:** Working.
+
+<a id="wood"></a>
+
+#### Wood
+
+Timber card. Forest harvest yields Wood. Build, craft, and later fuel sink.
+
+**Status:** Working. Exact Forest count and build costs TBD.
+
+<a id="iron-ore"></a>
+
+#### Iron ore
+
+Raw ore card from the Mine. Smelter turns Iron ore into Metal. Working recipe: **Iron ore ×2 → Metal ×1**.
+
+**Status:** Working.
+
+<a id="metal"></a>
+
+#### Metal
+
+Refined or scavenged bar card. Structure, weapons, and craft sink. City salvage still yields Metal. Smelter makes Metal from Iron ore.
+
+**Status:** Working.
+
+<a id="fabric"></a>
+
+#### Fabric
+
+Soft-goods card. Wear, cloth, and leather sink. Suburbs yield Fabric. Field fiber and Pasture wool can join later.
+
+**Status:** Working.
+
+<a id="power-cells"></a>
+
+#### Power Cells
+
+Packed portable power card. Fridge and machines spend these. Generator Raw Power packs into Power Cells.
+
+**Status:** Working.
 
 ### Items
 
-Quality-marked cards. Kit gear uses nine subcategories: Medkit, Helmet, Rations, Tool, Armor, Backpack, Melee, Ranged, Ammo. Consumables are food, healing, and ammunition — [item.md](cards/item.md), [consumables.md](cards/consumables.md), [ammunition.md](cards/ammunition.md), loadout in [character.md](cards/character.md).
+Quality-marked cards. Kit gear uses nine subcategories: Medkit, Helmet, Rations, Tool, Armor, Backpack, Melee, Ranged, Ammo. Consumables are Food-group cards, healing, and ammunition — [item.md](cards/item.md#consumables), loadout in [character.md](cards/character.md).
 
 ---
 
 ## Consumables
 
-Food, healing, and ammunition cards are **Item consumables**. Food and healing live in [cards/consumables.md](cards/consumables.md). Ammunition lives in [cards/ammunition.md](cards/ammunition.md).
+Food-group cards, healing, and ammunition cards are **Item consumables**. Food-group cards and healing live in [cards/item.md](cards/item.md#consumables). Ammunition lives in [cards/item.md](cards/item.md#12-ammunition).
 
-Production still owns how those cards are made and moved: Rural / Field → food, later Cook, storage, and the Food chain below. Farming buildings and nested crop / animal cards live in [cards/farming.md](cards/farming.md).
+Production still owns how those cards are made and moved: Rural / Field → Food-group goods, hunt / Pasture → Meat, later Cook, storage, and the Food chain below. Farming buildings and nested crop / animal cards live in [cards/location.md](cards/location.md#nested).
 
 ---
 
@@ -106,12 +163,12 @@ Quality is the shared measure on every play card. It says how well the thing is 
 - Story cards stay narrative and are not marked unless we decide otherwise.
 - The card structure stays the same at every quality. The quality mark and the numbers change.
 - **Rarity** comes later and is a separate layer.
-- **Named items** are a later plan. Legendary is not a quality step.
+- **Named items** start with Sword, Axe, and Club. Broader named catalogs come later. Legendary is not a quality step.
 - Blueprints still decide what the colony can make. Quality says how good the finished card is.
 - Starter finds stay at **Crude** or **Plain** quality. Gates come from Location type and buildings online, not flat loot tables.
 - Quality reads from the shared frame: wear, corner metal (none / steel / bronze / silver / gold), and a quality paper under the punched frame, with more tech as the step rises. The mark has to read even when cards are stacked. Detail: [gui.md](gui.md#card-chrome-shared).
 
-Scavenge pattern: **Always** (reliable) + **independent chance outputs** on OUT (each % is per-cycle spawn chance, not a 100% exclusive table). Detail: [location.md](cards/location.md).
+Scavenge pattern: **Always** (reliable) + **independent chance outputs** on OUT (each % is per-cycle spawn chance, not a 100% exclusive table). Detail: [location.md](cards/location.md). Recipes: [cards/location.md](cards/location.md#external).
 
 ### Quality formulas
 
@@ -157,7 +214,7 @@ Exact damage / armor / efficiency tables stay open for playtest.
 
 ## Build buildings (cards)
 
-**External** Locations = claim/pick / explore (Rural, Suburbs, City…).  
+**External** Locations = claim/pick / explore (Rural, Suburbs, City, Forest…).  
 **Buildings** = finish a blueprint, spend bulk goods, place a Location card on the grid (Field, Pasture, Mine, Granary, Workshop, Generator, …).
 
 No traditional build menu. Unlocks come from recovered plans + people engineering them — [technology.md](technology.md). Leader capacity still limits how much board you can run. Exact costs TBD.
@@ -174,10 +231,13 @@ Recipe triangle — [gameplay.md](gameplay.md#production-adjacency-recipes) · s
 
 | Chain | Sketch |
 |-------|--------|
-| Food | Rural / Field crops → food cards (Cook later can raise feed, rot time, and quality). Pasture animals can also yield Food |
-| Metal | City / Mine → Metal → Workshop Items or buildings |
+| Food | Rural / Field crops → Food-group cards (Cook later can raise feed, rot time, and quality). Meat from hunt or Pasture can also feed hunger |
+| Meat | Rural / Forest hunt or Pasture livestock → Meat → eat, store, or Cook |
+| Wood | Forest harvest → Wood → buildings, craft, later fuel |
+| Iron ore | Mine → Iron ore → Smelter → Metal |
+| Metal | City salvage, or Iron ore through the Smelter → Workshop Items or buildings |
 | Fabric | Suburbs / Field fiber / Pasture wool → Fabric → wear |
-| Farming | Field crops and Pasture animals set production from the cards nested inside, up to 9 — [cards/farming.md](cards/farming.md) |
+| Farming | Field crops and Pasture animals set production from the cards nested inside, up to 9 — [cards/location.md](cards/location.md#nested) |
 | Power | Generator → Raw Power (Local) → pack → Power Cells |
 | Gear | Find or Workshop (Metal and/or Fabric) → Item → equip character |
 
@@ -187,11 +247,11 @@ Extractors lean **single output**. Field and Pasture follow the nested cards ins
 
 ## Farming
 
-Farming is **Field** and **Pasture**. Both open like a person and take **cards in cards**, up to **9**. Nested cards set production. Detail: [cards/farming.md](cards/farming.md).
+Farming is **Field** and **Pasture**. Both open like a person and take **cards in cards**, up to **9**. Nested cards set production. Detail: [cards/location.md](cards/location.md#nested).
 
 - **Field:** crop cards inside. Different crops grow different resources.
 - **Pasture:** animal cards inside. Needs **animal food adjacent**. Two or more of the same kind have a low chance to produce offspring.
-- Scavenge stays the early source. Rural still forages Food. Suburbs still give Fabric. Field and Pasture make those chains stable.
+- Scavenge stays the early source. Rural still forages Food. Forest harvests Wood. Suburbs still give Fabric. Field and Pasture make those chains stable. Pasture livestock can yield Meat.
 
 ---
 
@@ -219,7 +279,7 @@ Canon path: [technology.md](technology.md).
 
 ### Other parked
 
-- Ammunition recipes e.g. Metal (+ Chem) via Workshop / Armory — cartridge cards live in [cards/ammunition.md](cards/ammunition.md)  
+- Ammunition recipes e.g. Metal (+ Chem) via Workshop / Armory — cartridge cards live in [cards/item.md](cards/item.md#12-ammunition)  
 - **Parts**, Chemicals, richer roster unlocked by buildings  
 - **Vehicles** + expedition Locations as adjacency hubs; cart / pickup as transporter — [logistics.md](logistics.md)
 - Endgame tribe **~20–40** people, expedition spares, multi-ending landmarks — [ip.md](ip.md)  
@@ -240,12 +300,14 @@ Canon path: [technology.md](technology.md).
 ## Open / tune
 
 - Exact build costs and storage caps
-- Consumable catalogs and parameters — [cards/consumables.md](cards/consumables.md#open)
-- Field / Pasture catalogs, animal food identity, and offspring chance — [cards/farming.md](cards/farming.md#open)
+- Meat feed and rot numbers; whether Meat counts toward the Food-0 lose
+- Wood build / craft costs; Iron ore → Metal smelt numbers beyond the working 2 → 1
+- Consumable catalogs and parameters — [cards/item.md](cards/item.md#open)
+- Field / Pasture catalogs, animal food identity, and offspring chance — [cards/location.md](cards/location.md#open)
 - Quality mark on the card, readable in a stack  
 - Early storage: must Granary exist vs starter site drops stacks on a seat  
 - Logistics opens: [logistics.md](logistics.md#open)
-- Ammunition craft timing; Parts / Chem entry point — [cards/ammunition.md](cards/ammunition.md)  
+- Ammunition craft timing; Parts / Chem entry point — [cards/item.md](cards/item.md#12-ammunition)  
 - Board-then-equip vs spawn-in-slot for crafted Items  
 - Blueprint engineering details — [technology.md](technology.md#open)  
 - Quality formula `step` and the damage / armor / efficiency tables  
@@ -256,4 +318,4 @@ Canon path: [technology.md](technology.md).
 
 ## Related
 
-- [gameplay.md](gameplay.md) · [logistics.md](logistics.md) · [technology.md](technology.md) · [blueprints.md](blueprints.md) · [gui.md](gui.md) · [ip.md](ip.md) · [cards/location.md](cards/location.md) · [cards/farming.md](cards/farming.md) · [cards/item.md](cards/item.md) · [cards/consumables.md](cards/consumables.md) · [cards/ammunition.md](cards/ammunition.md) · [cards/character.md](cards/character.md) · [cards/event.md](cards/event.md)
+- [gameplay.md](gameplay.md) · [logistics.md](logistics.md) · [technology.md](technology.md) · [blueprints.md](blueprints.md) · [gui.md](gui.md) · [ip.md](ip.md) · [cards/location.md](cards/location.md) · [cards/item.md](cards/item.md) · [cards/character.md](cards/character.md) · [cards/event.md](cards/event.md)

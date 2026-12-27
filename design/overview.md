@@ -13,7 +13,7 @@ Hub for the game design spec. **This folder is canon for design.**
 1. **Adjacency is the game** — sources, output seats, storage, and characters around producers.
 2. **Realtime** — the clock runs; people work, fight, and explore over time. Pause is available. Pace stays calm.
 3. **Colony rebuild** — start small; grow the playable board.
-4. **Cards as systems** — people and places on the mat; gear inside characters and some Locations; bulk goods as stackable cards and storage — [logistics.md](logistics.md).
+4. **Cards as systems** — people, places, and Items on the mat; equipped gear can nest in a character; Field and Pasture hold nested production cards; bulk goods stack and store — [logistics.md](logistics.md).
 5. **Strategic colony play** — scarce named characters and layout. Pace stays calm; click speed is not the skill.
 6. **Scavenge world** — cards are scarce finds. No traditional build menu; blueprints must be engineered — [technology.md](technology.md).
 
@@ -27,25 +27,20 @@ Hub for the game design spec. **This folder is canon for design.**
 |-----|----------------|
 | [overview.md](overview.md) | This hub — pillars, index, cross-cutting status |
 | [gameplay.md](gameplay.md) | Loop, board, combat, production, win/lose |
-| [production.md](production.md) | Goods, quality, chains, finished Locations, later-parked ideas |
-| [weapons.md](weapons.md) | Weapon levels, DPS baseline, flavor, condition, rarity, drops |
+| [production.md](production.md) | Goods, resource card inventory, quality, chains, finished Locations, later-parked ideas |
 | [logistics.md](logistics.md) | Stack cap 3→6, 4 worker / 8 resource seats, storage, carts |
 | [technology.md](technology.md) | Scarcity, blueprints, engineering, unlocks |
 | [blueprints.md](blueprints.md) | Blueprint card catalog |
 | [gui.md](gui.md) | Menus, HUD, stockpile UI, presentation |
 | [ip.md](ip.md) | Shared IP, frigate, trilogy, long-game endings — intro cards stay as written |
 | [cards/character.md](cards/character.md) | Characters (named people; Leader is a tag) |
-| [cards/colonist.md](cards/colonist.md) | Redirect → Character |
-| [cards/location.md](cards/location.md) | Locations (buildings + external/scavenge sites) |
-| [cards/farming.md](cards/farming.md) | Field and Pasture: cards in cards, up to 9, crops, animals, breeding |
-| [cards/item.md](cards/item.md) | Items / gear (cards inside characters; some Locations later) |
-| [cards/consumables.md](cards/consumables.md) | Item-tree consumables: food, healing, and the ammunition branch |
-| [cards/ammunition.md](cards/ammunition.md) | Consumable ammunition: one card per cartridge |
-| [cards/hero.md](cards/hero.md) | Redirect → Character |
-| [cards/unit.md](cards/unit.md) | Redirect → Character |
+| [cards/location.md](cards/location.md) | Location inventories by type: External, Production, Nested farm cards, Logistics, Defense |
+| [cards/item.md](cards/item.md) | Item inventories by type: melee, ranged, Food, healing, ammunition, bulk. Weapon levels, DPS baseline, flavor, condition, rarity, drops |
 | [cards/event.md](cards/event.md) | Events / actions (in-run) |
 | [cards/story.md](cards/story.md) | Story / intro lore (not the play mat) |
-| [cards/_structure.md](cards/_structure.md) | Shared layout: intro → catalog `1` / `1.1` → write-ups |
+| [cards/_structure.md](cards/_structure.md) | Shared layout: intro → TOC → tables → category write-ups |
+
+Inventory docs such as [cards/location.md](cards/location.md), [production.md](production.md#inventory), and [cards/item.md](cards/item.md) keep **tables of cards**, with the card name linked to its **specific segment**. Item types keep separate tables so each type can use its own columns. After the tables, each category has its intro and instructions, then a small segment for each card. Weapon balance lives on [cards/item.md](cards/item.md#melee).
 
 **Tech / prototype:** see [`SPEC.md`](../SPEC.md) § Tech stack and [`demo/`](../demo/).  
 **Art / secrets:** local only — [`art/`](../art/README.md), [`secrets/`](../secrets/README.md) (gitignored credentials + raw generations).
@@ -60,18 +55,18 @@ Shared mat chrome: **name on top**, so a stack still reads. Mat types share one 
 |------|-----|---------------|---------------------|
 | **Character** | [cards/character.md](cards/character.md) | Named person on the mat. **Leader** is a tag. Staff by adjacency; fight when ordered. Each person has a hunger bar. | Olive body on the shared frame; portrait window; status mark later |
 | **Location** | [cards/location.md](cards/location.md) | Mat cells with recipes — buildings, storage, external/scavenge sites. Field and Pasture hold up to 9 nested production cards. | Brown body; recipe / seat face; reads as a place |
-| **Item** | [cards/item.md](cards/item.md) | Portable gear in one of nine kit subcategories, plus consumables including ammunition. Lives in the matching Character slot when equipped; can sit in a haul stack | Yellow body; object plate; hold / stack / equip |
+| **Item** | [cards/item.md](cards/item.md) | Portable gear in one of nine kit subcategories, plus consumables including ammunition. Can sit on the mat, in hand, or in a haul stack; nests in the matching Character slot when equipped | Yellow body; object plate; hold / stack / equip |
 | **Event / Action** | [cards/event.md](cards/event.md) | Pressure, opportunity, one-shots | Rust-red body; reads as a beat sitting on the board |
 | **Blueprint** *(working)* | [blueprints.md](blueprints.md) | Scarce plans; engineer into Locations, recipes, enhancements, colony rules, story | Blue body; plan face; looks unfinished until people finish it |
 | **Story** | [cards/story.md](cards/story.md) | Intro + lore beats; **not** board adjacency | Narrative card: A3 layout; not a mat frame |
 
-**Bulk goods** (Food, Metal, Fabric, Power Cells) are already mat cards. Whether they stay their own type or fold into **Item** is still open. Either way they need a stack-readable name band. Food cards also carry **feed value** and a **rot timer**, so different foods can exist — [cards/consumables.md](cards/consumables.md#1-food).
+**Bulk goods** (Meat, Wood, Iron ore, Metal, Fabric, Power Cells) are already mat cards. **Food** is the resource group for edible cards such as Meat. Whether bulk goods stay their own type or fold into **Item** is still open. Either way they need a stack-readable name band. Food-group cards also carry **feed value** and a **rot timer** — [cards/item.md](cards/item.md#10-food), [production.md](production.md#inventory).
 
 **Intro:** ten story cards (Discovery → New Dawn) live in [cards/story.md](cards/story.md). Leave that sequence as written.
 
 **IP / long game:** shared fiction, frigate, trilogy, and peer endings — [ip.md](ip.md). First playable still uses the short win/lose in [gameplay.md](gameplay.md).
 
-Deferred (not MVP systems): deep faction kits, named items, rarity, procedural legendaries, in-run story-set fusion.
+Deferred (not MVP systems): deep faction kits, broad named-item catalogs, rarity, procedural legendaries, in-run story-set fusion. Named weapons live in [cards/item.md](cards/item.md#inventory).
 
 ---
 

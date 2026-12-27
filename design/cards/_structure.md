@@ -1,10 +1,21 @@
 # Card doc structure
 
-Shared layout for every file under [`design/cards/`](.). Item-tree branch docs such as [consumables.md](consumables.md) and [ammunition.md](ammunition.md), and nested-production docs such as [farming.md](farming.md), use the same catalog and write-up shape.
+Shared layout for every file under [`design/cards/`](.). Consumables, ammunition, and weapons live in [item.md](item.md). Location cards, including Field, Pasture, crop, and animal cards, live in [location.md](location.md).
 
-1. **Title** — `Card type: …` + parent links  
-2. **Intro** — what this type is / is not (short)  
-3. **Catalog** — numbered hierarchy only:
+Inventory docs:
+
+1. **Title** and parent links  
+2. **Intro**  
+3. **TOC** with full numbering  
+4. **Tables** by category  
+5. **Category**, then again for each next category:  
+   - Intro and necessary descriptions and instructions  
+   - A numbered segment for each item in that category  
+6. **Notes**
+
+Headings and TOC entries use the same numbers (`## 4. Melee`, `### 4.10 Sword`).
+
+Other card docs keep a numbered catalog when they have no card table:
 
 ```
 1. Group name
@@ -14,8 +25,7 @@ Shared layout for every file under [`design/cards/`](.). Item-tree branch docs s
   2.1 Card name
 ```
 
-4. **Card write-ups** — same numbers as headings (`## 1. Group`, `### 1.1 Card`)  
-5. **Notes** — open questions + related links  
+Write-ups then use the same numbers as headings (`## 1. Group`, `### 1.1 Card`).
 
 Example (filled): [story.md](story.md).
 

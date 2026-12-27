@@ -1,169 +1,1028 @@
 # Card type: Item
 
-Parent: [overview.md](../overview.md) · Gameplay: [gameplay.md](../gameplay.md)  
+Parent: [overview.md](../overview.md) · Gameplay: [gameplay.md](../gameplay.md) · Combat: [gameplay.md](../gameplay.md#combat)  
 Structure: [_structure.md](_structure.md)
 
 ---
 
-## Intro
+<a id="intro"></a>
 
-Gear with **identity** — a pistol vs an assault rifle is a choice, not a HUD counter. Consumables are the spent-by-use branch of the same Item tree.
+## 1. Intro
 
-Items are **cards in cards**: they live in slots **inside** a [character](character.md). Open the person → swap loadout. Closed on the mat, the character may show a small cue; the Item is not a separate board tile while equipped.
+An **Item** is a play card. This document defines Item cards and lists the current roster.
 
-**Also nested:** **Field** and **Pasture** hold crop and animal cards, up to **9** inside — [farming.md](farming.md). Those nested farm cards set production. They are not kit Items. Other Locations may take nested Item cards later.
+Item cards cover named gear, Food-group cards, healing, ammunition, and bulk goods. **Food** is the resource group for edible cards such as Meat. Named cards sit in the tables below.
 
-**Not nested:** other characters and Events — those stay on the mat. Metal, Fabric, and Power Cells stay **bulk cards** that stack and store. Food, healing, and ammunition live on the consumable branch — [consumables.md](consumables.md), [ammunition.md](ammunition.md). Whether colony Food stacks stay bulk or fold fully into Item consumables is open — [overview.md](../overview.md#card-types-mvp).
+Each Item has one **quality**: Crude, Plain, Good, Superior, or Pristine — [production.md](../production.md#progression--quality). Weapon numbers sit on the card when they exist; otherwise TBD.
 
-The item tree has two branches:
+A worn or wielded Item can occupy the matching character slot. Slot rules live on the character — [character.md](character.md#4-loadout-slots).
 
-| Branch | Doc | Job |
-|--------|-----|-----|
-| **Kit / gear** | this file | Worn or held gear in the nine character slots |
-| **Consumables** | [consumables.md](consumables.md) | Spent-by-use cards: food and healing. Ammunition is its own consumable doc — [ammunition.md](ammunition.md) |
-
-Each kit Item belongs to **one** of the nine kit subcategories below. That subcategory is the character slot it fits. MVP: **simple attach**. Named items and rarity come later. Each Item has one **quality**: Crude, Plain, Good, Superior, or Pristine — [production.md](../production.md#progression--quality).
-
-Frame: shared mat master, Item yellow body, name on top, object plate. Quality uses the same mark as every other play card — [overview.md](../overview.md#card-types-mvp), [gui.md](../gui.md#card-chrome-shared).
-
-Open character kit, 3×3:
-
-| | | |
-|--|--|--|
-| **Medkit** | **Helmet** | **Rations** |
-| **Tool** | **Armor** | **Backpack** |
-| **Melee** | **Ranged** | **Ammo** |
+Frame: shared mat master, Item yellow body, name on top, object plate — [overview.md](../overview.md#card-types-mvp), [gui.md](../gui.md#card-chrome-shared).
 
 ---
 
-## Catalog
+<a id="toc"></a>
 
-Kit / gear:
+## 2. TOC
 
-1. Medkit  
-  *(no cards yet)*  
-2. Helmet  
-  *(no cards yet)*  
-3. Rations  
-  *(no cards yet)*  
-4. Tool  
-  *(no cards yet)*  
-5. Armor  
-  *(no cards yet)*  
-6. Backpack  
-  *(no cards yet)*  
-7. Melee  
-  *(no cards yet)*  
-8. Ranged  
-  *(no cards yet)*  
-9. Ammo  
-  *(no cards yet)*  
-
-Consumables — [consumables.md](consumables.md):
-
-1. Food  
-2. Healing  
-3. Ammunition — [ammunition.md](ammunition.md)  
-
----
-
-## 1. Medkit
-
-Personal medical slot. Working job: heal and stabilize — bandages, antiseptic, later trauma care. Empty is legal.
-
-Exact heal numbers TBD. Catalog TBD.
-
----
-
-## 2. Helmet
-
-Head slot, separate from **Armor**. Working job: head protection and fight / explore identity.
-
-How much it feeds **Defence** vs Armor TBD. Catalog TBD.
-
----
-
-## 3. Rations
-
-Personal food slot on the character. Working job: the person carries a meal for work, rest, or a trip.
-
-Each character also has a **hunger bar** — [character.md](character.md#33-hunger). The slot is carried food. The bar is current hunger.
-
-Food cards carry **feed value** and a **rot timer** — [consumables.md](consumables.md#1-food). Whether a Rations card is a unique Item, a food card in the slot, or both is open. Whether a meal spends this slot, colony Food, or both is open. Catalog TBD.
-
----
-
-## 4. Tool
-
-**One** work-tool slot. Soft production bonuses when staffing. Work-skill names are under revision; Engineering is locked as a skill — [character.md](character.md#22-work-skills-under-revision).
-
-If an Item is both tool and weapon, assign **one** primary subcategory (or dual-tag rules later). Catalog TBD.
-
----
-
-## 5. Armor
-
-Body slot. Support **Defence** / mitigation and survival flavor. Most characters start with few pieces filled.
-
-Helmet stays its own slot. Catalog TBD.
-
----
-
-## 6. Backpack
-
-Worn pack. Working job: personal capacity on a trip — how prepared the person is, and how much of a site’s yield they can bring home. The destination still decides **what** can be found.
-
-Working lean: kit cap first (rations, later healing), haul bonus as quality rises. Healing cards use **heal value** and **apply time**, with no rot — [consumables.md](consumables.md#2-healing). Exact numbers TBD. Catalog TBD.
+1. [Intro](#intro)
+2. [TOC](#toc)
+3. [Tables](#tables)
+  3.1 [Melee](#tables-melee)
+  3.2 [Ranged](#tables-ranged)
+  3.3 [Explosives](#tables-explosives)
+  3.4 [Food](#tables-food)
+  3.5 [Healing](#tables-healing)
+  3.6 [Ammunition](#tables-ammunition)
+  3.7 [Bulk](#tables-bulk)
+4. [Melee](#melee)
+  4.1 [Level curve](#level-curve)
+  4.2 [Hit resolve](#hit-resolve)
+  4.3 [Weapon config](#weapon-config)
+  4.4 [Modifier at level 1](#modifier-at-level-1)
+  4.5 [Melee by level](#melee-by-level)
+  4.6 [Flavor](#melee-flavor)
+  4.7 [Quality and condition](#quality-and-condition)
+  4.8 [Rarity](#rarity)
+  4.9 [Drops](#drops)
+  4.10 [Sword](#sword)
+  4.11 [Axe](#axe)
+  4.12 [Club](#club)
+  4.13 [Ragnarok Warblade](#ragnarok-warblade)
+  4.14 [Juggernaut Gauntlet](#juggernaut-gauntlet)
+  4.15 [Daggerfang Knife](#daggerfang-knife)
+5. [Ranged](#ranged)
+  5.1 [Flavor](#ranged-flavor)
+  5.2 [Rusty Spinner](#rusty-spinner)
+  5.3 [Six-Bang Special](#six-bang-special)
+  5.4 [Viper Mk-7](#viper-mk-7)
+  5.5 [Cyclone SMG](#cyclone-smg)
+  5.6 [Havoc-12](#havoc-12)
+  5.7 [Thunderstrike .50](#thunderstrike-50)
+  5.8 [Reaper X9](#reaper-x9)
+  5.9 [Stormbreaker LMG](#stormbreaker-lmg)
+  5.10 [Titan Railgun](#titan-railgun)
+  5.11 [Specter Gauss Rifle](#specter-gauss-rifle)
+  5.12 [Nova Plasma Rifle](#nova-plasma-rifle)
+  5.13 [Ion Fang Pistol](#ion-fang-pistol)
+  5.14 [Helix Beam Carbine](#helix-beam-carbine)
+  5.15 [Onyx EMP Launcher](#onyx-emp-launcher)
+  5.16 [Eclipse Tactical Crossbow](#eclipse-tactical-crossbow)
+6. [Explosives](#explosives)
+  6.1 [Scorcher Pyrocharge](#scorcher-pyrocharge)
+7. [Food](#food)
+8. [Healing](#healing)
+9. [Ammunition](#ammunition)
+  9.1 [Arrows](#arrows)
+  9.2 [Bolts](#bolts)
+  9.3 [Shotgun shells](#shotgun-shells)
+  9.4 [9mm](#9mm)
+  9.5 [5.56](#556)
+  9.6 [7.62](#762)
+  9.7 [Sniper ammo](#sniper-ammo)
+10. [Bulk](#bulk)
+  10.1 [Meat](#meat)
+  10.2 [Wood](#wood)
+  10.3 [Iron ore](#iron-ore)
+  10.4 [Metal](#metal)
+  10.5 [Fabric](#fabric)
+  10.6 [Power Cells](#power-cells)
+11. [Notes](#notes)
+  11.1 [Open](#open)
+  11.2 [Related](#related)
 
 ---
 
-## 7. Melee
+<a id="tables"></a>
+<a id="inventory"></a>
+<a id="catalog"></a>
 
-Fits the **melee** slot. Adjacent / close fight — [character.md](character.md#47-melee).
+## 3. Tables
 
-- Define **damage** for that attack mode.
-- Level sets the baseline. Flavor, quality, and rarity — [weapons.md](../weapons.md).
-- Skill check stays separate. Hit damage minus armor is HP loss.
-- Combat **commit** = order the character to strike; **resolve** = auto + light RNG; cooldown between hits; adjacent → melee slot.
+One row is one **card**. Click the card name to jump to that segment. Each category keeps its own table, so the columns can match that category. Every table carries **Level** or **Availability**, plus **Frequency**.
 
-Catalog TBD.
+<a id="inventory-melee"></a>
+<a id="tables-melee"></a>
+
+### 3.1 Melee
+
+| # | Card | Kind | Level | Frequency | Time | Damage | DPS | Status |
+|---|------|------|-------|-----------|-----:|-------:|----:|--------|
+| 4.10 | [Sword](#sword) | Quick, lighter cuts | 1–60 | TBD | 0.50 | 5 | 10 | Working |
+| 4.11 | [Axe](#axe) | Average pace, solid hit | 1–60 | TBD | 1.00 | 10 | 10 | Working |
+| 4.12 | [Club](#club) | Slow, heavy, blunt | 1–60 | TBD | 2.00 | 20 | 10 | Working |
+| 4.13 | [Ragnarok Warblade](#ragnarok-warblade) | Vibroblade for close combat | TBD | TBD | TBD | TBD | TBD | Named |
+| 4.14 | [Juggernaut Gauntlet](#juggernaut-gauntlet) | Kinetic energy melee weapon | TBD | TBD | TBD | TBD | TBD | Named |
+| 4.15 | [Daggerfang Knife](#daggerfang-knife) | Monofilament blade | TBD | TBD | TBD | TBD | TBD | Named |
+
+Time, Damage, and DPS are level 1 values when they exist.
+
+<a id="inventory-ranged"></a>
+<a id="tables-ranged"></a>
+
+### 3.2 Ranged
+
+| # | Card | Kind | Level | Frequency | Ammo | Time | Damage | DPS | Status |
+|---|------|------|-------|-----------|------|-----:|-------:|----:|--------|
+| 5.2 | [Rusty Spinner](#rusty-spinner) | Handgun | TBD | TBD | TBD | TBD | TBD | TBD | Named |
+| 5.3 | [Six-Bang Special](#six-bang-special) | Revolver or multi-shot pistol | TBD | TBD | TBD | TBD | TBD | TBD | Named |
+| 5.4 | [Viper Mk-7](#viper-mk-7) | Compact handgun | TBD | TBD | TBD | TBD | TBD | TBD | Named |
+| 5.5 | [Cyclone SMG](#cyclone-smg) | High-RPM submachine gun | TBD | TBD | TBD | TBD | TBD | TBD | Named |
+| 5.6 | [Havoc-12](#havoc-12) | Heavy shotgun | TBD | TBD | TBD | TBD | TBD | TBD | Named |
+| 5.7 | [Thunderstrike .50](#thunderstrike-50) | Sniper rifle | TBD | TBD | TBD | TBD | TBD | TBD | Named |
+| 5.8 | [Reaper X9](#reaper-x9) | Assault rifle | TBD | TBD | TBD | TBD | TBD | TBD | Named |
+| 5.9 | [Stormbreaker LMG](#stormbreaker-lmg) | Light machine gun | TBD | TBD | TBD | TBD | TBD | TBD | Named |
+| 5.10 | [Titan Railgun](#titan-railgun) | Electromagnetic long-range weapon | TBD | TBD | TBD | TBD | TBD | TBD | Named |
+| 5.11 | [Specter Gauss Rifle](#specter-gauss-rifle) | Silent precision gauss rifle | TBD | TBD | TBD | TBD | TBD | TBD | Named |
+| 5.12 | [Nova Plasma Rifle](#nova-plasma-rifle) | High-energy directed weapon | TBD | TBD | TBD | TBD | TBD | TBD | Named |
+| 5.13 | [Ion Fang Pistol](#ion-fang-pistol) | Energy sidearm | TBD | TBD | TBD | TBD | TBD | TBD | Named |
+| 5.14 | [Helix Beam Carbine](#helix-beam-carbine) | Focused laser weapon | TBD | TBD | TBD | TBD | TBD | TBD | Named |
+| 5.15 | [Onyx EMP Launcher](#onyx-emp-launcher) | Electromagnetic pulse launcher | TBD | TBD | TBD | TBD | TBD | TBD | Named |
+| 5.16 | [Eclipse Tactical Crossbow](#eclipse-tactical-crossbow) | Smart bolts and tracking | TBD | TBD | TBD | TBD | TBD | TBD | Named |
+
+<a id="inventory-unassigned"></a>
+<a id="tables-unassigned"></a>
+<a id="tables-explosives"></a>
+
+### 3.3 Explosives
+
+| # | Card | Kind | Slot | Level | Frequency | Status |
+|---|------|------|------|-------|-----------|--------|
+| 6.1 | [Scorcher Pyrocharge](#scorcher-pyrocharge) | Thermal-based explosive | TBD | TBD | TBD | Named |
+
+<a id="inventory-food"></a>
+<a id="tables-food"></a>
+
+### 3.4 Food
+
+**Food** is the resource group. Edible cards such as Meat sit in [Bulk](#tables-bulk). Feed value and rot timer stay TBD until those numbers are written.
+
+| # | Card | Availability | Frequency | Feed value | Rot timer | Source | Status |
+|---|------|--------------|-----------|------------|-----------|--------|--------|
+| — | *(no named Food cards yet)* | — | — | — | — | — | No named cards yet |
+
+<a id="inventory-healing"></a>
+<a id="tables-healing"></a>
+
+### 3.5 Healing
+
+| # | Card | Availability | Frequency | Heal value | Apply time | Status |
+|---|------|--------------|-----------|------------|------------|--------|
+| — | *(no named healing cards yet)* | — | — | — | — | No named cards yet |
+
+<a id="inventory-ammunition"></a>
+<a id="tables-ammunition"></a>
+
+### 3.6 Ammunition
+
+| # | Card | Gun | Card rule | Level | Frequency | Status |
+|---|------|-----|-----------|-------|-----------|--------|
+| 9.1 | [Arrows](#arrows) | Bow | One card = one arrow | TBD | TBD | Working |
+| 9.2 | [Bolts](#bolts) | Crossbow | One card = one bolt | TBD | TBD | Working |
+| 9.3 | [Shotgun shells](#shotgun-shells) | Shotgun | One card = one shell | TBD | TBD | Working |
+| 9.4 | [9mm](#9mm) | Pistol / SMG-class | One card = one round | TBD | TBD | Working |
+| 9.5 | [5.56](#556) | Rifle | One card = one round | TBD | TBD | Working |
+| 9.6 | [7.62](#762) | Rifle | One card = one round | TBD | TBD | Working |
+| 9.7 | [Sniper ammo](#sniper-ammo) | Sniper rifle | One card = one cartridge | TBD | TBD | Caliber open |
+
+<a id="inventory-bulk"></a>
+<a id="tables-bulk"></a>
+
+### 3.7 Bulk
+
+Bulk cards stack and store. Chain detail: [production.md](../production.md#inventory).
+
+| # | Card | Group | Availability | Frequency | Job | Source | Status |
+|---|------|-------|--------------|-----------|-----|--------|--------|
+| 10.1 | [Meat](#meat) | Food | TBD | TBD | Raw food; feed value and rot | Hunt on Rural or Forest; Pasture livestock | Working |
+| 10.2 | [Wood](#wood) | Timber | TBD | TBD | Build, craft, later fuel | Forest harvest | Working |
+| 10.3 | [Iron ore](#iron-ore) | Ore | TBD | TBD | Smelter input | Mine | Working |
+| 10.4 | [Metal](#metal) | Refined | TBD | TBD | Structure, weapons, craft | City salvage, or Smelter from Iron ore | Working |
+| 10.5 | [Fabric](#fabric) | Soft goods | TBD | TBD | Wear, cloth, leather sink | Suburbs; later Field fiber and Pasture wool | Working |
+| 10.6 | [Power Cells](#power-cells) | Power | TBD | TBD | Packed portable power | Pack from Raw Power | Working |
+
+Helmet, armor, backpack, tool, and medkit cards land in a matching table when they have names. Further healing cards join the healing table the same way.
 
 ---
 
-## 8. Ranged
+<a id="melee"></a>
+<a id="weapons"></a>
 
-Fits the **ranged** slot. Farther targets over multiple fields — [character.md](character.md#48-ranged).
+## 4. Melee
 
-- Define **damage** for that attack mode.
-- Level sets the baseline. Flavor, quality, and rarity — [weapons.md](../weapons.md).
-- Skill check stays separate. Hit damage minus armor is HP loss.
-- Combat picks this slot from range/context. Exact ranged reach still open. Ammo, capacity, and reload carry ranged flavor.
+Adjacent / close fight. Level is the balance anchor. One weapon config covers a level range. The formula turns that level into the baseline. Flavor, quality, and rarity then change how the weapon plays, how long it holds together, and how often it appears.
 
-Catalog TBD.
+Same level means the weapons belong in the same fight. It does not mean they play the same.
+
+Working melee times: sword `0.50` s, axe `1.00` s, club `2.00` s. All three use modifier `0`, so they share DPS. The slower weapon lands the heavier hit. Further named melee cards stay TBD until those fields are written.
+
+Shared weapon rules below also apply to [5. Ranged](#ranged).
+
+<a id="level-curve"></a>
+
+### 4.1 Level curve
+
+Working range: **level 1–60**.
+
+Working baseline:
+
+```
+baseline(level, modifier) = ((level + 1) * 10 + modifier) * (level / 2)
+```
+
+`modifier` runs from **-5 to +5**. `0` is the plain weapon. A cooler weapon can sit above that. A cruder one can sit below it. The `* 10` lifts the old triangular curve so level 1 starts at 10 instead of 1.
+
+With modifier `0`, each step up to level N adds `10 * N`.
+
+| Level | Baseline, modifier 0 |
+|------:|---------------------:|
+| 1 | 10 |
+| 2 | 30 |
+| 3 | 60 |
+| 5 | 150 |
+| 10 | 550 |
+| 31 | 4960 |
+| 36 | 6660 |
+| 41 | 8610 |
+| 60 | 18300 |
+
+The modifier’s weight shrinks as level rises. At level 1, `-5` to `+5` moves DPS from 7.5 to 12.5. At level 60, the same modifier moves DPS from 18150 to 18450.
+
+The curve grows: later levels add more than earlier ones. On a long 1–60 track, that keeps late levels meaningful.
+
+This baseline is **DPS**, the harm a weapon is meant to deliver over time. Per-hit damage comes from DPS and Time: `Damage = DPS * Time`. A slow weapon hits harder. A fast weapon hits softer. Same level can share a DPS baseline and still feel different.
+
+HP, armor, and other combat numbers that meet this curve need the same family of scale. A level 36 weapon and a level 36 target should still produce a fight of several hits.
+
+<a id="hit-resolve"></a>
+
+### 4.2 Hit resolve
+
+Working sequence:
+
+1. **Skill check** — separate from the curve. Melee or Ranged decides whether the strike connects, or how cleanly it lands. Skill does not replace the level baseline.
+2. **Hit damage** — the weapon’s Damage at its level.
+3. **Armor** — `hit damage - armor = HP loss`.
+4. **HP** — the wound pool. A wound still cuts production — [gameplay.md](../gameplay.md#combat).
+
+Flat armor hurts small fast hits more than large slow hits. That is useful flavor when it is intended. If every connected hit should matter, a connected hit needs a minimum HP loss, or armor has to sit on a slower curve than damage.
+
+Skill stays off the damage formula. Level sets the weight of a hit. Skill sets how reliably the fighter delivers it.
+
+<a id="weapon-config"></a>
+
+### 4.3 Weapon config
+
+Author the weapon once. Level makes the variations.
+
+A config holds the fixed identity:
+
+| Field | Role |
+|-------|------|
+| Name | Club, Axe, Sword, Remington shotgun |
+| Slot | Melee or Ranged |
+| Level range | Working: 1–60, or a narrower band if the weapon should appear only later |
+| Modifier | Coolness tint, from -5 to +5. Stays the same at every level |
+| Time | Seconds between hits. Stays the same at every level |
+| Damage | Per-hit damage at level 1, after the modifier |
+| DPS | Harm per second at level 1, after the modifier |
+| Flavor hooks | Armor bite, recovery, capacity, reload, reach, skill demand |
+| Rarity | How often the weapon or its blueprint appears |
+| Quality | Condition and repair, rolled or set when the card is made |
+
+All damage is defined at **level 1**. The same modifier then travels with the weapon through every level.
+
+```
+DPS(level) = ((level + 1) * 10 + modifier) * (level / 2)
+Damage(level) = DPS(level) * Time
+```
+
+Level 1 is the authored card. Time does not scale. A slower weapon keeps its longer gap and lands a heavier hit. An odd modifier on an odd level can land on `.5`.
+
+Example shape:
+
+```
+Axe
+  slot: Melee
+  levels: 1-60
+  modifier: 0
+  time: 1.00 s
+  damage: 10
+  dps: 10
+  hook: average pace, solid hit
+```
+
+The face needs the level visible. “Axe” alone is not enough once many levels exist. Level, quality, and condition are the three reads: how strong, how well made, how worn.
+
+Quality tiers still show on the card. They can also read as visual bands across level ranges. The frame says the band. The level says the exact place.
+
+Modifier runs from -5 to +5. Time is seconds between hits. Damage and DPS are the level 1 values.
+
+<a id="modifier-at-level-1"></a>
+
+### 4.4 Modifier at level 1
+
+Only the modifier changes. Damage then follows each weapon’s Time.
+
+| Modifier | DPS |
+|---------:|----:|
+| -5 | 7.5 |
+| -4 | 8 |
+| -3 | 8.5 |
+| -2 | 9 |
+| -1 | 9.5 |
+| 0 | 10 |
+| +1 | 10.5 |
+| +2 | 11 |
+| +3 | 11.5 |
+| +4 | 12 |
+| +5 | 12.5 |
+
+<a id="melee-by-level"></a>
+
+### 4.5 Melee by level
+
+Generated from the level 1 cards. Modifier stays 0. Time stays fixed. DPS follows the curve. Damage is `DPS * Time`.
+
+| Level | DPS | Sword damage | Axe damage | Club damage |
+|------:|----:|-------------:|-----------:|------------:|
+| 1 | 10 | 5 | 10 | 20 |
+| 2 | 30 | 15 | 30 | 60 |
+| 3 | 60 | 30 | 60 | 120 |
+| 4 | 100 | 50 | 100 | 200 |
+| 5 | 150 | 75 | 150 | 300 |
+| 6 | 210 | 105 | 210 | 420 |
+| 7 | 280 | 140 | 280 | 560 |
+| 8 | 360 | 180 | 360 | 720 |
+| 9 | 450 | 225 | 450 | 900 |
+| 10 | 550 | 275 | 550 | 1100 |
+| 11 | 660 | 330 | 660 | 1320 |
+| 12 | 780 | 390 | 780 | 1560 |
+| 13 | 910 | 455 | 910 | 1820 |
+| 14 | 1050 | 525 | 1050 | 2100 |
+| 15 | 1200 | 600 | 1200 | 2400 |
+| 16 | 1360 | 680 | 1360 | 2720 |
+| 17 | 1530 | 765 | 1530 | 3060 |
+| 18 | 1710 | 855 | 1710 | 3420 |
+| 19 | 1900 | 950 | 1900 | 3800 |
+| 20 | 2100 | 1050 | 2100 | 4200 |
+| 21 | 2310 | 1155 | 2310 | 4620 |
+| 22 | 2530 | 1265 | 2530 | 5060 |
+| 23 | 2760 | 1380 | 2760 | 5520 |
+| 24 | 3000 | 1500 | 3000 | 6000 |
+| 25 | 3250 | 1625 | 3250 | 6500 |
+| 26 | 3510 | 1755 | 3510 | 7020 |
+| 27 | 3780 | 1890 | 3780 | 7560 |
+| 28 | 4060 | 2030 | 4060 | 8120 |
+| 29 | 4350 | 2175 | 4350 | 8700 |
+| 30 | 4650 | 2325 | 4650 | 9300 |
+| 31 | 4960 | 2480 | 4960 | 9920 |
+| 32 | 5280 | 2640 | 5280 | 10560 |
+| 33 | 5610 | 2805 | 5610 | 11220 |
+| 34 | 5950 | 2975 | 5950 | 11900 |
+| 35 | 6300 | 3150 | 6300 | 12600 |
+| 36 | 6660 | 3330 | 6660 | 13320 |
+| 37 | 7030 | 3515 | 7030 | 14060 |
+| 38 | 7410 | 3705 | 7410 | 14820 |
+| 39 | 7800 | 3900 | 7800 | 15600 |
+| 40 | 8200 | 4100 | 8200 | 16400 |
+| 41 | 8610 | 4305 | 8610 | 17220 |
+| 42 | 9030 | 4515 | 9030 | 18060 |
+| 43 | 9460 | 4730 | 9460 | 18920 |
+| 44 | 9900 | 4950 | 9900 | 19800 |
+| 45 | 10350 | 5175 | 10350 | 20700 |
+| 46 | 10810 | 5405 | 10810 | 21620 |
+| 47 | 11280 | 5640 | 11280 | 22560 |
+| 48 | 11760 | 5880 | 11760 | 23520 |
+| 49 | 12250 | 6125 | 12250 | 24500 |
+| 50 | 12750 | 6375 | 12750 | 25500 |
+| 51 | 13260 | 6630 | 13260 | 26520 |
+| 52 | 13780 | 6890 | 13780 | 27560 |
+| 53 | 14310 | 7155 | 14310 | 28620 |
+| 54 | 14850 | 7425 | 14850 | 29700 |
+| 55 | 15400 | 7700 | 15400 | 30800 |
+| 56 | 15960 | 7980 | 15960 | 31920 |
+| 57 | 16530 | 8265 | 16530 | 33060 |
+| 58 | 17110 | 8555 | 17110 | 34220 |
+| 59 | 17700 | 8850 | 17700 | 35400 |
+| 60 | 18300 | 9150 | 18300 | 36600 |
+
+<a id="flavor"></a>
+<a id="melee-flavor"></a>
+
+### 4.6 Flavor
+
+The baseline keeps weapons comparable. Flavor makes the choice.
+
+A weapon spends its baseline on a pattern: hit size, speed, recovery, and armor interaction. A small power gap is allowed when the weapon pays for it somewhere else.
+
+Melee has no ammo. Recovery after the swing does the job reload does for a gun.
+
+| Weapon | Time | Hit | Hook |
+|--------|-----:|-----|------|
+| [Sword](#sword) | 0.50 | lighter cuts | quick |
+| [Axe](#axe) | 1.00 | solid | average pace |
+| [Club](#club) | 2.00 | heavy, blunt | slow |
+| [Ragnarok Warblade](#ragnarok-warblade) | TBD | TBD | Vibroblade for close combat |
+| [Juggernaut Gauntlet](#juggernaut-gauntlet) | TBD | TBD | Kinetic energy melee weapon |
+| [Daggerfang Knife](#daggerfang-knife) | TBD | TBD | Monofilament blade |
+
+- **Sword** — spends the gap between hits. Smaller cuts, more swings.
+- **Axe** — the average melee pace. Solid hit, solid recovery.
+- **Club** — spends time. Larger hit, longer opening after the swing.
+
+One clear hook per weapon. Extra hooks stacked on the same card stop it being a choice.
+
+<a id="quality-and-condition"></a>
+
+### 4.7 Quality and condition
+
+Quality stays the shared five-step mark: Crude, Plain, Good, Superior, Pristine — [production.md](../production.md#progression--quality).
+
+On weapons, quality’s job is **condition**:
+
+- Crude wears fast and fails soon.
+- Pristine holds together longer and asks for less repair.
+- Use lowers condition.
+- Repair restores it. Crafting, a bench, and materials such as Metal or Fabric are the working costs.
+
+A worn weapon can lose effectiveness or fail a check more often. Wear should stay slow enough that the board does not fill with repair chores. Crude wears faster than Pristine.
+
+Quality does not own the level baseline. A Crude club and a Pristine club can share a level and still differ in upkeep.
+
+The older quality factor that scaled weapon damage lives in [production.md](../production.md#quality-formulas) until that section is brought in line with this doc. Weapon power follows level. Quality follows condition.
+
+<a id="rarity"></a>
+
+### 4.8 Rarity
+
+Rarity is how often a weapon or its blueprint appears. It is separate from level and from quality.
+
+A rare find can sit **slightly above** the baseline curve, so the search is worth it. The weapon modifier is the working place for that small tint, inside -5 to +5. A rare level 6 weapon can beat a common level 6 weapon and still lose to a common level 8.
+
+A rare weapon on the board is a one-time prize. A rare blueprint lets the colony try to make more, at a cost in skill, materials, and time. The small bonus belongs on the weapon. The blueprint unlocks the pattern.
+
+Drop sources, weights, and the exact bonus stay open.
+
+<a id="drops"></a>
+
+### 4.9 Drops
+
+Drop rules come later. The working example:
+
+A **level 36** exploration card can drop items around **level 36 ± 5**, so levels 31–41.
+
+The source sets the level band. Quality and rarity can still roll inside that band. A level 36 card should not casually hand out a level 60 weapon.
+
+With modifier 0, 31 → 4960 and 41 → 8610. A ±5 level window is already a wide power spread, so HP and armor on the same card need to expect that range.
+
+<a id="sword"></a>
+<a id="71-sword"></a>
+
+### 4.10 Sword
+
+- **Slot:** Melee
+- **Role:** Quick melee weapon. Lighter cuts, more swings.
+- **Time:** `0.50` s between hits.
+- **Level:** 1–60. Level 1: Damage 5, DPS 10, modifier 0 — [4.5 Melee by level](#melee-by-level).
+- **Frequency:** TBD
+- **Status:** Working.
+
+<a id="axe"></a>
+<a id="72-axe"></a>
+
+### 4.11 Axe
+
+- **Slot:** Melee
+- **Role:** Average melee pace. Solid hit, solid recovery.
+- **Time:** `1.00` s between hits.
+- **Level:** 1–60. Level 1: Damage 10, DPS 10, modifier 0 — [4.5 Melee by level](#melee-by-level).
+- **Frequency:** TBD
+- **Status:** Working.
+
+<a id="club"></a>
+<a id="73-club"></a>
+
+### 4.12 Club
+
+- **Slot:** Melee
+- **Role:** Slow melee weapon. Larger hit, longer opening after the swing.
+- **Time:** `2.00` s between hits.
+- **Level:** 1–60. Level 1: Damage 20, DPS 10, modifier 0 — [4.5 Melee by level](#melee-by-level).
+- **Frequency:** TBD
+- **Status:** Working.
+
+<a id="ragnarok-warblade"></a>
+<a id="74-ragnarok-warblade"></a>
+
+### 4.13 Ragnarok Warblade
+
+- **Slot:** Melee
+- **Kind:** Vibroblade for close combat
+- **Level / Frequency / Time / Damage / DPS:** TBD
+- **Status:** Named card.
+
+<a id="juggernaut-gauntlet"></a>
+<a id="75-juggernaut-gauntlet"></a>
+
+### 4.14 Juggernaut Gauntlet
+
+- **Slot:** Melee
+- **Kind:** Kinetic energy melee weapon
+- **Level / Frequency / Time / Damage / DPS:** TBD
+- **Status:** Named card.
+
+<a id="daggerfang-knife"></a>
+<a id="76-daggerfang-knife"></a>
+
+### 4.15 Daggerfang Knife
+
+- **Slot:** Melee
+- **Kind:** Monofilament blade
+- **Level / Frequency / Time / Damage / DPS:** TBD
+- **Status:** Named card.
 
 ---
 
-## 9. Ammo
+<a id="ranged"></a>
 
-Loadout slot that holds ammunition for the equipped **Ranged** weapon. Each ammunition card is one cartridge. Cartridge types, level bonuses, and gun use live in [ammunition.md](ammunition.md).
+## 5. Ranged
 
-The slot is the pocket. The cartridge cards are the consumables. How personal Ammo and the ammo locker meet is open. Catalog TBD.
+Farther targets over multiple fields. Exact reach TBD. Named ranged cards stay TBD until those fields are written.
+
+Weapon numbers follow the [4.1 Level curve](#level-curve), [4.3 Weapon config](#weapon-config), [4.2 Hit resolve](#hit-resolve), [4.7 Quality and condition](#quality-and-condition), [4.8 Rarity](#rarity), and [4.9 Drops](#drops) in [4. Melee](#melee).
+
+<a id="ranged-flavor"></a>
+
+### 5.1 Flavor
+
+The baseline keeps weapons comparable. Flavor makes the choice.
+
+A ranged weapon spends its baseline on a pattern: hit size, speed, ammo, capacity, reload, and reach. A small power gap is allowed when the weapon pays for it somewhere else.
+
+Ammo, capacity, and reload make ranged flavor easier to read.
+
+A Remington shotgun and a Franchi over/under can sit near the same level and still differ: shell count, reload break, first-shot weight, spread, and close-range behavior. One can fire longer. The other can hit hard twice, then pause.
+
+Ranged shots still spend the ammo slot when that rule is on — [character.md](character.md#49-ammo). Which named gun spends which cartridge stays TBD.
+
+<a id="rusty-spinner"></a>
+<a id="81-rusty-spinner"></a>
+
+### 5.2 Rusty Spinner
+
+- **Slot:** Ranged
+- **Kind:** Handgun
+- **Ammo / Level / Frequency / numbers:** TBD
+- **Status:** Named card.
+
+<a id="six-bang-special"></a>
+<a id="82-six-bang-special"></a>
+
+### 5.3 Six-Bang Special
+
+- **Slot:** Ranged
+- **Kind:** Revolver or multi-shot pistol
+- **Ammo / Level / Frequency / numbers:** TBD
+- **Status:** Named card.
+
+<a id="viper-mk-7"></a>
+<a id="83-viper-mk-7"></a>
+
+### 5.4 Viper Mk-7
+
+- **Slot:** Ranged
+- **Kind:** Compact handgun
+- **Ammo / Level / Frequency / numbers:** TBD
+- **Status:** Named card.
+
+<a id="cyclone-smg"></a>
+<a id="84-cyclone-smg"></a>
+
+### 5.5 Cyclone SMG
+
+- **Slot:** Ranged
+- **Kind:** High-RPM submachine gun
+- **Ammo / Level / Frequency / numbers:** TBD
+- **Status:** Named card.
+
+<a id="havoc-12"></a>
+<a id="85-havoc-12"></a>
+
+### 5.6 Havoc-12
+
+- **Slot:** Ranged
+- **Kind:** Heavy shotgun
+- **Ammo / Level / Frequency / numbers:** TBD
+- **Status:** Named card.
+
+<a id="thunderstrike-50"></a>
+<a id="86-thunderstrike-50"></a>
+
+### 5.7 Thunderstrike .50
+
+- **Slot:** Ranged
+- **Kind:** Sniper rifle
+- **Ammo / Level / Frequency / numbers:** TBD
+- **Status:** Named card.
+
+<a id="reaper-x9"></a>
+<a id="87-reaper-x9"></a>
+
+### 5.8 Reaper X9
+
+- **Slot:** Ranged
+- **Kind:** Assault rifle
+- **Ammo / Level / Frequency / numbers:** TBD
+- **Status:** Named card.
+
+<a id="stormbreaker-lmg"></a>
+<a id="88-stormbreaker-lmg"></a>
+
+### 5.9 Stormbreaker LMG
+
+- **Slot:** Ranged
+- **Kind:** Light machine gun
+- **Ammo / Level / Frequency / numbers:** TBD
+- **Status:** Named card.
+
+<a id="titan-railgun"></a>
+<a id="89-titan-railgun"></a>
+
+### 5.10 Titan Railgun
+
+- **Slot:** Ranged
+- **Kind:** Electromagnetic long-range weapon
+- **Ammo / Level / Frequency / numbers:** TBD
+- **Status:** Named card.
+
+<a id="specter-gauss-rifle"></a>
+<a id="810-specter-gauss-rifle"></a>
+
+### 5.11 Specter Gauss Rifle
+
+- **Slot:** Ranged
+- **Kind:** Silent precision gauss rifle
+- **Ammo / Level / Frequency / numbers:** TBD
+- **Status:** Named card.
+
+<a id="nova-plasma-rifle"></a>
+<a id="811-nova-plasma-rifle"></a>
+
+### 5.12 Nova Plasma Rifle
+
+- **Slot:** Ranged
+- **Kind:** High-energy directed weapon
+- **Ammo / Level / Frequency / numbers:** TBD
+- **Status:** Named card.
+
+<a id="ion-fang-pistol"></a>
+<a id="812-ion-fang-pistol"></a>
+
+### 5.13 Ion Fang Pistol
+
+- **Slot:** Ranged
+- **Kind:** Energy sidearm
+- **Ammo / Level / Frequency / numbers:** TBD
+- **Status:** Named card.
+
+<a id="helix-beam-carbine"></a>
+<a id="813-helix-beam-carbine"></a>
+
+### 5.14 Helix Beam Carbine
+
+- **Slot:** Ranged
+- **Kind:** Focused laser weapon
+- **Ammo / Level / Frequency / numbers:** TBD
+- **Status:** Named card.
+
+<a id="onyx-emp-launcher"></a>
+<a id="814-onyx-emp-launcher"></a>
+
+### 5.15 Onyx EMP Launcher
+
+- **Slot:** Ranged
+- **Kind:** Electromagnetic pulse launcher
+- **Ammo / Level / Frequency / numbers:** TBD
+- **Status:** Named card.
+
+<a id="eclipse-tactical-crossbow"></a>
+<a id="815-eclipse-tactical-crossbow"></a>
+
+### 5.16 Eclipse Tactical Crossbow
+
+- **Slot:** Ranged
+- **Kind:** Smart bolts and tracking
+- **Ammo / Level / Frequency / numbers:** TBD
+- **Status:** Named card.
 
 ---
 
-## Notes
+<a id="unassigned"></a>
+<a id="13-unassigned"></a>
+<a id="explosives"></a>
 
-### Open
+## 6. Explosives
 
-- Craft flow: Scrap → Workshop → Item on board, then equip **vs** spawn into a free slot (lean: board-then-equip).
+Explosive Item cards. Scorcher Pyrocharge is the named card in this category. Which character slot it occupies stays TBD. Keep missing numbers as TBD.
+
+<a id="scorcher-pyrocharge"></a>
+<a id="131-scorcher-pyrocharge"></a>
+
+### 6.1 Scorcher Pyrocharge
+
+- **Category:** Explosives
+- **Slot:** TBD
+- **Kind:** Thermal-based explosive
+- **Level / Frequency / numbers:** TBD
+- **Status:** Named card.
+
+---
+
+<a id="food"></a>
+<a id="10-food"></a>
+<a id="1-food"></a>
+<a id="consumables"></a>
+
+## 7. Food
+
+**Food** is the resource group. Cards in this group refill a character’s **hunger bar**. Different foods can exist, each with its own parameters. Fruit, raw Meat, dried meat, a cooked meal, and a packed ration can sit in the same economy and still play differently.
+
+Every food card carries at least:
+
+| Parameter | Job |
+|-----------|-----|
+| **Feed value** | How much hunger the card restores when eaten |
+| **Rot timer** | How long the card stays food before it rots |
+
+- The rot timer runs on the realtime clock. **Pause** stops it.
+- A meal refills hunger by that card’s **feed value** — [character.md](character.md#33-hunger), [gameplay.md](../gameplay.md#hunger).
+- Feed and rot sit on top of the shared quality scale.
+- Personal **Rations** stay the kit slot that can carry food. Whether a meal spends that slot, colony stock, or both is open.
+- Colony Food-0 remains a lose — [gameplay.md](../gameplay.md#win--lose-first-scenario-working).
+- Starter sites can keep yielding Food-group goods in the early sketch. Named foods such as fruit, dried meat, and a cooked meal can join later.
+- Fridge / cold store already ties power to spoil. How storage changes the rot timer stays open — [logistics.md](../logistics.md).
+
+Exact feed values, rot lengths, and what a fully rotten card becomes stay open for playtest.
+
+Identical Food-group cards **stack** and store — [logistics.md](../logistics.md#stacks).
+
+Named edible cards live under [Bulk](#bulk). **Meat** is [10.1 Meat](#meat).
+
+---
+
+<a id="healing"></a>
+<a id="11-healing"></a>
+<a id="2-healing"></a>
+
+## 8. Healing
+
+Healing cards restore **HP**. First aid, a med kit, and later treatments can differ by parameters.
+
+Every healing card carries at least:
+
+| Parameter | Job |
+|-----------|-----|
+| **Heal value** | How much HP the card restores when the treatment finishes |
+| **Apply time** | How long the treatment takes |
+
+- Healing cards have **no rot timer**. They stay usable until spent.
+- Apply time runs on the realtime clock. **Pause** stops it.
+- A finished treatment restores HP by that card’s **heal value** — [character.md](character.md#31-hp), [gameplay.md](../gameplay.md#combat).
+- Heal value and apply time sit on top of the shared quality scale.
+- Backpack lean already allows later healing in carried kit.
+- Fridge notes already allow meds in cold store. Healing cards do not use food’s spoil clock.
+- Rest recovery stays the current wounded rule until a later call joins the two.
+
+Exact heal values, apply times, who applies the card, and how this sits beside rest recovery stay open for playtest.
+
+No named healing cards yet.
+
+---
+
+<a id="ammunition"></a>
+<a id="12-ammunition"></a>
+<a id="3-ammunition"></a>
+
+## 9. Ammunition
+
+Each ammunition card represents **one cartridge**. A shot spends a matching cartridge. How that cartridge is used follows the gun the character is using.
+
+The character **Ammo** slot stays the loadout pocket. Identical cartridge cards **stack** and store — [logistics.md](../logistics.md#stacks). The ammo locker keeps rounds off the open mat — [location.md](location.md#ammo-locker).
+
+Every ammunition card has a **level**. Level can affect:
+
+| Level effect | Job |
+|--------------|-----|
+| **Damage bonus** | Raises the shot’s damage |
+| **Penetration** | Avoid-armor bonus: how much of the target’s armor the shot gets past |
+| **Skill-check bonus** | Potential bonus to the ranged skill check |
+
+Whether ammunition level is the shared Crude–Pristine quality scale, or its own ammo level, stays open — [production.md](../production.md#progression--quality).
+
+- One card = one cartridge.
+- The equipped gun decides which cartridge type it can fire.
+- A ranged shot spends one matching cartridge from the character’s ammo, unless a later gun rule spends more.
+- Wrong type, or an empty ammo supply, means that gun cannot fire that shot. Exact fail text stays open.
+- Level bonuses apply on top of the gun’s own damage and the character’s **Ranged** — [character.md](character.md#48-ranged).
+
+Which named gun spends which cartridge stays TBD.
+
+<a id="arrows"></a>
+<a id="121-arrows"></a>
+<a id="1-arrows"></a>
+
+### 9.1 Arrows
+
+- **Gun:** Bow
+- **Card rule:** One card = one arrow
+- **Level / Frequency:** TBD
+- **Status:** Working.
+
+<a id="bolts"></a>
+<a id="122-bolts"></a>
+<a id="2-bolts"></a>
+
+### 9.2 Bolts
+
+- **Gun:** Crossbow
+- **Card rule:** One card = one bolt
+- **Level / Frequency:** TBD
+- **Status:** Working.
+
+<a id="shotgun-shells"></a>
+<a id="123-shotgun-shells"></a>
+<a id="3-shotgun-shells"></a>
+
+### 9.3 Shotgun shells
+
+- **Gun:** Shotgun
+- **Card rule:** One card = one shell
+- **Level / Frequency:** TBD
+- **Status:** Working.
+
+<a id="9mm"></a>
+<a id="124-9mm"></a>
+<a id="4-9mm"></a>
+
+### 9.4 9mm
+
+- **Gun:** Pistol / SMG-class
+- **Card rule:** One card = one 9mm round
+- **Level / Frequency:** TBD
+- **Status:** Working.
+
+<a id="556"></a>
+<a id="125-556"></a>
+<a id="5-556"></a>
+
+### 9.5 5.56
+
+- **Gun:** Rifle
+- **Card rule:** One card = one 5.56 round
+- **Level / Frequency:** TBD
+- **Status:** Working.
+
+<a id="762"></a>
+<a id="126-762"></a>
+<a id="6-762"></a>
+
+### 9.6 7.62
+
+- **Gun:** Rifle
+- **Card rule:** One card = one 7.62 round
+- **Level / Frequency:** TBD
+- **Status:** Working.
+
+<a id="sniper-ammo"></a>
+<a id="127-sniper-ammo"></a>
+<a id="7-sniper-ammo"></a>
+
+### 9.7 Sniper ammo
+
+- **Gun:** Sniper rifle
+- **Card rule:** One card = one cartridge
+- **Caliber:** 12-something; exact name TBD
+- **Level / Frequency:** TBD
+- **Status:** Working.
+
+---
+
+<a id="bulk"></a>
+
+## 10. Bulk
+
+Stackable cards. Identical copies stack and store. Chain detail stays in [production.md](../production.md#inventory).
+
+**Meat** is a bulk card in the Food resource group. Feed value and rot timer live on that card — [7. Food](#food).
+
+<a id="meat"></a>
+<a id="101-meat"></a>
+<a id="11-meat"></a>
+
+### 10.1 Meat
+
+- **Group:** Food
+- **Job:** Raw food from hunt or livestock. Edible, with feed value and a rot timer.
+- **Carry:** Can sit in the **Rations** slot.
+- **Source:** Hunt on Rural or Forest; Pasture livestock.
+- **Availability / Frequency / feed / rot:** TBD
+- **Status:** Working. Whether Meat counts toward the Food-0 lose stays open. Cook later can raise feed, rot time, and quality.
+
+<a id="wood"></a>
+
+### 10.2 Wood
+
+- **Group:** Timber
+- **Job:** Build, craft, and later fuel sink.
+- **Source:** Forest harvest.
+- **Availability / Frequency:** TBD
+- **Status:** Working. Exact Forest count and build costs TBD.
+
+<a id="iron-ore"></a>
+
+### 10.3 Iron ore
+
+- **Group:** Ore
+- **Job:** Smelter input. Working recipe: **Iron ore ×2 → Metal ×1**.
+- **Source:** Mine.
+- **Availability / Frequency:** TBD
+- **Status:** Working.
+
+<a id="metal"></a>
+
+### 10.4 Metal
+
+- **Group:** Refined
+- **Job:** Structure, weapons, and craft sink.
+- **Source:** City salvage, or Smelter from Iron ore.
+- **Availability / Frequency:** TBD
+- **Status:** Working.
+
+<a id="fabric"></a>
+
+### 10.5 Fabric
+
+- **Group:** Soft goods
+- **Job:** Wear, cloth, and leather sink.
+- **Source:** Suburbs; later Field fiber and Pasture wool.
+- **Availability / Frequency:** TBD
+- **Status:** Working.
+
+<a id="power-cells"></a>
+
+### 10.6 Power Cells
+
+- **Group:** Power
+- **Job:** Packed portable power. Fridge and machines spend these.
+- **Source:** Pack from Raw Power.
+- **Availability / Frequency:** TBD
+- **Status:** Working.
+
+---
+
+<a id="notes"></a>
+
+## 11. Notes
+
+<a id="open"></a>
+
+### 11.1 Open
+
+- Craft flow: Workshop makes an Item on the board, then the player equips it **vs** spawn into a free slot (lean: board-then-equip).
 - Crowbar dual-tag (tool vs melee).
 - Medkit heal job; Helmet vs Armor Defence split.
-- Rations and Ammo: unique Item, nested stack, or both; link to colony Food / ammo bulk.
+- Rations slot: which Food-group cards it can hold; meal spends slot, colony Food, or both.
+- Ammo slot: how personal cartridge stacks meet the ammo locker.
 - Backpack numbers: haul cap, ration cap, quality steps.
-- Concrete catalog (pipe, pistol, rifle, jacket, …).
-- Consumable catalogs and parameters — [consumables.md](consumables.md).
-- Ammunition types, level bonuses, and cartridge rules — [ammunition.md](ammunition.md).
+- Playtest tune for melee times: sword 0.50 s, axe 1.00 s, club 2.00 s.
+- Which modifier each weapon gets, inside -5 to +5. Current set uses 0.
+- Minimum HP loss on a connected hit.
+- Armor curve, and whether armor is per hit or per second.
+- Skill-check formula, and whether a failed check misses or glances.
+- Quality wear rate, repair cost, and how wear changes a fight.
+- Rarity tiers, find weights, and the size of the rare bonus.
+- Level range per weapon, if some weapons should not exist at level 1.
+- Drop tables beyond the level 36 ± 5 example.
+- How weapon level sits next to character skill level, without both feeding the same curve.
+- Numbers for named weapons beyond Sword, Axe, and Club.
+- Ammo type per ranged weapon.
+- Scorcher Pyrocharge slot.
+- Six-Bang Special: revolver or multi-shot pistol.
+- Named Food-group cards beyond Meat; feed values; rot lengths; fully rotten outcome.
+- Whether two food cards stack only when name, quality, and remaining rot all match.
+- First healing cards; heal values; apply times; who applies a healing card.
+- Whether a meal spends Rations, colony stock, or both.
+- Healing beside rest recovery; whether apply occupies the person.
+- Exact sniper caliber name.
+- Further ammo types beyond the starter list.
+- Whether ammo level is shared quality or a separate ammo level.
+- Exact damage, penetration, and skill-check numbers per ammo level.
+- Whether the skill-check bonus is in the first playable.
+- Whether any gun spends more than one cartridge per shot.
+- Whether spent cartridges leave a recoverable card, or vanish.
+- Whether colony Food stacks stay bulk cards or fold fully into Item consumables — [overview.md](../overview.md#card-types-mvp).
 
-### Related
+### 11.2 Related
 
-- [consumables.md](consumables.md) · [ammunition.md](ammunition.md) · [character.md](character.md) · [location.md](location.md) · [farming.md](farming.md) · [weapons.md](../weapons.md) · [production.md](../production.md) · [gameplay.md](../gameplay.md) · [logistics.md](../logistics.md)
+- [character.md](character.md) · [location.md](location.md) · [production.md](../production.md) · [gameplay.md](../gameplay.md) · [logistics.md](../logistics.md)
