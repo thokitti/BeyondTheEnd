@@ -24,7 +24,7 @@ Archive: `Old/production-chain-design/`, `Old/production-chain-breakdown/` — r
 
 | Term | Meaning |
 |------|---------|
-| **Bulk goods** | Fungible stackable cards — Food, Metal, Fabric, Power Cells, later coal / fuel / ammo |
+| **Bulk goods** | Stackable cards — Metal, Fabric, Power Cells, later coal / fuel / ammo. Food cards stack and store too, and each food also carries its own feed and rot parameters |
 | **Local** | Flows only between adjacent cards — e.g. Raw Power (not a HUD counter) |
 | **Items** | Named gear cards inside characters; some Locations later — [item.md](cards/item.md) |
 | **Scrap** | Retired as a Resource name — split into **Metal** + **Fabric** |
@@ -37,7 +37,7 @@ Archive: `Old/production-chain-design/`, `Old/production-chain-breakdown/` — r
 | Form | What | Where |
 |------|------|--------|
 | **Local** | Ephemeral, layout-forced | Between neighbors |
-| **Bulk goods** | Amount matters; identical cards stack | Resource seats, storage, HUD totals |
+| **Bulk goods** | Amount matters; identical cards stack. Food also differs by card parameters | Resource seats, storage, HUD totals |
 | **Items** | Identity + choice | Inside character loadout; some Locations later |
 
 **Decision rule**
@@ -66,18 +66,40 @@ No relay hops for now (direct neighbors only).
 
 | Name | Role |
 |------|------|
-| **Food** | Fills character hunger bars; colony lose pressure at Food 0; same five **quality** steps as every other card, without separate Bread cards |
+| **Food** | Fills character hunger bars; colony lose pressure at Food 0; each food card has a **feed value** and a **rot timer** — [Food cards](#food-cards) |
 | **Metal** | Structure, weapons, craft sink |
 | **Fabric** | Wear, soft goods, cloth/leather sink |
 | **Power Cells** | Packed portable power; fridge and machines spend these |
 
 Later bulk, not locked: coal, fuel, ammo, Parts, Chemicals. Rare unique salvage stays an Item / blueprint card.
 
-**Dual-use:** spend Food now or feed a Cook step for higher quality; spend Metal/Fabric on buildings vs Items.
+**Dual-use:** eat Food now, or feed a Cook step that can change feed value, rot time, and quality; spend Metal/Fabric on buildings vs Items.
 
 ### Items
 
 Quality-marked cards in nine kit subcategories: Goggles, Helmet, Rations, Tool, Armor, Backpack, Melee, Ranged, Ammo. See [item.md](cards/item.md), loadout in [character.md](cards/character.md).
+
+---
+
+## Food cards
+
+Food is a family of cards. Different foods can exist, each with its own parameters. Fruit, dried meat, a cooked meal, and a packed ration can sit in the same economy and still play differently.
+
+Every food card carries at least:
+
+| Parameter | Job |
+|-----------|-----|
+| **Feed value** | How much hunger the card restores when eaten |
+| **Rot timer** | How long the card stays food before it rots |
+
+- The rot timer runs on the realtime clock. **Pause** stops it.
+- Identical food cards still **stack** and store — [logistics.md](logistics.md#stacks).
+- A meal refills a character’s hunger bar by that card’s **feed value** — [gameplay.md](gameplay.md#hunger).
+- Food cards still use the shared **quality** scale. Feed and rot are the extra food parameters on top of that scale.
+- Starter sites can keep yielding Food in the early sketch. Named food cards with their own feed and rot land as the catalog is written.
+- Fridge / cold store already ties power to spoil. How storage changes the rot timer stays open — [logistics.md](logistics.md).
+
+Exact feed values, rot lengths, the first food catalog, and what a fully rotten card becomes stay open for playtest.
 
 ---
 
@@ -165,7 +187,7 @@ Recipe triangle — [gameplay.md](gameplay.md#production-adjacency-recipes) · s
 
 | Chain | Sketch |
 |-------|--------|
-| Food | Rural / Farm → Food (quality↑ later via Cook) |
+| Food | Rural / Farm → food cards (Cook later can raise feed, rot time, and quality) |
 | Metal | City / Mine → Metal → Workshop Items or buildings |
 | Fabric | Suburbs / (later Pasture) → Fabric → wear |
 | Power | Generator → Raw Power (Local) → pack → Power Cells |
@@ -209,7 +231,7 @@ Canon path: [technology.md](technology.md).
 - **Vehicles** + expedition Locations as adjacency hubs; cart / pickup as transporter — [logistics.md](logistics.md)
 - Endgame tribe **~20–40** people, expedition spares, multi-ending landmarks — [ip.md](ip.md)  
 - Engineering / unlocks: [technology.md](technology.md) · catalog [blueprints.md](blueprints.md)
-- Cook/Bakery multi-step Food quality line  
+- Cook/Bakery food line: recipes that change feed value, rot timer, and quality  
 
 ---
 
@@ -224,7 +246,9 @@ Canon path: [technology.md](technology.md).
 
 ## Open / tune
 
-- Exact build costs and storage caps  
+- Exact build costs and storage caps
+- First food catalog; feed values; rot lengths; what a fully rotten card becomes
+- Whether two food cards stack only when name, quality, and remaining rot all match
 - Quality mark on the card, readable in a stack  
 - Early storage: must Granary exist vs starter site drops stacks on a seat  
 - Logistics opens: [logistics.md](logistics.md#open)

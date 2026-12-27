@@ -30,7 +30,7 @@ Melee / explore stay on the worker ring unless a later rule says otherwise.
 
 ## Stacks
 
-Identical bulk cards **stack**. The run **starts** with max **3** on one cell / seat.
+Identical bulk cards **stack**. The run **starts** with max **3** on one cell / seat. Feed value and rot timer live on the food card — [production.md](production.md#food-cards).
 
 Three copies of [Stack Size](blueprints.md#11-stack-size) each raise that cap by **+1** when engineered. All three finished → max **6**. Same plan, same name: the copies are identical.
 
@@ -73,11 +73,11 @@ Typed storage, working examples:
 | **Fridge / cold store** | Food, maybe meds | Working cap **20**; needs a **Power Cell** every now and then |
 | **Crate / general store** | Early mixed or typed stash | Smaller cap |
 
-If a fridge loses power: capacity drops and/or Food spoils / quality drops. Exact timer TBD.
+If a fridge loses power: capacity drops and/or Food spoils / quality drops. Food cards already have a **rot timer**; how Granary vs fridge changes that timer stays open. Exact fridge interval TBD.
 
 Storage is how the colony beats the stack cap without flooding the mat.
 
-HUD may still show totals (Food 14). The cards themselves live in stacks, storage, hands, and loadouts.
+HUD may still show totals (Food 14). The cards themselves live in stacks, storage, hands, and loadouts. A Food total is a count of food cards; feed value and remaining rot stay on the cards.
 
 ---
 
@@ -124,7 +124,8 @@ Wounds and people pulled into a fight cut staffing immediately.
 
 - Consume pick-order when several input stacks qualify.
 - Adjacent feed: always, bonus, or output-to-neighbor only.
-- Fridge power interval; spoil vs capacity drop.
+- Fridge power interval; spoil vs capacity drop; how storage changes a food card’s rot timer.
+- Food stack identity once cards can differ by remaining rot.
 - Cart move speed and haul size; path length.
 - Whether ammo is bulk cards or a small Resource face on cards.
 - HUD totals vs pure mat counting.

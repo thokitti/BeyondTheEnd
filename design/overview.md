@@ -61,7 +61,7 @@ Shared mat chrome: **name on top**, so a stack still reads. Mat types share one 
 | **Blueprint** *(working)* | [blueprints.md](blueprints.md) | Scarce plans; engineer into Locations, recipes, enhancements, colony rules, story | Blue body; plan face; looks unfinished until people finish it |
 | **Story** | [cards/story.md](cards/story.md) | Intro + lore beats; **not** board adjacency | Narrative card: A3 layout; not a mat frame |
 
-**Bulk goods** (Food, Metal, Fabric, Power Cells) are already mat cards. Whether they stay their own type or fold into **Item** is still open. Either way they need a stack-readable name band.
+**Bulk goods** (Food, Metal, Fabric, Power Cells) are already mat cards. Whether they stay their own type or fold into **Item** is still open. Either way they need a stack-readable name band. Food cards also carry **feed value** and a **rot timer**, so different foods can exist — [production.md](production.md#food-cards).
 
 **Intro:** ten story cards (Discovery → New Dawn) live in [cards/story.md](cards/story.md). Leave that sequence as written.
 
@@ -87,7 +87,7 @@ Deferred (not MVP systems): deep faction kits, named items, rarity, procedural l
 
 ## Open / tune later
 
-Tracked in detail under [gameplay.md](gameplay.md#open--tune): survive duration, food-fail grace, hunger drain and meal refill, staffing caps, combat variance, clock / pause / speed, work-skill names, quality formulas, HP/damage from gear.
+Tracked in detail under [gameplay.md](gameplay.md#open--tune): survive duration, food-fail grace, hunger drain, food feed and rot, staffing caps, combat variance, clock / pause / speed, work-skill names, quality formulas, HP/damage from gear.
 
 ---
 

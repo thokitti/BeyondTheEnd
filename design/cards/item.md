@@ -74,7 +74,7 @@ Personal food slot on the character. Working job: the person carries a meal for 
 
 Each character also has a **hunger bar** — [character.md](character.md#33-hunger). The slot is carried food. The bar is current hunger.
 
-Colony **Food** stays a bulk card — [production.md](../production.md). Whether a Rations card is a unique Item, a small Food stack, or both is open. Whether a meal spends this slot, colony Food, or both is open. Catalog TBD.
+Food cards carry **feed value** and a **rot timer** — [production.md](../production.md#food-cards). Whether a Rations card is a unique Item, a food card in the slot, or both is open. Whether a meal spends this slot, colony Food, or both is open. Catalog TBD.
 
 ---
 

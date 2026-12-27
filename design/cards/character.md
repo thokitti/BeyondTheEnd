@@ -124,7 +124,7 @@ Outside the named parameters.
 - Each character has a **hunger bar**. Hunger is personal: one bar per person.
 - Vital, like HP. It changes in play. It is not a build param.
 - The bar drains while the realtime clock runs. **Pause** stops the drain — [gameplay.md](../gameplay.md#hunger).
-- A meal refills that person’s bar. Colony **Food** stays the bulk stock and the Food-0 lose — [production.md](../production.md).
+- A meal refills that person’s bar by the eaten food card’s **feed value**. Food cards also rot on a timer — [production.md](../production.md#food-cards). Colony Food-0 remains a lose.
 - Carried **Rations** stay the personal food slot — [item.md](item.md#3-rations). Whether a meal spends Rations, colony Food, or both is open.
 - Drain rate, refill amount, and what a low or empty bar does stay open for playtest.
 
@@ -188,7 +188,7 @@ Feeds the equipped ranged weapon — [item.md](item.md#9-ammo).
 - Numeric ranges for params; soft bonus formulas per Location.
 - How many characters at start; new arrivals → **hand then place** (working lean) — [gameplay.md](../gameplay.md#hand--staging-working).
 - Exact damage formula (Item value × param × quality); ranged reach in fields (lean: multiple fields, not automatically the whole mat).
-- Hunger drain rate and meal refill amount.
+- Hunger drain rate.
 - Whether a meal spends personal Rations, colony Food, or both.
 - What a low or empty hunger bar does to staffing, HP, and the Food-0 lose.
 - Goggles, Helmet, Backpack, and Ammo numbers — [item.md](item.md#open).

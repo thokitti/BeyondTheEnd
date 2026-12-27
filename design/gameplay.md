@@ -26,7 +26,7 @@ Survivor-leader after an asteroid collapse. Grow an outpost through card placeme
 | [Items](cards/item.md) — gear **inside** a character; some Locations later | |
 | Events / threats as designed | |
 | [Blueprints](blueprints.md) — plans in hand until engineered | |
-| **Bulk goods** — Food, Metal, Fabric, Cells, … stack cap starts at 3, up to 6; storage holds more | |
+| **Bulk goods** — Food, Metal, Fabric, Cells, … stack cap starts at 3, up to 6; storage holds more. Food cards also carry feed value and a rot timer | |
 | Cart / pickup — transporter when a person stands beside it | |
 
 **Rule of thumb:** place / fight / choose-which / stack-or-store → card. Local flow → neighbor link. Assembly lines = **adjacent card chains**. Detail: [production.md](production.md), [logistics.md](logistics.md).
@@ -97,9 +97,10 @@ A worker hurt or pulled to the wall stops or slows the chain **now**. Raids are 
 Each character has a **hunger bar**. Hunger is per person.
 
 - The bar drains while the realtime clock runs. Pause stops the drain.
-- A meal refills that person’s bar.
-- Colony **Food** stays bulk stock, storage, and the Food-0 lose. Personal **Rations** stay the kit slot — [cards/character.md](cards/character.md#33-hunger), [cards/item.md](cards/item.md#3-rations).
-- Drain rate, refill amount, meal source (Rations, colony Food, or both), and low / empty effects stay open for playtest.
+- A meal refills that person’s bar by the eaten food card’s **feed value**.
+- Food cards also have a **rot timer**. Rot runs on the same clock. Pause stops it — [production.md](production.md#food-cards).
+- Colony **Food** stays stock, storage, and the Food-0 lose. Personal **Rations** stay the kit slot — [cards/character.md](cards/character.md#33-hunger), [cards/item.md](cards/item.md#3-rations).
+- Hunger drain rate, meal source (Rations, colony Food, or both), and low / empty effects stay open for playtest. Feed values and rot lengths live with the food cards.
 
 World pressure already lists hunger on this clock. The bar is how that pressure shows on each inhabitant.
 
@@ -203,7 +204,8 @@ First playable stays on this short rule. Later runs can last much longer: engine
 - Auto-defend vs order-only fight.
 - Clock speed controls; auto-pause on raid or alert.
 - Production cycle length; explore / labor / recovery durations.
-- Hunger drain rate; meal refill amount; whether a meal spends Rations, colony Food, or both; low / empty hunger effects.
+- Hunger drain rate; whether a meal spends Rations, colony Food, or both; low / empty hunger effects.
+- Food catalog; feed values; rot lengths; fully rotten outcome; storage effect on rot.
 - How new characters arrive.
 - Work-skill names beside Engineering.
 - Quality formula tables.

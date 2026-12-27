@@ -126,7 +126,7 @@ Canon detail: [`design/production.md`](design/production.md).
 | Category | How it moves | Where you see it | Canon examples |
 |----------|--------------|------------------|--------------|
 | **Local** | Adjacency only | Links between neighbors | Raw Power |
-| **Bulk goods** | Stacks, carts, storage | Mat seats + optional HUD totals | Food, Metal, Fabric, Power Cells |
+| **Bulk goods** | Stacks, carts, storage | Mat seats + optional HUD totals | Food, Metal, Fabric, Power Cells. Food cards also carry **feed value** and a **rot timer** |
 | **Item** | Equipped on a character; some Locations later | Nine kit slots | Goggles, Helmet, Rations, Tool, Armor, Backpack, Melee, Ranged, Ammo |
 
 **Design intent:** Local forces layout; bulk cards stack from 3 up to 6 and store in Granary / locker / fridge; Items are chosen objects. Buildings are Location cards you engineer. Chains = adjacency, not belts. Nested pastures = later — see [`design/production.md`](design/production.md), [`design/logistics.md`](design/logistics.md).
@@ -219,7 +219,7 @@ Revisited against the locked design. Defaults below are **working decisions** fo
 | **Missing recipe piece** | **Hard stop** if inputs missing or output seat / storage full. **Crawl or zero** if no fit worker. **Hurt worker** = partial staffing (see below). |
 | **Hurt / recovery** | **Wounded ≈ half staffing.** **Downed = 0.** Recovery: after a short rest duration if still on board and not downed (no extra action for MVP). Exact time open. |
 | **Naming** | Keep **Local**. Bulk goods are stackable cards; HUD may show totals. |
-| **MVP goods list** | **Local:** Raw Power. **Bulk:** Food, Metal, Fabric, Power Cells. Add Parts only if a second chain needs it. |
+| **MVP goods list** | **Local:** Raw Power. **Bulk:** Food, Metal, Fabric, Power Cells. Food cards have feed value and a rot timer, so different foods can exist. Add Parts only if a second chain needs it. |
 | **Local hop / relays** | **Direct neighbors only** for MVP. No cable/relay chaining yet. |
 | **Terrain / location cards** | **Not MVP** — deferred. |
 | **Hybrid / real-time** | **Closed.** Realtime with pause. |
@@ -230,7 +230,8 @@ Revisited against the locked design. Defaults below are **working decisions** fo
 
 - Exact **N** for survive-win, and whether win is survive **or** landmark building (or both as alternate goals).
 - **Food-0 lose** grace duration (leaning long enough that one raid isn’t an instant game over).
-- Hunger drain rate, meal refill, meal source (Rations / colony Food / both), and low / empty hunger effects.
+- Hunger drain rate, meal source (Rations / colony Food / both), and low / empty hunger effects.
+- Food catalog, feed values, rot lengths, fully rotten outcome, and how storage changes rot.
 - Clock speed, auto-pause on raid, strike cooldown, auto-defend vs order-only.
 - Building **worker cap** 2 vs 3 once numbers feel flat or swingy.
 - Whether wounded is strictly **50%** or a discrete “−1 staffing” step.
@@ -268,4 +269,4 @@ Useful `Old/` material when revisiting a section — still not canon:
 
 ---
 
-*Last updated: per-person hunger bar (`design/cards/character.md`, `design/gameplay.md`).*
+*Last updated: food cards with feed value and rot timer (`design/production.md`).*

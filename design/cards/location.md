@@ -163,7 +163,7 @@ Open like a character: closed = fill cue; open = cards inside. Detail: [logistic
 ### 3.1 Granary / Food storage
 
 - **Id:** `location.building.granary`
-- **Role:** Hold Food cards. Working cap **20**.
+- **Role:** Hold Food cards. Working cap **20**. How granary storage affects a food card’s rot timer stays open.
 - **Status:** Working.
 
 ### 3.2 Ammo locker
@@ -175,7 +175,7 @@ Open like a character: closed = fill cue; open = cards inside. Detail: [logistic
 ### 3.3 Fridge / cold store
 
 - **Id:** `location.building.fridge`
-- **Role:** Hold Food (maybe meds). Working cap **20**. Spends a **Power Cell** every now and then; unpowered → capacity drop and/or spoil.
+- **Role:** Hold Food (maybe meds). Working cap **20**. Spends a **Power Cell** every now and then; unpowered → capacity drop and/or spoil. Food rot timers are the spoil clock; how fridge power changes that timer stays open.
 - **Status:** Working.
 
 ### 3.4 Cart / Pickup
