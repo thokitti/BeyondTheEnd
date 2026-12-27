@@ -1,6 +1,6 @@
 import { FRAME_FACE, FRAME_LAYOUT, frameSrc, paperSrc } from "../cardFrame";
 import { CARD_FONTS, CARD_INK } from "../locationData";
-import { type WeaponItem } from "../itemData";
+import { type ItemCard } from "../itemData";
 import { paintCardTitle } from "./paintCardTitle";
 import {
   FACE_PAINT_SCALE,
@@ -33,7 +33,7 @@ function loadImage(src: string): Promise<HTMLImageElement> {
 
 /** Paint an Item face: paper, plate in the window, quality frame, name, quality readout. */
 export async function paintItemFace(
-  item: WeaponItem,
+  item: ItemCard,
   canvas?: HTMLCanvasElement,
   opts?: { labels?: boolean },
 ): Promise<HTMLCanvasElement> {

@@ -27,7 +27,7 @@ Survivor-leader after an asteroid collapse. Grow an outpost through card placeme
 | Crop and animal cards **inside** Field or Pasture, up to 9 — [cards/location.md](cards/location.md#nested) | |
 | Events / threats as designed | |
 | [Blueprints](blueprints.md) — plans in hand until engineered | |
-| **Bulk goods** — Meat, Wood, Iron ore, Metal, Fabric, Cells, … stack cap starts at 3, up to 6; storage holds more. **Food** is the resource group. Food-group cards also carry feed value and a rot timer | |
+| **Bulk goods** — Meat, Wood, Iron ore, Iron bar, Fabric, Cells, … stack cap starts at 3, up to 6; storage holds more. **Food** is the resource group. Food-group cards also carry feed value and a rot timer | |
 | Cart / pickup — transporter when a person stands beside it | |
 
 **Rule of thumb:** place / fight / choose-which / stack-or-store → card. Local flow → neighbor link. Assembly lines = **adjacent card chains**. Detail: [production.md](production.md), [logistics.md](logistics.md).
@@ -165,7 +165,7 @@ Detail: [logistics.md](logistics.md), [cards/location.md](cards/location.md), [c
 | | Local | Bulk goods |
 |---|--------|------------|
 | Moves | Adjacency only | Stacks, carts, storage |
-| MVP examples | Raw Power | Meat, Wood, Iron ore, Metal, Fabric, Power Cells. Food is the resource group |
+| MVP examples | Raw Power | Meat, Wood, Iron ore, Iron bar, Fabric, Power Cells. Food is the resource group |
 
 No Local relay hop for MVP. Full goods rules: [production.md](production.md). Seats, stacks, storage, carts: [logistics.md](logistics.md).
 

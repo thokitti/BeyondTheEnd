@@ -126,7 +126,7 @@ Canon detail: [`design/production.md`](design/production.md).
 | Category | How it moves | Where you see it | Canon examples |
 |----------|--------------|------------------|--------------|
 | **Local** | Adjacency only | Links between neighbors | Raw Power |
-| **Bulk goods** | Stacks, carts, storage | Mat seats + optional HUD totals | Meat, Wood, Iron ore, Metal, Fabric, Power Cells. **Food** is the resource group. Food-group cards also carry **feed value** and a **rot timer** |
+| **Bulk goods** | Stacks, carts, storage | Mat seats + optional HUD totals | Meat, Wood, Iron ore, Iron bar, Fabric, Power Cells. **Food** is the resource group. Food-group cards also carry **feed value** and a **rot timer** |
 | **Item** | On the mat, in hand, in a stack, or equipped in a character slot; some Locations later | Board tile, haul stack, or nine kit slots, plus consumables | Kit slots: Medkit, Helmet, Rations, Tool, Armor, Backpack, Melee, Ranged, Ammo. Consumables: Food-group cards, Healing, Ammunition |
 | **Nested farm cards** | Crop and animal cards inside Field or Pasture | Open the building, up to 9 slots | Crops set Field output. Animals set Pasture output and can breed |
 
@@ -152,7 +152,7 @@ If a character sits adjacent to **two** production buildings, they can provide w
 
 - **Hurt** → may contribute only partial staffing while wounded (reduced rate).
 - **Downed** (or removed) → counts as **no worker** for adjacent recipes while down.
-- If they were the only bridge or the only staff on a critical node, the **entire chain can stall** (e.g. mine still has input + output seats, but nobody able to work → no Metal → workshop starves next).
+- If they were the only bridge or the only staff on a critical node, the **entire chain can stall** (e.g. mine still has input + output seats, but nobody able to work → no Iron bar → workshop starves next).
 
 Working implications (still light on numbers):
 
@@ -161,13 +161,13 @@ Working implications (still light on numbers):
 - Missing / downed worker → idle or crawl; missing source → nothing to process.
 - Soft vs hard failure when a recipe piece is missing remains TBD; wounded = partial is the leaning default.
 
-The board is a **spatial production graph**: rearrange to open or choke chains; killing a bridging worker or filling the only output seat hurts more than “lose 3 Metal.”
+The board is a **spatial production graph**: rearrange to open or choke chains; killing a bridging worker or filling the only output seat hurts more than “lose 3 Iron bar.”
 
 **Example chains:**
-- Mine + workers → **Iron ore**. Smelter + Iron ore → **Metal** stacks / storage.
+- Mine + workers → **Iron ore**. Smelter + Iron ore → **Iron bar** stacks / storage.
 - Forest + workers → **Wood**. Hunt or Pasture → **Meat**.
 - Generator adjacent to Workshop → **raw power** (local only); pack → **Power Cells**.
-- Metal + worker + Workshop → Items / later Parts.
+- Iron bar + worker + Workshop → Items / later Parts.
 - Field + crop cards inside + workers → the planted resources.
 - Pasture + animal cards inside + adjacent animal food + workers → animal yield; matching pairs can breed.
 
@@ -223,7 +223,7 @@ Revisited against the locked design. Defaults below are **working decisions** fo
 | **Missing recipe piece** | **Hard stop** if inputs missing or output seat / storage full. **Crawl or zero** if no fit worker. **Hurt worker** = partial staffing (see below). |
 | **Hurt / recovery** | **Wounded ≈ half staffing.** **Downed = 0.** Recovery: after a short rest duration if still on board and not downed (no extra action for MVP). Exact time open. Healing cards restore HP by **heal value** after **apply time**, and they do not rot. |
 | **Naming** | Keep **Local**. Bulk goods are stackable cards; HUD may show totals. |
-| **MVP goods list** | **Local:** Raw Power. **Food** is the resource group. **Bulk cards:** Meat, Wood, Iron ore, Metal, Fabric, Power Cells. Food-group cards have feed value and a rot timer. Mine yields Iron ore; Smelter makes Metal. Forest harvests Wood. |
+| **MVP goods list** | **Local:** Raw Power. **Food** is the resource group. **Bulk cards:** Meat, Wood, Iron ore, Iron bar, Fabric, Power Cells. Food-group cards have feed value and a rot timer. Mine yields Iron ore; Smelter makes Iron bar. Forest harvests Wood. |
 | **Local hop / relays** | **Direct neighbors only** for MVP. No cable/relay chaining yet. |
 | **Terrain / location cards** | **Not MVP** — deferred. |
 | **Hybrid / real-time** | **Closed.** Realtime with pause. |

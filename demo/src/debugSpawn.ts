@@ -1,8 +1,8 @@
 import { CATALOG_CARDS, type CatalogCard } from "./cardCatalog";
 import { TEMPLATE_SERIES } from "./cardLibrary";
 import { CHARACTER_CARDS } from "./characterData";
-import { IRON_PIPE_CARDS } from "./itemData";
-import { BUILDING_LOCATIONS, STARTER_LOCATIONS } from "./locationData";
+import { BULK_ITEM_CARDS, IRON_PIPE_CARDS } from "./itemData";
+import { EXTERNAL_LOCATIONS, PRODUCTION_LOCATIONS } from "./locationData";
 import { BLUEPRINT_CARDS } from "./blueprintData";
 import { QUALITY_STEPS } from "./cardFrame";
 
@@ -75,12 +75,12 @@ const SPAWN_TREE: SpawnNode[] = [
       branch(
         "cards.locations.external",
         "External",
-        STARTER_LOCATIONS.map((loc) => leaf(cardById(loc.id))),
+        EXTERNAL_LOCATIONS.map((loc) => leaf(cardById(loc.id))),
       ),
       branch(
-        "cards.locations.buildings",
-        "Buildings",
-        BUILDING_LOCATIONS.map((loc) => leaf(cardById(loc.id))),
+        "cards.locations.production",
+        "Production",
+        PRODUCTION_LOCATIONS.map((loc) => leaf(cardById(loc.id))),
       ),
     ]),
     branch("cards.items", "Items", [
@@ -93,6 +93,11 @@ const SPAWN_TREE: SpawnNode[] = [
           ),
         ),
       ]),
+      branch(
+        "cards.items.bulk",
+        "Bulk",
+        BULK_ITEM_CARDS.map((item) => leaf(cardById(item.id))),
+      ),
     ]),
     branch(
       "cards.blueprints",

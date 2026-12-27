@@ -41,14 +41,14 @@ Frame: shared mat master, Location brown body, name on top, recipe / seat face �
   4.4 [Suburbs](#suburbs)
   4.5 [City](#city)
   4.6 [Forest](#forest)
-  4.7 [Visit a neighbor](#visit-a-neighbor)
+  4.7 [Mine](#mine)
+  4.8 [Visit a neighbor](#visit-a-neighbor)
 5. [Production](#production)
-  5.1 [Mine](#mine)
-  5.2 [Field](#field)
-  5.3 [Pasture](#pasture)
-  5.4 [Generator](#generator)
-  5.5 [Workshop](#workshop)
-  5.6 [Smelter](#smelter)
+  5.1 [Field](#field)
+  5.2 [Pasture](#pasture)
+  5.3 [Generator](#generator)
+  5.4 [Workshop](#workshop)
+  5.5 [Smelter](#smelter)
 6. [Nested farm cards](#nested)
   6.1 [Crop](#crop)
   6.2 [Animal](#animal)
@@ -80,10 +80,11 @@ One row is one **card**. Click the card name to jump to that segment. Each categ
 | # | Card | Id | Availability | Frequency | Job | Time | Out / hold | Status |
 |---|------|----|--------------|-----------|-----|------|------------|--------|
 | 4.3 | [Rural](#rural) | `location.external.rural` | Claim / starter pick | TBD | Scavenge | **1 min** | Always **+2 Food**. 15% Fabric. 15% Item | Working |
-| 4.4 | [Suburbs](#suburbs) | `location.external.suburbs` | Claim / starter pick | TBD | Scavenge | **1 min** | Always **+1 Food** and **+1 Fabric**. 15% Food. 15% Metal. 15% Item | Working |
-| 4.5 | [City](#city) | `location.external.city` | Claim / starter pick | TBD | Scavenge | **1 min** | Always **+2 Metal**. 15% Metal. 15% Food. 10% Power Cell. 10% Item | Working |
+| 4.4 | [Suburbs](#suburbs) | `location.external.suburbs` | Claim / starter pick | TBD | Scavenge | **1 min** | Always **+1 Food** and **+1 Fabric**. 15% Food. 15% Iron bar. 15% Item | Working |
+| 4.5 | [City](#city) | `location.external.city` | Claim / starter pick | TBD | Scavenge | **1 min** | Always **+2 Iron bar**. 15% Iron bar. 15% Food. 10% Power Cell. 10% Item | Working |
 | 4.6 | [Forest](#forest) | `location.external.forest` | Claim / encounter | TBD | Harvest | **1 min** | Always **Wood**. Chance Meat and odd finds | Working |
-| 4.7 | [Visit a neighbor](#visit-a-neighbor) | `location.external.neighbor` | Encounter | TBD | Trade / relation | — | Trade, help, or fight | Parked |
+| 4.7 | [Mine](#mine) | `location.external.mine` | Claim / encounter | TBD | Harvest | **1 min** | Always **Iron ore**. Count TBD | Working |
+| 4.8 | [Visit a neighbor](#visit-a-neighbor) | `location.external.neighbor` | Encounter | TBD | Trade / relation | — | Trade, help, or fight | Parked |
 
 Chance percents on externals are **independent** per work cycle. They do not sum to 100%. **Time** is the base work cycle. Worked Locations start at **1 min**.
 
@@ -93,12 +94,11 @@ Chance percents on externals are **independent** per work cycle. They do not sum
 
 | # | Card | Id | Availability | Frequency | Job | Time | In | Out | Nested | Status |
 |---|------|----|--------------|-----------|-----|------|----|-----|--------|--------|
-| 5.1 | [Mine](#mine) | `location.building.mine` | Blueprint | TBD | Extract Iron ore | **1 min** | — | Iron ore | — | Stub |
-| 5.2 | [Field](#field) | `location.building.field` | Blueprint | TBD | Grow crops | **1 min** | Crop cards inside | Crop goods | Up to 9 crops | Framework |
-| 5.3 | [Pasture](#pasture) | `location.building.pasture` | Blueprint | TBD | Keep animals | **1 min** | Animal food adjacent | Meat, wool, other animal yield | Up to 9 animals | Framework |
-| 5.4 | [Generator](#generator) | `location.building.generator` | Blueprint | TBD | Emit power | **1 min** | Open | Local Raw Power | — | Stub |
-| 5.5 | [Workshop](#workshop) | `location.building.workshop` | Blueprint | TBD | Craft Items | **1 min** | Metal and/or Fabric | Items | — | Stub |
-| 5.6 | [Smelter](#smelter) | `location.building.smelter` | Blueprint | TBD | Smelt ore | **1 min** | **Iron ore ×2** | **Metal ×1** | — | Working |
+| 5.1 | [Field](#field) | `location.building.field` | Blueprint | TBD | Grow crops | **1 min** | Crop cards inside | Crop goods | Up to 9 crops | Framework |
+| 5.2 | [Pasture](#pasture) | `location.building.pasture` | Blueprint | TBD | Keep animals | **1 min** | Animal food adjacent | Meat, wool, other animal yield | Up to 9 animals | Framework |
+| 5.3 | [Generator](#generator) | `location.building.generator` | Blueprint | TBD | Emit power | **1 min** | Open | Local Raw Power | — | Stub |
+| 5.4 | [Workshop](#workshop) | `location.building.workshop` | Blueprint | TBD | Craft Items | **1 min** | Iron bar and/or Fabric | Items | — | Stub |
+| 5.5 | [Smelter](#smelter) | `location.building.smelter` | Blueprint | TBD | Smelt ore | **1 min** | **Iron ore ×5** | **Iron bar ×1** | — | Working |
 
 <a id="tables-nested"></a>
 
@@ -153,7 +153,7 @@ Promote a row into a category table when the card is real.
 
 ## 4. External
 
-Places you **encounter or claim**. Often the first Location after intro. Multiple externals can sit on the mat over a run. Forest is a harvest site, with odd finds on the chance row.
+Places you **encounter or claim**. Often the first Location after intro. Multiple externals can sit on the mat over a run. Forest and Mine are harvest sites. Forest also has odd finds on the chance row.
 
 **Explore** an unknown site: stand adjacent until the timer finishes; leaving resets the timer. **Work** a known site: worker on a 4-seat, free to work — [gameplay.md](../gameplay.md#board-verbs). Outputs land as bulk cards on a chosen resource seat, up to the current stack cap — [logistics.md](../logistics.md). Scavenge can also yield scarce cards (Item, later blueprint) — [technology.md](../technology.md).
 
@@ -194,8 +194,8 @@ Post-intro, pick 1 of 3:
 | Card | One-line pick |
 |------|----------------|
 | [Rural](#rural) | Food, with Fabric spice. Hunt can also turn up Meat |
-| [Suburbs](#suburbs) | Food and Fabric, with Metal spice |
-| [City](#city) | Metal and kit; accept food pressure |
+| [Suburbs](#suburbs) | Food and Fabric, with Iron bar spice |
+| [City](#city) | Iron bar and kit; accept food pressure |
 
 <a id="rural"></a>
 <a id="11-rural"></a>
@@ -233,7 +233,7 @@ Hunt can also turn up **Meat**. That chance stays TBD beside the table above.
 | Chance | Result |
 |--------|--------|
 | 15% | **+1 Food** |
-| 15% | **+1 Metal** |
+| 15% | **+1 Iron bar** |
 | 15% | **Random Item** (`?`) |
 
 - **Demo:** `plate-suburbs-krea-style-v1.png`
@@ -248,12 +248,12 @@ Hunt can also turn up **Meat**. That chance stays TBD beside the table above.
 - **Id:** `location.external.city`
 - **Theme:** Wrecks and shops. Metal rich, hungry.
 - **Prefer:** Labor, Crafting.
-- **Always:** **+2 Metal**
+- **Always:** **+2 Iron bar**
 - **Chances (independent):**
 
 | Chance | Result |
 |--------|--------|
-| 15% | **+1 Metal** |
+| 15% | **+1 Iron bar** |
 | 15% | **+1 Food** |
 | 10% | **+1 Power Cell** |
 | 10% | **Random Item** (`?`) |
@@ -268,19 +268,34 @@ Hunt can also turn up **Meat**. That chance stays TBD beside the table above.
 ### 4.6 Forest
 
 - **Id:** `location.external.forest`
-- **Role:** External harvest site. Same job shape as [Mine](#mine): a stable extractor you staff. Forest is claimed or encountered, not built from a blueprint.
+- **Role:** External harvest site. Same job shape as [Mine](#mine): a stable extractor you staff. Claimed or encountered, not built from a blueprint.
 - **Theme:** Timber, forage, undergrowth. Mainly harvest. Odd finds also turn up.
 - **Prefer:** Farming, Labor.
 - **Time:** **1 min**
 - **Always:** **Wood**. Exact count TBD.
 - **Chances (independent):** **Meat** from hunt, plus odd stuff popping up. Table TBD. Working lean: Meat, a scarce Item, and a rarer odd find that is not the harvest line.
 - **Enter:** claim or encounter during a run. Not part of the post-intro pick of Rural / Suburbs / City.
+- **Demo:** `plate-forest-krea-style-v1.png`
 - **Status:** Working framework. Harvest numbers and odd-find table TBD.
+
+<a id="mine"></a>
+<a id="21-mine"></a>
+<a id="47-mine"></a>
+
+### 4.7 Mine
+
+- **Id:** `location.external.mine`
+- **Role:** External harvest site. Same job shape as [Forest](#forest): a stable **Iron ore** extractor you staff. Claimed or encountered, not built from a blueprint.
+- **Time:** **1 min**
+- **Always:** **Iron ore**. Exact count TBD. Smelter turns Iron ore into Iron bar — [production.md](../production.md).
+- **Enter:** claim or encounter during a run. Not part of the post-intro pick of Rural / Suburbs / City.
+- **Demo:** `plate-mine-krea-style-v1.png`
+- **Status:** Working framework. Harvest numbers TBD.
 
 <a id="visit-a-neighbor"></a>
 <a id="15-visit-a-neighbor-later"></a>
 
-### 4.7 Visit a neighbor *(later)*
+### 4.8 Visit a neighbor *(later)*
 
 - **Id:** `location.external.neighbor` (or event-spawned — open)
 - **Role:** Persistent or recurring other enclave. **Relationship** friendly ↔ hostile gates trade, help, and whether the visit is opportunity or fight.
@@ -300,22 +315,11 @@ Hunt can also turn up **Meat**. That chance stays TBD beside the table above.
 
 One Field or one Pasture is capped at nine. Growth means more buildings, or fuller buildings. Board space still matters.
 
-<a id="mine"></a>
-<a id="21-mine"></a>
-
-### 5.1 Mine
-
-- **Id:** `location.building.mine`
-- **Role:** Stable **Iron ore** source.
-- **In / out:** recipe numbers TBD. Output is Iron ore on a resource seat. Smelter turns Iron ore into Metal — [production.md](../production.md).
-- **Time:** **1 min**
-- **Status:** Stub.
-
 <a id="field"></a>
 <a id="22-field"></a>
 <a id="11-field"></a>
 
-### 5.2 Field
+### 5.1 Field
 
 - **Id:** `location.building.field`
 - **Role:** Crop production. Open the Field and plant up to **9** [crop](#crop) cards. Those crops set the resources it grows.
@@ -330,7 +334,7 @@ One Field or one Pasture is capped at nine. Growth means more buildings, or full
 <a id="23-pasture"></a>
 <a id="12-pasture"></a>
 
-### 5.3 Pasture
+### 5.2 Pasture
 
 - **Id:** `location.building.pasture`
 - **Role:** Livestock production. Open the Pasture and keep up to **9** [animal](#animal) cards.
@@ -345,7 +349,7 @@ One Field or one Pasture is capped at nine. Growth means more buildings, or full
 <a id="generator"></a>
 <a id="24-generator"></a>
 
-### 5.4 Generator
+### 5.3 Generator
 
 - **Id:** `location.building.generator`
 - **Role:** Emits **Local** Raw Power to adjacent consumers — [production.md](../production.md#local).
@@ -356,10 +360,10 @@ One Field or one Pasture is capped at nine. Growth means more buildings, or full
 <a id="workshop"></a>
 <a id="25-workshop"></a>
 
-### 5.5 Workshop
+### 5.4 Workshop
 
 - **Id:** `location.building.workshop`
-- **Role:** Spend **Metal** and/or **Fabric** → **Items**, quality-capped. Possible win landmark.
+- **Role:** Spend **Iron bar** and/or **Fabric** → **Items**, quality-capped. Possible win landmark.
 - **In / out:** exact recipes TBD. Crafted Items land as cards — [item.md](item.md).
 - **Time:** **1 min**
 - **Status:** Stub.
@@ -367,17 +371,17 @@ One Field or one Pasture is capped at nine. Growth means more buildings, or full
 <a id="smelter"></a>
 <a id="26-smelter"></a>
 
-### 5.6 Smelter
+### 5.5 Smelter
 
 - **Id:** `location.building.smelter`
-- **Role:** Smelt **Iron ore** into **Metal**. Scrap melts can stay a later recipe.
+- **Role:** Smelt **Iron ore** into **Iron bar**. Scrap melts can stay a later recipe.
+- **Theme:** Camp fire and scrap.
 - **Prefer:** Crafting, Labor.
-- **In:** **Iron ore ×2** *(working)*
-- **Always:** **Metal ×1**
-- **Face (demo):** current demo card still shows the old Metal ×2 → Metal ×1 melt until the face is updated. More recipes later.
+- **In:** **Iron ore ×5**
+- **Always:** **Iron bar ×1**
 - **Demo:** `plate-smelter-krea-style-v1.png`
 - **Time:** **1 min**
-- **Status:** Working recipe. Demo face still on the old melt.
+- **Status:** Working recipe.
 
 ---
 
@@ -500,7 +504,7 @@ Named in other docs, not Location cards in this inventory yet. The roster sits i
 
 - Exact MVP recipe tables for Mine, Forest, Generator, Workshop, Field, and Pasture.
 - Forest Wood count, Meat chance, and odd-find table.
-- Mine Iron ore count; Smelter Iron ore → Metal numbers.
+- Mine Iron ore count.
 - Whether any Location later leaves the **1 minute** base time.
 - Exhaustion / taper for external scavenge so they do not replace buildings forever.
 - Post-intro: force pick among Rural, Suburbs, and City before board.

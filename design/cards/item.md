@@ -84,7 +84,7 @@ Frame: shared mat master, Item yellow body, name on top, object plate — [overv
   10.1 [Meat](#meat)
   10.2 [Wood](#wood)
   10.3 [Iron ore](#iron-ore)
-  10.4 [Metal](#metal)
+  10.4 [Iron bar](#iron-bar)
   10.5 [Fabric](#fabric)
   10.6 [Power Cells](#power-cells)
 11. [Notes](#notes)
@@ -197,7 +197,7 @@ Bulk cards stack and store. Chain detail: [production.md](../production.md#inven
 | 10.1 | [Meat](#meat) | Food | TBD | TBD | Raw food; feed value and rot | Hunt on Rural or Forest; Pasture livestock | Working |
 | 10.2 | [Wood](#wood) | Timber | TBD | TBD | Build, craft, later fuel | Forest harvest | Working |
 | 10.3 | [Iron ore](#iron-ore) | Ore | TBD | TBD | Smelter input | Mine | Working |
-| 10.4 | [Metal](#metal) | Refined | TBD | TBD | Structure, weapons, craft | City salvage, or Smelter from Iron ore | Working |
+| 10.4 | [Iron bar](#iron-bar) | Refined | TBD | TBD | Structure, weapons, craft | City salvage, or Smelter from Iron ore | Working |
 | 10.5 | [Fabric](#fabric) | Soft goods | TBD | TBD | Wear, cloth, leather sink | Suburbs; later Field fiber and Pasture wool | Working |
 | 10.6 | [Power Cells](#power-cells) | Power | TBD | TBD | Packed portable power | Pack from Raw Power | Working |
 
@@ -444,7 +444,7 @@ On weapons, quality’s job is **condition**:
 - Crude wears fast and fails soon.
 - Pristine holds together longer and asks for less repair.
 - Use lowers condition.
-- Repair restores it. Crafting, a bench, and materials such as Metal or Fabric are the working costs.
+- Repair restores it. Crafting, a bench, and materials such as Iron bar or Fabric are the working costs.
 
 A worn weapon can lose effectiveness or fail a check more often. Wear should stay slow enough that the board does not fill with repair chores. Crude wears faster than Pristine.
 
@@ -944,18 +944,19 @@ Stackable cards. Identical copies stack and store. Chain detail stays in [produc
 ### 10.3 Iron ore
 
 - **Group:** Ore
-- **Job:** Smelter input. Working recipe: **Iron ore ×2 → Metal ×1**.
+- **Job:** Smelter input. Working recipe: **Iron ore ×5 → Iron bar ×1**.
 - **Source:** Mine.
 - **Availability / Frequency:** TBD
 - **Status:** Working.
 
+<a id="iron-bar"></a>
 <a id="metal"></a>
 
-### 10.4 Metal
+### 10.4 Iron bar
 
 - **Group:** Refined
 - **Job:** Structure, weapons, and craft sink.
-- **Source:** City salvage, or Smelter from Iron ore.
+- **Source:** City salvage, or Smelter from Iron ore. Working recipe: **Iron ore ×5 → Iron bar ×1**.
 - **Availability / Frequency:** TBD
 - **Status:** Working.
 

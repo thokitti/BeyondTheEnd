@@ -17,11 +17,25 @@ export type StarterLocationId =
   | "location.external.suburbs"
   | "location.external.city";
 
+export type ExternalLocationId =
+  | StarterLocationId
+  | "location.external.forest"
+  | "location.external.mine";
+
 export type BuildingLocationId = "location.building.smelter";
 
-export type LocationCardId = StarterLocationId | BuildingLocationId;
+export type LocationCardId = ExternalLocationId | BuildingLocationId;
 
-export type ResourceIconId = "food" | "metal" | "fabric" | "cells" | "item";
+export type ResourceIconId =
+  | "food"
+  | "metal"
+  | "fabric"
+  | "cells"
+  | "item"
+  | "wood"
+  | "ore"
+  | "bar"
+  | "meat";
 
 export type RecipeOutput = {
   icon: ResourceIconId;
@@ -34,8 +48,8 @@ export type RecipeOutput = {
 
 /** Independent chance each work cycle — not a mutually exclusive 100% table. */
 export type ChanceOutput = {
-  /** 0–100 chance this output spawns that cycle (independent of other chances). */
-  chance: number;
+  /** 0–100 chance this output spawns that cycle. Null = chance still TBD. */
+  chance: number | null;
   icon: ResourceIconId;
   count: number;
   title: string;
@@ -76,6 +90,10 @@ export const ICON_META: Record<
   fabric: { label: "Fabric", src: "/art/icons/fabric.png" },
   cells: { label: "Power Cells", src: "/art/icons/cells.png" },
   item: { label: "Random Item", src: "/art/icons/item.png" },
+  wood: { label: "Wood", src: "/art/icons/wood.png" },
+  ore: { label: "Iron ore", src: "/art/icons/ore.png" },
+  bar: { label: "Iron bar", src: "/art/icons/bar.png" },
+  meat: { label: "Meat", src: "/art/icons/meat.png" },
 };
 
 /** Card face type — Bebas Neue (titles) + Titillium Web (body). Self-hosted OFL. */
@@ -174,10 +192,10 @@ export const STARTER_LOCATIONS: StarterLocation[] = [
       },
       {
         chance: 15,
-        icon: "metal",
+        icon: "bar",
         count: 1,
-        title: "Metal ×1",
-        detail: "15% chance Metal this cycle (independent).",
+        title: "Iron bar ×1",
+        detail: "15% chance Iron bar this cycle (independent).",
       },
       {
         chance: 15,
@@ -196,25 +214,25 @@ export const STARTER_LOCATIONS: StarterLocation[] = [
     name: "City",
     cardLabel: "CITY",
     theme: "Wrecks and shops. Metal rich, hungry.",
-    pickLine: "Metal / kit. Stay hungry",
+    pickLine: "Iron bar / kit. Stay hungry",
     prefer: "Labor, Crafting",
     plate: "plate-city-krea-style-v1.png",
     inputs: [],
     always: [
       {
-        icon: "metal",
+        icon: "bar",
         count: 2,
-        title: "Metal ×2",
+        title: "Iron bar ×2",
         detail: "Always — every successful work.",
       },
     ],
     chances: [
       {
         chance: 15,
-        icon: "metal",
+        icon: "bar",
         count: 1,
-        title: "Metal ×1",
-        detail: "15% chance extra Metal this cycle (independent).",
+        title: "Iron bar ×1",
+        detail: "15% chance extra Iron bar this cycle (independent).",
       },
       {
         chance: 15,
@@ -244,30 +262,100 @@ export const STARTER_LOCATIONS: StarterLocation[] = [
   },
 ];
 
-/** Built Locations — gallery / board tests (not in starter pick yet). */
-export const BUILDING_LOCATIONS: StarterLocation[] = [
+/** External harvest site — claimed or encountered, not a starter pick. */
+export const FOREST_LOCATION: StarterLocation = {
+  id: "location.external.forest",
+  name: "Forest",
+  cardLabel: "FOREST",
+  theme: "Timber, forage, undergrowth. Mainly harvest. Odd finds also turn up.",
+  pickLine: "Harvest Wood",
+  prefer: "Farming, Labor",
+  plate: "plate-forest-krea-style-v1.png",
+  inputs: [],
+  always: [
+    {
+      icon: "wood",
+      count: 1,
+      title: "Wood",
+      detail: "Always — every successful work. Count TBD.",
+    },
+  ],
+  chances: [
+    {
+      chance: null,
+      icon: "meat",
+      count: 1,
+      title: "Meat",
+      detail: "Hunt chance TBD.",
+    },
+    {
+      chance: null,
+      icon: "item",
+      count: 1,
+      title: "Random Item",
+      detail: "Odd-find chance TBD.",
+    },
+  ],
+  faceBg: "#243428",
+  faceFg: "#c4d8bc",
+  quality: "plain",
+};
+
+/** External harvest site — claimed or encountered, not a starter pick. */
+export const MINE_LOCATION: StarterLocation = {
+  id: "location.external.mine",
+  name: "Mine",
+  cardLabel: "MINE",
+  theme: "Stable Iron ore source.",
+  pickLine: "Harvest Iron ore",
+  prefer: "TBD",
+  plate: "plate-mine-krea-style-v1.png",
+  inputs: [],
+  always: [
+    {
+      icon: "ore",
+      count: 1,
+      title: "Iron ore",
+      detail: "Always — every successful work. Count TBD.",
+    },
+  ],
+  chances: [],
+  faceBg: "#2c2824",
+  faceFg: "#d0c4b4",
+  quality: "plain",
+};
+
+/** All external Location faces. Starter pick stays Rural / Suburbs / City. */
+export const EXTERNAL_LOCATIONS: StarterLocation[] = [
+  ...STARTER_LOCATIONS,
+  FOREST_LOCATION,
+  MINE_LOCATION,
+];
+
+/** Production Location cards — gallery / board tests (not in starter pick yet). */
+export const PRODUCTION_LOCATIONS: StarterLocation[] = [
   {
     id: "location.building.smelter",
     name: "Smelter",
     cardLabel: "SMELTER",
-    theme: "Camp fire and scrap. Melt down, pour bars. More recipes later.",
-    pickLine: "Metal ×2 → Metal ×1",
+    theme: "Camp fire and scrap.",
+    pickLine: "Smelt Iron ore",
     prefer: "Crafting, Labor",
     plate: "plate-smelter-krea-style-v1.png",
     inputs: [
       {
-        icon: "metal",
-        count: 2,
-        title: "Metal ×2",
+        icon: "ore",
+        count: 5,
+        title: "Iron ore ×5",
         detail: "Spend from Stockpile to work this recipe.",
       },
     ],
     always: [
       {
-        icon: "metal",
+        icon: "bar",
         count: 1,
-        title: "Metal ×1",
-        detail: "Always — refined bar from the melt (2→1).",
+        title: "Iron bar ×1",
+        detail: "Always — one Iron bar from five Iron ore.",
       },
     ],
     chances: [],
@@ -279,8 +367,8 @@ export const BUILDING_LOCATIONS: StarterLocation[] = [
 
 /** All Location faces for Cards gallery / art preload. */
 export const ALL_LOCATIONS: StarterLocation[] = [
-  ...STARTER_LOCATIONS,
-  ...BUILDING_LOCATIONS,
+  ...EXTERNAL_LOCATIONS,
+  ...PRODUCTION_LOCATIONS,
 ];
 
 export function plateSrc(loc: StarterLocation): string {
@@ -289,6 +377,7 @@ export function plateSrc(loc: StarterLocation): string {
 
 export function locationById(id: string | undefined): StarterLocation | undefined {
   if (!id) return undefined;
+  if (id === "location.building.mine") return MINE_LOCATION;
   return ALL_LOCATIONS.find((l) => l.id === id);
 }
 
@@ -336,7 +425,8 @@ export function chancePoolTooltipDetail(chances: ChanceOutput[]): string {
       const label = ICON_META[ch.icon].label;
       const count =
         ch.icon === "item" ? "" : ch.count > 1 ? ` ×${ch.count}` : "";
-      return `${ch.chance}% ${label}${count}`;
+      const pct = ch.chance == null ? "TBD" : `${ch.chance}%`;
+      return `${pct} ${label}${count}`;
     })
     .join("\n");
 }

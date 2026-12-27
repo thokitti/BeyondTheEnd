@@ -110,17 +110,14 @@ export async function paintLocationFace(
     loadImage(frameSrc("location", loc.quality)),
     loadImage(paperSrc(loc.quality)),
     loadImage(plateSrc(loc)),
-    ...(["food", "metal", "fabric", "cells", "item"] as ResourceIconId[]).map(
-      (id) => loadImage(ICON_META[id].src),
+    ...(Object.keys(ICON_META) as ResourceIconId[]).map((id) =>
+      loadImage(ICON_META[id].src),
     ),
   ]);
-  const icons: Record<ResourceIconId, HTMLImageElement> = {
-    food: iconImgs[0],
-    metal: iconImgs[1],
-    fabric: iconImgs[2],
-    cells: iconImgs[3],
-    item: iconImgs[4],
-  };
+  const iconIds = Object.keys(ICON_META) as ResourceIconId[];
+  const icons = Object.fromEntries(
+    iconIds.map((id, i) => [id, iconImgs[i]]),
+  ) as Record<ResourceIconId, HTMLImageElement>;
 
   ctx.clearRect(0, 0, FACE_W, FACE_H);
   ctx.drawImage(paper, 0, 0, FACE_W, FACE_H);

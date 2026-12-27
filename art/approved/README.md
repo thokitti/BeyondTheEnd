@@ -35,7 +35,16 @@ Same painterly post-collapse look; full-bleed (no frame/text). Suburbs = T2I `kr
 | `plate-suburbs-krea-style-v1.png` | Suburbs |
 | `plate-rural-krea-style-v1.png` | Rural |
 | `plate-city-krea-style-v1.png` | City |
-| `plate-smelter-krea-style-v1.png` | Smelter (building) |
+| `plate-smelter-krea-style-v1.png` | Smelter |
+| `plate-forest-krea-style-v1.png` | Forest |
+| `plate-mine-krea-style-v1.png` | Mine |
+
+## Item art plates
+
+| File | Card |
+|------|------|
+| `plate-iron-ore-v1.png` | Iron ore |
+| `plate-iron-bar-v1.png` | Iron bar |
 
 Runtime copies (+ keyed frame / cut icons) live under `demo/public/art/` and are assembled in the demo — not baked per card.
 

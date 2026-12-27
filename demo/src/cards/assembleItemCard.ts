@@ -1,8 +1,8 @@
 import { FRAME_LAYOUT, frameBoxCss, frameSrc, paperSrc } from "../cardFrame";
-import { type WeaponItem } from "../itemData";
+import { type ItemCard } from "../itemData";
 
 /** Runtime DOM Item card: quality paper, punched frame, plate, name, quality readout. */
-export function assembleItemCard(item: WeaponItem): HTMLElement {
+export function assembleItemCard(item: ItemCard): HTMLElement {
   const root = document.createElement("article");
   root.className = "loc-card";
   root.dataset.itemId = item.id;

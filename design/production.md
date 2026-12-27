@@ -24,11 +24,11 @@ Archive: `Old/production-chain-design/`, `Old/production-chain-breakdown/` — r
 
 | Term | Meaning |
 |------|---------|
-| **Bulk goods** | Stackable cards — Meat, Wood, Iron ore, Metal, Fabric, Power Cells, later coal / fuel. **Food** is the resource group for edible cards such as Meat. Those cards carry feed and rot parameters. Ammunition is a consumable cartridge card |
+| **Bulk goods** | Stackable cards — Meat, Wood, Iron ore, Iron bar, Fabric, Power Cells, later coal / fuel. **Food** is the resource group for edible cards such as Meat. Those cards carry feed and rot parameters. Ammunition is a consumable cartridge card |
 | **Local** | Flows only between adjacent cards — e.g. Raw Power (not a HUD counter) |
 | **Items** | Named gear and consumable cards. They can sit on the mat, in hand, or in a stack. Equipped kit nests in a character slot — [item.md](cards/item.md). Consumables are the spent-by-use branch — [item.md](cards/item.md#consumables) |
 | **Nested farm cards** | Crop and animal cards inside Field or Pasture. They set production. Cap **9** per building — [location.md](cards/location.md#nested) |
-| **Scrap** | Retired as a Resource name — split into **Metal** + **Fabric** |
+| **Scrap** | Retired as a Resource name — split into **Iron bar** + **Fabric** |
 | **Stockpile** | Totals of bulk goods; cards live in stacks and storage |
 
 ---
@@ -77,13 +77,13 @@ One row is one bulk **card**. Click the card name to jump to that segment.
 | 1 | [Meat](cards/item.md#101-meat) | Food | TBD | TBD | Raw food; feed value and rot | Hunt on Rural or Forest; Pasture livestock | Working |
 | 2 | [Wood](cards/item.md#wood) | Timber | TBD | TBD | Build, craft, later fuel | [Forest](cards/location.md#forest) harvest | Working |
 | 3 | [Iron ore](cards/item.md#iron-ore) | Ore | TBD | TBD | Smelter input | [Mine](cards/location.md#mine) | Working |
-| 4 | [Metal](cards/item.md#metal) | Refined | TBD | TBD | Structure, weapons, craft | City salvage, or Smelter from Iron ore | Working |
+| 4 | [Iron bar](cards/item.md#iron-bar) | Refined | TBD | TBD | Structure, weapons, craft | City salvage, or Smelter from Iron ore | Working |
 | 5 | [Fabric](cards/item.md#fabric) | Soft goods | TBD | TBD | Wear, cloth, leather sink | Suburbs; later Field fiber and Pasture wool | Working |
 | 6 | [Power Cells](cards/item.md#power-cells) | Power | TBD | TBD | Packed portable power | Pack from Raw Power | Working |
 
 Later bulk, not locked: coal, fuel, Parts, Chemicals. Ammunition is a consumable Item cartridge — [cards/item.md](cards/item.md#12-ammunition). Rare unique salvage stays an Item / blueprint card.
 
-**Dual-use:** eat a Food-group card such as Meat now, or feed a Cook step that can change feed value, rot time, and quality; spend Wood / Metal / Fabric on buildings vs Items. Iron ore waits for the Smelter.
+**Dual-use:** eat a Food-group card such as Meat now, or feed a Cook step that can change feed value, rot time, and quality; spend Wood / Iron bar / Fabric on buildings vs Items. Iron ore waits for the Smelter.
 
 <a id="meat"></a>
 
@@ -105,15 +105,16 @@ Timber card. Forest harvest yields Wood. Build, craft, and later fuel sink.
 
 #### Iron ore
 
-Raw ore card from the Mine. Smelter turns Iron ore into Metal. Working recipe: **Iron ore ×2 → Metal ×1**.
+Raw ore card from the Mine. Smelter turns Iron ore into Iron bar. Working recipe: **Iron ore ×5 → Iron bar ×1**.
 
 **Status:** Working.
 
+<a id="iron-bar"></a>
 <a id="metal"></a>
 
-#### Metal
+#### Iron bar
 
-Refined or scavenged bar card. Structure, weapons, and craft sink. City salvage still yields Metal. Smelter makes Metal from Iron ore.
+Refined or scavenged bar card. Structure, weapons, and craft sink. City salvage still yields Iron bar. Smelter makes Iron bar from Iron ore.
 
 **Status:** Working.
 
@@ -214,12 +215,12 @@ Exact damage / armor / efficiency tables stay open for playtest.
 
 ## Build buildings (cards)
 
-**External** Locations = claim/pick / explore (Rural, Suburbs, City, Forest…).  
-**Buildings** = finish a blueprint, spend bulk goods, place a Location card on the grid (Field, Pasture, Mine, Granary, Workshop, Generator, …).
+**External** Locations = claim/pick / explore (Rural, Suburbs, City, Forest, Mine…).  
+**Buildings** = finish a blueprint, spend bulk goods, place a Location card on the grid (Field, Pasture, Granary, Workshop, Generator, …).
 
 No traditional build menu. Unlocks come from recovered plans + people engineering them — [technology.md](technology.md). Leader capacity still limits how much board you can run. Exact costs TBD.
 
-Early useful order (working, once plans exist): **Granary / Storage** → **Field** and/or **Mine** → **Pasture** when animals and feed exist → **Workshop** / **Cook** → **Generator**.
+Early useful order (working, once plans exist): **Granary / Storage** → **Field** → **Pasture** when animals and feed exist → **Workshop** / **Cook** → **Generator**. Mine is an external harvest site, claimed or encountered.
 
 ---
 
@@ -234,12 +235,12 @@ Recipe triangle — [gameplay.md](gameplay.md#production-adjacency-recipes) · s
 | Food | Rural / Field crops → Food-group cards (Cook later can raise feed, rot time, and quality). Meat from hunt or Pasture can also feed hunger |
 | Meat | Rural / Forest hunt or Pasture livestock → Meat → eat, store, or Cook |
 | Wood | Forest harvest → Wood → buildings, craft, later fuel |
-| Iron ore | Mine → Iron ore → Smelter → Metal |
-| Metal | City salvage, or Iron ore through the Smelter → Workshop Items or buildings |
+| Iron ore | Mine → Iron ore → Smelter → Iron bar |
+| Iron bar | City salvage, or Iron ore through the Smelter → Workshop Items or buildings |
 | Fabric | Suburbs / Field fiber / Pasture wool → Fabric → wear |
 | Farming | Field crops and Pasture animals set production from the cards nested inside, up to 9 — [cards/location.md](cards/location.md#nested) |
 | Power | Generator → Raw Power (Local) → pack → Power Cells |
-| Gear | Find or Workshop (Metal and/or Fabric) → Item → equip character |
+| Gear | Find or Workshop (Iron bar and/or Fabric) → Item → equip character |
 
 Extractors lean **single output**. Field and Pasture follow the nested cards inside them, so a mixed plot or mixed herd can give a mixed yield. Flexible crafters can gain selectable modes **later**.
 
@@ -279,7 +280,7 @@ Canon path: [technology.md](technology.md).
 
 ### Other parked
 
-- Ammunition recipes e.g. Metal (+ Chem) via Workshop / Armory — cartridge cards live in [cards/item.md](cards/item.md#12-ammunition)  
+- Ammunition recipes e.g. Iron bar (+ Chem) via Workshop / Armory — cartridge cards live in [cards/item.md](cards/item.md#12-ammunition)  
 - **Parts**, Chemicals, richer roster unlocked by buildings  
 - **Vehicles** + expedition Locations as adjacency hubs; cart / pickup as transporter — [logistics.md](logistics.md)
 - Endgame tribe **~20–40** people, expedition spares, multi-ending landmarks — [ip.md](ip.md)  
@@ -301,7 +302,7 @@ Canon path: [technology.md](technology.md).
 
 - Exact build costs and storage caps
 - Meat feed and rot numbers; whether Meat counts toward the Food-0 lose
-- Wood build / craft costs; Iron ore → Metal smelt numbers beyond the working 2 → 1
+- Wood build / craft costs; further Smelter tune beyond the working Iron ore ×5 → Iron bar ×1
 - Consumable catalogs and parameters — [cards/item.md](cards/item.md#open)
 - Field / Pasture catalogs, animal food identity, and offspring chance — [cards/location.md](cards/location.md#open)
 - Quality mark on the card, readable in a stack  

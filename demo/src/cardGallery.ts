@@ -18,12 +18,13 @@ import {
   type LibraryComponent,
 } from "./cardLibrary";
 import { CHARACTER_CARDS } from "./characterData";
-import { IRON_PIPE_CARDS } from "./itemData";
+import { BULK_ITEM_CARDS, IRON_PIPE_CARDS } from "./itemData";
 import { preloadLocationArt } from "./cards/paintLocationFace";
 import {
   ALL_LOCATIONS,
-  BUILDING_LOCATIONS,
-  STARTER_LOCATIONS,
+  EXTERNAL_LOCATIONS,
+  PRODUCTION_LOCATIONS,
+  type StarterLocation,
 } from "./locationData";
 import { templatesForSeries, type TemplateCard } from "./templateData";
 import { bindDomCardInspect } from "./cardZoom";
@@ -88,16 +89,16 @@ const TREE: TreeNode[] = [
           {
             id: "cards.locations.external",
             label: "External",
-            children: STARTER_LOCATIONS.map((loc) => ({
+            children: EXTERNAL_LOCATIONS.map((loc) => ({
               id: `cards.locations.external.${loc.id}`,
               label: loc.name,
             })),
           },
           {
-            id: "cards.locations.buildings",
-            label: "Buildings",
-            children: BUILDING_LOCATIONS.map((loc) => ({
-              id: `cards.locations.buildings.${loc.id}`,
+            id: "cards.locations.production",
+            label: "Production",
+            children: PRODUCTION_LOCATIONS.map((loc) => ({
+              id: `cards.locations.production.${loc.id}`,
               label: loc.name,
             })),
           },
@@ -120,6 +121,14 @@ const TREE: TreeNode[] = [
                 })),
               },
             ],
+          },
+          {
+            id: "cards.items.bulk",
+            label: "Bulk",
+            children: BULK_ITEM_CARDS.map((item) => ({
+              id: `cards.items.bulk.${item.id}`,
+              label: item.name,
+            })),
           },
         ],
       },
@@ -196,7 +205,7 @@ function addTemplateLane(stage: HTMLElement, seriesId: TemplateCard["seriesId"],
 function addLocationLane(
   stage: HTMLElement,
   title: string,
-  locations: typeof STARTER_LOCATIONS,
+  locations: StarterLocation[],
 ): void {
   stage.appendChild(
     makeLane(title, (row) => {
@@ -264,7 +273,7 @@ function populateStage(stage: HTMLElement, selected: string): void {
       );
     }
 
-    const locExternal = STARTER_LOCATIONS.filter(
+    const locExternal = EXTERNAL_LOCATIONS.filter(
       (loc) =>
         selected === "library" ||
         selected === "cards" ||
@@ -276,16 +285,16 @@ function populateStage(stage: HTMLElement, selected: string): void {
       addLocationLane(stage, "Locations — external", locExternal);
     }
 
-    const locBuildings = BUILDING_LOCATIONS.filter(
+    const locProduction = PRODUCTION_LOCATIONS.filter(
       (loc) =>
         selected === "library" ||
         selected === "cards" ||
         selected === "cards.locations" ||
-        selected === "cards.locations.buildings" ||
-        selected === `cards.locations.buildings.${loc.id}`,
+        selected === "cards.locations.production" ||
+        selected === `cards.locations.production.${loc.id}`,
     );
-    if (locBuildings.length) {
-      addLocationLane(stage, "Locations — buildings", locBuildings);
+    if (locProduction.length) {
+      addLocationLane(stage, "Locations — production", locProduction);
     }
 
     const items = IRON_PIPE_CARDS.filter(
@@ -301,6 +310,24 @@ function populateStage(stage: HTMLElement, selected: string): void {
       stage.appendChild(
         makeLane("Items — Iron pipe", (row) => {
           for (const item of items) {
+            row.appendChild(makeSlot(assembleItemCard(item), item.id));
+          }
+        }),
+      );
+    }
+
+    const bulkItems = BULK_ITEM_CARDS.filter(
+      (item) =>
+        selected === "library" ||
+        selected === "cards" ||
+        selected === "cards.items" ||
+        selected === "cards.items.bulk" ||
+        selected === `cards.items.bulk.${item.id}`,
+    );
+    if (bulkItems.length) {
+      stage.appendChild(
+        makeLane("Items — Bulk", (row) => {
+          for (const item of bulkItems) {
             row.appendChild(makeSlot(assembleItemCard(item), item.id));
           }
         }),

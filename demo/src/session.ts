@@ -91,9 +91,23 @@ export function loadCardsUi(): CardsUiState {
       selectedNode:
         typeof parsed.selectedNode === "string" && parsed.selectedNode
           ? parsed.selectedNode
+              .replace("cards.locations.buildings", "cards.locations.production")
+              .replace(
+                "cards.locations.production.location.building.mine",
+                "cards.locations.external.location.external.mine",
+              )
           : defaultCardsUi.selectedNode,
       expandedNodes: Array.isArray(parsed.expandedNodes)
-        ? parsed.expandedNodes.filter((id): id is string => typeof id === "string")
+        ? parsed.expandedNodes
+            .filter((id): id is string => typeof id === "string")
+            .map((id) =>
+              id
+                .replace("cards.locations.buildings", "cards.locations.production")
+                .replace(
+                  "cards.locations.production.location.building.mine",
+                  "cards.locations.external.location.external.mine",
+                ),
+            )
         : [...defaultCardsUi.expandedNodes],
       galleryBackground:
         typeof parsed.galleryBackground === "string" && parsed.galleryBackground

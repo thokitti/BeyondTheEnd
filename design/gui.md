@@ -30,7 +30,7 @@ Tech demo reference: [`demo/`](../demo/) — 3D mat, pick/drop, flip FX (not fin
 
 | Element | Shows | Notes |
 |---------|--------|------|
-| **Stockpile bar** | Food, Meat, Wood, Iron ore, Metal, Fabric, Power Cells totals | Optional read of bulk cards in stacks + storage. **Food** is the resource-group total. Food-group cards still need feed value and remaining rot readable on the card — [cards/item.md](cards/item.md#10-food) |
+| **Stockpile bar** | Food, Meat, Wood, Iron ore, Iron bar, Fabric, Power Cells totals | Optional read of bulk cards in stacks + storage. **Food** is the resource-group total. Food-group cards still need feed value and remaining rot readable on the card — [cards/item.md](cards/item.md#10-food) |
 | **Hand / staging** | Unplaced cards (cap ~3–5) | Scarce blueprints, new characters, spare Items, finished Locations — [gameplay.md](gameplay.md#hand--staging-working) |
 | **Clock / pause** | Running vs paused; optional speed | Make jobs, wounds, and stalled chains readable while time runs |
 | **Leader capacity** | How much board you can run | Tied to leader [character](cards/character.md) |
@@ -165,7 +165,7 @@ Cards are **data + layers**, not baked per-variant art:
 | Paper | Shared catalog: quality → keyed paper PNG |
 | Frame | Shared catalog: type + quality → punched keyed PNG |
 | Plate | Per card art, when the face has a picture |
-| Icons | Shared Food / Metal / Fabric / Cells / `?` on Location recipes |
+| Icons | Shared Food / Iron ore / Iron bar / Fabric / Cells / `?` on Location recipes |
 | Rules | Recipe data, quality readout, or type-specific text |
 
 Location demo faces now use the shared Location color frame: name on the top band, art in the middle window, theme and recipe icons on the lower parchment.

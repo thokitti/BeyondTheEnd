@@ -1,10 +1,10 @@
 import { BLUEPRINT_CARDS, type BlueprintCard } from "./blueprintData";
 import type { CardQuality } from "./cardFrame";
 import { CHARACTER_CARDS, type CharacterCard } from "./characterData";
-import { IRON_PIPE_CARDS, type WeaponItem } from "./itemData";
+import { ALL_ITEM_CARDS, type ItemCard } from "./itemData";
 import {
-  BUILDING_LOCATIONS,
-  STARTER_LOCATIONS,
+  EXTERNAL_LOCATIONS,
+  PRODUCTION_LOCATIONS,
   type StarterLocation,
 } from "./locationData";
 import { TEMPLATE_CARDS, type TemplateCard } from "./templateData";
@@ -23,7 +23,7 @@ export type CatalogCard =
       name: string;
       group: string;
       kind: "item";
-      item: WeaponItem;
+      item: ItemCard;
     }
   | {
       id: string;
@@ -57,7 +57,7 @@ export const CATALOG_CARDS: CatalogCard[] = [
       character,
     }),
   ),
-  ...STARTER_LOCATIONS.map(
+  ...EXTERNAL_LOCATIONS.map(
     (location): CatalogCard => ({
       id: location.id,
       name: location.name,
@@ -66,11 +66,11 @@ export const CATALOG_CARDS: CatalogCard[] = [
       location,
     }),
   ),
-  ...BUILDING_LOCATIONS.map(
+  ...PRODUCTION_LOCATIONS.map(
     (location): CatalogCard => ({
       id: location.id,
       name: location.name,
-      group: "Locations — buildings",
+      group: "Locations — production",
       kind: "location",
       location,
     }),
@@ -93,11 +93,13 @@ export const CATALOG_CARDS: CatalogCard[] = [
       template,
     }),
   ),
-  ...IRON_PIPE_CARDS.map(
+  ...ALL_ITEM_CARDS.map(
     (item): CatalogCard => ({
       id: item.id,
       name: item.name,
-      group: "Items — Iron Pipe",
+      group: item.id.startsWith("item.bulk.")
+        ? "Items — Bulk"
+        : "Items — Iron Pipe",
       kind: "item",
       item,
     }),

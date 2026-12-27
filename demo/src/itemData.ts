@@ -9,7 +9,7 @@ import {
 
 export type ItemQuality = CardQuality;
 
-export type WeaponItem = {
+export type ItemCard = {
   id: string;
   name: string;
   cardLabel: string;
@@ -21,6 +21,8 @@ export type WeaponItem = {
 };
 
 export const IRON_PIPE_PLATE = "/art/plates/plate-iron-pipe-v1.png";
+export const IRON_ORE_PLATE = "/art/plates/plate-iron-ore-v1.png";
+export const IRON_BAR_PLATE = "/art/plates/plate-iron-bar-v1.png";
 
 export {
   FRAME_ART_BOX as QUALITY_ART_BOX,
@@ -28,7 +30,7 @@ export {
   FRAME_RULES_BOX as QUALITY_RULES_BOX,
 } from "./cardFrame";
 
-export const IRON_PIPE_CARDS: WeaponItem[] = QUALITY_STEPS.map((step) => ({
+export const IRON_PIPE_CARDS: ItemCard[] = QUALITY_STEPS.map((step) => ({
   id: `item.weapon.iron-pipe.${step.id}`,
   name: `Iron Pipe — ${step.label}`,
   cardLabel: "IRON PIPE",
@@ -38,3 +40,45 @@ export const IRON_PIPE_CARDS: WeaponItem[] = QUALITY_STEPS.map((step) => ({
   frameSrc: frameSrc("item", step.id),
   plateSrc: IRON_PIPE_PLATE,
 }));
+
+function bulkItem(
+  id: string,
+  name: string,
+  cardLabel: string,
+  slotLabel: string,
+  plateSrc: string,
+): ItemCard {
+  return {
+    id,
+    name,
+    cardLabel,
+    quality: "plain",
+    qualityLabel: qualityLabel("plain"),
+    slotLabel,
+    frameSrc: frameSrc("item", "plain"),
+    plateSrc,
+  };
+}
+
+export const IRON_ORE_CARD = bulkItem(
+  "item.bulk.iron-ore",
+  "Iron ore",
+  "IRON ORE",
+  "Ore",
+  IRON_ORE_PLATE,
+);
+
+export const IRON_BAR_CARD = bulkItem(
+  "item.bulk.iron-bar",
+  "Iron bar",
+  "IRON BAR",
+  "Refined",
+  IRON_BAR_PLATE,
+);
+
+export const BULK_ITEM_CARDS: ItemCard[] = [IRON_ORE_CARD, IRON_BAR_CARD];
+
+export const ALL_ITEM_CARDS: ItemCard[] = [
+  ...IRON_PIPE_CARDS,
+  ...BULK_ITEM_CARDS,
+];
