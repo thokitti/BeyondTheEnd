@@ -174,7 +174,7 @@ No Local relay hop for MVP. Full goods rules: [production.md](production.md). Se
 
 - **Commit (player):** order a character to attack; choose target on the board. After a strike, that fighter waits a **cooldown** before the next hit. Cooldown length is open.
 - **Resolve (auto):** light randomness on Melee/Ranged/Defence + gear — no aiming minigame.
-- **Weapon used:** from loadout by range — adjacent/close → **melee slot**; farther, over multiple fields → **ranged slot** ([cards/character.md](cards/character.md#47-melee)). Ranged shots spend the **ammo** slot when that rule is on. Exact ranged reach still open; lean limited fields, not automatically the whole mat.
+- **Weapon used:** from loadout by range — adjacent/close → **melee slot**; farther, over multiple fields → **ranged slot** ([cards/character.md](cards/character.md#47-melee)). Ranged shots spend one matching **cartridge** card from the ammo slot — [cards/ammunition.md](cards/ammunition.md). Exact ranged reach still open; lean limited fields, not automatically the whole mat.
 - Defence passive when hit; wounds/downs apply **as they land** and immediately cut production.
 - Recovery (MVP): wounded recovers after a **short rest duration** if still on board and not downed. Exact time open.
 - Healing cards restore HP by **heal value** after **apply time**. They do not rot. Apply time runs on the realtime clock; pause stops it — [cards/consumables.md](cards/consumables.md#2-healing).

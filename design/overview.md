@@ -37,7 +37,8 @@ Hub for the game design spec. **This folder is canon for design.**
 | [cards/colonist.md](cards/colonist.md) | Redirect → Character |
 | [cards/location.md](cards/location.md) | Locations (buildings + external/scavenge sites) |
 | [cards/item.md](cards/item.md) | Items / gear (cards inside characters; some Locations later) |
-| [cards/consumables.md](cards/consumables.md) | Item-tree consumables: food and healing |
+| [cards/consumables.md](cards/consumables.md) | Item-tree consumables: food, healing, and the ammunition branch |
+| [cards/ammunition.md](cards/ammunition.md) | Consumable ammunition: one card per cartridge |
 | [cards/hero.md](cards/hero.md) | Redirect → Character |
 | [cards/unit.md](cards/unit.md) | Redirect → Character |
 | [cards/event.md](cards/event.md) | Events / actions (in-run) |
@@ -57,7 +58,7 @@ Shared mat chrome: **name on top**, so a stack still reads. Mat types share one 
 |------|-----|---------------|---------------------|
 | **Character** | [cards/character.md](cards/character.md) | Named person on the mat. **Leader** is a tag. Staff by adjacency; fight when ordered. Each person has a hunger bar. | Olive body on the shared frame; portrait window; status mark later |
 | **Location** | [cards/location.md](cards/location.md) | Mat cells with recipes — buildings, storage, external/scavenge sites. Some can hold nested cards. | Brown body; recipe / seat face; reads as a place |
-| **Item** | [cards/item.md](cards/item.md) | Portable gear in one of nine kit subcategories, plus consumables. Lives in the matching Character slot when equipped; can sit in a haul stack | Yellow body; object plate; hold / stack / equip |
+| **Item** | [cards/item.md](cards/item.md) | Portable gear in one of nine kit subcategories, plus consumables including ammunition. Lives in the matching Character slot when equipped; can sit in a haul stack | Yellow body; object plate; hold / stack / equip |
 | **Event / Action** | [cards/event.md](cards/event.md) | Pressure, opportunity, one-shots | Rust-red body; reads as a beat sitting on the board |
 | **Blueprint** *(working)* | [blueprints.md](blueprints.md) | Scarce plans; engineer into Locations, recipes, enhancements, colony rules, story | Blue body; plan face; looks unfinished until people finish it |
 | **Story** | [cards/story.md](cards/story.md) | Intro + lore beats; **not** board adjacency | Narrative card: A3 layout; not a mat frame |

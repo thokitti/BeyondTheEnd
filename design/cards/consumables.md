@@ -9,7 +9,7 @@ Structure: [_structure.md](_structure.md)
 
 Consumables are **Item** cards that are spent by use. They sit in the item tree beside kit gear.
 
-A consumable is used up: a meal, a treatment, a later spent supply. Kit gear stays worn or held. Consumable rules, catalogs, and parameters live here. Slot and loadout rules stay on [item.md](item.md).
+A consumable is used up: a meal, a treatment, a cartridge, a later spent supply. Kit gear stays worn or held. Food and healing rules live here. Ammunition has its own branch doc — [ammunition.md](ammunition.md). Slot and loadout rules stay on [item.md](item.md).
 
 Every consumable has one **quality**: Crude, Plain, Good, Superior, or Pristine — [production.md](../production.md#progression--quality). Frame stays the shared Item chrome unless a later pass gives consumables their own face.
 
@@ -23,6 +23,7 @@ Identical consumable cards **stack** and store — [logistics.md](../logistics.m
   *(no cards yet)*  
 2. Healing  
   *(no cards yet)*  
+3. Ammunition — [ammunition.md](ammunition.md)  
 
 ---
 
@@ -76,6 +77,14 @@ Exact heal values, apply times, the first healing catalog, who applies the card,
 
 ---
 
+## 3. Ammunition
+
+Ammunition is a consumable. Each card is one cartridge. Types, level bonuses, and gun use live in [ammunition.md](ammunition.md).
+
+**Status:** Working — branch doc opened; catalog types listed there.
+
+---
+
 ## Notes
 
 ### Open
@@ -85,9 +94,9 @@ Exact heal values, apply times, the first healing catalog, who applies the card,
 - First healing catalog; heal values; apply times; who applies a healing card.
 - Whether a meal spends Rations, colony stock, or both.
 - Healing beside rest recovery; whether apply occupies the person.
-- Whether ammo joins this consumable tree later, or stays the kit / bulk ammo rules on [item.md](item.md#9-ammo).
+- Ammunition catalog, level scale, and numbers — [ammunition.md](ammunition.md#open).
 - Whether colony Food stacks stay bulk cards or fold fully into Item consumables — [overview.md](../overview.md#card-types-mvp).
 
 ### Related
 
-- [item.md](item.md) · [character.md](character.md) · [production.md](../production.md) · [gameplay.md](../gameplay.md) · [logistics.md](../logistics.md) · [gui.md](../gui.md)
+- [ammunition.md](ammunition.md) · [item.md](item.md) · [character.md](character.md) · [production.md](../production.md) · [gameplay.md](../gameplay.md) · [logistics.md](../logistics.md) · [gui.md](../gui.md)

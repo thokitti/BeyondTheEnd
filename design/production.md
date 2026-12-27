@@ -24,7 +24,7 @@ Archive: `Old/production-chain-design/`, `Old/production-chain-breakdown/` — r
 
 | Term | Meaning |
 |------|---------|
-| **Bulk goods** | Stackable cards — Metal, Fabric, Power Cells, later coal / fuel / ammo. Food cards stack and store too, and each food also carries its own feed and rot parameters |
+| **Bulk goods** | Stackable cards — Metal, Fabric, Power Cells, later coal / fuel. Food cards stack and store too, and each food also carries its own feed and rot parameters. Ammunition is a consumable cartridge card |
 | **Local** | Flows only between adjacent cards — e.g. Raw Power (not a HUD counter) |
 | **Items** | Named gear cards inside characters; some Locations later — [item.md](cards/item.md). Consumables are the spent-by-use branch — [consumables.md](cards/consumables.md) |
 | **Scrap** | Retired as a Resource name — split into **Metal** + **Fabric** |
@@ -71,19 +71,19 @@ No relay hops for now (direct neighbors only).
 | **Fabric** | Wear, soft goods, cloth/leather sink |
 | **Power Cells** | Packed portable power; fridge and machines spend these |
 
-Later bulk, not locked: coal, fuel, ammo, Parts, Chemicals. Rare unique salvage stays an Item / blueprint card.
+Later bulk, not locked: coal, fuel, Parts, Chemicals. Ammunition is a consumable Item cartridge — [cards/ammunition.md](cards/ammunition.md). Rare unique salvage stays an Item / blueprint card.
 
 **Dual-use:** eat Food now, or feed a Cook step that can change feed value, rot time, and quality; spend Metal/Fabric on buildings vs Items.
 
 ### Items
 
-Quality-marked cards. Kit gear uses nine subcategories: Goggles, Helmet, Rations, Tool, Armor, Backpack, Melee, Ranged, Ammo. Consumables are food and healing — [item.md](cards/item.md), [consumables.md](cards/consumables.md), loadout in [character.md](cards/character.md).
+Quality-marked cards. Kit gear uses nine subcategories: Goggles, Helmet, Rations, Tool, Armor, Backpack, Melee, Ranged, Ammo. Consumables are food, healing, and ammunition — [item.md](cards/item.md), [consumables.md](cards/consumables.md), [ammunition.md](cards/ammunition.md), loadout in [character.md](cards/character.md).
 
 ---
 
 ## Consumables
 
-Food and healing cards are **Item consumables**. Catalog, feed, rot, heal value, and apply time live in [cards/consumables.md](cards/consumables.md).
+Food, healing, and ammunition cards are **Item consumables**. Food and healing live in [cards/consumables.md](cards/consumables.md). Ammunition lives in [cards/ammunition.md](cards/ammunition.md).
 
 Production still owns how those cards are made and moved: Farm / Rural → food, later Cook, storage, and the Food chain below.
 
@@ -212,7 +212,7 @@ Canon path: [technology.md](technology.md).
 
 ### Other parked
 
-- **Ammo** as bulk cards; recipes e.g. Metal (+ Chem) via Workshop / Armory  
+- Ammunition recipes e.g. Metal (+ Chem) via Workshop / Armory — cartridge cards live in [cards/ammunition.md](cards/ammunition.md)  
 - **Parts**, Chemicals, richer roster unlocked by buildings  
 - **Vehicles** + expedition Locations as adjacency hubs; cart / pickup as transporter — [logistics.md](logistics.md)
 - Endgame tribe **~20–40** people, expedition spares, multi-ending landmarks — [ip.md](ip.md)  
@@ -237,7 +237,7 @@ Canon path: [technology.md](technology.md).
 - Quality mark on the card, readable in a stack  
 - Early storage: must Granary exist vs starter site drops stacks on a seat  
 - Logistics opens: [logistics.md](logistics.md#open)
-- Ammo timing; Parts / Chem entry point  
+- Ammunition craft timing; Parts / Chem entry point — [cards/ammunition.md](cards/ammunition.md)  
 - Board-then-equip vs spawn-in-slot for crafted Items  
 - Blueprint engineering details — [technology.md](technology.md#open)  
 - Quality formula `step` and the damage / armor / efficiency tables  
@@ -248,4 +248,4 @@ Canon path: [technology.md](technology.md).
 
 ## Related
 
-- [gameplay.md](gameplay.md) · [logistics.md](logistics.md) · [technology.md](technology.md) · [blueprints.md](blueprints.md) · [gui.md](gui.md) · [ip.md](ip.md) · [cards/location.md](cards/location.md) · [cards/item.md](cards/item.md) · [cards/consumables.md](cards/consumables.md) · [cards/character.md](cards/character.md) · [cards/event.md](cards/event.md)
+- [gameplay.md](gameplay.md) · [logistics.md](logistics.md) · [technology.md](technology.md) · [blueprints.md](blueprints.md) · [gui.md](gui.md) · [ip.md](ip.md) · [cards/location.md](cards/location.md) · [cards/item.md](cards/item.md) · [cards/consumables.md](cards/consumables.md) · [cards/ammunition.md](cards/ammunition.md) · [cards/character.md](cards/character.md) · [cards/event.md](cards/event.md)

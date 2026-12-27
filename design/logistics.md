@@ -40,7 +40,7 @@ The old cap of 5 came from a downward fan that covered the grid below. The curre
 - A card over the current cap needs another seat, a cart, or storage.
 - People, Locations, vehicles, and unique Items **do not** stack as bulk. Blueprint cards may pile in the demo for handling; unique plans stay scarce in play.
 
-Bulk examples: Food, Metal, Fabric, coal, fuel, ammo, Power Cells. Exact bulk list lives with [production.md](production.md).
+Bulk examples: Food, Metal, Fabric, coal, fuel, Power Cells. Ammunition is a consumable cartridge card — [cards/ammunition.md](cards/ammunition.md). Exact bulk list lives with [production.md](production.md).
 
 ---
 
@@ -127,7 +127,7 @@ Wounds and people pulled into a fight cut staffing immediately.
 - Fridge power interval; spoil vs capacity drop; how storage changes a food card’s rot timer.
 - Food stack identity once cards can differ by remaining rot.
 - Cart move speed and haul size; path length.
-- Whether ammo is bulk cards or a small Resource face on cards.
+- Ammunition is one cartridge card — [cards/ammunition.md](cards/ammunition.md). Locker vs personal slot handling stays open.
 - HUD totals vs pure mat counting.
 
 ---

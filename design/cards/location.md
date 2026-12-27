@@ -169,7 +169,7 @@ Open like a character: closed = fill cue; open = cards inside. Detail: [logistic
 ### 3.2 Ammo locker
 
 - **Id:** `location.building.ammo-locker`
-- **Role:** Hold ammo cards off the open mat.
+- **Role:** Hold ammunition cartridge cards off the open mat — [ammunition.md](ammunition.md).
 - **Status:** Working — catalog later.
 
 ### 3.3 Fridge / cold store

@@ -13,14 +13,14 @@ Items are **cards in cards**: they live in slots **inside** a [character](charac
 
 **Also nested later:** some Locations can hold cards in cards. Working lean: mostly Item cards. Which Locations and slots are not decided yet.
 
-**Not nested:** other characters and Events — those stay on the mat. Metal, Fabric, and Power Cells stay **bulk cards** that stack and store. Food and healing live on the consumable branch — [consumables.md](consumables.md). Whether colony Food stacks stay bulk or fold fully into Item consumables is open — [overview.md](../overview.md#card-types-mvp).
+**Not nested:** other characters and Events — those stay on the mat. Metal, Fabric, and Power Cells stay **bulk cards** that stack and store. Food, healing, and ammunition live on the consumable branch — [consumables.md](consumables.md), [ammunition.md](ammunition.md). Whether colony Food stacks stay bulk or fold fully into Item consumables is open — [overview.md](../overview.md#card-types-mvp).
 
 The item tree has two branches:
 
 | Branch | Doc | Job |
 |--------|-----|-----|
 | **Kit / gear** | this file | Worn or held gear in the nine character slots |
-| **Consumables** | [consumables.md](consumables.md) | Spent-by-use cards: food and healing |
+| **Consumables** | [consumables.md](consumables.md) | Spent-by-use cards: food and healing. Ammunition is its own consumable doc — [ammunition.md](ammunition.md) |
 
 Each kit Item belongs to **one** of the nine kit subcategories below. That subcategory is the character slot it fits. MVP: **simple attach**. Named items and rarity come later. Each Item has one **quality**: Crude, Plain, Good, Superior, or Pristine — [production.md](../production.md#progression--quality).
 
@@ -63,6 +63,7 @@ Consumables — [consumables.md](consumables.md):
 
 1. Food  
 2. Healing  
+3. Ammunition — [ammunition.md](ammunition.md)  
 
 ---
 
@@ -142,9 +143,9 @@ Catalog TBD.
 
 ## 9. Ammo
 
-Feeds the equipped **Ranged** weapon. Working lean: a stack or charge card in the ammo slot, spent by shots — not one unique card per bullet.
+Loadout slot that holds ammunition for the equipped **Ranged** weapon. Each ammunition card is one cartridge. Cartridge types, level bonuses, and gun use live in [ammunition.md](ammunition.md).
 
-Colony ammo as bulk locker cards is still listed as later bulk — [production.md](../production.md), [logistics.md](../logistics.md). How personal Ammo and colony ammo meet is open. Catalog TBD.
+The slot is the pocket. The cartridge cards are the consumables. How personal Ammo and the ammo locker meet is open. Catalog TBD.
 
 ---
 
@@ -159,7 +160,8 @@ Colony ammo as bulk locker cards is still listed as later bulk — [production.m
 - Backpack numbers: haul cap, ration cap, quality steps.
 - Concrete catalog (pipe, pistol, rifle, jacket, …).
 - Consumable catalogs and parameters — [consumables.md](consumables.md).
+- Ammunition types, level bonuses, and cartridge rules — [ammunition.md](ammunition.md).
 
 ### Related
 
-- [consumables.md](consumables.md) · [character.md](character.md) · [location.md](location.md) · [production.md](../production.md) · [gameplay.md](../gameplay.md) · [logistics.md](../logistics.md)
+- [consumables.md](consumables.md) · [ammunition.md](ammunition.md) · [character.md](character.md) · [location.md](location.md) · [production.md](../production.md) · [gameplay.md](../gameplay.md) · [logistics.md](../logistics.md)

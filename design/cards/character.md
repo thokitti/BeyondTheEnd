@@ -178,7 +178,7 @@ Farther targets over multiple fields — [item.md](item.md#8-ranged).
 
 ### 4.9 Ammo
 
-Feeds the equipped ranged weapon — [item.md](item.md#9-ammo).
+Holds ammunition for the equipped ranged weapon. Each cartridge card is spent by the gun in use — [item.md](item.md#9-ammo), [ammunition.md](ammunition.md).
 
 ---
 
