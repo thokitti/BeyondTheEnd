@@ -32,6 +32,7 @@ Frame: shared mat master, Character olive body, portrait window, name on top. St
 3. Vitals & combat output *(not parameters)*  
   3.1 HP  
   3.2 Damage  
+  3.3 Hunger  
 4. Loadout slots *(open character)*  
   4.1 Goggles  
   4.2 Helmet  
@@ -118,6 +119,15 @@ Outside the named parameters.
 - Conflict params **modify** effectiveness (ranged weapon × **Ranged**; melee weapon × **Melee**). Defence + wear reduce incoming damage — they are not the damage stat.
 - Quality formulas sit on the shared ladder — [production.md](../production.md#quality-formulas).
 
+### 3.3 Hunger
+
+- Each character has a **hunger bar**. Hunger is personal: one bar per person.
+- Vital, like HP. It changes in play. It is not a build param.
+- The bar drains while the realtime clock runs. **Pause** stops the drain — [gameplay.md](../gameplay.md#hunger).
+- A meal refills that person’s bar. Colony **Food** stays the bulk stock and the Food-0 lose — [production.md](../production.md).
+- Carried **Rations** stay the personal food slot — [item.md](item.md#3-rations). Whether a meal spends Rations, colony Food, or both is open.
+- Drain rate, refill amount, and what a low or empty bar does stay open for playtest.
+
 ---
 
 ## 4. Loadout slots
@@ -140,7 +150,7 @@ Head protection, separate from Armor — [item.md](item.md#2-helmet).
 
 ### 4.3 Rations
 
-Personal food on the person. Colony Food stays bulk — [item.md](item.md#3-rations).
+Personal food on the person. Colony Food stays bulk. Hunger itself is the per-person bar — [item.md](item.md#3-rations), [§3.3 Hunger](#33-hunger).
 
 ### 4.4 Tool
 
@@ -178,7 +188,9 @@ Feeds the equipped ranged weapon — [item.md](item.md#9-ammo).
 - Numeric ranges for params; soft bonus formulas per Location.
 - How many characters at start; new arrivals → **hand then place** (working lean) — [gameplay.md](../gameplay.md#hand--staging-working).
 - Exact damage formula (Item value × param × quality); ranged reach in fields (lean: multiple fields, not automatically the whole mat).
-- Food upkeep per character (likely yes); whether that spends personal Rations, colony Food, or both.
+- Hunger drain rate and meal refill amount.
+- Whether a meal spends personal Rations, colony Food, or both.
+- What a low or empty hunger bar does to staffing, HP, and the Food-0 lose.
 - Goggles, Helmet, Backpack, and Ammo numbers — [item.md](item.md#open).
 - Which Locations take nested cards, and which Item slots they use.
 

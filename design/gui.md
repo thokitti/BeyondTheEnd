@@ -34,7 +34,7 @@ Tech demo reference: [`demo/`](../demo/) — 3D mat, pick/drop, flip FX (not fin
 | **Hand / staging** | Unplaced cards (cap ~3–5) | Scarce blueprints, new characters, spare Items, finished Locations — [gameplay.md](gameplay.md#hand--staging-working) |
 | **Clock / pause** | Running vs paused; optional speed | Make jobs, wounds, and stalled chains readable while time runs |
 | **Leader capacity** | How much board you can run | Tied to leader [character](cards/character.md) |
-| **Alerts** | Blocked recipes, full output stack, full storage, starved chain, fridge unpowered | Prefer spatial cues on board + light HUD toast |
+| **Alerts** | Blocked recipes, full output stack, full storage, starved chain, fridge unpowered, low hunger | Prefer spatial cues on board + light HUD toast |
 
 **Not in HUD:** Local goods (e.g. Raw Power) — shown on/between adjacent cards, not as a global counter.  
 **Board seats:** show **4** worker seats and **8** resource seats on producing Locations. Stacks of **1–6** must be countable. Open storage like an open character.
@@ -134,6 +134,7 @@ Frame chrome is the source of truth. Character / Item / Event / Location / Bluep
 - Mid: art.
 - Lower face: short text, order / job affordances, type-specific readouts.
 - Distinct **leader** treatment vs other Characters; **open Character** loadout: nine kit slots, 3×3 — Goggles, Helmet, Rations / Tool, Armor, Backpack / Melee, Ranged, Ammo (cards in cards) — [cards/item.md](cards/item.md).
+- Character **hunger bar** readable on the person. Carried Rations stay a separate kit read — [cards/character.md](cards/character.md#33-hunger).
 - **Open storage** (Granary, locker, fridge): cards inside, fill count, fridge power state.
 
 ### Frame inherit

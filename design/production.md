@@ -66,7 +66,7 @@ No relay hops for now (direct neighbors only).
 
 | Name | Role |
 |------|------|
-| **Food** | Upkeep / lose pressure; same five **quality** steps as every other card, without separate Bread cards |
+| **Food** | Fills character hunger bars; colony lose pressure at Food 0; same five **quality** steps as every other card, without separate Bread cards |
 | **Metal** | Structure, weapons, craft sink |
 | **Fabric** | Wear, soft goods, cloth/leather sink |
 | **Power Cells** | Packed portable power; fridge and machines spend these |

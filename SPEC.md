@@ -84,7 +84,7 @@ Only types needed to express the loop later. Everything else is cut or deferred.
 
 | Type | Role on the board | Frame stands out by |
 |------|-------------------|---------------------|
-| **Character** | Named person. **Leader** is a tag. Staff by adjacency; fight when ordered. **Leader** tag = identity / capacity / lose anchor. Loadout: nine kit slots — Goggles, Helmet, Rations, Tool, Armor, Backpack, Melee, Ranged, Ammo. | Olive body on the shared frame; portrait window |
+| **Character** | Named person. **Leader** is a tag. Staff by adjacency; fight when ordered. **Leader** tag = identity / capacity / lose anchor. Each person has a **hunger bar**. Loadout: nine kit slots — Goggles, Helmet, Rations, Tool, Armor, Backpack, Melee, Ranged, Ammo. | Olive body on the shared frame; portrait window |
 | **Location** | Sites, buildings, storage; producers that need the right neighbors to run; can be defended. Storage opens and holds cards. Some Locations can hold nested cards. | Brown body; recipe face |
 | **Item** | Portable gear. Equipped inside a Character. Damage from weapons; commit = order strike, resolve = auto by range, then cooldown. | Yellow body; object plate |
 | **Event / Action** | One-shot or timed effects; pressure and opportunities. Explore adjacent; stay until the timer finishes. | Rust-red body; temporary beat |
@@ -210,7 +210,7 @@ Revisited against the locked design. Defaults below are **working decisions** fo
 | Question | Working answer |
 |----------|----------------|
 | **Win / lose (first scenario)** | **Lose:** **leader** character downed, or Food at 0 for a grace duration. **Win:** survive a duration **T** *or* complete one target recipe/building (e.g. “Workshop online”). Exact times tuned in playtest. |
-| **Character parameters** | Fight: Melee, Ranged, Defence. Work skills under revision; **Engineering** is a locked skill and verb. **HP** and **damage** outside that set — damage mainly from equipped Items, scaled by Melee/Ranged and quality. Leader adds **capacity**. |
+| **Character parameters** | Fight: Melee, Ranged, Defence. Work skills under revision; **Engineering** is a locked skill and verb. **HP**, **damage**, and **hunger** outside that set — hunger is a per-person bar that drains on the realtime clock; damage mainly from equipped Items, scaled by Melee/Ranged and quality. Leader adds **capacity**. |
 | **Exploration / new cards** | Stand adjacent to an Event or Location until the timer finishes. Leaving resets the timer. Finds are scarce. A small deck / draft pile can still stub MVP. No shop. |
 | **Combat randomness** | **Light** — deterministic base (attack vs defense), small variance or crit chance so skill/layout still dominate. Not a dice-fest. |
 | **Adjacency shape** | **Workers / staffing / explore / melee:** 4 orthogonal. **Resource in/out:** 8 seats including diagonals. |
@@ -230,6 +230,7 @@ Revisited against the locked design. Defaults below are **working decisions** fo
 
 - Exact **N** for survive-win, and whether win is survive **or** landmark building (or both as alternate goals).
 - **Food-0 lose** grace duration (leaning long enough that one raid isn’t an instant game over).
+- Hunger drain rate, meal refill, meal source (Rations / colony Food / both), and low / empty hunger effects.
 - Clock speed, auto-pause on raid, strike cooldown, auto-defend vs order-only.
 - Building **worker cap** 2 vs 3 once numbers feel flat or swingy.
 - Whether wounded is strictly **50%** or a discrete “−1 staffing” step.
@@ -267,4 +268,4 @@ Useful `Old/` material when revisiting a section — still not canon:
 
 ---
 
-*Last updated: Item yellow / Blueprint blue frames; larger card titles; Stack Size as one shared +1 stack plan (`design/blueprints.md`).*
+*Last updated: per-person hunger bar (`design/cards/character.md`, `design/gameplay.md`).*

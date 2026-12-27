@@ -72,7 +72,9 @@ How much it feeds **Defence** vs Armor TBD. Catalog TBD.
 
 Personal food slot on the character. Working job: the person carries a meal for work, rest, or a trip.
 
-Colony **Food** stays a bulk card — [production.md](../production.md). Whether a Rations card is a unique Item, a small Food stack, or both is open. Catalog TBD.
+Each character also has a **hunger bar** — [character.md](character.md#33-hunger). The slot is carried food. The bar is current hunger.
+
+Colony **Food** stays a bulk card — [production.md](../production.md). Whether a Rations card is a unique Item, a small Food stack, or both is open. Whether a meal spends this slot, colony Food, or both is open. Catalog TBD.
 
 ---
 

@@ -54,7 +54,7 @@ Shared mat chrome: **name on top**, so a stack still reads. Mat types share one 
 
 | Type | Doc | One-line role | Frame stands out by |
 |------|-----|---------------|---------------------|
-| **Character** | [cards/character.md](cards/character.md) | Named person on the mat. **Leader** is a tag. Staff by adjacency; fight when ordered. | Olive body on the shared frame; portrait window; status mark later |
+| **Character** | [cards/character.md](cards/character.md) | Named person on the mat. **Leader** is a tag. Staff by adjacency; fight when ordered. Each person has a hunger bar. | Olive body on the shared frame; portrait window; status mark later |
 | **Location** | [cards/location.md](cards/location.md) | Mat cells with recipes — buildings, storage, external/scavenge sites. Some can hold nested cards. | Brown body; recipe / seat face; reads as a place |
 | **Item** | [cards/item.md](cards/item.md) | Portable gear in one of nine kit subcategories. Lives in the matching Character slot when equipped; can sit in a haul stack | Yellow body; object plate; hold / stack / equip |
 | **Event / Action** | [cards/event.md](cards/event.md) | Pressure, opportunity, one-shots | Rust-red body; reads as a beat sitting on the board |
@@ -73,7 +73,7 @@ Deferred (not MVP systems): deep faction kits, named items, rarity, procedural l
 
 ## Cross-cutting rules (pointers)
 
-- **Time:** clock runs; production, fight, explore, and world pressure all advance together — detail in [gameplay.md](gameplay.md).
+- **Time:** clock runs; production, fight, explore, hunger, and world pressure all advance together — detail in [gameplay.md](gameplay.md).
 - **Goods / stacks / storage / Items:** [production.md](production.md) · [logistics.md](logistics.md) · HUD totals in [gui.md](gui.md).
 - **Seats:** 4 orthogonal worker seats; 8 resource in/out seats — [logistics.md](logistics.md).
 - **People vs goods vs gear:** [gameplay.md](gameplay.md#what-is-a-card).
@@ -87,7 +87,7 @@ Deferred (not MVP systems): deep faction kits, named items, rarity, procedural l
 
 ## Open / tune later
 
-Tracked in detail under [gameplay.md](gameplay.md#open--tune): survive duration, food-fail grace, staffing caps, combat variance, clock / pause / speed, work-skill names, quality formulas, HP/damage from gear.
+Tracked in detail under [gameplay.md](gameplay.md#open--tune): survive duration, food-fail grace, hunger drain and meal refill, staffing caps, combat variance, clock / pause / speed, work-skill names, quality formulas, HP/damage from gear.
 
 ---
 

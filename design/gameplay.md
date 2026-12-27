@@ -92,6 +92,19 @@ A worker hurt or pulled to the wall stops or slows the chain **now**. Raids are 
 
 ---
 
+## Hunger
+
+Each character has a **hunger bar**. Hunger is per person.
+
+- The bar drains while the realtime clock runs. Pause stops the drain.
+- A meal refills that person’s bar.
+- Colony **Food** stays bulk stock, storage, and the Food-0 lose. Personal **Rations** stay the kit slot — [cards/character.md](cards/character.md#33-hunger), [cards/item.md](cards/item.md#3-rations).
+- Drain rate, refill amount, meal source (Rations, colony Food, or both), and low / empty effects stay open for playtest.
+
+World pressure already lists hunger on this clock. The bar is how that pressure shows on each inhabitant.
+
+---
+
 ## Hand / staging (working)
 
 A **small hand** (or staging tray) holds cards **not yet committed** to the mat. Not a big CCG grip — working cap **~3–5** (tune).
@@ -165,7 +178,7 @@ No Local relay hop for MVP. Full goods rules: [production.md](production.md). Se
 - Recovery (MVP): wounded recovers after a **short rest duration** if still on board and not downed. Exact time open.
 - Whether defenders auto-engage adjacent hostiles, or wait for a player order, stays **open**. Lean: adjacent threat can pull a free guard into the fight so a raid is readable without click-spam.
 
-**Params vs vitals:** fight uses Melee, Ranged, Defence. Work skills are under revision; **Engineering** is locked as a skill. **HP** and **damage** outside that set — HP = wound pool; damage mainly from equipped weapon Item × matching param × quality factor — [production.md](production.md#quality-formulas).
+**Params vs vitals:** fight uses Melee, Ranged, Defence. Work skills are under revision; **Engineering** is locked as a skill. **HP**, **damage**, and **hunger** sit outside that set — HP = wound pool; hunger = per-person bar; damage mainly from equipped weapon Item × matching param × quality factor — [production.md](production.md#quality-formulas), [cards/character.md](cards/character.md#33-hunger).
 
 Characters are **sibling cards on the board** — never retinue inside the leader. Loadout: nine kit slots — Goggles, Helmet, Rations, Tool, Armor, Backpack, Melee, Ranged, Ammo. See [cards/character.md](cards/character.md), [cards/item.md](cards/item.md).
 
@@ -190,7 +203,8 @@ First playable stays on this short rule. Later runs can last much longer: engine
 - Auto-defend vs order-only fight.
 - Clock speed controls; auto-pause on raid or alert.
 - Production cycle length; explore / labor / recovery durations.
-- Food upkeep interval per character; how new characters arrive.
+- Hunger drain rate; meal refill amount; whether a meal spends Rations, colony Food, or both; low / empty hunger effects.
+- How new characters arrive.
 - Work-skill names beside Engineering.
 - Quality formula tables.
 - Endgame population **~20–40** / expeditions / nested Location cards — see [production.md](production.md#later-parked--do-not-block-mvp) and [ip.md](ip.md).
