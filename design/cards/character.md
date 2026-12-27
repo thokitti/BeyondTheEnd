@@ -15,7 +15,7 @@ Characters are the **staffing currency** for production: a Location runs when a 
 
 **Same card type for everyone.** “Hero / leader” is a **tag** (or the starting character), not a separate species. Other characters are **sibling cards on the board** — never tucked into the leader as retinue.
 
-**Cards in cards:** open a character to see gear slots; [Item](item.md) cards live **inside** that person. Some Locations can also hold nested cards — working lean: mostly Items. Which Location slots exist is still open. Other people stay flat on the mat.
+**Cards in cards:** open a character to see gear slots; [Item](item.md) cards live **inside** that person. **Field** and **Pasture** also open and hold up to **9** nested production cards — [farming.md](farming.md). Other people stay flat on the mat.
 
 Frame: shared mat master, Character olive body, portrait window, name on top. Status mark (Leader / wanderer / …) can sit on that band later. Quality uses the same five steps as every other play card — [production.md](../production.md#progression--quality), [gui.md](../gui.md#card-chrome-shared).
 
@@ -96,7 +96,7 @@ Working lean: **Farming**, **Labor**, and **Engineering**.
 | Skill | Linked to |
 |-------|-----------|
 | **Engineering** | Finish blueprints; technical work. This is both a **verb** and a **skill**. |
-| **Farming** | Farm / food sites *(name still open)* |
+| **Farming** | Field, Pasture, and food sites *(name still open)* |
 | **Labor** | Mine, haul, cart / storage, general staffing *(name still open)* |
 
 **Research** is out. Capacity stays on the **leader** tag.
@@ -195,9 +195,9 @@ Holds ammunition for the equipped ranged weapon. Each cartridge card is spent by
 - What a low or empty hunger bar does to staffing, HP, and the Food-0 lose.
 - Healing apply: self vs another character; whether apply occupies the person; rest recovery beside healing cards.
 - Goggles, Helmet, Backpack, and Ammo numbers — [item.md](item.md#open).
-- Which Locations take nested cards, and which Item slots they use.
+- Which other Locations take nested cards, and which Item slots they use. Field and Pasture nesting lives in [farming.md](farming.md).
 
 ### Related
 
-- [item.md](item.md) · [consumables.md](consumables.md) · [location.md](location.md) · [gameplay.md](../gameplay.md) · [technology.md](../technology.md) · [blueprints.md](../blueprints.md) · [gui.md](../gui.md)  
+- [item.md](item.md) · [consumables.md](consumables.md) · [location.md](location.md) · [farming.md](farming.md) · [gameplay.md](../gameplay.md) · [technology.md](../technology.md) · [blueprints.md](../blueprints.md) · [gui.md](../gui.md)  
 - Legacy redirects: [colonist.md](colonist.md) · [hero.md](hero.md) · [unit.md](unit.md)

@@ -36,6 +36,7 @@ Hub for the game design spec. **This folder is canon for design.**
 | [cards/character.md](cards/character.md) | Characters (named people; Leader is a tag) |
 | [cards/colonist.md](cards/colonist.md) | Redirect → Character |
 | [cards/location.md](cards/location.md) | Locations (buildings + external/scavenge sites) |
+| [cards/farming.md](cards/farming.md) | Field and Pasture: cards in cards, up to 9, crops, animals, breeding |
 | [cards/item.md](cards/item.md) | Items / gear (cards inside characters; some Locations later) |
 | [cards/consumables.md](cards/consumables.md) | Item-tree consumables: food, healing, and the ammunition branch |
 | [cards/ammunition.md](cards/ammunition.md) | Consumable ammunition: one card per cartridge |
@@ -57,7 +58,7 @@ Shared mat chrome: **name on top**, so a stack still reads. Mat types share one 
 | Type | Doc | One-line role | Frame stands out by |
 |------|-----|---------------|---------------------|
 | **Character** | [cards/character.md](cards/character.md) | Named person on the mat. **Leader** is a tag. Staff by adjacency; fight when ordered. Each person has a hunger bar. | Olive body on the shared frame; portrait window; status mark later |
-| **Location** | [cards/location.md](cards/location.md) | Mat cells with recipes — buildings, storage, external/scavenge sites. Some can hold nested cards. | Brown body; recipe / seat face; reads as a place |
+| **Location** | [cards/location.md](cards/location.md) | Mat cells with recipes — buildings, storage, external/scavenge sites. Field and Pasture hold up to 9 nested production cards. | Brown body; recipe / seat face; reads as a place |
 | **Item** | [cards/item.md](cards/item.md) | Portable gear in one of nine kit subcategories, plus consumables including ammunition. Lives in the matching Character slot when equipped; can sit in a haul stack | Yellow body; object plate; hold / stack / equip |
 | **Event / Action** | [cards/event.md](cards/event.md) | Pressure, opportunity, one-shots | Rust-red body; reads as a beat sitting on the board |
 | **Blueprint** *(working)* | [blueprints.md](blueprints.md) | Scarce plans; engineer into Locations, recipes, enhancements, colony rules, story | Blue body; plan face; looks unfinished until people finish it |

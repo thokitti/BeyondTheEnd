@@ -30,6 +30,7 @@ Cards are identities. They stay few.
 | People | Staff, engineer, explore, fight |
 | Locations | Claimed sites and assembled buildings |
 | Items | Gear inside a person; nested in some Locations later |
+| Crop and animal cards | Nested in Field or Pasture — [cards/farming.md](cards/farming.md) |
 | Blueprints | Plans waiting to be engineered |
 | Hand | Small; a new card must earn its place |
 
@@ -47,7 +48,7 @@ A blueprint can be almost anything the old world left behind:
 
 | Example | After people finish it |
 |---------|------------------------|
-| Smithy / Workshop / Farm plan | A **Location** on the mat |
+| Smithy / Workshop / Field / Pasture plan | A **Location** on the mat |
 | Stack Size | Increases the ability to stack cards by **1** card. Three copies raise the start cap from **3** to **6** — [blueprints.md](blueprints.md#1-colony-rules) |
 | Energy enhancement | A buff, Generator mode, or Power upgrade |
 | Item recipe | Workshop (or similar) can make that gear |
@@ -86,7 +87,7 @@ Working replacement for “open Build, pick Smithy, pay, place”:
 
 There is no full catalog of always-available buildings.
 
-**Starter lean:** the first camp can still forage / claim a starter site. Farm, Storage, and other first structures may be known crude plans or already implied by the start. Smithy, power, better weapons, story, enhancements, stack-cap plans: recovered.
+**Starter lean:** the first camp can still forage / claim a starter site. Field, Storage, and other first structures may be known crude plans or already implied by the start. Pasture, smithy, power, better weapons, story, enhancements, stack-cap plans: recovered.
 
 ---
 

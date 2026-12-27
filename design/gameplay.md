@@ -22,8 +22,9 @@ Survivor-leader after an asteroid collapse. Grow an outpost through card placeme
 | On the mat / nested | Not a board card |
 |---------------------|------------------|
 | [Characters](cards/character.md) — people you place | **Local** flows (e.g. Raw Power) — neighbors only |
-| [Locations](cards/location.md) — sites, buildings, **storage**; some hold nested cards | HUD **totals** of bulk goods (optional read) |
+| [Locations](cards/location.md) — sites, buildings, **storage**; Field and Pasture hold nested production cards | HUD **totals** of bulk goods (optional read) |
 | [Items](cards/item.md) — gear **inside** a character; some Locations later. [Consumables](cards/consumables.md) are the spent-by-use Item branch | |
+| Crop and animal cards **inside** Field or Pasture, up to 9 — [cards/farming.md](cards/farming.md) | |
 | Events / threats as designed | |
 | [Blueprints](blueprints.md) — plans in hand until engineered | |
 | **Bulk goods** — Food, Metal, Fabric, Cells, … stack cap starts at 3, up to 6; storage holds more. Food cards also carry feed value and a rot timer | |
@@ -118,7 +119,7 @@ A **small hand** (or staging tray) holds cards **not yet committed** to the mat.
 | **HUD** | Optional totals |
 | **Known schematics** *(when blueprints exist)* | Engineered recipes — not hand clutter |
 
-**Typical hand contents:** unfinished blueprint; Item not yet equipped; finished Location not yet placed; newly found character or animal not yet dropped onto the grid.
+**Typical hand contents:** unfinished blueprint; Item not yet equipped; finished Location not yet placed; newly found character or animal not yet dropped into a Pasture.
 
 ### Arrival rules (working lean)
 
@@ -127,6 +128,7 @@ A **small hand** (or staging tray) holds cards **not yet committed** to the mat.
 | **Character** (explore / recruit) | → **Hand** (or “incoming” slot), then place when ready — capacity / Food check before they hit the grid |
 | **Blueprint** | → Hand until **engineered**; after finish, spare card may be **sold** |
 | **Item** | → Hand or straight into character slot (open) |
+| **Crop / animal** | → Hand, then into a Field or Pasture with a free nested slot — [cards/farming.md](cards/farming.md) |
 | **Finished Location** | → Hand or place when a cell is ready |
 | Forced story beat | May land **on board** immediately (“they stumble into camp”) |
 
@@ -155,7 +157,7 @@ People are the scarce staffing resource — not anonymous worker tokens.
 - Missing / downed character: crawl or zero; **wounded ≈ half staffing**.
 - **Fight / explore** vs **keep working** — same person; raids force hard choices. Pulling someone off a seat stalls that chain for as long as they are gone.
 
-Detail: [logistics.md](logistics.md), [cards/location.md](cards/location.md), [cards/character.md](cards/character.md).
+Detail: [logistics.md](logistics.md), [cards/location.md](cards/location.md), [cards/character.md](cards/character.md). Field and Pasture also need their nested cards; Pasture needs adjacent animal food — [cards/farming.md](cards/farming.md).
 
 ### Local vs bulk (summary)
 
@@ -207,10 +209,12 @@ First playable stays on this short rule. Later runs can last much longer: engine
 - Production cycle length; explore / labor / recovery durations.
 - Hunger drain rate; whether a meal spends Rations, colony Food, or both; low / empty hunger effects.
 - Consumable catalogs and parameters — [cards/consumables.md](cards/consumables.md#open).
+- Field / Pasture catalogs, animal food identity, and offspring chance — [cards/farming.md](cards/farming.md#open).
 - How new characters arrive.
 - Work-skill names beside Engineering.
 - Quality formula tables.
-- Endgame population **~20–40** / expeditions / nested Location cards — see [production.md](production.md#later-parked--do-not-block-mvp) and [ip.md](ip.md).
+- Endgame population **~20–40** / expeditions — see [production.md](production.md#later-parked--do-not-block-mvp) and [ip.md](ip.md).
+- Farming framework: [cards/farming.md](cards/farming.md).
 - Long-game ending projects (force, diplomatic, tech, exploration, endure, departure) — after the first loop plays.
 - Ranged reach in fields; engineer as timed labor; starter known plans vs pure finds.
 

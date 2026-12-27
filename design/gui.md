@@ -37,7 +37,7 @@ Tech demo reference: [`demo/`](../demo/) — 3D mat, pick/drop, flip FX (not fin
 | **Alerts** | Blocked recipes, full output stack, full storage, starved chain, fridge unpowered, low hunger | Prefer spatial cues on board + light HUD toast |
 
 **Not in HUD:** Local goods (e.g. Raw Power) — shown on/between adjacent cards, not as a global counter.  
-**Board seats:** show **4** worker seats and **8** resource seats on producing Locations. Stacks of **1–6** must be countable. Open storage like an open character.
+**Board seats:** show **4** worker seats and **8** resource seats on producing Locations. Stacks of **1–6** must be countable. Open storage like an open character. Open **Field** and **Pasture** to see up to **9** nested crop or animal cards — [cards/farming.md](cards/farming.md).
 **Open:** Schematics tray separate from hand; neighbor standing UI.
 
 ---
@@ -137,6 +137,7 @@ Frame chrome is the source of truth. Character / Item / Event / Location / Bluep
 - Character **hunger bar** readable on the person. Carried Rations stay a separate kit read — [cards/character.md](cards/character.md#33-hunger).
 - Healing cards show **heal value** and **apply time**. No rot readout on healing — [cards/consumables.md](cards/consumables.md#2-healing).
 - **Open storage** (Granary, locker, fridge): cards inside, fill count, fridge power state.
+- **Open Field / Pasture:** up to nine nested crop or animal cards, empty slots visible — [cards/farming.md](cards/farming.md).
 
 ### Frame inherit
 

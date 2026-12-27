@@ -85,7 +85,7 @@ Only types needed to express the loop later. Everything else is cut or deferred.
 | Type | Role on the board | Frame stands out by |
 |------|-------------------|---------------------|
 | **Character** | Named person. **Leader** is a tag. Staff by adjacency; fight when ordered. **Leader** tag = identity / capacity / lose anchor. Each person has a **hunger bar**. Loadout: nine kit slots — Goggles, Helmet, Rations, Tool, Armor, Backpack, Melee, Ranged, Ammo. | Olive body on the shared frame; portrait window |
-| **Location** | Sites, buildings, storage; producers that need the right neighbors to run; can be defended. Storage opens and holds cards. Some Locations can hold nested cards. | Brown body; recipe face |
+| **Location** | Sites, buildings, storage; producers that need the right neighbors to run; can be defended. Storage opens and holds cards. Field and Pasture hold up to 9 nested production cards — [`design/cards/farming.md`](design/cards/farming.md). | Brown body; recipe face |
 | **Item** | Portable gear and consumables. Equipped inside a Character. Consumables: food, healing, and ammunition — [`design/cards/consumables.md`](design/cards/consumables.md), [`design/cards/ammunition.md`](design/cards/ammunition.md). Damage from weapons; commit = order strike, resolve = auto by range, then cooldown. | Yellow body; object plate |
 | **Event / Action** | One-shot or timed effects; pressure and opportunities. Explore adjacent; stay until the timer finishes. | Rust-red body; temporary beat |
 | **Blueprint** *(working)* | Scarce plans. Engineer into Locations, recipes, enhancements, colony rules, or story — [`design/blueprints.md`](design/blueprints.md). | Blue body; plan face |
@@ -128,8 +128,9 @@ Canon detail: [`design/production.md`](design/production.md).
 | **Local** | Adjacency only | Links between neighbors | Raw Power |
 | **Bulk goods** | Stacks, carts, storage | Mat seats + optional HUD totals | Food, Metal, Fabric, Power Cells. Food cards also carry **feed value** and a **rot timer** |
 | **Item** | Equipped on a character; some Locations later | Nine kit slots, plus consumables | Goggles, Helmet, Rations, Tool, Armor, Backpack, Melee, Ranged, Ammo. Consumables: Food, Healing, Ammunition |
+| **Nested farm cards** | Crop and animal cards inside Field or Pasture | Open the building, up to 9 slots | Crops set Field output. Animals set Pasture output and can breed |
 
-**Design intent:** Local forces layout; bulk cards stack from 3 up to 6 and store in Granary / locker / fridge; Items are chosen objects. Buildings are Location cards you engineer. Chains = adjacency, not belts. Nested pastures = later — see [`design/production.md`](design/production.md), [`design/logistics.md`](design/logistics.md).
+**Design intent:** Local forces layout; bulk cards stack from 3 up to 6 and store in Granary / locker / fridge; Items are chosen objects. Buildings are Location cards you engineer. Chains = adjacency, not belts. Farming is **Field** and **Pasture**, each with up to **9** nested production cards. Pasture needs adjacent animal food; matching animal pairs can breed — [`design/cards/farming.md`](design/cards/farming.md), [`design/production.md`](design/production.md), [`design/logistics.md`](design/logistics.md).
 
 ### Adjacency recipe (the core production idea)
 
@@ -166,6 +167,8 @@ The board is a **spatial production graph**: rearrange to open or choke chains; 
 - Mine + workers + cart/Granary → **Metal** stacks / storage.
 - Generator adjacent to Workshop → **raw power** (local only); pack → **Power Cells**.
 - Metal + worker + Workshop → Items / later Parts.
+- Field + crop cards inside + workers → the planted resources.
+- Pasture + animal cards inside + adjacent animal food + workers → animal yield; matching pairs can breed.
 
 Micromanagement after setup should stay about **layout and protection**, not clicking every resource tick.
 

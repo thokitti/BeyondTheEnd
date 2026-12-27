@@ -19,7 +19,7 @@ Cards that share the same properties share the same name. Different names mean d
 1. Colony rules  
   1.1 Stack Size  
 2. Locations  
-  *(none listed yet — Farm, Mine, Workshop, … plans land here when written)*  
+  *(none listed yet — Field, Pasture, Mine, Workshop, … plans land here when written)*  
 3. Recipes / Items  
   *(none listed yet)*  
 4. Enhancements / buffs  

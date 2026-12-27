@@ -11,7 +11,7 @@ Gear with **identity** — a pistol vs an assault rifle is a choice, not a HUD c
 
 Items are **cards in cards**: they live in slots **inside** a [character](character.md). Open the person → swap loadout. Closed on the mat, the character may show a small cue; the Item is not a separate board tile while equipped.
 
-**Also nested later:** some Locations can hold cards in cards. Working lean: mostly Item cards. Which Locations and slots are not decided yet.
+**Also nested:** **Field** and **Pasture** hold crop and animal cards, up to **9** inside — [farming.md](farming.md). Those nested farm cards set production. They are not kit Items. Other Locations may take nested Item cards later.
 
 **Not nested:** other characters and Events — those stay on the mat. Metal, Fabric, and Power Cells stay **bulk cards** that stack and store. Food, healing, and ammunition live on the consumable branch — [consumables.md](consumables.md), [ammunition.md](ammunition.md). Whether colony Food stacks stay bulk or fold fully into Item consumables is open — [overview.md](../overview.md#card-types-mvp).
 
@@ -164,4 +164,4 @@ The slot is the pocket. The cartridge cards are the consumables. How personal Am
 
 ### Related
 
-- [consumables.md](consumables.md) · [ammunition.md](ammunition.md) · [character.md](character.md) · [location.md](location.md) · [production.md](../production.md) · [gameplay.md](../gameplay.md) · [logistics.md](../logistics.md)
+- [consumables.md](consumables.md) · [ammunition.md](ammunition.md) · [character.md](character.md) · [location.md](location.md) · [farming.md](farming.md) · [production.md](../production.md) · [gameplay.md](../gameplay.md) · [logistics.md](../logistics.md)

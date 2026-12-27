@@ -49,7 +49,7 @@ Bulk examples: Food, Metal, Fabric, coal, fuel, Power Cells. Ammunition is a con
 A producing Location:
 
 1. Needs workers on the **4** worker seats (staffing cap still applies).
-2. **Consumes** required input cards from the **8** resource seats.
+2. **Consumes** required input cards from the **8** resource seats. A **Pasture** needs **animal food** on one of those seats — [cards/farming.md](cards/farming.md#12-pasture).
 3. **Outputs** to **one** chosen resource seat among those 8.
 
 If the output seat already holds a stack at the current cap (start **3**, up to **6**), output **blocks**. Same offtaker idea, now physical.
@@ -134,4 +134,4 @@ Wounds and people pulled into a fight cut staffing immediately.
 
 ## Related
 
-- [production.md](production.md) · [gameplay.md](gameplay.md) · [technology.md](technology.md) · [blueprints.md](blueprints.md) · [gui.md](gui.md) · [cards/location.md](cards/location.md) · [cards/character.md](cards/character.md)
+- [production.md](production.md) · [gameplay.md](gameplay.md) · [technology.md](technology.md) · [blueprints.md](blueprints.md) · [gui.md](gui.md) · [cards/location.md](cards/location.md) · [cards/farming.md](cards/farming.md) · [cards/character.md](cards/character.md)
