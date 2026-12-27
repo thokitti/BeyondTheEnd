@@ -8,7 +8,7 @@ Captured 2026-12-23 from a design dump. Overlaps with current canon are flagged 
 
 - **Engineering** is the finish verb and a character skill. Research is out.
 - People are **characters**. Colonist as the name for everyone is retired.
-- Characters and some Locations can hold cards in cards. Nested contents lean toward Items. Character kit is nine slots: Goggles, Helmet, Rations, Tool, Armor, Backpack, Melee, Ranged, Ammo — [design/cards/item.md](design/cards/item.md). Location slots still open.
+- Characters and some Locations can hold cards in cards. Nested contents lean toward Items. Character kit is nine slots: Medkit, Helmet, Rations, Tool, Armor, Backpack, Melee, Ranged, Ammo — [design/cards/item.md](design/cards/item.md). Location slots still open.
 - Stack cap starts at **3**. Three +1 blueprints raise it to **6**. See [design/blueprints.md](design/blueprints.md).
 - One ladder only: quality. Formulas hang off Crude–Pristine — [design/production.md](design/production.md#quality-formulas).
 - Work skills are being reworked. Names beside Engineering are not locked.

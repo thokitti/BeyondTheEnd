@@ -33,7 +33,7 @@ Frame: shared mat master, Character olive body, portrait window, name on top. St
   3.1 HP  
   3.2 Damage  
 4. Loadout slots *(open character)*  
-  4.1 Goggles  
+  4.1 Medkit  
   4.2 Helmet  
   4.3 Rations  
   4.4 Tool  
@@ -126,13 +126,13 @@ Open the character → nine nested [Item](item.md) slots, 3×3. Empty slots are 
 
 | | | |
 |--|--|--|
-| **Goggles** | **Helmet** | **Rations** |
+| **Medkit** | **Helmet** | **Rations** |
 | **Tool** | **Armor** | **Backpack** |
 | **Melee** | **Ranged** | **Ammo** |
 
-### 4.1 Goggles
+### 4.1 Medkit
 
-Eyewear. Working scout / ranged identity — [item.md](item.md#1-goggles).
+Personal medical kit. Working heal / stabilize job — [item.md](item.md#1-medkit).
 
 ### 4.2 Helmet
 
@@ -179,7 +179,7 @@ Feeds the equipped ranged weapon — [item.md](item.md#9-ammo).
 - How many characters at start; new arrivals → **hand then place** (working lean) — [gameplay.md](../gameplay.md#hand--staging-working).
 - Exact damage formula (Item value × param × quality); ranged reach in fields (lean: multiple fields, not automatically the whole mat).
 - Food upkeep per character (likely yes); whether that spends personal Rations, colony Food, or both.
-- Goggles, Helmet, Backpack, and Ammo numbers — [item.md](item.md#open).
+- Medkit, Helmet, Backpack, and Ammo numbers — [item.md](item.md#open).
 - Which Locations take nested cards, and which Item slots they use.
 
 ### Related

@@ -133,7 +133,7 @@ Frame chrome is the source of truth. Character / Item / Event / Location / Bluep
 - Color and icon stay loose pieces. The type mark is not baked into a unique silhouette yet.
 - Mid: art.
 - Lower face: short text, order / job affordances, type-specific readouts.
-- Distinct **leader** treatment vs other Characters; **open Character** loadout: nine kit slots, 3×3 — Goggles, Helmet, Rations / Tool, Armor, Backpack / Melee, Ranged, Ammo (cards in cards) — [cards/item.md](cards/item.md).
+- Distinct **leader** treatment vs other Characters; **open Character** loadout: nine kit slots, 3×3 — Medkit, Helmet, Rations / Tool, Armor, Backpack / Melee, Ranged, Ammo (cards in cards) — [cards/item.md](cards/item.md).
 - **Open storage** (Granary, locker, fridge): cards inside, fill count, fridge power state.
 
 ### Frame inherit

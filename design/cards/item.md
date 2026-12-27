@@ -23,7 +23,7 @@ Open character kit, 3×3:
 
 | | | |
 |--|--|--|
-| **Goggles** | **Helmet** | **Rations** |
+| **Medkit** | **Helmet** | **Rations** |
 | **Tool** | **Armor** | **Backpack** |
 | **Melee** | **Ranged** | **Ammo** |
 
@@ -31,7 +31,7 @@ Open character kit, 3×3:
 
 ## Catalog
 
-1. Goggles  
+1. Medkit  
   *(no cards yet)*  
 2. Helmet  
   *(no cards yet)*  
@@ -52,11 +52,11 @@ Open character kit, 3×3:
 
 ---
 
-## 1. Goggles
+## 1. Medkit
 
-Eyewear slot. Working job: scout and ranged identity — sight, dust, glare, later night or Location needs. Empty is legal.
+Personal medical slot. Working job: heal and stabilize — bandages, antiseptic, later trauma care. Empty is legal.
 
-Exact bonus TBD. Catalog TBD.
+Exact heal numbers TBD. Catalog TBD.
 
 ---
 
@@ -105,7 +105,8 @@ Working lean: kit cap first (rations, later healing), haul bonus as quality rise
 Fits the **melee** slot. Adjacent / close fight — [character.md](character.md#47-melee).
 
 - Define **damage** for that attack mode.
-- Scale with character **Melee**, and with the shared quality formula — [production.md](../production.md#quality-formulas).
+- Level sets the baseline. Flavor, quality, and rarity — [weapons.md](../weapons.md).
+- Skill check stays separate. Hit damage minus armor is HP loss.
 - Combat **commit** = order the character to strike; **resolve** = auto + light RNG; cooldown between hits; adjacent → melee slot.
 
 Catalog TBD.
@@ -117,8 +118,9 @@ Catalog TBD.
 Fits the **ranged** slot. Farther targets over multiple fields — [character.md](character.md#48-ranged).
 
 - Define **damage** for that attack mode.
-- Scale with character **Ranged**, and with the shared quality formula — [production.md](../production.md#quality-formulas).
-- Combat picks this slot from range/context. Exact ranged reach still open.
+- Level sets the baseline. Flavor, quality, and rarity — [weapons.md](../weapons.md).
+- Skill check stays separate. Hit damage minus armor is HP loss.
+- Combat picks this slot from range/context. Exact ranged reach still open. Ammo, capacity, and reload carry ranged flavor.
 
 Catalog TBD.
 
@@ -138,11 +140,11 @@ Colony ammo as bulk locker cards is still listed as later bulk — [production.m
 
 - Craft flow: Scrap → Workshop → Item on board, then equip **vs** spawn into a free slot (lean: board-then-equip).
 - Crowbar dual-tag (tool vs melee).
-- Goggles job on the board; Helmet vs Armor Defence split.
+- Medkit heal job; Helmet vs Armor Defence split.
 - Rations and Ammo: unique Item, nested stack, or both; link to colony Food / ammo bulk.
 - Backpack numbers: haul cap, ration cap, quality steps.
 - Concrete catalog (pipe, pistol, rifle, jacket, …).
 
 ### Related
 
-- [character.md](character.md) · [location.md](location.md) · [production.md](../production.md) · [gameplay.md](../gameplay.md) · [logistics.md](../logistics.md)
+- [character.md](character.md) · [location.md](location.md) · [weapons.md](../weapons.md) · [production.md](../production.md) · [gameplay.md](../gameplay.md) · [logistics.md](../logistics.md)

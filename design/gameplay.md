@@ -167,7 +167,7 @@ No Local relay hop for MVP. Full goods rules: [production.md](production.md). Se
 
 **Params vs vitals:** fight uses Melee, Ranged, Defence. Work skills are under revision; **Engineering** is locked as a skill. **HP** and **damage** outside that set — HP = wound pool; damage mainly from equipped weapon Item × matching param × quality factor — [production.md](production.md#quality-formulas).
 
-Characters are **sibling cards on the board** — never retinue inside the leader. Loadout: nine kit slots — Goggles, Helmet, Rations, Tool, Armor, Backpack, Melee, Ranged, Ammo. See [cards/character.md](cards/character.md), [cards/item.md](cards/item.md).
+Characters are **sibling cards on the board** — never retinue inside the leader. Loadout: nine kit slots — Medkit, Helmet, Rations, Tool, Armor, Backpack, Melee, Ranged, Ammo. See [cards/character.md](cards/character.md), [cards/item.md](cards/item.md).
 
 ---
 

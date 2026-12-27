@@ -84,7 +84,7 @@ Only types needed to express the loop later. Everything else is cut or deferred.
 
 | Type | Role on the board | Frame stands out by |
 |------|-------------------|---------------------|
-| **Character** | Named person. **Leader** is a tag. Staff by adjacency; fight when ordered. **Leader** tag = identity / capacity / lose anchor. Loadout: nine kit slots — Goggles, Helmet, Rations, Tool, Armor, Backpack, Melee, Ranged, Ammo. | Olive body on the shared frame; portrait window |
+| **Character** | Named person. **Leader** is a tag. Staff by adjacency; fight when ordered. **Leader** tag = identity / capacity / lose anchor. Loadout: nine kit slots — Medkit, Helmet, Rations, Tool, Armor, Backpack, Melee, Ranged, Ammo. | Olive body on the shared frame; portrait window |
 | **Location** | Sites, buildings, storage; producers that need the right neighbors to run; can be defended. Storage opens and holds cards. Some Locations can hold nested cards. | Brown body; recipe face |
 | **Item** | Portable gear. Equipped inside a Character. Damage from weapons; commit = order strike, resolve = auto by range, then cooldown. | Yellow body; object plate |
 | **Event / Action** | One-shot or timed effects; pressure and opportunities. Explore adjacent; stay until the timer finishes. | Rust-red body; temporary beat |
@@ -127,7 +127,7 @@ Canon detail: [`design/production.md`](design/production.md).
 |----------|--------------|------------------|--------------|
 | **Local** | Adjacency only | Links between neighbors | Raw Power |
 | **Bulk goods** | Stacks, carts, storage | Mat seats + optional HUD totals | Food, Metal, Fabric, Power Cells |
-| **Item** | Equipped on a character; some Locations later | Nine kit slots | Goggles, Helmet, Rations, Tool, Armor, Backpack, Melee, Ranged, Ammo |
+| **Item** | Equipped on a character; some Locations later | Nine kit slots | Medkit, Helmet, Rations, Tool, Armor, Backpack, Melee, Ranged, Ammo |
 
 **Design intent:** Local forces layout; bulk cards stack from 3 up to 6 and store in Granary / locker / fridge; Items are chosen objects. Buildings are Location cards you engineer. Chains = adjacency, not belts. Nested pastures = later — see [`design/production.md`](design/production.md), [`design/logistics.md`](design/logistics.md).
 

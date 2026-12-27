@@ -10,7 +10,7 @@ import {
 } from "./cardFrame";
 
 export const CHARACTER_KIT_SLOTS = [
-  { id: "goggles", label: "Goggles" },
+  { id: "medkit", label: "Medkit" },
   { id: "helmet", label: "Helmet" },
   { id: "rations", label: "Rations" },
   { id: "tool", label: "Tool" },

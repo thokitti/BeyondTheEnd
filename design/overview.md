@@ -28,6 +28,7 @@ Hub for the game design spec. **This folder is canon for design.**
 | [overview.md](overview.md) | This hub — pillars, index, cross-cutting status |
 | [gameplay.md](gameplay.md) | Loop, board, combat, production, win/lose |
 | [production.md](production.md) | Goods, quality, chains, finished Locations, later-parked ideas |
+| [weapons.md](weapons.md) | Weapon levels, DPS baseline, flavor, condition, rarity, drops |
 | [logistics.md](logistics.md) | Stack cap 3→6, 4 worker / 8 resource seats, storage, carts |
 | [technology.md](technology.md) | Scarcity, blueprints, engineering, unlocks |
 | [blueprints.md](blueprints.md) | Blueprint card catalog |

@@ -77,7 +77,7 @@ Later bulk, not locked: coal, fuel, ammo, Parts, Chemicals. Rare unique salvage 
 
 ### Items
 
-Quality-marked cards in nine kit subcategories: Goggles, Helmet, Rations, Tool, Armor, Backpack, Melee, Ranged, Ammo. See [item.md](cards/item.md), loadout in [character.md](cards/character.md).
+Quality-marked cards in nine kit subcategories: Medkit, Helmet, Rations, Tool, Armor, Backpack, Melee, Ranged, Ammo. See [item.md](cards/item.md), loadout in [character.md](cards/character.md).
 
 ---
 
