@@ -22,7 +22,9 @@ export type ExternalLocationId =
   | "location.external.forest"
   | "location.external.mine";
 
-export type BuildingLocationId = "location.building.smelter";
+export type BuildingLocationId =
+  | "location.building.smelter"
+  | "location.building.sawmill";
 
 export type LocationCardId = ExternalLocationId | BuildingLocationId;
 
@@ -35,6 +37,7 @@ export type ResourceIconId =
   | "wood"
   | "ore"
   | "bar"
+  | "plank"
   | "meat";
 
 export type RecipeOutput = {
@@ -93,6 +96,7 @@ export const ICON_META: Record<
   wood: { label: "Wood", src: "/art/icons/wood.png" },
   ore: { label: "Iron ore", src: "/art/icons/ore.png" },
   bar: { label: "Iron bar", src: "/art/icons/bar.png" },
+  plank: { label: "Plank", src: "/art/icons/plank.png" },
   meat: { label: "Meat", src: "/art/icons/meat.png" },
 };
 
@@ -267,8 +271,8 @@ export const FOREST_LOCATION: StarterLocation = {
   id: "location.external.forest",
   name: "Forest",
   cardLabel: "FOREST",
-  theme: "Timber, forage, undergrowth. Mainly harvest. Odd finds also turn up.",
-  pickLine: "Harvest Wood",
+  theme: "Mainly chop lumber. Occasional scavenge.",
+  pickLine: "Chop lumber",
   prefer: "Farming, Labor",
   plate: "plate-forest-krea-style-v1.png",
   inputs: [],
@@ -276,8 +280,8 @@ export const FOREST_LOCATION: StarterLocation = {
     {
       icon: "wood",
       count: 1,
-      title: "Wood",
-      detail: "Always — every successful work. Count TBD.",
+      title: "Wood ×1",
+      detail: "Always — chop lumber, every successful work.",
     },
   ],
   chances: [
@@ -286,14 +290,14 @@ export const FOREST_LOCATION: StarterLocation = {
       icon: "meat",
       count: 1,
       title: "Meat",
-      detail: "Hunt chance TBD.",
+      detail: "Occasional scavenge. Hunt chance TBD.",
     },
     {
       chance: null,
       icon: "item",
       count: 1,
       title: "Random Item",
-      detail: "Odd-find chance TBD.",
+      detail: "Occasional scavenge. Odd-find chance TBD.",
     },
   ],
   faceBg: "#243428",
@@ -306,20 +310,28 @@ export const MINE_LOCATION: StarterLocation = {
   id: "location.external.mine",
   name: "Mine",
   cardLabel: "MINE",
-  theme: "Stable Iron ore source.",
-  pickLine: "Harvest Iron ore",
+  theme: "Mainly mining. Occasional scavenge.",
+  pickLine: "Mining",
   prefer: "TBD",
   plate: "plate-mine-krea-style-v1.png",
   inputs: [],
   always: [
     {
       icon: "ore",
-      count: 1,
-      title: "Iron ore",
-      detail: "Always — every successful work. Count TBD.",
+      count: 2,
+      title: "Iron ore ×2",
+      detail: "Always — mining, every successful work.",
     },
   ],
-  chances: [],
+  chances: [
+    {
+      chance: null,
+      icon: "item",
+      count: 1,
+      title: "Random Item",
+      detail: "Occasional scavenge. Chance TBD.",
+    },
+  ],
   faceBg: "#2c2824",
   faceFg: "#d0c4b4",
   quality: "plain",
@@ -361,6 +373,35 @@ export const PRODUCTION_LOCATIONS: StarterLocation[] = [
     chances: [],
     faceBg: "#3a2820",
     faceFg: "#e8c4a0",
+    quality: "plain",
+  },
+  {
+    id: "location.building.sawmill",
+    name: "Sawmill",
+    cardLabel: "SAWMILL",
+    theme: "Open shed, sawdust, stacked logs.",
+    pickLine: "Cut Wood",
+    prefer: "Labor, Crafting",
+    plate: "plate-sawmill-krea-style-v1.png",
+    inputs: [
+      {
+        icon: "wood",
+        count: 1,
+        title: "Wood ×1",
+        detail: "Spend from Stockpile to work this recipe.",
+      },
+    ],
+    always: [
+      {
+        icon: "plank",
+        count: 1,
+        title: "Plank ×1",
+        detail: "Always — one Plank from one Wood.",
+      },
+    ],
+    chances: [],
+    faceBg: "#3a3224",
+    faceFg: "#e4d2b0",
     quality: "plain",
   },
 ];

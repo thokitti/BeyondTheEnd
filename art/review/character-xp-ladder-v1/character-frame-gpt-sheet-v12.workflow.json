@@ -1,0 +1,897 @@
+{
+    "workflowId":  "wf_durable_workflow_9b59733d-09ab-4184-9031-884da9036562",
+    "title":  "BTE character frame GPT sheet v12 5x3",
+    "ownerAddressSID":  304839,
+    "ownerWalletAddress":  "0x67DaafeDe4d0b92fc01302Ba9B20fe8Aa9BbeA62",
+    "idempotencyKey":  "8c2fc54c-ce5d-40b0-bc94-9560ea81b3ba",
+    "appSource":  "beyond-the-end-art-pipe",
+    "safeContentFilter":  true,
+    "billingMode":  "tokens",
+    "agentTelemetry":  {
+                           "appSource":  "unknown",
+                           "interactionKind":  "unknown",
+                           "workloadKind":  "unknown",
+                           "agentFramework":  "unknown",
+                           "agentSurface":  "unknown",
+                           "executionMode":  "unknown",
+                           "operationScope":  "top_level",
+                           "operationId":  "wf_durable_workflow_9b59733d-09ab-4184-9031-884da9036562",
+                           "rootOperationId":  "wf_durable_workflow_9b59733d-09ab-4184-9031-884da9036562",
+                           "costOwnership":  "derived"
+                       },
+    "llmAttribution":  {
+                           "authMethod":  "api_key",
+                           "apiKeyFingerprint":  "75a8d0ca29befeac",
+                           "apiKeyId":  "82cd42be-d31e-4be6-88c2-a270f07e09b2"
+                       },
+    "status":  "completed",
+    "input":  {
+                  "title":  "BTE character frame GPT sheet v12 5x3",
+                  "mediaReferences":  [
+                                          {
+                                              "kind":  "image",
+                                              "url":  "https://media-input.sogni.ai/2026-12-28/bte-gpts12-v11-65bc8a10de/referenceImage.png?verify=1798416000-XV6ZCOqUBsix3qkk7yG_0hqQ-V1BVN5kyCjiR6tmI-w"
+                                          },
+                                          {
+                                              "kind":  "image",
+                                              "url":  "https://media-input.sogni.ai/2026-12-28/bte-gpts12-pipe-f44d57c200/referenceImage.png?verify=1798416000-PthdMP09H7FOtv_rdNFESgSwNw-Fa37z-87GCcJhy78"
+                                          },
+                                          {
+                                              "kind":  "image",
+                                              "url":  "https://media-input.sogni.ai/2026-12-28/bte-gpts12-plate-697b2795a6/referenceImage.png?verify=1798416000-Yvuq94ubVjLy5TsufKm0a2quKcl2kTBU7g0quQuwgyo"
+                                          },
+                                          {
+                                              "kind":  "image",
+                                              "url":  "https://media-input.sogni.ai/2026-12-28/bte-gpts12-metals-59dc290b85/referenceImage.png?verify=1798416000-5JlWmeM_yV0SnjNt55Jr6tbIcRifNBrOss0Io7uL1zM"
+                                          }
+                                      ],
+                  "steps":  [
+                                {
+                                    "id":  "edit",
+                                    "toolName":  "edit_image",
+                                    "arguments":  {
+                                                      "outputFormat":  "png",
+                                                      "sourceImageIndex":  -1,
+                                                      "prompt":  "Create a new production sheet of empty character card frames for a post-apocalyptic card game.\r\n\r\nPicture 1 is the current material and quality-climb inspiration. Do not copy its tall skinny card proportions.\r\nPicture 2 is the layout inspiration: portrait 3:4 card, name band on top, picture window, substantial rules window, thin rails, corner hardware in the top-right.\r\nPicture 3 is the static level-plaque inspiration. Ignore any number or text in that picture.\r\nPicture 4 is extra look inspiration for mixed metals and a clear quality climb. Do not copy portraits, names, stats, numbers, labels, or finished card faces.\r\n\r\nThis sheet is 2880 by 2304. Draw exactly fifteen empty frames in a 5 by 3 grid.\r\nColumns left to right: Crude, Plain, Good, Superior, Pristine.\r\nRows top to bottom:\r\n1. Dynamic XP housing with the ring fully filled by a cyan neon / lightsaber-like light.\r\n2. Identical frames to row 1, but the XP ring is empty. No cyan fill.\r\n3. The same frame design as rows 1 and 2, but the top-right XP circle is replaced by a static metal level plaque with an empty well and no XP groove.\r\n\r\nEach card is equal size, true portrait 3:4, wider than the skinny frames in picture 1. Clear gaps, no overlap. Sharp high-resolution metal grain, bevels, and edge detail.\r\n\r\nGreen / olive is the character identifying color. Keep a readable green identity on every card as a painted body, inner rail, or strong accent. Cards do not need to be all green. Frame paint must not be chroma green.\r\n\r\nQuality climb, wear, polish, and technology:\r\n- Crude: terrible scavenged post-apocalyptic scrap. Heavily worn, cracked, taped or wired, outdated. No polished metal highlight. No nail or rivet border around the outer frame.\r\n- Plain: usable kit. Less worn. Steel relation. Simple contemporary hardware starting to appear.\r\n- Good: sound maintained gear. Copper relation. Contemporary manufactured finish. No nails.\r\n- Superior: well kept or rebuilt. Silver relation. High tech, sharper geometry. Optional second glow.\r\n- Pristine: untouched, polished, perfect. Gold relation. Future tech, precise geometry, optional second glow.\r\n\r\nLayout on every card:\r\n- thin sharp rails, not thick toy frames\r\n- name window on top\r\n- art window in the middle\r\n- rules window below, substantial, not a tiny strip\r\n- art/rules split near the middle of the card, art window a little taller than the rules window\r\n- top-right hardware baked into the frame, same outer size and same seat in every column and every row\r\n- empty dark well, no number\r\n- row 1 and row 2 XP housing has a recessed radial track; row 1 fill starts at the top and runs clockwise as a full cyan ring\r\n- row 3 plaque follows that card\u0027s quality metal and wear, with no groove\r\n\r\nWorking cutouts:\r\n- name, art, and rules windows are perfectly flat chroma green #00FF00, hard edges\r\n- well centers are also #00FF00 so they can be punched\r\n- background outside the cards is perfectly flat chroma green #00FF00\r\n\r\nNo portrait, no names, no stats, no icons, no numbers, no letters, no captions, no watermark.",
+                                                      "width":  2880,
+                                                      "model":  "gpt-image-2.6-sunburst",
+                                                      "height":  2304,
+                                                      "gptImageQuality":  "high"
+                                                  }
+                                }
+                            ],
+                  "tokenType":  "spark",
+                  "assetManifest":  {
+                                        "assets":  [
+
+                                                   ],
+                                        "next_index":  1,
+                                        "updated_at":  "2026-12-28T11:21:20.687Z"
+                                    }
+              },
+    "plan":  {
+                 "workflowId":  "wf_durable_workflow_9b59733d-09ab-4184-9031-884da9036562",
+                 "status":  "completed",
+                 "backbone":  {
+                                  "schemaVersion":  "2026-07-18.1",
+                                  "modelKnowledgeVersion":  "2026-07-18.1",
+                                  "routingPolicyVersion":  "2026-04-27.1"
+                              },
+                 "title":  "BTE character frame GPT sheet v12 5x3",
+                 "input":  {
+                               "title":  "BTE character frame GPT sheet v12 5x3",
+                               "mediaReferences":  [
+                                                       {
+                                                           "kind":  "image",
+                                                           "url":  "https://media-input.sogni.ai/2026-12-28/bte-gpts12-v11-65bc8a10de/referenceImage.png?verify=1798416000-XV6ZCOqUBsix3qkk7yG_0hqQ-V1BVN5kyCjiR6tmI-w"
+                                                       },
+                                                       {
+                                                           "kind":  "image",
+                                                           "url":  "https://media-input.sogni.ai/2026-12-28/bte-gpts12-pipe-f44d57c200/referenceImage.png?verify=1798416000-PthdMP09H7FOtv_rdNFESgSwNw-Fa37z-87GCcJhy78"
+                                                       },
+                                                       {
+                                                           "kind":  "image",
+                                                           "url":  "https://media-input.sogni.ai/2026-12-28/bte-gpts12-plate-697b2795a6/referenceImage.png?verify=1798416000-Yvuq94ubVjLy5TsufKm0a2quKcl2kTBU7g0quQuwgyo"
+                                                       },
+                                                       {
+                                                           "kind":  "image",
+                                                           "url":  "https://media-input.sogni.ai/2026-12-28/bte-gpts12-metals-59dc290b85/referenceImage.png?verify=1798416000-5JlWmeM_yV0SnjNt55Jr6tbIcRifNBrOss0Io7uL1zM"
+                                                       }
+                                                   ],
+                               "steps":  [
+                                             {
+                                                 "id":  "edit",
+                                                 "toolName":  "edit_image",
+                                                 "arguments":  {
+                                                                   "outputFormat":  "png",
+                                                                   "sourceImageIndex":  -1,
+                                                                   "prompt":  "Create a new production sheet of empty character card frames for a post-apocalyptic card game.\r\n\r\nPicture 1 is the current material and quality-climb inspiration. Do not copy its tall skinny card proportions.\r\nPicture 2 is the layout inspiration: portrait 3:4 card, name band on top, picture window, substantial rules window, thin rails, corner hardware in the top-right.\r\nPicture 3 is the static level-plaque inspiration. Ignore any number or text in that picture.\r\nPicture 4 is extra look inspiration for mixed metals and a clear quality climb. Do not copy portraits, names, stats, numbers, labels, or finished card faces.\r\n\r\nThis sheet is 2880 by 2304. Draw exactly fifteen empty frames in a 5 by 3 grid.\r\nColumns left to right: Crude, Plain, Good, Superior, Pristine.\r\nRows top to bottom:\r\n1. Dynamic XP housing with the ring fully filled by a cyan neon / lightsaber-like light.\r\n2. Identical frames to row 1, but the XP ring is empty. No cyan fill.\r\n3. The same frame design as rows 1 and 2, but the top-right XP circle is replaced by a static metal level plaque with an empty well and no XP groove.\r\n\r\nEach card is equal size, true portrait 3:4, wider than the skinny frames in picture 1. Clear gaps, no overlap. Sharp high-resolution metal grain, bevels, and edge detail.\r\n\r\nGreen / olive is the character identifying color. Keep a readable green identity on every card as a painted body, inner rail, or strong accent. Cards do not need to be all green. Frame paint must not be chroma green.\r\n\r\nQuality climb, wear, polish, and technology:\r\n- Crude: terrible scavenged post-apocalyptic scrap. Heavily worn, cracked, taped or wired, outdated. No polished metal highlight. No nail or rivet border around the outer frame.\r\n- Plain: usable kit. Less worn. Steel relation. Simple contemporary hardware starting to appear.\r\n- Good: sound maintained gear. Copper relation. Contemporary manufactured finish. No nails.\r\n- Superior: well kept or rebuilt. Silver relation. High tech, sharper geometry. Optional second glow.\r\n- Pristine: untouched, polished, perfect. Gold relation. Future tech, precise geometry, optional second glow.\r\n\r\nLayout on every card:\r\n- thin sharp rails, not thick toy frames\r\n- name window on top\r\n- art window in the middle\r\n- rules window below, substantial, not a tiny strip\r\n- art/rules split near the middle of the card, art window a little taller than the rules window\r\n- top-right hardware baked into the frame, same outer size and same seat in every column and every row\r\n- empty dark well, no number\r\n- row 1 and row 2 XP housing has a recessed radial track; row 1 fill starts at the top and runs clockwise as a full cyan ring\r\n- row 3 plaque follows that card\u0027s quality metal and wear, with no groove\r\n\r\nWorking cutouts:\r\n- name, art, and rules windows are perfectly flat chroma green #00FF00, hard edges\r\n- well centers are also #00FF00 so they can be punched\r\n- background outside the cards is perfectly flat chroma green #00FF00\r\n\r\nNo portrait, no names, no stats, no icons, no numbers, no letters, no captions, no watermark.",
+                                                                   "width":  2880,
+                                                                   "model":  "gpt-image-2.6-sunburst",
+                                                                   "height":  2304,
+                                                                   "gptImageQuality":  "high"
+                                                               }
+                                             }
+                                         ],
+                               "tokenType":  "spark",
+                               "assetManifest":  {
+                                                     "assets":  [
+
+                                                                ],
+                                                     "next_index":  1,
+                                                     "updated_at":  "2026-12-28T11:21:20.687Z"
+                                                 }
+                           },
+                 "steps":  [
+                               {
+                                   "id":  "edit",
+                                   "sequence":  0,
+                                   "toolName":  "edit_image",
+                                   "arguments":  {
+                                                     "outputFormat":  "png",
+                                                     "sourceImageIndex":  -1,
+                                                     "prompt":  "Create a new production sheet of empty character card frames for a post-apocalyptic card game.\r\n\r\nPicture 1 is the current material and quality-climb inspiration. Do not copy its tall skinny card proportions.\r\nPicture 2 is the layout inspiration: portrait 3:4 card, name band on top, picture window, substantial rules window, thin rails, corner hardware in the top-right.\r\nPicture 3 is the static level-plaque inspiration. Ignore any number or text in that picture.\r\nPicture 4 is extra look inspiration for mixed metals and a clear quality climb. Do not copy portraits, names, stats, numbers, labels, or finished card faces.\r\n\r\nThis sheet is 2880 by 2304. Draw exactly fifteen empty frames in a 5 by 3 grid.\r\nColumns left to right: Crude, Plain, Good, Superior, Pristine.\r\nRows top to bottom:\r\n1. Dynamic XP housing with the ring fully filled by a cyan neon / lightsaber-like light.\r\n2. Identical frames to row 1, but the XP ring is empty. No cyan fill.\r\n3. The same frame design as rows 1 and 2, but the top-right XP circle is replaced by a static metal level plaque with an empty well and no XP groove.\r\n\r\nEach card is equal size, true portrait 3:4, wider than the skinny frames in picture 1. Clear gaps, no overlap. Sharp high-resolution metal grain, bevels, and edge detail.\r\n\r\nGreen / olive is the character identifying color. Keep a readable green identity on every card as a painted body, inner rail, or strong accent. Cards do not need to be all green. Frame paint must not be chroma green.\r\n\r\nQuality climb, wear, polish, and technology:\r\n- Crude: terrible scavenged post-apocalyptic scrap. Heavily worn, cracked, taped or wired, outdated. No polished metal highlight. No nail or rivet border around the outer frame.\r\n- Plain: usable kit. Less worn. Steel relation. Simple contemporary hardware starting to appear.\r\n- Good: sound maintained gear. Copper relation. Contemporary manufactured finish. No nails.\r\n- Superior: well kept or rebuilt. Silver relation. High tech, sharper geometry. Optional second glow.\r\n- Pristine: untouched, polished, perfect. Gold relation. Future tech, precise geometry, optional second glow.\r\n\r\nLayout on every card:\r\n- thin sharp rails, not thick toy frames\r\n- name window on top\r\n- art window in the middle\r\n- rules window below, substantial, not a tiny strip\r\n- art/rules split near the middle of the card, art window a little taller than the rules window\r\n- top-right hardware baked into the frame, same outer size and same seat in every column and every row\r\n- empty dark well, no number\r\n- row 1 and row 2 XP housing has a recessed radial track; row 1 fill starts at the top and runs clockwise as a full cyan ring\r\n- row 3 plaque follows that card\u0027s quality metal and wear, with no groove\r\n\r\nWorking cutouts:\r\n- name, art, and rules windows are perfectly flat chroma green #00FF00, hard edges\r\n- well centers are also #00FF00 so they can be punched\r\n- background outside the cards is perfectly flat chroma green #00FF00\r\n\r\nNo portrait, no names, no stats, no icons, no numbers, no letters, no captions, no watermark.",
+                                                     "width":  2880,
+                                                     "model":  "gpt-image-2.6-sunburst",
+                                                     "height":  2304,
+                                                     "gptImageQuality":  "high"
+                                                 }
+                               }
+                           ],
+                 "events":  [
+                                {
+                                    "id":  "evt_edit_started",
+                                    "workflowId":  "wf_durable_workflow_9b59733d-09ab-4184-9031-884da9036562",
+                                    "sequence":  0,
+                                    "timestamp":  "2026-12-28T11:22:16.740Z",
+                                    "type":  "step_started",
+                                    "status":  "running",
+                                    "message":  "Executing edit_image",
+                                    "data":  {
+                                                 "stepId":  "edit",
+                                                 "toolName":  "edit_image"
+                                             }
+                                },
+                                {
+                                    "id":  "evt_edit_completed",
+                                    "workflowId":  "wf_durable_workflow_9b59733d-09ab-4184-9031-884da9036562",
+                                    "sequence":  1,
+                                    "timestamp":  "2026-12-28T11:22:16.740Z",
+                                    "type":  "step_completed",
+                                    "status":  "completed",
+                                    "message":  "Completed edit_image",
+                                    "data":  {
+                                                 "stepId":  "edit",
+                                                 "toolName":  "edit_image",
+                                                 "artifactIds":  [
+                                                                     "art_wf_durable_workflow_9b59733d-09ab-4184-9031-884da9036562_edit_1"
+                                                                 ],
+                                                 "billingPreview":  {
+                                                                        "authority":  "sogni-api",
+                                                                        "status":  "available",
+                                                                        "source":  "sdk-estimate-cost",
+                                                                        "requested":  {
+                                                                                          "model":  "gpt-image-2.6-sunburst",
+                                                                                          "imageCount":  1,
+                                                                                          "stepCount":  1,
+                                                                                          "previewCount":  0,
+                                                                                          "cnEnabled":  false,
+                                                                                          "tokenType":  "spark",
+                                                                                          "network":  "fast",
+                                                                                          "guidance":  1,
+                                                                                          "contextImages":  4,
+                                                                                          "width":  2880,
+                                                                                          "height":  2304,
+                                                                                          "gptImageQuality":  "high",
+                                                                                          "outputFormat":  "png"
+                                                                                      },
+                                                                        "quote":  {
+                                                                                      "token":  "47.020959999999995",
+                                                                                      "usd":  "0.23510479999999997"
+                                                                                  }
+                                                                    },
+                                                 "billingActual":  {
+                                                                       "authority":  "sogni-api",
+                                                                       "status":  "available",
+                                                                       "projectId":  "71BE847C-9DE4-49AD-A9C1-0544BA6D06B5",
+                                                                       "project":  {
+                                                                                       "source":  "sogni-project",
+                                                                                       "projectId":  "71BE847C-9DE4-49AD-A9C1-0544BA6D06B5",
+                                                                                       "projectSID":  43960934,
+                                                                                       "status":  "completed",
+                                                                                       "reason":  "allJobsCompleted",
+                                                                                       "network":  "fast",
+                                                                                       "tokenType":  "spark",
+                                                                                       "provider":  "etherlink",
+                                                                                       "txId":  "1798456881912-0",
+                                                                                       "costEstimate":  "@{rate=; quote=}",
+                                                                                       "costActual":  "@{costInRenderSec=60; costInUSD=0.198177979999999999; costInToken=39.635595999999999967; costInSpark=39.635595999999999967; costInSogni=32.762106133245164462}",
+                                                                                       "completedWorkerJobs":  ""
+                                                                                   },
+                                                                       "settlement":  {
+                                                                                          "status":  "project-cost-actual-available",
+                                                                                          "source":  "sogni-project",
+                                                                                          "txId":  "1798456881912-0",
+                                                                                          "tokenType":  "spark",
+                                                                                          "provider":  "etherlink"
+                                                                                      }
+                                                                   }
+                                             }
+                                }
+                            ],
+                 "artifacts":  [
+                                   {
+                                       "id":  "art_wf_durable_workflow_9b59733d-09ab-4184-9031-884da9036562_edit_1",
+                                       "kind":  "image",
+                                       "url":  "https://media.sogni.ai/vendor/openai/gpt-image-2/2026-12-28/71BE847C-9DE4-49AD-A9C1-0544BA6D06B5-0.png?verify=1798416000--CO5_7YkrmXSARIF9Q01nZFEyysm6qZiiKWYd_TFBzg",
+                                       "mimeType":  "image/png",
+                                       "width":  2880,
+                                       "height":  2304,
+                                       "toolName":  "edit_image",
+                                       "stepId":  "edit",
+                                       "metadata":  {
+                                                        "modelId":  "gpt-image-2.6-sunburst",
+                                                        "projectId":  "71BE847C-9DE4-49AD-A9C1-0544BA6D06B5"
+                                                    }
+                                   }
+                               ],
+                 "timestamps":  {
+                                    "createdAt":  "2026-12-28T11:21:20.677Z",
+                                    "updatedAt":  "2026-12-28T11:22:16.762Z",
+                                    "completedAt":  "2026-12-28T11:22:16.755Z"
+                                },
+                 "quality":  {
+                                 "postflightAudits":  [
+                                                          {
+                                                              "id":  "audit_wf_durable_workflow_9b59733d-09ab-4184-9031-884da9036562_edit_0",
+                                                              "workflowId":  "wf_durable_workflow_9b59733d-09ab-4184-9031-884da9036562",
+                                                              "stepId":  "edit",
+                                                              "timestamp":  "2026-12-28T11:22:16.750Z",
+                                                              "ok":  true,
+                                                              "expectedCount":  1,
+                                                              "producedCount":  1,
+                                                              "fatalIssues":  [
+
+                                                                              ],
+                                                              "minorIssues":  [
+
+                                                                              ],
+                                                              "warnings":  [
+                                                                               "audit_rules_applied:1/1"
+                                                                           ]
+                                                          }
+                                                      ]
+                             }
+             },
+    "steps":  [
+                  {
+                      "id":  "edit",
+                      "workflowId":  "wf_durable_workflow_9b59733d-09ab-4184-9031-884da9036562",
+                      "sequence":  0,
+                      "status":  "completed",
+                      "backbone":  {
+                                       "schemaVersion":  "2026-07-18.1",
+                                       "modelKnowledgeVersion":  "2026-07-18.1",
+                                       "routingPolicyVersion":  "2026-04-27.1"
+                                   },
+                      "implementation":  {
+                                             "runtime":  "sogni-api",
+                                             "version":  "5098e79259d1-20261228T080227Z"
+                                         },
+                      "tool":  {
+                                   "name":  "edit_image",
+                                   "schemaVersion":  "2026-07-18.1"
+                               },
+                      "input":  {
+                                    "arguments":  {
+                                                      "outputFormat":  "png",
+                                                      "sourceImageIndex":  -1,
+                                                      "prompt":  "Create a new production sheet of empty character card frames for a post-apocalyptic card game.\r\n\r\nPicture 1 is the current material and quality-climb inspiration. Do not copy its tall skinny card proportions.\r\nPicture 2 is the layout inspiration: portrait 3:4 card, name band on top, picture window, substantial rules window, thin rails, corner hardware in the top-right.\r\nPicture 3 is the static level-plaque inspiration. Ignore any number or text in that picture.\r\nPicture 4 is extra look inspiration for mixed metals and a clear quality climb. Do not copy portraits, names, stats, numbers, labels, or finished card faces.\r\n\r\nThis sheet is 2880 by 2304. Draw exactly fifteen empty frames in a 5 by 3 grid.\r\nColumns left to right: Crude, Plain, Good, Superior, Pristine.\r\nRows top to bottom:\r\n1. Dynamic XP housing with the ring fully filled by a cyan neon / lightsaber-like light.\r\n2. Identical frames to row 1, but the XP ring is empty. No cyan fill.\r\n3. The same frame design as rows 1 and 2, but the top-right XP circle is replaced by a static metal level plaque with an empty well and no XP groove.\r\n\r\nEach card is equal size, true portrait 3:4, wider than the skinny frames in picture 1. Clear gaps, no overlap. Sharp high-resolution metal grain, bevels, and edge detail.\r\n\r\nGreen / olive is the character identifying color. Keep a readable green identity on every card as a painted body, inner rail, or strong accent. Cards do not need to be all green. Frame paint must not be chroma green.\r\n\r\nQuality climb, wear, polish, and technology:\r\n- Crude: terrible scavenged post-apocalyptic scrap. Heavily worn, cracked, taped or wired, outdated. No polished metal highlight. No nail or rivet border around the outer frame.\r\n- Plain: usable kit. Less worn. Steel relation. Simple contemporary hardware starting to appear.\r\n- Good: sound maintained gear. Copper relation. Contemporary manufactured finish. No nails.\r\n- Superior: well kept or rebuilt. Silver relation. High tech, sharper geometry. Optional second glow.\r\n- Pristine: untouched, polished, perfect. Gold relation. Future tech, precise geometry, optional second glow.\r\n\r\nLayout on every card:\r\n- thin sharp rails, not thick toy frames\r\n- name window on top\r\n- art window in the middle\r\n- rules window below, substantial, not a tiny strip\r\n- art/rules split near the middle of the card, art window a little taller than the rules window\r\n- top-right hardware baked into the frame, same outer size and same seat in every column and every row\r\n- empty dark well, no number\r\n- row 1 and row 2 XP housing has a recessed radial track; row 1 fill starts at the top and runs clockwise as a full cyan ring\r\n- row 3 plaque follows that card\u0027s quality metal and wear, with no groove\r\n\r\nWorking cutouts:\r\n- name, art, and rules windows are perfectly flat chroma green #00FF00, hard edges\r\n- well centers are also #00FF00 so they can be punched\r\n- background outside the cards is perfectly flat chroma green #00FF00\r\n\r\nNo portrait, no names, no stats, no icons, no numbers, no letters, no captions, no watermark.",
+                                                      "width":  2880,
+                                                      "model":  "gpt-image-2.6-sunburst",
+                                                      "height":  2304,
+                                                      "gptImageQuality":  "high"
+                                                  },
+                                    "normalizedArguments":  {
+                                                                "outputFormat":  "png",
+                                                                "sourceImageIndex":  -1,
+                                                                "prompt":  "Create a new production sheet of empty character card frames for a post-apocalyptic card game.\r\n\r\nPicture 1 is the current material and quality-climb inspiration. Do not copy its tall skinny card proportions.\r\nPicture 2 is the layout inspiration: portrait 3:4 card, name band on top, picture window, substantial rules window, thin rails, corner hardware in the top-right.\r\nPicture 3 is the static level-plaque inspiration. Ignore any number or text in that picture.\r\nPicture 4 is extra look inspiration for mixed metals and a clear quality climb. Do not copy portraits, names, stats, numbers, labels, or finished card faces.\r\n\r\nThis sheet is 2880 by 2304. Draw exactly fifteen empty frames in a 5 by 3 grid.\r\nColumns left to right: Crude, Plain, Good, Superior, Pristine.\r\nRows top to bottom:\r\n1. Dynamic XP housing with the ring fully filled by a cyan neon / lightsaber-like light.\r\n2. Identical frames to row 1, but the XP ring is empty. No cyan fill.\r\n3. The same frame design as rows 1 and 2, but the top-right XP circle is replaced by a static metal level plaque with an empty well and no XP groove.\r\n\r\nEach card is equal size, true portrait 3:4, wider than the skinny frames in picture 1. Clear gaps, no overlap. Sharp high-resolution metal grain, bevels, and edge detail.\r\n\r\nGreen / olive is the character identifying color. Keep a readable green identity on every card as a painted body, inner rail, or strong accent. Cards do not need to be all green. Frame paint must not be chroma green.\r\n\r\nQuality climb, wear, polish, and technology:\r\n- Crude: terrible scavenged post-apocalyptic scrap. Heavily worn, cracked, taped or wired, outdated. No polished metal highlight. No nail or rivet border around the outer frame.\r\n- Plain: usable kit. Less worn. Steel relation. Simple contemporary hardware starting to appear.\r\n- Good: sound maintained gear. Copper relation. Contemporary manufactured finish. No nails.\r\n- Superior: well kept or rebuilt. Silver relation. High tech, sharper geometry. Optional second glow.\r\n- Pristine: untouched, polished, perfect. Gold relation. Future tech, precise geometry, optional second glow.\r\n\r\nLayout on every card:\r\n- thin sharp rails, not thick toy frames\r\n- name window on top\r\n- art window in the middle\r\n- rules window below, substantial, not a tiny strip\r\n- art/rules split near the middle of the card, art window a little taller than the rules window\r\n- top-right hardware baked into the frame, same outer size and same seat in every column and every row\r\n- empty dark well, no number\r\n- row 1 and row 2 XP housing has a recessed radial track; row 1 fill starts at the top and runs clockwise as a full cyan ring\r\n- row 3 plaque follows that card\u0027s quality metal and wear, with no groove\r\n\r\nWorking cutouts:\r\n- name, art, and rules windows are perfectly flat chroma green #00FF00, hard edges\r\n- well centers are also #00FF00 so they can be punched\r\n- background outside the cards is perfectly flat chroma green #00FF00\r\n\r\nNo portrait, no names, no stats, no icons, no numbers, no letters, no captions, no watermark.",
+                                                                "width":  2880,
+                                                                "model":  "gpt-image-2.6-sunburst",
+                                                                "height":  2304,
+                                                                "gptImageQuality":  "high",
+                                                                "numberOfMedia":  1,
+                                                                "tokenType":  "spark"
+                                                            }
+                                },
+                      "generation":  {
+                                         "selectedModel":  "gpt-image-2.6-sunburst",
+                                         "params":  {
+                                                        "type":  "image",
+                                                        "modelId":  "gpt-image-2.6-sunburst",
+                                                        "positivePrompt":  "Create a new production sheet of empty character card frames for a post-apocalyptic card game.\r\n\r\nPicture 1 is the current material and quality-climb inspiration. Do not copy its tall skinny card proportions.\r\nPicture 2 is the layout inspiration: portrait 3:4 card, name band on top, picture window, substantial rules window, thin rails, corner hardware in the top-right.\r\nPicture 3 is the static level-plaque inspiration. Ignore any number or text in that picture.\r\nPicture 4 is extra look inspiration for mixed metals and a clear quality climb. Do not copy portraits, names, stats, numbers, labels, or finished card faces.\r\n\r\nThis sheet is 2880 by 2304. Draw exactly fifteen empty frames in a 5 by 3 grid.\r\nColumns left to right: Crude, Plain, Good, Superior, Pristine.\r\nRows top to bottom:\r\n1. Dynamic XP housing with the ring fully filled by a cyan neon / lightsaber-like light.\r\n2. Identical frames to row 1, but the XP ring is empty. No cyan fill.\r\n3. The same frame design as rows 1 and 2, but the top-right XP circle is replaced by a static metal level plaque with an empty well and no XP groove.\r\n\r\nEach card is equal size, true portrait 3:4, wider than the skinny frames in picture 1. Clear gaps, no overlap. Sharp high-resolution metal grain, bevels, and edge detail.\r\n\r\nGreen / olive is the character identifying color. Keep a readable green identity on every card as a painted body, inner rail, or strong accent. Cards do not need to be all green. Frame paint must not be chroma green.\r\n\r\nQuality climb, wear, polish, and technology:\r\n- Crude: terrible scavenged post-apocalyptic scrap. Heavily worn, cracked, taped or wired, outdated. No polished metal highlight. No nail or rivet border around the outer frame.\r\n- Plain: usable kit. Less worn. Steel relation. Simple contemporary hardware starting to appear.\r\n- Good: sound maintained gear. Copper relation. Contemporary manufactured finish. No nails.\r\n- Superior: well kept or rebuilt. Silver relation. High tech, sharper geometry. Optional second glow.\r\n- Pristine: untouched, polished, perfect. Gold relation. Future tech, precise geometry, optional second glow.\r\n\r\nLayout on every card:\r\n- thin sharp rails, not thick toy frames\r\n- name window on top\r\n- art window in the middle\r\n- rules window below, substantial, not a tiny strip\r\n- art/rules split near the middle of the card, art window a little taller than the rules window\r\n- top-right hardware baked into the frame, same outer size and same seat in every column and every row\r\n- empty dark well, no number\r\n- row 1 and row 2 XP housing has a recessed radial track; row 1 fill starts at the top and runs clockwise as a full cyan ring\r\n- row 3 plaque follows that card\u0027s quality metal and wear, with no groove\r\n\r\nWorking cutouts:\r\n- name, art, and rules windows are perfectly flat chroma green #00FF00, hard edges\r\n- well centers are also #00FF00 so they can be punched\r\n- background outside the cards is perfectly flat chroma green #00FF00\r\n\r\nNo portrait, no names, no stats, no icons, no numbers, no letters, no captions, no watermark.",
+                                                        "numberOfMedia":  1,
+                                                        "width":  2880,
+                                                        "height":  2304,
+                                                        "contextImages":  [
+                                                                              "[Blob]",
+                                                                              "[Blob]",
+                                                                              "[Blob]",
+                                                                              "[Blob]"
+                                                                          ],
+                                                        "gptImageQuality":  "high",
+                                                        "outputFormat":  "png",
+                                                        "steps":  1,
+                                                        "guidance":  1,
+                                                        "numberOfPreviews":  0,
+                                                        "tokenType":  "spark"
+                                                    }
+                                     },
+                      "routing":  {
+                                      "selectedBy":  "requested-or-fallback",
+                                      "reasons":  [
+                                                      "requested model \"gpt-image-2.6-sunburst\" resolved to \"gpt-image-2.6-sunburst\""
+                                                  ],
+                                      "alternatives":  [
+                                                           {
+                                                               "modelId":  "gpt-image-2.6-sunburst",
+                                                               "available":  true,
+                                                               "reason":  "executed model"
+                                                           }
+                                                       ]
+                                  },
+                      "cost":  {
+                                   "estimate":  {
+                                                    "costClass":  "image.standard",
+                                                    "unit":  "image",
+                                                    "quantity":  1
+                                                },
+                                   "actual":  {
+                                                  "authority":  "sogni-api",
+                                                  "status":  "available",
+                                                  "projectId":  "71BE847C-9DE4-49AD-A9C1-0544BA6D06B5",
+                                                  "project":  {
+                                                                  "source":  "sogni-project",
+                                                                  "projectId":  "71BE847C-9DE4-49AD-A9C1-0544BA6D06B5",
+                                                                  "projectSID":  43960934,
+                                                                  "status":  "completed",
+                                                                  "reason":  "allJobsCompleted",
+                                                                  "network":  "fast",
+                                                                  "tokenType":  "spark",
+                                                                  "provider":  "etherlink",
+                                                                  "txId":  "1798456881912-0",
+                                                                  "costEstimate":  {
+                                                                                       "rate":  "@{costPerBaseHQRenderInUSD=0.005; marketUSDPriceSogni=0.006049; network=fast; networkCostMultiplier=1}",
+                                                                                       "quote":  "@{model=; job=; project=}"
+                                                                                   },
+                                                                  "costActual":  {
+                                                                                     "costInRenderSec":  "60",
+                                                                                     "costInUSD":  "0.198177979999999999",
+                                                                                     "costInToken":  "39.635595999999999967",
+                                                                                     "costInSpark":  "39.635595999999999967",
+                                                                                     "costInSogni":  "32.762106133245164462"
+                                                                                 },
+                                                                  "completedWorkerJobs":  [
+                                                                                              "@{id=71BE847C-9DE4-49AD-A9C1-0544BA6D06B5-0; SID=43960934-1; network=fast; costActual=}"
+                                                                                          ]
+                                                              },
+                                                  "settlement":  {
+                                                                     "status":  "project-cost-actual-available",
+                                                                     "source":  "sogni-project",
+                                                                     "txId":  "1798456881912-0",
+                                                                     "tokenType":  "spark",
+                                                                     "provider":  "etherlink"
+                                                                 }
+                                              }
+                               },
+                      "artifacts":  [
+                                        {
+                                            "id":  "art_wf_durable_workflow_9b59733d-09ab-4184-9031-884da9036562_edit_1",
+                                            "kind":  "image",
+                                            "url":  "https://media.sogni.ai/vendor/openai/gpt-image-2/2026-12-28/71BE847C-9DE4-49AD-A9C1-0544BA6D06B5-0.png?verify=1798416000--CO5_7YkrmXSARIF9Q01nZFEyysm6qZiiKWYd_TFBzg",
+                                            "mimeType":  "image/png",
+                                            "width":  2880,
+                                            "height":  2304,
+                                            "toolName":  "edit_image",
+                                            "stepId":  "edit",
+                                            "metadata":  {
+                                                             "modelId":  "gpt-image-2.6-sunburst",
+                                                             "projectId":  "71BE847C-9DE4-49AD-A9C1-0544BA6D06B5"
+                                                         }
+                                        }
+                                    ],
+                      "idempotencyKey":  "wf_durable_workflow_9b59733d-09ab-4184-9031-884da9036562:edit:v1",
+                      "retry":  {
+                                    "count":  0,
+                                    "classification":  "none"
+                                },
+                      "timestamps":  {
+                                         "createdAt":  "2026-12-28T11:22:16.740Z",
+                                         "updatedAt":  "2026-12-28T11:22:16.740Z",
+                                         "completedAt":  "2026-12-28T11:22:16.740Z"
+                                     }
+                  }
+              ],
+    "events":  [
+                   {
+                       "id":  "evt_wf_durable_workflow_9b59733d-09ab-4184-9031-884da9036562_lease_lease_wf_durable_workflow_9b59733d-09ab-4184-9031-884da9036562_232230f5-569e-4c0b-91b4-56aad9796355",
+                       "workflowId":  "wf_durable_workflow_9b59733d-09ab-4184-9031-884da9036562",
+                       "sequence":  0,
+                       "timestamp":  "2026-12-28T11:21:20.690Z",
+                       "type":  "workflow_progress",
+                       "status":  "running",
+                       "message":  "Workflow lease acquired by executor",
+                       "data":  {
+                                    "leaseId":  "lease_wf_durable_workflow_9b59733d-09ab-4184-9031-884da9036562_232230f5-569e-4c0b-91b4-56aad9796355",
+                                    "ownerId":  "sogni-api:local:1588360",
+                                    "expiresAt":  "2026-12-28T11:23:20.690Z",
+                                    "recovering":  false
+                                }
+                   },
+                   {
+                       "id":  "evt_edit_started",
+                       "workflowId":  "wf_durable_workflow_9b59733d-09ab-4184-9031-884da9036562",
+                       "sequence":  0,
+                       "timestamp":  "2026-12-28T11:22:16.740Z",
+                       "type":  "step_started",
+                       "status":  "running",
+                       "message":  "Executing edit_image",
+                       "data":  {
+                                    "stepId":  "edit",
+                                    "toolName":  "edit_image"
+                                }
+                   },
+                   {
+                       "id":  "evt_edit_completed",
+                       "workflowId":  "wf_durable_workflow_9b59733d-09ab-4184-9031-884da9036562",
+                       "sequence":  1,
+                       "timestamp":  "2026-12-28T11:22:16.740Z",
+                       "type":  "step_completed",
+                       "status":  "completed",
+                       "message":  "Completed edit_image",
+                       "data":  {
+                                    "stepId":  "edit",
+                                    "toolName":  "edit_image",
+                                    "artifactIds":  [
+                                                        "art_wf_durable_workflow_9b59733d-09ab-4184-9031-884da9036562_edit_1"
+                                                    ],
+                                    "billingPreview":  {
+                                                           "authority":  "sogni-api",
+                                                           "status":  "available",
+                                                           "source":  "sdk-estimate-cost",
+                                                           "requested":  {
+                                                                             "model":  "gpt-image-2.6-sunburst",
+                                                                             "imageCount":  1,
+                                                                             "stepCount":  1,
+                                                                             "previewCount":  0,
+                                                                             "cnEnabled":  false,
+                                                                             "startingImageStrength":  null,
+                                                                             "tokenType":  "spark",
+                                                                             "network":  "fast",
+                                                                             "guidance":  1,
+                                                                             "contextImages":  4,
+                                                                             "width":  2880,
+                                                                             "height":  2304,
+                                                                             "gptImageQuality":  "high",
+                                                                             "outputFormat":  "png"
+                                                                         },
+                                                           "quote":  {
+                                                                         "token":  "47.020959999999995",
+                                                                         "usd":  "0.23510479999999997"
+                                                                     }
+                                                       },
+                                    "billingActual":  {
+                                                          "authority":  "sogni-api",
+                                                          "status":  "available",
+                                                          "projectId":  "71BE847C-9DE4-49AD-A9C1-0544BA6D06B5",
+                                                          "project":  {
+                                                                          "source":  "sogni-project",
+                                                                          "projectId":  "71BE847C-9DE4-49AD-A9C1-0544BA6D06B5",
+                                                                          "projectSID":  43960934,
+                                                                          "status":  "completed",
+                                                                          "reason":  "allJobsCompleted",
+                                                                          "network":  "fast",
+                                                                          "tokenType":  "spark",
+                                                                          "provider":  "etherlink",
+                                                                          "txId":  "1798456881912-0",
+                                                                          "costEstimate":  {
+                                                                                               "rate":  "@{costPerBaseHQRenderInUSD=0.005; marketUSDPriceSogni=0.006049; network=fast; networkCostMultiplier=1}",
+                                                                                               "quote":  "@{model=; job=; project=}"
+                                                                                           },
+                                                                          "costActual":  {
+                                                                                             "costInRenderSec":  "60",
+                                                                                             "costInUSD":  "0.198177979999999999",
+                                                                                             "costInToken":  "39.635595999999999967",
+                                                                                             "costInSpark":  "39.635595999999999967",
+                                                                                             "costInSogni":  "32.762106133245164462"
+                                                                                         },
+                                                                          "completedWorkerJobs":  [
+                                                                                                      "@{id=71BE847C-9DE4-49AD-A9C1-0544BA6D06B5-0; SID=43960934-1; network=fast; costActual=}"
+                                                                                                  ]
+                                                                      },
+                                                          "settlement":  {
+                                                                             "status":  "project-cost-actual-available",
+                                                                             "source":  "sogni-project",
+                                                                             "txId":  "1798456881912-0",
+                                                                             "tokenType":  "spark",
+                                                                             "provider":  "etherlink"
+                                                                         }
+                                                      }
+                                }
+                   }
+               ],
+    "artifacts":  [
+                      {
+                          "id":  "art_wf_durable_workflow_9b59733d-09ab-4184-9031-884da9036562_edit_1",
+                          "kind":  "image",
+                          "url":  "https://media.sogni.ai/vendor/openai/gpt-image-2/2026-12-28/71BE847C-9DE4-49AD-A9C1-0544BA6D06B5-0.png?verify=1798416000--CO5_7YkrmXSARIF9Q01nZFEyysm6qZiiKWYd_TFBzg",
+                          "mimeType":  "image/png",
+                          "width":  2880,
+                          "height":  2304,
+                          "toolName":  "edit_image",
+                          "stepId":  "edit",
+                          "metadata":  {
+                                           "modelId":  "gpt-image-2.6-sunburst",
+                                           "projectId":  "71BE847C-9DE4-49AD-A9C1-0544BA6D06B5"
+                                       }
+                      }
+                  ],
+    "billingPreviews":  [
+                            {
+                                "id":  "edit",
+                                "authority":  "sogni-api",
+                                "estimate":  {
+                                                 "costClass":  "image.standard",
+                                                 "unit":  "image",
+                                                 "quantity":  1
+                                             },
+                                "preview":  {
+                                                "authority":  "sogni-api",
+                                                "status":  "available",
+                                                "source":  "sdk-estimate-cost",
+                                                "requested":  {
+                                                                  "model":  "gpt-image-2.6-sunburst",
+                                                                  "imageCount":  1,
+                                                                  "stepCount":  1,
+                                                                  "previewCount":  0,
+                                                                  "cnEnabled":  false,
+                                                                  "startingImageStrength":  null,
+                                                                  "tokenType":  "spark",
+                                                                  "network":  "fast",
+                                                                  "guidance":  1,
+                                                                  "contextImages":  4,
+                                                                  "width":  2880,
+                                                                  "height":  2304,
+                                                                  "gptImageQuality":  "high",
+                                                                  "outputFormat":  "png"
+                                                              },
+                                                "quote":  {
+                                                              "token":  "47.020959999999995",
+                                                              "usd":  "0.23510479999999997"
+                                                          }
+                                            },
+                                "actual":  {
+                                               "authority":  "sogni-api",
+                                               "status":  "available",
+                                               "projectId":  "71BE847C-9DE4-49AD-A9C1-0544BA6D06B5",
+                                               "project":  {
+                                                               "source":  "sogni-project",
+                                                               "projectId":  "71BE847C-9DE4-49AD-A9C1-0544BA6D06B5",
+                                                               "projectSID":  43960934,
+                                                               "status":  "completed",
+                                                               "reason":  "allJobsCompleted",
+                                                               "network":  "fast",
+                                                               "tokenType":  "spark",
+                                                               "provider":  "etherlink",
+                                                               "txId":  "1798456881912-0",
+                                                               "costEstimate":  {
+                                                                                    "rate":  {
+                                                                                                 "costPerBaseHQRenderInUSD":  "0.005",
+                                                                                                 "marketUSDPriceSogni":  "0.006049",
+                                                                                                 "network":  "fast",
+                                                                                                 "networkCostMultiplier":  "1"
+                                                                                             },
+                                                                                    "quote":  {
+                                                                                                  "model":  "@{weight=0.695249130938586326}",
+                                                                                                  "job":  "@{costInRenderSec=60; costInUSD=0.23013921; costInToken=46.027842; costInSpark=46.027842; costInSogni=38.045827409489171763; calculatedStepCount=1}",
+                                                                                                  "project":  "@{costInRenderSec=60; costInUSD=0.23013921; costInToken=46.027842; costInSpark=46.027842; costInSogni=38.045827409489171763}"
+                                                                                              }
+                                                                                },
+                                                               "costActual":  {
+                                                                                  "costInRenderSec":  "60",
+                                                                                  "costInUSD":  "0.198177979999999999",
+                                                                                  "costInToken":  "39.635595999999999967",
+                                                                                  "costInSpark":  "39.635595999999999967",
+                                                                                  "costInSogni":  "32.762106133245164462"
+                                                                              },
+                                                               "completedWorkerJobs":  [
+                                                                                           {
+                                                                                               "id":  "71BE847C-9DE4-49AD-A9C1-0544BA6D06B5-0",
+                                                                                               "SID":  "43960934-1",
+                                                                                               "network":  "fast",
+                                                                                               "costActual":  "@{costInRenderSec=60; costInUSD=0.198177979999999999; costInToken=39.635595999999999967; costInSpark=39.635595999999999967; costInSogni=32.762106133245164462}"
+                                                                                           }
+                                                                                       ]
+                                                           },
+                                               "settlement":  {
+                                                                  "status":  "project-cost-actual-available",
+                                                                  "source":  "sogni-project",
+                                                                  "txId":  "1798456881912-0",
+                                                                  "tokenType":  "spark",
+                                                                  "provider":  "etherlink"
+                                                              }
+                                           }
+                            }
+                        ],
+    "dispatchLedgerVersion":  1,
+    "createTime":  1798456880680,
+    "updateTime":  1798456936762,
+    "dispatchLedger":  [
+                           {
+                               "entryId":  "edit:1:e6e44a65-2be2-4850-83d8-2a938ae1dd2f",
+                               "toolCallId":  "wf_durable_workflow_9b59733d-09ab-4184-9031-884da9036562_edit",
+                               "toolName":  "edit_image",
+                               "stepId":  "edit",
+                               "attempt":  1,
+                               "state":  "resolved",
+                               "projectIds":  [
+                                                  "71BE847C-9DE4-49AD-A9C1-0544BA6D06B5"
+                                              ],
+                               "appSource":  "beyond-the-end-art-pipe",
+                               "createdAt":  1798456880705,
+                               "updatedAt":  1798456936748,
+                               "createStartedAt":  1798456881058,
+                               "result":  {
+                                              "content":  "{\"success\":true,\"message\":\"Successfully generated 1 image using gpt-image-2.6-sunburst. The result is already displayed to the user. Do NOT include any URLs or links in your response.\",\"mediaType\":\"image\",\"resultCount\":1,\"startIndex\":0,\"indices\":[0]}",
+                                              "mediaUrls":  [
+                                                                {
+                                                                    "url":  "https://media.sogni.ai/vendor/openai/gpt-image-2/2026-12-28/71BE847C-9DE4-49AD-A9C1-0544BA6D06B5-0.png?verify=1798416000--CO5_7YkrmXSARIF9Q01nZFEyysm6qZiiKWYd_TFBzg",
+                                                                    "mediaType":  "image",
+                                                                    "width":  2880,
+                                                                    "height":  2304,
+                                                                    "modelKey":  "gpt-image-2.6-sunburst",
+                                                                    "modelDisplayName":  "GPT Image 2.6 Sunburst",
+                                                                    "toolName":  "edit_image"
+                                                                }
+                                                            ],
+                                              "creativeAgent":  {
+                                                                    "workflowId":  "wf_durable_workflow_9b59733d-09ab-4184-9031-884da9036562",
+                                                                    "status":  "completed",
+                                                                    "step":  {
+                                                                                 "id":  "edit",
+                                                                                 "workflowId":  "wf_durable_workflow_9b59733d-09ab-4184-9031-884da9036562",
+                                                                                 "sequence":  0,
+                                                                                 "status":  "completed",
+                                                                                 "backbone":  {
+                                                                                                  "schemaVersion":  "2026-07-18.1",
+                                                                                                  "modelKnowledgeVersion":  "2026-07-18.1",
+                                                                                                  "routingPolicyVersion":  "2026-04-27.1"
+                                                                                              },
+                                                                                 "implementation":  {
+                                                                                                        "runtime":  "sogni-api",
+                                                                                                        "version":  "5098e79259d1-20261228T080227Z"
+                                                                                                    },
+                                                                                 "tool":  {
+                                                                                              "name":  "edit_image",
+                                                                                              "schemaVersion":  "2026-07-18.1"
+                                                                                          },
+                                                                                 "input":  {
+                                                                                               "arguments":  "@{outputFormat=png; sourceImageIndex=-1; prompt=Create a new production sheet of empty character card frames for a post-apocalyptic card game.\r\n\r\nPicture 1 is the current material and quality-climb inspiration. Do not copy its tall skinny card proportions.\r\nPicture 2 is the layout inspiration: portrait 3:4 card, name band on top, picture window, substantial rules window, thin rails, corner hardware in the top-right.\r\nPicture 3 is the static level-plaque inspiration. Ignore any number or text in that picture.\r\nPicture 4 is extra look inspiration for mixed metals and a clear quality climb. Do not copy portraits, names, stats, numbers, labels, or finished card faces.\r\n\r\nThis sheet is 2880 by 2304. Draw exactly fifteen empty frames in a 5 by 3 grid.\r\nColumns left to right: Crude, Plain, Good, Superior, Pristine.\r\nRows top to bottom:\r\n1. Dynamic XP housing with the ring fully filled by a cyan neon / lightsaber-like light.\r\n2. Identical frames to row 1, but the XP ring is empty. No cyan fill.\r\n3. The same frame design as rows 1 and 2, but the top-right XP circle is replaced by a static metal level plaque with an empty well and no XP groove.\r\n\r\nEach card is equal size, true portrait 3:4, wider than the skinny frames in picture 1. Clear gaps, no overlap. Sharp high-resolution metal grain, bevels, and edge detail.\r\n\r\nGreen / olive is the character identifying color. Keep a readable green identity on every card as a painted body, inner rail, or strong accent. Cards do not need to be all green. Frame paint must not be chroma green.\r\n\r\nQuality climb, wear, polish, and technology:\r\n- Crude: terrible scavenged post-apocalyptic scrap. Heavily worn, cracked, taped or wired, outdated. No polished metal highlight. No nail or rivet border around the outer frame.\r\n- Plain: usable kit. Less worn. Steel relation. Simple contemporary hardware starting to appear.\r\n- Good: sound maintained gear. Copper relation. Contemporary manufactured finish. No nails.\r\n- Superior: well kept or rebuilt. Silver relation. High tech, sharper geometry. Optional second glow.\r\n- Pristine: untouched, polished, perfect. Gold relation. Future tech, precise geometry, optional second glow.\r\n\r\nLayout on every card:\r\n- thin sharp rails, not thick toy frames\r\n- name window on top\r\n- art window in the middle\r\n- rules window below, substantial, not a tiny strip\r\n- art/rules split near the middle of the card, art window a little taller than the rules window\r\n- top-right hardware baked into the frame, same outer size and same seat in every column and every row\r\n- empty dark well, no number\r\n- row 1 and row 2 XP housing has a recessed radial track; row 1 fill starts at the top and runs clockwise as a full cyan ring\r\n- row 3 plaque follows that card\u0027s quality metal and wear, with no groove\r\n\r\nWorking cutouts:\r\n- name, art, and rules windows are perfectly flat chroma green #00FF00, hard edges\r\n- well centers are also #00FF00 so they can be punched\r\n- background outside the cards is perfectly flat chroma green #00FF00\r\n\r\nNo portrait, no names, no stats, no icons, no numbers, no letters, no captions, no watermark.; width=2880; model=gpt-image-2.6-sunburst; height=2304; gptImageQuality=high}",
+                                                                                               "normalizedArguments":  "@{outputFormat=png; sourceImageIndex=-1; prompt=Create a new production sheet of empty character card frames for a post-apocalyptic card game.\r\n\r\nPicture 1 is the current material and quality-climb inspiration. Do not copy its tall skinny card proportions.\r\nPicture 2 is the layout inspiration: portrait 3:4 card, name band on top, picture window, substantial rules window, thin rails, corner hardware in the top-right.\r\nPicture 3 is the static level-plaque inspiration. Ignore any number or text in that picture.\r\nPicture 4 is extra look inspiration for mixed metals and a clear quality climb. Do not copy portraits, names, stats, numbers, labels, or finished card faces.\r\n\r\nThis sheet is 2880 by 2304. Draw exactly fifteen empty frames in a 5 by 3 grid.\r\nColumns left to right: Crude, Plain, Good, Superior, Pristine.\r\nRows top to bottom:\r\n1. Dynamic XP housing with the ring fully filled by a cyan neon / lightsaber-like light.\r\n2. Identical frames to row 1, but the XP ring is empty. No cyan fill.\r\n3. The same frame design as rows 1 and 2, but the top-right XP circle is replaced by a static metal level plaque with an empty well and no XP groove.\r\n\r\nEach card is equal size, true portrait 3:4, wider than the skinny frames in picture 1. Clear gaps, no overlap. Sharp high-resolution metal grain, bevels, and edge detail.\r\n\r\nGreen / olive is the character identifying color. Keep a readable green identity on every card as a painted body, inner rail, or strong accent. Cards do not need to be all green. Frame paint must not be chroma green.\r\n\r\nQuality climb, wear, polish, and technology:\r\n- Crude: terrible scavenged post-apocalyptic scrap. Heavily worn, cracked, taped or wired, outdated. No polished metal highlight. No nail or rivet border around the outer frame.\r\n- Plain: usable kit. Less worn. Steel relation. Simple contemporary hardware starting to appear.\r\n- Good: sound maintained gear. Copper relation. Contemporary manufactured finish. No nails.\r\n- Superior: well kept or rebuilt. Silver relation. High tech, sharper geometry. Optional second glow.\r\n- Pristine: untouched, polished, perfect. Gold relation. Future tech, precise geometry, optional second glow.\r\n\r\nLayout on every card:\r\n- thin sharp rails, not thick toy frames\r\n- name window on top\r\n- art window in the middle\r\n- rules window below, substantial, not a tiny strip\r\n- art/rules split near the middle of the card, art window a little taller than the rules window\r\n- top-right hardware baked into the frame, same outer size and same seat in every column and every row\r\n- empty dark well, no number\r\n- row 1 and row 2 XP housing has a recessed radial track; row 1 fill starts at the top and runs clockwise as a full cyan ring\r\n- row 3 plaque follows that card\u0027s quality metal and wear, with no groove\r\n\r\nWorking cutouts:\r\n- name, art, and rules windows are perfectly flat chroma green #00FF00, hard edges\r\n- well centers are also #00FF00 so they can be punched\r\n- background outside the cards is perfectly flat chroma green #00FF00\r\n\r\nNo portrait, no names, no stats, no icons, no numbers, no letters, no captions, no watermark.; width=2880; model=gpt-image-2.6-sunburst; height=2304; gptImageQuality=high; numberOfMedia=1; tokenType=spark}"
+                                                                                           },
+                                                                                 "generation":  {
+                                                                                                    "selectedModel":  "gpt-image-2.6-sunburst",
+                                                                                                    "params":  "@{type=image; modelId=gpt-image-2.6-sunburst; positivePrompt=Create a new production sheet of empty character card frames for a post-apocalyptic card game.\r\n\r\nPicture 1 is the current material and quality-climb inspiration. Do not copy its tall skinny card proportions.\r\nPicture 2 is the layout inspiration: portrait 3:4 card, name band on top, picture window, substantial rules window, thin rails, corner hardware in the top-right.\r\nPicture 3 is the static level-plaque inspiration. Ignore any number or text in that picture.\r\nPicture 4 is extra look inspiration for mixed metals and a clear quality climb. Do not copy portraits, names, stats, numbers, labels, or finished card faces.\r\n\r\nThis sheet is 2880 by 2304. Draw exactly fifteen empty frames in a 5 by 3 grid.\r\nColumns left to right: Crude, Plain, Good, Superior, Pristine.\r\nRows top to bottom:\r\n1. Dynamic XP housing with the ring fully filled by a cyan neon / lightsaber-like light.\r\n2. Identical frames to row 1, but the XP ring is empty. No cyan fill.\r\n3. The same frame design as rows 1 and 2, but the top-right XP circle is replaced by a static metal level plaque with an empty well and no XP groove.\r\n\r\nEach card is equal size, true portrait 3:4, wider than the skinny frames in picture 1. Clear gaps, no overlap. Sharp high-resolution metal grain, bevels, and edge detail.\r\n\r\nGreen / olive is the character identifying color. Keep a readable green identity on every card as a painted body, inner rail, or strong accent. Cards do not need to be all green. Frame paint must not be chroma green.\r\n\r\nQuality climb, wear, polish, and technology:\r\n- Crude: terrible scavenged post-apocalyptic scrap. Heavily worn, cracked, taped or wired, outdated. No polished metal highlight. No nail or rivet border around the outer frame.\r\n- Plain: usable kit. Less worn. Steel relation. Simple contemporary hardware starting to appear.\r\n- Good: sound maintained gear. Copper relation. Contemporary manufactured finish. No nails.\r\n- Superior: well kept or rebuilt. Silver relation. High tech, sharper geometry. Optional second glow.\r\n- Pristine: untouched, polished, perfect. Gold relation. Future tech, precise geometry, optional second glow.\r\n\r\nLayout on every card:\r\n- thin sharp rails, not thick toy frames\r\n- name window on top\r\n- art window in the middle\r\n- rules window below, substantial, not a tiny strip\r\n- art/rules split near the middle of the card, art window a little taller than the rules window\r\n- top-right hardware baked into the frame, same outer size and same seat in every column and every row\r\n- empty dark well, no number\r\n- row 1 and row 2 XP housing has a recessed radial track; row 1 fill starts at the top and runs clockwise as a full cyan ring\r\n- row 3 plaque follows that card\u0027s quality metal and wear, with no groove\r\n\r\nWorking cutouts:\r\n- name, art, and rules windows are perfectly flat chroma green #00FF00, hard edges\r\n- well centers are also #00FF00 so they can be punched\r\n- background outside the cards is perfectly flat chroma green #00FF00\r\n\r\nNo portrait, no names, no stats, no icons, no numbers, no letters, no captions, no watermark.; numberOfMedia=1; width=2880; height=2304; contextImages=System.Object[]; gptImageQuality=high; outputFormat=png; steps=1; guidance=1; numberOfPreviews=0; tokenType=spark}"
+                                                                                                },
+                                                                                 "routing":  {
+                                                                                                 "selectedBy":  "requested-or-fallback",
+                                                                                                 "reasons":  "requested model \"gpt-image-2.6-sunburst\" resolved to \"gpt-image-2.6-sunburst\"",
+                                                                                                 "alternatives":  ""
+                                                                                             },
+                                                                                 "cost":  {
+                                                                                              "estimate":  "@{costClass=image.standard; unit=image; quantity=1}",
+                                                                                              "actual":  "@{authority=sogni-api; status=available; projectId=71BE847C-9DE4-49AD-A9C1-0544BA6D06B5; project=; settlement=}"
+                                                                                          },
+                                                                                 "artifacts":  [
+                                                                                                   "@{id=art_wf_durable_workflow_9b59733d-09ab-4184-9031-884da9036562_edit_1; kind=image; url=https://media.sogni.ai/vendor/openai/gpt-image-2/2026-12-28/71BE847C-9DE4-49AD-A9C1-0544BA6D06B5-0.png?verify=1798416000--CO5_7YkrmXSARIF9Q01nZFEyysm6qZiiKWYd_TFBzg; mimeType=image/png; width=2880; height=2304; toolName=edit_image; stepId=edit; metadata=}"
+                                                                                               ],
+                                                                                 "idempotencyKey":  "wf_durable_workflow_9b59733d-09ab-4184-9031-884da9036562:edit:v1",
+                                                                                 "retry":  {
+                                                                                               "count":  0,
+                                                                                               "classification":  "none"
+                                                                                           },
+                                                                                 "timestamps":  {
+                                                                                                    "createdAt":  "2026-12-28T11:22:16.740Z",
+                                                                                                    "updatedAt":  "2026-12-28T11:22:16.740Z",
+                                                                                                    "completedAt":  "2026-12-28T11:22:16.740Z"
+                                                                                                }
+                                                                             },
+                                                                    "events":  [
+                                                                                   {
+                                                                                       "id":  "evt_edit_started",
+                                                                                       "workflowId":  "wf_durable_workflow_9b59733d-09ab-4184-9031-884da9036562",
+                                                                                       "sequence":  0,
+                                                                                       "timestamp":  "2026-12-28T11:22:16.740Z",
+                                                                                       "type":  "step_started",
+                                                                                       "status":  "running",
+                                                                                       "message":  "Executing edit_image",
+                                                                                       "data":  "@{stepId=edit; toolName=edit_image}"
+                                                                                   },
+                                                                                   {
+                                                                                       "id":  "evt_edit_completed",
+                                                                                       "workflowId":  "wf_durable_workflow_9b59733d-09ab-4184-9031-884da9036562",
+                                                                                       "sequence":  1,
+                                                                                       "timestamp":  "2026-12-28T11:22:16.740Z",
+                                                                                       "type":  "step_completed",
+                                                                                       "status":  "completed",
+                                                                                       "message":  "Completed edit_image",
+                                                                                       "data":  "@{stepId=edit; toolName=edit_image; artifactIds=System.Object[]; billingPreview=; billingActual=}"
+                                                                                   }
+                                                                               ],
+                                                                    "artifacts":  [
+                                                                                      {
+                                                                                          "id":  "art_wf_durable_workflow_9b59733d-09ab-4184-9031-884da9036562_edit_1",
+                                                                                          "kind":  "image",
+                                                                                          "url":  "https://media.sogni.ai/vendor/openai/gpt-image-2/2026-12-28/71BE847C-9DE4-49AD-A9C1-0544BA6D06B5-0.png?verify=1798416000--CO5_7YkrmXSARIF9Q01nZFEyysm6qZiiKWYd_TFBzg",
+                                                                                          "mimeType":  "image/png",
+                                                                                          "width":  2880,
+                                                                                          "height":  2304,
+                                                                                          "toolName":  "edit_image",
+                                                                                          "stepId":  "edit",
+                                                                                          "metadata":  "@{modelId=gpt-image-2.6-sunburst; projectId=71BE847C-9DE4-49AD-A9C1-0544BA6D06B5}"
+                                                                                      }
+                                                                                  ],
+                                                                    "billingPreview":  {
+                                                                                           "authority":  "sogni-api",
+                                                                                           "estimate":  {
+                                                                                                            "costClass":  "image.standard",
+                                                                                                            "unit":  "image",
+                                                                                                            "quantity":  1
+                                                                                                        },
+                                                                                           "preview":  {
+                                                                                                           "authority":  "sogni-api",
+                                                                                                           "status":  "available",
+                                                                                                           "source":  "sdk-estimate-cost",
+                                                                                                           "requested":  "@{model=gpt-image-2.6-sunburst; imageCount=1; stepCount=1; previewCount=0; cnEnabled=False; tokenType=spark; network=fast; guidance=1; contextImages=4; width=2880; height=2304; gptImageQuality=high; outputFormat=png}",
+                                                                                                           "quote":  "@{token=47.020959999999995; usd=0.23510479999999997}"
+                                                                                                       },
+                                                                                           "actual":  {
+                                                                                                          "authority":  "sogni-api",
+                                                                                                          "status":  "available",
+                                                                                                          "projectId":  "71BE847C-9DE4-49AD-A9C1-0544BA6D06B5",
+                                                                                                          "project":  "@{source=sogni-project; projectId=71BE847C-9DE4-49AD-A9C1-0544BA6D06B5; projectSID=43960934; status=completed; reason=allJobsCompleted; network=fast; tokenType=spark; provider=etherlink; txId=1798456881912-0; costEstimate=; costActual=; completedWorkerJobs=System.Object[]}",
+                                                                                                          "settlement":  "@{status=project-cost-actual-available; source=sogni-project; txId=1798456881912-0; tokenType=spark; provider=etherlink}"
+                                                                                                      }
+                                                                                       }
+                                                                }
+                                          },
+                               "checkpointed":  true
+                           }
+                       ],
+    "billingPreview":  {
+                           "authority":  "sogni-api",
+                           "estimate":  {
+                                            "costClass":  "image.standard",
+                                            "unit":  "image",
+                                            "quantity":  1
+                                        },
+                           "preview":  {
+                                           "authority":  "sogni-api",
+                                           "status":  "available",
+                                           "source":  "sdk-estimate-cost",
+                                           "requested":  {
+                                                             "model":  "gpt-image-2.6-sunburst",
+                                                             "imageCount":  1,
+                                                             "stepCount":  1,
+                                                             "previewCount":  0,
+                                                             "cnEnabled":  false,
+                                                             "tokenType":  "spark",
+                                                             "network":  "fast",
+                                                             "guidance":  1,
+                                                             "contextImages":  4,
+                                                             "width":  2880,
+                                                             "height":  2304,
+                                                             "gptImageQuality":  "high",
+                                                             "outputFormat":  "png"
+                                                         },
+                                           "quote":  {
+                                                         "token":  "47.020959999999995",
+                                                         "usd":  "0.23510479999999997"
+                                                     }
+                                       },
+                           "actual":  {
+                                          "authority":  "sogni-api",
+                                          "status":  "available",
+                                          "projectId":  "71BE847C-9DE4-49AD-A9C1-0544BA6D06B5",
+                                          "project":  {
+                                                          "source":  "sogni-project",
+                                                          "projectId":  "71BE847C-9DE4-49AD-A9C1-0544BA6D06B5",
+                                                          "projectSID":  43960934,
+                                                          "status":  "completed",
+                                                          "reason":  "allJobsCompleted",
+                                                          "network":  "fast",
+                                                          "tokenType":  "spark",
+                                                          "provider":  "etherlink",
+                                                          "txId":  "1798456881912-0",
+                                                          "costEstimate":  {
+                                                                               "rate":  {
+                                                                                            "costPerBaseHQRenderInUSD":  "0.005",
+                                                                                            "marketUSDPriceSogni":  "0.006049",
+                                                                                            "network":  "fast",
+                                                                                            "networkCostMultiplier":  "1"
+                                                                                        },
+                                                                               "quote":  {
+                                                                                             "model":  {
+                                                                                                           "weight":  "0.695249130938586326"
+                                                                                                       },
+                                                                                             "job":  {
+                                                                                                         "costInRenderSec":  "60",
+                                                                                                         "costInUSD":  "0.23013921",
+                                                                                                         "costInToken":  "46.027842",
+                                                                                                         "costInSpark":  "46.027842",
+                                                                                                         "costInSogni":  "38.045827409489171763",
+                                                                                                         "calculatedStepCount":  1
+                                                                                                     },
+                                                                                             "project":  {
+                                                                                                             "costInRenderSec":  "60",
+                                                                                                             "costInUSD":  "0.23013921",
+                                                                                                             "costInToken":  "46.027842",
+                                                                                                             "costInSpark":  "46.027842",
+                                                                                                             "costInSogni":  "38.045827409489171763"
+                                                                                                         }
+                                                                                         }
+                                                                           },
+                                                          "costActual":  {
+                                                                             "costInRenderSec":  "60",
+                                                                             "costInUSD":  "0.198177979999999999",
+                                                                             "costInToken":  "39.635595999999999967",
+                                                                             "costInSpark":  "39.635595999999999967",
+                                                                             "costInSogni":  "32.762106133245164462"
+                                                                         },
+                                                          "completedWorkerJobs":  [
+                                                                                      {
+                                                                                          "id":  "71BE847C-9DE4-49AD-A9C1-0544BA6D06B5-0",
+                                                                                          "SID":  "43960934-1",
+                                                                                          "network":  "fast",
+                                                                                          "costActual":  {
+                                                                                                             "costInRenderSec":  "60",
+                                                                                                             "costInUSD":  "0.198177979999999999",
+                                                                                                             "costInToken":  "39.635595999999999967",
+                                                                                                             "costInSpark":  "39.635595999999999967",
+                                                                                                             "costInSogni":  "32.762106133245164462"
+                                                                                                         }
+                                                                                      }
+                                                                                  ]
+                                                      },
+                                          "settlement":  {
+                                                             "status":  "project-cost-actual-available",
+                                                             "source":  "sogni-project",
+                                                             "txId":  "1798456881912-0",
+                                                             "tokenType":  "spark",
+                                                             "provider":  "etherlink"
+                                                         }
+                                      }
+                       },
+    "quality":  {
+                    "postflightAudits":  [
+                                             {
+                                                 "id":  "audit_wf_durable_workflow_9b59733d-09ab-4184-9031-884da9036562_edit_0",
+                                                 "workflowId":  "wf_durable_workflow_9b59733d-09ab-4184-9031-884da9036562",
+                                                 "stepId":  "edit",
+                                                 "timestamp":  "2026-12-28T11:22:16.750Z",
+                                                 "ok":  true,
+                                                 "expectedCount":  1,
+                                                 "producedCount":  1,
+                                                 "fatalIssues":  [
+
+                                                                 ],
+                                                 "minorIssues":  [
+
+                                                                 ],
+                                                 "warnings":  [
+                                                                  "audit_rules_applied:1/1"
+                                                              ]
+                                             }
+                                         ]
+                }
+}

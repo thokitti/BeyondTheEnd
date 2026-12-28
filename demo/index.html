@@ -493,7 +493,8 @@
       }
       .character-open-slot-type-name,
       .character-open-slot-type-quality,
-      .character-open-slot-type-slot {
+      .character-open-slot-type-slot,
+      .character-open-slot-type-level {
         position: absolute;
         left: 0;
         width: 100%;
@@ -507,7 +508,7 @@
         justify-content: center;
         font-family: var(--font-card-body);
         font-weight: 700;
-        letter-spacing: 0.08em;
+        letter-spacing: 0.05em;
         text-transform: uppercase;
         color: #4a3420;
         text-shadow: 0 calc(1px * var(--kit-scale)) 0 rgba(255, 248, 230, 0.75);
@@ -523,6 +524,20 @@
       }
       .character-open-slot-type-slot {
         font-weight: 600;
+      }
+      .character-open-slot-type-level {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+        overflow: visible;
+        background: url("/art/ui/level-badge.png") center / contain no-repeat;
+        color: #f4efe4;
+        text-shadow: 0 calc(1px * var(--kit-scale)) 0 rgba(18, 14, 10, 0.55);
+        font-family: var(--font-card-body);
+        font-weight: 700;
+        letter-spacing: 0;
+        text-align: center;
       }
       #hint {
         position: absolute;
@@ -1226,7 +1241,7 @@
         font-family: var(--font-card-body);
         font-size: 7.4cqw;
         font-weight: 700;
-        letter-spacing: 0.08em;
+        letter-spacing: 0.05em;
         text-transform: uppercase;
         color: #4a3420;
         text-shadow: 0 0.09em 0 rgba(255, 248, 230, 0.75);
@@ -1236,6 +1251,31 @@
         overflow: hidden;
         text-overflow: ellipsis;
         max-width: 100%;
+      }
+      .loc-card-has-level .loc-card-name {
+        max-width: 100%;
+      }
+      .loc-card-level {
+        position: absolute;
+        z-index: 4;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0;
+        padding: 0 0 0.35cqw;
+        box-sizing: border-box;
+        pointer-events: none;
+        background: url("/art/ui/level-badge.png") center / contain no-repeat;
+        font-family: var(--font-card-body);
+        font-size: 8.6cqw;
+        font-weight: 700;
+        letter-spacing: 0;
+        color: #f4efe4;
+        text-shadow: 0 0.08em 0 rgba(18, 14, 10, 0.55);
+        line-height: 1;
+      }
+      .loc-card-level[hidden] {
+        display: none;
       }
       /* Flavour — fixed upper band (FRAME_THEME_BOX) */
       .loc-card-theme {
@@ -1763,7 +1803,7 @@
       </div>
 
       <div id="game">
-        <p id="hint">Scroll to zoom · Right-drag empty mat to pan · Mouse at window edge pans · Drag empty mat to select · Hold Shift and click to add cards · Drag a selection to move the group · Drop snaps to a cell · Drop on a stack to pile · Click a lone card to flip · Click the kit mark by a character name to open · Drag a kit item out to the mat · Hold Alt and hover a card to inspect · Esc / Menu</p>
+        <p id="hint">Scroll to zoom · Right-drag empty mat to pan · Mouse at window edge pans · Drag empty mat to select · Hold Shift and click to add cards · Drag a selection to move the group · Drop snaps to a cell · Drop on a stack to pile · Double-click a stack to cycle cards · Click a card to flip · Hold a card to lift, then drag · Click the kit mark by a character name to open · Drag a kit item out to the mat · Hold Alt and hover a card to inspect · Esc / Menu</p>
       </div>
       <button type="button" id="btn-menu">Menu</button>
     </div>

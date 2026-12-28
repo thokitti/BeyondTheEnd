@@ -5,6 +5,35 @@ const TITLE_INK = "#4a3420";
 const TITLE_LIP = "rgba(255, 248, 230, 0.75)";
 const LIGHT_TITLE_LIP = "rgba(12, 28, 36, 0.55)";
 
+export function measureCardTitleWidth(
+  ctx: CanvasRenderingContext2D,
+  label: string,
+  size: number,
+): number {
+  ctx.font = `700 ${size}px ${FONT_BODY}`;
+  ctx.letterSpacing = `${size * 0.05}px`;
+  const width = ctx.measureText(label.toUpperCase()).width;
+  ctx.letterSpacing = "0px";
+  return width;
+}
+
+export function fitCardTitleSize(
+  ctx: CanvasRenderingContext2D,
+  label: string,
+  maxWidth: number,
+  size: number,
+): number {
+  let drawSize = size;
+  const min = size * 0.58;
+  while (
+    drawSize > min &&
+    measureCardTitleWidth(ctx, label, drawSize) > maxWidth
+  ) {
+    drawSize -= size * 0.03;
+  }
+  return Math.max(min, drawSize);
+}
+
 /** Name-rail title: Titillium Bold, slot-style tracking, two-tone parchment lip. */
 export function paintCardTitle(
   ctx: CanvasRenderingContext2D,
@@ -21,7 +50,7 @@ export function paintCardTitle(
   ctx.font = `700 ${size}px ${FONT_BODY}`;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ctx.letterSpacing = `${size * 0.08}px`;
+  ctx.letterSpacing = `${size * 0.05}px`;
   ctx.fillStyle = lip;
   ctx.fillText(text, cx, cy + shadow, maxWidth);
   ctx.fillStyle = ink;

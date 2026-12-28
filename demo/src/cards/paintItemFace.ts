@@ -1,7 +1,8 @@
 import { FRAME_FACE, FRAME_LAYOUT, frameSrc, paperSrc } from "../cardFrame";
 import { CARD_FONTS, CARD_INK } from "../locationData";
 import { type ItemCard } from "../itemData";
-import { paintCardTitle } from "./paintCardTitle";
+import { fitCardTitleSize, paintCardTitle } from "./paintCardTitle";
+import { loadLevelArt, paintCardLevel } from "./paintCardLevel";
 import {
   FACE_PAINT_SCALE,
   bleedTransparentRgb,
@@ -46,11 +47,12 @@ export async function paintItemFace(
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = "high";
 
-  const [, frame, paper, plate] = await Promise.all([
+  const [, frame, paper, plate, levelArt] = await Promise.all([
     ensureCardFonts(),
     loadImage(frameSrc("item", item.quality)),
     loadImage(paperSrc(item.quality)),
     loadImage(item.plateSrc),
+    loadLevelArt(),
   ]);
 
   ctx.clearRect(0, 0, FACE_W, FACE_H);
@@ -75,17 +77,20 @@ export async function paintItemFace(
   ctx.drawImage(frame, 0, 0, FACE_W, FACE_H);
 
   if (opts?.labels !== false) {
-    const nameSize = cq(7.4);
-    const nameCx = (FRAME_LAYOUT.name.left + FRAME_LAYOUT.name.right) / 2;
+    const titleRight = FRAME_LAYOUT.level.left - 12;
+    const nameCx = (FRAME_LAYOUT.name.left + titleRight) / 2;
     const nameCy = (FRAME_LAYOUT.name.top + FRAME_LAYOUT.name.bottom) / 2;
+    const nameMax = titleRight - FRAME_LAYOUT.name.left;
+    const nameSize = fitCardTitleSize(ctx, item.cardLabel, nameMax, cq(7.4));
     paintCardTitle(
       ctx,
       item.cardLabel,
       nameCx,
       nameCy,
-      FRAME_LAYOUT.name.right - FRAME_LAYOUT.name.left,
+      nameMax,
       nameSize,
     );
+    paintCardLevel(ctx, item.level, FRAME_LAYOUT.level, levelArt.badge);
 
     const rulesCx = (FRAME_LAYOUT.rules.left + FRAME_LAYOUT.rules.right) / 2;
     ctx.fillStyle = CARD_INK.theme;

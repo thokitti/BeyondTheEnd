@@ -27,7 +27,7 @@ Survivor-leader after an asteroid collapse. Grow an outpost through card placeme
 | Crop and animal cards **inside** Field or Pasture, up to 9 — [cards/location.md](cards/location.md#nested) | |
 | Events / threats as designed | |
 | [Blueprints](blueprints.md) — plans in hand until engineered | |
-| **Bulk goods** — Meat, Wood, Iron ore, Iron bar, Fabric, Cells, … stack cap starts at 3, up to 6; storage holds more. **Food** is the resource group. Food-group cards also carry feed value and a rot timer | |
+| **Bulk goods** — Meat, Wood, Plank, Iron ore, Iron bar, Fabric, Cells, … stack cap starts at 3, up to 6; storage holds more. **Food** is the resource group. Food-group cards also carry feed value and a rot timer | |
 | Cart / pickup — transporter when a person stands beside it | |
 
 **Rule of thumb:** place / fight / choose-which / stack-or-store → card. Local flow → neighbor link. Assembly lines = **adjacent card chains**. Detail: [production.md](production.md), [logistics.md](logistics.md).
@@ -165,7 +165,7 @@ Detail: [logistics.md](logistics.md), [cards/location.md](cards/location.md), [c
 | | Local | Bulk goods |
 |---|--------|------------|
 | Moves | Adjacency only | Stacks, carts, storage |
-| MVP examples | Raw Power | Meat, Wood, Iron ore, Iron bar, Fabric, Power Cells. Food is the resource group |
+| MVP examples | Raw Power | Meat, Wood, Plank, Iron ore, Iron bar, Fabric, Power Cells. Food is the resource group |
 
 No Local relay hop for MVP. Full goods rules: [production.md](production.md). Seats, stacks, storage, carts: [logistics.md](logistics.md).
 
@@ -179,6 +179,7 @@ No Local relay hop for MVP. Full goods rules: [production.md](production.md). Se
 - **Resolve (auto):** light randomness on Melee/Ranged/Defence + gear — no aiming minigame.
 - **Weapon used:** from loadout by range — adjacent/close → **melee slot**; farther, over multiple fields → **ranged slot** ([cards/character.md](cards/character.md#47-melee)). Ranged shots spend one matching **cartridge** card from the ammo slot — [cards/item.md](cards/item.md#12-ammunition). Exact ranged reach still open; lean limited fields, not automatically the whole mat.
 - Defence passive when hit; wounds/downs apply **as they land** and immediately cut production.
+- Combat numbers are whole numbers. After the formula, any fraction rounds up — [cards/item.md](cards/item.md#combat-rounding).
 - Recovery (MVP): wounded recovers after a **short rest duration** if still on board and not downed. Exact time open.
 - Healing cards restore HP by **heal value** after **apply time**. They do not rot. Apply time runs on the realtime clock; pause stops it — [cards/item.md](cards/item.md#11-healing).
 - Whether defenders auto-engage adjacent hostiles, or wait for a player order, stays **open**. Lean: adjacent threat can pull a free guard into the fight so a raid is readable without click-spam.

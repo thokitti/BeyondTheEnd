@@ -1,0 +1,146 @@
+import {
+  FRAME_FACE,
+  FRAME_LAYOUT,
+  frameSrc,
+  paperSrc,
+} from "../cardFrame";
+import type { CatalogCard } from "../cardCatalog";
+import { catalogQuality } from "../cardCatalog";
+import { layoutForSeries, seriesById } from "../cardLibrary";
+import { paintCardTitle } from "./paintCardTitle";
+import {
+  FACE_PAINT_SCALE,
+  bleedTransparentRgb,
+  ensureCardFonts,
+} from "./paintLocationFace";
+
+const FACE_W = FRAME_FACE.width;
+const FACE_H = FRAME_FACE.height;
+const cq = (n: number) => (FACE_W * n) / 100;
+
+const imageCache = new Map<string, HTMLImageElement>();
+
+function loadImage(src: string): Promise<HTMLImageElement> {
+  const hit = imageCache.get(src);
+  if (hit?.complete && hit.naturalWidth > 0) return Promise.resolve(hit);
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.decoding = "async";
+    img.onload = () => {
+      imageCache.set(src, img);
+      resolve(img);
+    };
+    img.onerror = () => reject(new Error(`Failed to load ${src}`));
+    img.src = src;
+    imageCache.set(src, img);
+  });
+}
+
+function catalogBackFrameSrc(entry: CatalogCard): string {
+  if (entry.kind === "template") return entry.template.frameSrc;
+  if (entry.kind === "item") return frameSrc("item", entry.item.quality);
+  if (entry.kind === "blueprint") {
+    return frameSrc("blueprint", entry.blueprint.quality);
+  }
+  if (entry.kind === "location") {
+    return frameSrc("location", entry.location.quality);
+  }
+  return frameSrc("character", entry.character.quality);
+}
+
+function catalogBackLayout(entry: CatalogCard) {
+  if (entry.kind === "template") {
+    return layoutForSeries(seriesById(entry.template.seriesId));
+  }
+  return FRAME_LAYOUT;
+}
+
+function catalogBackUsesPaper(entry: CatalogCard): boolean {
+  return entry.kind !== "template" || entry.template.compose === "standard";
+}
+
+function fillArtParchment(
+  ctx: CanvasRenderingContext2D,
+  paper: HTMLImageElement,
+  dest: { left: number; top: number; right: number; bottom: number },
+): void {
+  const src = FRAME_LAYOUT.rules;
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(
+    dest.left,
+    dest.top,
+    dest.right - dest.left,
+    dest.bottom - dest.top,
+  );
+  ctx.clip();
+  ctx.drawImage(
+    paper,
+    src.left,
+    src.top,
+    src.right - src.left,
+    src.bottom - src.top,
+    dest.left,
+    dest.top,
+    dest.right - dest.left,
+    dest.bottom - dest.top,
+  );
+  ctx.restore();
+}
+
+function catalogBackLightInk(entry: CatalogCard): boolean {
+  if (entry.kind !== "template") return false;
+  return (
+    entry.template.seriesId === "blueprint.cyanotype" ||
+    entry.template.seriesId === "blueprint.found" ||
+    entry.template.seriesId === "blueprint.soft"
+  );
+}
+
+/** Paint a mat-card back with the same keyed frame silhouette as the front. */
+export async function paintCardBack(
+  entry: CatalogCard,
+  label: string,
+  canvas?: HTMLCanvasElement,
+): Promise<HTMLCanvasElement> {
+  const c = canvas ?? document.createElement("canvas");
+  c.width = FACE_W * FACE_PAINT_SCALE;
+  c.height = FACE_H * FACE_PAINT_SCALE;
+  const ctx = c.getContext("2d");
+  if (!ctx) throw new Error("2D canvas context unavailable");
+  ctx.setTransform(FACE_PAINT_SCALE, 0, 0, FACE_PAINT_SCALE, 0, 0);
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = "high";
+
+  const quality = catalogQuality(entry);
+  const framePromise = loadImage(catalogBackFrameSrc(entry));
+  const paperPromise = catalogBackUsesPaper(entry)
+    ? loadImage(paperSrc(quality))
+    : Promise.resolve(null);
+  const [, frame, paper] = await Promise.all([
+    ensureCardFonts(),
+    framePromise,
+    paperPromise,
+  ]);
+
+  const layout = catalogBackLayout(entry);
+  ctx.clearRect(0, 0, FACE_W, FACE_H);
+  if (paper) {
+    ctx.drawImage(paper, 0, 0, FACE_W, FACE_H);
+    fillArtParchment(ctx, paper, layout.art);
+  }
+  ctx.drawImage(frame, 0, 0, FACE_W, FACE_H);
+  paintCardTitle(
+    ctx,
+    label,
+    (layout.name.left + layout.name.right) / 2,
+    (layout.name.top + layout.name.bottom) / 2,
+    layout.name.right - layout.name.left,
+    cq(7.4),
+    catalogBackLightInk(entry) ? "#e8f2f6" : undefined,
+  );
+
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  bleedTransparentRgb(ctx, c.width, c.height, 4);
+  return c;
+}

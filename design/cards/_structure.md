@@ -13,7 +13,7 @@ Inventory docs:
    - A numbered segment for each item in that category  
 6. **Notes**
 
-Headings and TOC entries use the same numbers (`## 4. Melee`, `### 4.10 Sword`).
+Headings and TOC entries use the same numbers (`## 4. Melee`, `### 4.10 Broadsword`).
 
 Other card docs keep a numbered catalog when they have no card table:
 

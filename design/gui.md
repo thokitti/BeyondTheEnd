@@ -30,7 +30,7 @@ Tech demo reference: [`demo/`](../demo/) — 3D mat, pick/drop, flip FX (not fin
 
 | Element | Shows | Notes |
 |---------|--------|------|
-| **Stockpile bar** | Food, Meat, Wood, Iron ore, Iron bar, Fabric, Power Cells totals | Optional read of bulk cards in stacks + storage. **Food** is the resource-group total. Food-group cards still need feed value and remaining rot readable on the card — [cards/item.md](cards/item.md#10-food) |
+| **Stockpile bar** | Food, Meat, Wood, Plank, Iron ore, Iron bar, Fabric, Power Cells totals | Optional read of bulk cards in stacks + storage. **Food** is the resource-group total. Food-group cards still need feed value and remaining rot readable on the card — [cards/item.md](cards/item.md#10-food) |
 | **Hand / staging** | Unplaced cards (cap ~3–5) | Scarce blueprints, new characters, spare Items, finished Locations — [gameplay.md](gameplay.md#hand--staging-working) |
 | **Clock / pause** | Running vs paused; optional speed | Make jobs, wounds, and stalled chains readable while time runs |
 | **Leader capacity** | How much board you can run | Tied to leader [character](cards/character.md) |
@@ -117,7 +117,7 @@ Audience for now: **you + early testers** — keep it simple, not cloud accounts
 | 3D mat mesh | e.g. **1.5 × 2.0** world units (thickness separate) |
 | Canvas paint | Same 3:4 buffer; 1:1 UV, no stretch. Board texture is painted at **2×** design pixels (layout still measured on 768×1024). |
 
-Frame chrome is the source of truth. Character / Item / Event / Location / Blueprint mat cards share this ratio and the same master silhouette. Intro story “A3” layouts are an exception (not mat cards).
+Frame chrome is the source of truth. Character / Item / Event / Location / Blueprint mat cards share this ratio and the same master silhouette. Intro story “A3” layouts are an exception (not mat cards). Frame creation guidance lives in [frames.md](frames.md).
 
 **Shared mat frame (working):**
 
@@ -165,7 +165,7 @@ Cards are **data + layers**, not baked per-variant art:
 | Paper | Shared catalog: quality → keyed paper PNG |
 | Frame | Shared catalog: type + quality → punched keyed PNG |
 | Plate | Per card art, when the face has a picture |
-| Icons | Shared Food / Iron ore / Iron bar / Fabric / Cells / `?` on Location recipes |
+| Icons | Shared Food / Wood / Plank / Iron ore / Iron bar / Fabric / Cells / `?` on Location recipes |
 | Rules | Recipe data, quality readout, or type-specific text |
 
 Location demo faces now use the shared Location color frame: name on the top band, art in the middle window, theme and recipe icons on the lower parchment.
@@ -177,7 +177,7 @@ Location demo faces now use the shared Location color frame: name on the top ban
 | Region | Content |
 |--------|---------|
 | Art window | Plate only (`FRAME_LAYOUT.art`) |
-| Name rail | Card title on the **top** band (`FRAME_LAYOUT.name`) — no tooltip |
+| Name rail | Card title on the **top** band (`FRAME_LAYOUT.name`) — no tooltip. Item faces show the metal level marker in the top-right corner, overlaying the frame. Other non-character cards use that same marker when they carry a level. Character faces show that marker with a wrapped cyan XP ring that fills radially. The character kit-open mark is a 3×3 dot grid on the top-right of the portrait: white for an empty kit slot, blue halo when that slot is filled |
 | Theme band | Location flavour text (`FRAME_LAYOUT.theme`) — upper parchment |
 | Icon band | Recipe chips + arrow (`FRAME_LAYOUT.io`) — fixed Y on every Location card |
 | Rules band | Item / template readout (`FRAME_LAYOUT.rules`) |
@@ -194,7 +194,7 @@ Per-type notes in [cards/](cards/).
 
 ## Interaction cues (prototype → game)
 
-- Lift / drag / drop on mat ([`demo/`](../demo/)). Illegal stack drops shoot the card back to a dashed origin marker.
+- Lift / drag / drop on mat ([`demo/`](../demo/)). Illegal stack drops shoot the card back to a dashed origin marker. Double-click a stack to cycle the top card to the bottom. Click a card to flip it. Hold a card to lift it for a move.
 - Flip / reveal FX as juice — not required for rules.
 - Hold-up glow/sparkle = juice only unless we later tie to “activated” or “powered.”
 

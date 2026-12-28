@@ -40,7 +40,7 @@ The old cap of 5 came from a downward fan that covered the grid below. The curre
 - A card over the current cap needs another seat, a cart, or storage.
 - People, Locations, vehicles, and unique Items **do not** stack as bulk. Blueprint cards may pile in the demo for handling; unique plans stay scarce in play.
 
-Bulk examples: Meat, Wood, Iron ore, Iron bar, Fabric, coal, fuel, Power Cells. **Food** is the resource group for edible cards such as Meat. Ammunition is a consumable cartridge card — [cards/item.md](cards/item.md#12-ammunition). Exact bulk list lives with [production.md](production.md#inventory).
+Bulk examples: Meat, Wood, Plank, Iron ore, Iron bar, Fabric, coal, fuel, Power Cells. **Food** is the resource group for edible cards such as Meat. Ammunition is a consumable cartridge card — [cards/item.md](cards/item.md#12-ammunition). Exact bulk list lives with [production.md](production.md#inventory).
 
 ---
 

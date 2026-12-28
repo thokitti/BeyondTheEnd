@@ -95,6 +95,10 @@ export type CharacterCard = {
   cardLabel: string;
   quality: CardQuality;
   portraitSrc: string;
+  /** Character level. Demo faces use 1 until a later card says otherwise. */
+  level: number;
+  /** Fill of the XP ring toward the next level, 0–1. Curve TBD. */
+  xpProgress: number;
   health: number;
   ammo: number;
   rations: number;
@@ -139,8 +143,10 @@ export const CHARACTER_CARDS: CharacterCard[] = [
     id: "character.maya",
     name: "Maya",
     cardLabel: "MAYA",
-    quality: "good",
+    quality: "crude",
     portraitSrc: "/art/characters/portraits/maya.png",
+    level: 48,
+    xpProgress: 0.62,
     health: 8,
     ammo: 4,
     rations: 3,
@@ -187,6 +193,8 @@ export const CHARACTER_CARDS: CharacterCard[] = [
     cardLabel: "JONAH",
     quality: "plain",
     portraitSrc: "/art/characters/portraits/jonah.png",
+    level: 1,
+    xpProgress: 0.28,
     health: 7,
     ammo: 6,
     rations: 4,
@@ -233,6 +241,8 @@ export const CHARACTER_CARDS: CharacterCard[] = [
     cardLabel: "RHEE",
     quality: "crude",
     portraitSrc: "/art/characters/portraits/rhee.png",
+    level: 1,
+    xpProgress: 0.81,
     health: 6,
     ammo: 2,
     rations: 2,
@@ -279,6 +289,8 @@ export const CHARACTER_CARDS: CharacterCard[] = [
     cardLabel: "CALDER",
     quality: "superior",
     portraitSrc: "/art/characters/portraits/calder.png",
+    level: 1,
+    xpProgress: 0.14,
     health: 8,
     ammo: 1,
     rations: 5,

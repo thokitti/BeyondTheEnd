@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Character frame sheet review</title>
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        background: #5c5c5c;
+        color: #f2f2f2;
+        font-family: "Segoe UI", system-ui, sans-serif;
+      }
+      body {
+        padding: 24px;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 22px;
+        font-weight: 650;
+      }
+      p {
+        margin: 0 0 18px;
+        color: #ececec;
+        max-width: 980px;
+        line-height: 1.45;
+      }
+      h2 {
+        margin: 28px 0 10px;
+        font-size: 16px;
+        font-weight: 650;
+      }
+      img {
+        display: block;
+        height: auto;
+        background: #5c5c5c;
+      }
+      .sheet {
+        width: min(100%, 1440px);
+      }
+      .strip {
+        width: min(100%, 1280px);
+      }
+      .cards {
+        display: flex;
+        gap: 16px;
+        overflow-x: auto;
+        padding-bottom: 8px;
+      }
+      .cards figure {
+        margin: 0;
+        flex: 0 0 auto;
+      }
+      .cards img {
+        width: 360px;
+      }
+      figcaption {
+        margin-top: 8px;
+        text-align: center;
+        color: #f2f2f2;
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Character frame sheet</h1>
+    <p>
+      New design pass. Five quality columns and three rows on a neutral gray
+      ground. Top row is the filled XP ring, middle row is the empty XP track,
+      bottom row is the static level plaque.
+    </p>
+    <img
+      class="sheet"
+      src="./character-frame-gpt-sheet-v13-gray.png?v=13"
+      alt="Fifteen character frames in five quality columns and three hardware rows"
+    />
+    <h2>Filled XP corners</h2>
+    <img
+      class="strip"
+      src="./character-frame-gpt-sheet-v13-filled-corners.png?v=13"
+      alt="Filled cyan XP housings from Crude to Pristine"
+    />
+    <h2>Empty XP corners</h2>
+    <img
+      class="strip"
+      src="./character-frame-gpt-sheet-v13-empty-corners.png?v=13"
+      alt="Empty XP tracks from Crude to Pristine"
+    />
+    <h2>Static plaque corners</h2>
+    <img
+      class="strip"
+      src="./character-frame-gpt-sheet-v13-static-corners.png?v=13"
+      alt="Static level plaques from Crude to Pristine"
+    />
+    <h2>Empty XP row at larger size</h2>
+    <div class="cards">
+      <figure>
+        <img src="./character-frame-gpt-sheet-v13-empty-crude.png?v=13" alt="Crude empty XP frame" />
+        <figcaption>Crude</figcaption>
+      </figure>
+      <figure>
+        <img src="./character-frame-gpt-sheet-v13-empty-plain.png?v=13" alt="Plain empty XP frame" />
+        <figcaption>Plain</figcaption>
+      </figure>
+      <figure>
+        <img src="./character-frame-gpt-sheet-v13-empty-good.png?v=13" alt="Good empty XP frame" />
+        <figcaption>Good</figcaption>
+      </figure>
+      <figure>
+        <img src="./character-frame-gpt-sheet-v13-empty-superior.png?v=13" alt="Superior empty XP frame" />
+        <figcaption>Superior</figcaption>
+      </figure>
+      <figure>
+        <img src="./character-frame-gpt-sheet-v13-empty-pristine.png?v=13" alt="Pristine empty XP frame" />
+        <figcaption>Pristine</figcaption>
+      </figure>
+    </div>
+  </body>
+</html>

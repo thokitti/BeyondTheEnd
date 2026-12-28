@@ -1,5 +1,12 @@
-import { FRAME_LAYOUT, frameBoxCss, frameSrc, paperSrc } from "../cardFrame";
+import {
+  FRAME_FACE,
+  FRAME_LAYOUT,
+  frameBoxCss,
+  frameSrc,
+  paperSrc,
+} from "../cardFrame";
 import { type ItemCard } from "../itemData";
+import { CARD_FONTS } from "../locationData";
 
 /** Runtime DOM Item card: quality paper, punched frame, plate, name, quality readout. */
 export function assembleItemCard(item: ItemCard): HTMLElement {
@@ -9,6 +16,7 @@ export function assembleItemCard(item: ItemCard): HTMLElement {
 
   const artCss = frameBoxCss(FRAME_LAYOUT.art);
   const nameCss = frameBoxCss(FRAME_LAYOUT.name);
+  const levelCss = frameBoxCss(FRAME_LAYOUT.level);
   const rulesCss = frameBoxCss(FRAME_LAYOUT.rules);
 
   root.innerHTML = `
@@ -22,6 +30,7 @@ export function assembleItemCard(item: ItemCard): HTMLElement {
     <div class="loc-card-nameplate loc-card-nameplate-center">
       <h2 class="loc-card-name loc-card-name-center"></h2>
     </div>
+    <span class="loc-card-level" hidden></span>
     <p class="loc-card-theme loc-card-item-rules"></p>
   `;
 
@@ -31,9 +40,19 @@ export function assembleItemCard(item: ItemCard): HTMLElement {
   const frame = root.querySelector<HTMLImageElement>(".loc-card-frame");
   const nameplate = root.querySelector<HTMLElement>(".loc-card-nameplate");
   const nameEl = root.querySelector(".loc-card-name");
+  const levelEl = root.querySelector<HTMLElement>(".loc-card-level");
   const rulesEl = root.querySelector<HTMLElement>(".loc-card-item-rules");
 
-  if (!artWindow || !plate || !paper || !frame || !nameplate || !nameEl || !rulesEl) {
+  if (
+    !artWindow ||
+    !plate ||
+    !paper ||
+    !frame ||
+    !nameplate ||
+    !nameEl ||
+    !levelEl ||
+    !rulesEl
+  ) {
     throw new Error("item-card markup incomplete");
   }
 
@@ -46,8 +65,14 @@ export function assembleItemCard(item: ItemCard): HTMLElement {
   Object.assign(nameplate.style, {
     left: nameCss.left,
     top: nameCss.top,
-    width: nameCss.width,
+    width: `${(((FRAME_LAYOUT.level.left - 12 - FRAME_LAYOUT.name.left) / FRAME_FACE.width) * 100).toFixed(3)}%`,
     height: nameCss.height,
+  });
+  Object.assign(levelEl.style, {
+    left: levelCss.left,
+    top: levelCss.top,
+    width: levelCss.width,
+    height: levelCss.height,
   });
   Object.assign(rulesEl.style, {
     left: rulesCss.left,
@@ -60,7 +85,40 @@ export function assembleItemCard(item: ItemCard): HTMLElement {
   plate.src = item.plateSrc;
   frame.src = frameSrc("item", item.quality);
   nameEl.textContent = item.cardLabel;
+  levelEl.hidden = false;
+  levelEl.textContent = String(item.level);
+  root.classList.add("loc-card-has-level");
   rulesEl.textContent = `${item.qualityLabel} · ${item.slotLabel}`;
+  fitDomCardTitle(nameEl as HTMLElement);
 
   return root;
+}
+
+const titleMeasure = document.createElement("canvas").getContext("2d");
+
+function measureDomTitleWidth(nameEl: HTMLElement, size: number): number {
+  if (!titleMeasure) return nameEl.scrollWidth;
+  const family = getComputedStyle(nameEl).fontFamily || `"${CARD_FONTS.body}", sans-serif`;
+  titleMeasure.font = `700 ${size}px ${family}`;
+  titleMeasure.letterSpacing = `${size * 0.05}px`;
+  const width = titleMeasure.measureText((nameEl.textContent || "").toUpperCase()).width;
+  titleMeasure.letterSpacing = "0px";
+  return width;
+}
+
+function fitDomCardTitle(nameEl: HTMLElement): void {
+  const fit = () => {
+    nameEl.style.fontSize = "";
+    const plate = nameEl.parentElement;
+    const maxWidth = (plate?.clientWidth ?? nameEl.clientWidth) - 2;
+    let size = Number.parseFloat(getComputedStyle(nameEl).fontSize);
+    const min = size * 0.58;
+    while (measureDomTitleWidth(nameEl, size) > maxWidth && size > min) {
+      size -= 0.25;
+      nameEl.style.fontSize = `${size}px`;
+    }
+  };
+  fit();
+  requestAnimationFrame(fit);
+  void document.fonts?.ready.then(fit);
 }

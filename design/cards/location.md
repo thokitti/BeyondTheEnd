@@ -49,6 +49,7 @@ Frame: shared mat master, Location brown body, name on top, recipe / seat face �
   5.3 [Generator](#generator)
   5.4 [Workshop](#workshop)
   5.5 [Smelter](#smelter)
+  5.6 [Sawmill](#sawmill)
 6. [Nested farm cards](#nested)
   6.1 [Crop](#crop)
   6.2 [Animal](#animal)
@@ -82,8 +83,8 @@ One row is one **card**. Click the card name to jump to that segment. Each categ
 | 4.3 | [Rural](#rural) | `location.external.rural` | Claim / starter pick | TBD | Scavenge | **1 min** | Always **+2 Food**. 15% Fabric. 15% Item | Working |
 | 4.4 | [Suburbs](#suburbs) | `location.external.suburbs` | Claim / starter pick | TBD | Scavenge | **1 min** | Always **+1 Food** and **+1 Fabric**. 15% Food. 15% Iron bar. 15% Item | Working |
 | 4.5 | [City](#city) | `location.external.city` | Claim / starter pick | TBD | Scavenge | **1 min** | Always **+2 Iron bar**. 15% Iron bar. 15% Food. 10% Power Cell. 10% Item | Working |
-| 4.6 | [Forest](#forest) | `location.external.forest` | Claim / encounter | TBD | Harvest | **1 min** | Always **Wood**. Chance Meat and odd finds | Working |
-| 4.7 | [Mine](#mine) | `location.external.mine` | Claim / encounter | TBD | Harvest | **1 min** | Always **Iron ore**. Count TBD | Working |
+| 4.6 | [Forest](#forest) | `location.external.forest` | Claim / encounter | TBD | Chop lumber | **1 min** | Always **Wood ×1**. Occasional scavenge: Meat and odd finds | Working |
+| 4.7 | [Mine](#mine) | `location.external.mine` | Claim / encounter | TBD | Mining | **1 min** | Always **Iron ore ×2**. Occasional scavenge | Working |
 | 4.8 | [Visit a neighbor](#visit-a-neighbor) | `location.external.neighbor` | Encounter | TBD | Trade / relation | — | Trade, help, or fight | Parked |
 
 Chance percents on externals are **independent** per work cycle. They do not sum to 100%. **Time** is the base work cycle. Worked Locations start at **1 min**.
@@ -99,6 +100,7 @@ Chance percents on externals are **independent** per work cycle. They do not sum
 | 5.3 | [Generator](#generator) | `location.building.generator` | Blueprint | TBD | Emit power | **1 min** | Open | Local Raw Power | — | Stub |
 | 5.4 | [Workshop](#workshop) | `location.building.workshop` | Blueprint | TBD | Craft Items | **1 min** | Iron bar and/or Fabric | Items | — | Stub |
 | 5.5 | [Smelter](#smelter) | `location.building.smelter` | Blueprint | TBD | Smelt ore | **1 min** | **Iron ore ×5** | **Iron bar ×1** | — | Working |
+| 5.6 | [Sawmill](#sawmill) | `location.building.sawmill` | Blueprint | TBD | Cut wood | **1 min** | **Wood ×1** | **Plank ×1** | — | Working |
 
 <a id="tables-nested"></a>
 
@@ -153,9 +155,9 @@ Promote a row into a category table when the card is real.
 
 ## 4. External
 
-Places you **encounter or claim**. Often the first Location after intro. Multiple externals can sit on the mat over a run. Forest and Mine are harvest sites. Forest also has odd finds on the chance row.
+Places you **encounter or claim**. Often the first Location after intro. Multiple externals can sit on the mat over a run. Rural, Suburbs, and City are scavenge sites. Forest chops lumber and Mine extracts ore; both also have occasional **Scavenge**.
 
-**Explore** an unknown site: stand adjacent until the timer finishes; leaving resets the timer. **Work** a known site: worker on a 4-seat, free to work — [gameplay.md](../gameplay.md#board-verbs). Outputs land as bulk cards on a chosen resource seat, up to the current stack cap — [logistics.md](../logistics.md). Scavenge can also yield scarce cards (Item, later blueprint) — [technology.md](../technology.md).
+**Explore** an unknown site: stand adjacent until the timer finishes; leaving resets the timer. **Work** a known site: worker on a 4-seat, free to work — [gameplay.md](../gameplay.md#board-verbs). Outputs land as bulk cards on a chosen resource seat, up to the current stack cap — [logistics.md](../logistics.md). **Scavenge** is a Location verb. A site that lists it can yield scarce cards (Item, later blueprint) — [technology.md](../technology.md). A traveling pack can add extra scavenge cards on those sites — [item.md](item.md#backpack).
 
 Shared starter pattern: **Always** every successful work, plus independent chance outputs on the same OUT row. Each % is the likelihood that output spawns **that cycle**. Face: if it is not on OUT, it does not drop here. Runtime face budget: up to **3** icons — [gui.md](../gui.md#card-chrome-shared).
 
@@ -179,7 +181,7 @@ Every producing or harvesting Location starts at **1 minute** per work cycle.
 
 | Kind | Base time |
 |------|-----------|
-| External scavenge / harvest | **1 min** |
+| External scavenge / chop lumber / mining | **1 min** |
 | Production building | **1 min** |
 | Storage | none |
 | Cart / Pickup | haul time TBD |
@@ -269,14 +271,15 @@ Hunt can also turn up **Meat**. That chance stays TBD beside the table above.
 
 - **Id:** `location.external.forest`
 - **Role:** External harvest site. Same job shape as [Mine](#mine): a stable extractor you staff. Claimed or encountered, not built from a blueprint.
-- **Theme:** Timber, forage, undergrowth. Mainly harvest. Odd finds also turn up.
+- **Verbs:** **Chop lumber** is the main job. **Scavenge** is occasional.
+- **Theme:** Timber, forage, undergrowth. Mainly chop lumber. Odd finds also turn up.
 - **Prefer:** Farming, Labor.
 - **Time:** **1 min**
-- **Always:** **Wood**. Exact count TBD.
-- **Chances (independent):** **Meat** from hunt, plus odd stuff popping up. Table TBD. Working lean: Meat, a scarce Item, and a rarer odd find that is not the harvest line.
+- **Always:** **Wood ×1** from chop lumber.
+- **Scavenge (occasional, independent):** **Meat** from hunt, plus odd stuff popping up. Table TBD. Working lean: Meat, a scarce Item, and a rarer odd find that is not the lumber line. A traveling pack can add extra cards when this scavenge pays — [item.md](item.md#traveling-scale).
 - **Enter:** claim or encounter during a run. Not part of the post-intro pick of Rural / Suburbs / City.
 - **Demo:** `plate-forest-krea-style-v1.png`
-- **Status:** Working framework. Harvest numbers and odd-find table TBD.
+- **Status:** Working. Scavenge table TBD.
 
 <a id="mine"></a>
 <a id="21-mine"></a>
@@ -286,11 +289,13 @@ Hunt can also turn up **Meat**. That chance stays TBD beside the table above.
 
 - **Id:** `location.external.mine`
 - **Role:** External harvest site. Same job shape as [Forest](#forest): a stable **Iron ore** extractor you staff. Claimed or encountered, not built from a blueprint.
+- **Verbs:** **Mining** is the main job. **Scavenge** is occasional.
 - **Time:** **1 min**
-- **Always:** **Iron ore**. Exact count TBD. Smelter turns Iron ore into Iron bar — [production.md](../production.md).
+- **Always:** **Iron ore ×2** from mining. Smelter turns Iron ore into Iron bar — [production.md](../production.md).
+- **Scavenge (occasional, independent):** Table TBD. Working lean: scrap, a scarce Item, and a rarer odd find that is not the ore line. A traveling pack can add extra cards when this scavenge pays — [item.md](item.md#traveling-scale).
 - **Enter:** claim or encounter during a run. Not part of the post-intro pick of Rural / Suburbs / City.
 - **Demo:** `plate-mine-krea-style-v1.png`
-- **Status:** Working framework. Harvest numbers TBD.
+- **Status:** Working. Scavenge table TBD.
 
 <a id="visit-a-neighbor"></a>
 <a id="15-visit-a-neighbor-later"></a>
@@ -380,6 +385,20 @@ One Field or one Pasture is capped at nine. Growth means more buildings, or full
 - **In:** **Iron ore ×5**
 - **Always:** **Iron bar ×1**
 - **Demo:** `plate-smelter-krea-style-v1.png`
+- **Time:** **1 min**
+- **Status:** Working recipe.
+
+<a id="sawmill"></a>
+
+### 5.6 Sawmill
+
+- **Id:** `location.building.sawmill`
+- **Role:** Cut **Wood** into **Plank**.
+- **Theme:** Open shed, sawdust, stacked logs.
+- **Prefer:** Labor, Crafting.
+- **In:** **Wood ×1**
+- **Always:** **Plank ×1**
+- **Demo:** `plate-sawmill-krea-style-v1.png`
 - **Time:** **1 min**
 - **Status:** Working recipe.
 
@@ -502,9 +521,8 @@ Named in other docs, not Location cards in this inventory yet. The roster sits i
 
 ### 10.1 Open
 
-- Exact MVP recipe tables for Mine, Forest, Generator, Workshop, Field, and Pasture.
-- Forest Wood count, Meat chance, and odd-find table.
-- Mine Iron ore count.
+- Exact MVP recipe tables for Generator, Workshop, Field, and Pasture.
+- Forest and Mine scavenge chance tables.
 - Whether any Location later leaves the **1 minute** base time.
 - Exhaustion / taper for external scavenge so they do not replace buildings forever.
 - Post-intro: force pick among Rural, Suburbs, and City before board.

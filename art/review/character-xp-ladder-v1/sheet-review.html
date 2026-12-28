@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Character XP ladder sheet review</title>
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        background: #5c5c5c;
+        color: #f2f2f2;
+        font-family: "Segoe UI", system-ui, sans-serif;
+      }
+      body {
+        padding: 24px;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 22px;
+        font-weight: 650;
+      }
+      p {
+        margin: 0 0 18px;
+        color: #ececec;
+        max-width: 980px;
+        line-height: 1.45;
+      }
+      h2 {
+        margin: 28px 0 10px;
+        font-size: 16px;
+        font-weight: 650;
+      }
+      img {
+        display: block;
+        height: auto;
+        background: #5c5c5c;
+      }
+      .sheet {
+        width: min(100%, 1920px);
+      }
+      .cards {
+        display: flex;
+        gap: 16px;
+        overflow-x: auto;
+        padding-bottom: 8px;
+      }
+      .cards figure {
+        margin: 0;
+        flex: 0 0 auto;
+      }
+      .cards img {
+        width: 712px;
+      }
+      .strip {
+        width: min(100%, 1600px);
+      }
+      figcaption {
+        margin-top: 8px;
+        text-align: center;
+        color: #f2f2f2;
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Character XP ladder sheet</h1>
+    <p>
+      Five character frames on a neutral gray ground. Green stays the identifying
+      color. Quality climbs through rust, steel, bronze, gold, and chrome. XP
+      wells stay empty.
+    </p>
+    <img
+      class="sheet"
+      src="./character-xp-ladder-gpt-sheet-v11-gray.png?v=11"
+      alt="Five character frames from Crude to Pristine on gray"
+    />
+    <h2>Cards at native size</h2>
+    <div class="cards">
+      <figure>
+        <img src="./character-xp-ladder-gpt-sheet-v11-crude.png?v=11" alt="Crude frame" />
+        <figcaption>Crude</figcaption>
+      </figure>
+      <figure>
+        <img src="./character-xp-ladder-gpt-sheet-v11-plain.png?v=11" alt="Plain frame" />
+        <figcaption>Plain</figcaption>
+      </figure>
+      <figure>
+        <img src="./character-xp-ladder-gpt-sheet-v11-good.png?v=11" alt="Good frame" />
+        <figcaption>Good</figcaption>
+      </figure>
+      <figure>
+        <img src="./character-xp-ladder-gpt-sheet-v11-superior.png?v=11" alt="Superior frame" />
+        <figcaption>Superior</figcaption>
+      </figure>
+      <figure>
+        <img src="./character-xp-ladder-gpt-sheet-v11-pristine.png?v=11" alt="Pristine frame" />
+        <figcaption>Pristine</figcaption>
+      </figure>
+    </div>
+    <h2>XP housings</h2>
+    <img
+      class="strip"
+      src="./character-xp-ladder-gpt-sheet-v11-xp-strip.png?v=11"
+      alt="Close-up of the five empty XP housings"
+    />
+  </body>
+</html>

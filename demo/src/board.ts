@@ -12,6 +12,7 @@ import { hideCardTooltip, showCardTooltipAt } from "./cards/tooltip";
 import { characterSkillBreakdown } from "./characterData";
 import { resetCardTextStyle } from "./cards/cardTextStyle";
 import { paintBlueprintFace } from "./cards/paintBlueprintFace";
+import { paintCardBack } from "./cards/paintCardBack";
 import {
   characterBackSkillAtUv,
   characterOpenIconHit,
@@ -90,6 +91,20 @@ const SNAP_BACK_MS = 190;
 const SNAP_BACK_ARC = 0.52;
 const STACK_CAP_START = 3;
 const STACK_CAP_MAX = 6;
+const DOUBLE_CLICK_MS = 420;
+const DOUBLE_CLICK_SLOP_PX = 10;
+/** Hold this long before a press becomes a lift-to-move. Shorter presses stay clicks. */
+const HOLD_LIFT_MS = 200;
+/** Small hover so a cycling pile reads as picked up, not dragged. */
+const CYCLE_LIFT = 0.28;
+/** Extra gap after the sliding card’s left edge clears the pile’s right edge. */
+const CYCLE_SLIDE_CLEARANCE = 0.34;
+const CYCLE_SLIDE_LIFT = 0.06;
+const CYCLE_LIFT_MS = 130;
+const CYCLE_SLIDE_MS = 260;
+const CYCLE_TUCK_MS = 240;
+const CYCLE_LOWER_MS = 140;
+const CYCLE_SETTLE_LERP = 0.34;
 const DROP_EMPTY = 0xffe2a0;
 const DROP_STACK_OK = 0x9fd4ff;
 const DROP_STACK_BLOCKED = 0xff6d62;
@@ -160,6 +175,8 @@ type BoardHandles = {
   onKeyDown: (e: KeyboardEvent) => void;
   unsubKeybinds: () => void;
   debugHud: DebugHudHandles;
+  cancelPendingStackFlip: () => void;
+  cancelPressHold: () => void;
 };
 
 let active: BoardHandles | null = null;
@@ -467,6 +484,60 @@ export function startBoard(
   let snapBack: SnapBackState | null = null;
   let stackCap = STACK_CAP_START;
 
+  type CycleJobPhase = "slide" | "waitTuck" | "tuck";
+  type CycleJob = {
+    card: TableCard;
+    phase: CycleJobPhase;
+    startMs: number;
+    fromX: number;
+    fromZ: number;
+    fromY: number;
+    fromYaw: number;
+  };
+  type StackCycleState = {
+    stackId: number;
+    queued: number;
+    liftT: number;
+    jobs: CycleJob[];
+  };
+  const stackCycles = new Map<number, StackCycleState>();
+  let lastCycleMs = 0;
+  let lastClickMs = 0;
+  let lastClickX = 0;
+  let lastClickY = 0;
+  let lastClickStackId: number | null = null;
+  let pendingStackFlipTimer = 0;
+  let pendingStackFlipCard: TableCard | null = null;
+
+  function cancelPendingStackFlip(): void {
+    if (pendingStackFlipTimer) {
+      window.clearTimeout(pendingStackFlipTimer);
+      pendingStackFlipTimer = 0;
+    }
+    pendingStackFlipCard = null;
+  }
+
+  function isStackTop(card: TableCard): boolean {
+    const members = cardsInStack(card.stackId);
+    return members[members.length - 1] === card;
+  }
+
+  function scheduleStackFlip(card: TableCard): void {
+    cancelPendingStackFlip();
+    pendingStackFlipCard = card;
+    pendingStackFlipTimer = window.setTimeout(() => {
+      pendingStackFlipTimer = 0;
+      const pending = pendingStackFlipCard;
+      pendingStackFlipCard = null;
+      if (!pending || pending !== card) return;
+      if (!cards.includes(card) || card.flipActive || cardIsCycling(card)) {
+        return;
+      }
+      if (!isStackTop(card) || isHeld(card)) return;
+      startFlip(card);
+    }, DOUBLE_CLICK_MS);
+  }
+
   function cardsInStack(stackId: number): TableCard[] {
     return cards
       .filter((c) => c.stackId === stackId)
@@ -494,9 +565,41 @@ export function startBoard(
     return sign * Math.ceil(index / 2) * STACK_FAN_STEP;
   }
 
-  function layoutStack(stackId: number): void {
+  function stackIsCycling(stackId: number): boolean {
+    return stackCycles.has(stackId);
+  }
+
+  function cardIsCycling(card: TableCard): boolean {
+    return stackIsCycling(card.stackId);
+  }
+
+  function cycleFlyingIds(state: StackCycleState): Set<number> {
+    return new Set(state.jobs.map((job) => job.card.instanceId));
+  }
+
+  function rotateStackTopToBottom(stackId: number): void {
+    const members = cardsInStack(stackId);
+    if (members.length < 2) return;
+    const top = members[members.length - 1];
+    const next = [top, ...members.slice(0, -1)];
+    next.forEach((card, index) => {
+      card.stackIndex = index;
+    });
+  }
+
+  function cardHalfWidthX(yaw: number): number {
+    return (
+      (Math.abs(Math.cos(yaw)) * cardWidth +
+        Math.abs(Math.sin(yaw)) * cardHeight) *
+      0.5
+    );
+  }
+
+  function layoutStack(stackId: number, preserveYaw = false): void {
     const members = cardsInStack(stackId);
     if (members.length === 0) return;
+    const cycling = stackIsCycling(stackId);
+    const keepYaw = cycling || preserveYaw;
     const baseX = members[0].stackX;
     const baseZ = members[0].stackZ;
     members.forEach((card, index) => {
@@ -504,18 +607,271 @@ export function startBoard(
       card.stackX = baseX;
       card.stackZ = baseZ;
       card.restY = CARD_REST_Y + index * CARD_THICKNESS;
-      card.group.position.x = baseX;
-      card.group.position.z = baseZ + index * STACK_OFFSET_Z;
-      card.yaw = stackFanYaw(index, members.length);
-      if (!card.flipActive) {
+      if (!cycling) {
+        card.group.position.x = baseX;
+        card.group.position.z = baseZ + index * STACK_OFFSET_Z;
+      }
+      if (!keepYaw) {
+        card.yaw = stackFanYaw(index, members.length);
+      }
+      if (!card.flipActive && !cycling) {
         applyCardRestPose(card);
       }
-      if (!card.flipActive && !openingDropActive) {
+      if (!card.flipActive && !openingDropActive && !cycling) {
         card.group.position.y = card.restY;
       }
       card.frontMesh.renderOrder = 10 + index;
       card.backMesh.renderOrder = 10 + index;
     });
+  }
+
+  function requestStackCycle(stackId: number): void {
+    if (cardsInStack(stackId).length < 2) return;
+    let state = stackCycles.get(stackId);
+    if (!state) {
+      state = { stackId, queued: 0, liftT: 0, jobs: [] };
+      stackCycles.set(stackId, state);
+    }
+    state.queued += 1;
+  }
+
+  function finishStackCycleNow(stackId: number): void {
+    const state = stackCycles.get(stackId);
+    if (!state) return;
+    while (state.jobs.length > 0) {
+      rotateStackTopToBottom(stackId);
+      state.jobs.shift();
+    }
+    while (state.queued > 0 && cardsInStack(stackId).length >= 2) {
+      rotateStackTopToBottom(stackId);
+      state.queued -= 1;
+    }
+    stackCycles.delete(stackId);
+    layoutStack(stackId, true);
+  }
+
+  function finishCyclesForCards(slice: TableCard[]): void {
+    const stackIds = new Set(slice.map((card) => card.stackId));
+    for (const stackId of stackIds) finishStackCycleNow(stackId);
+  }
+
+  function cycleLiftY(state: StackCycleState): number {
+    return CYCLE_LIFT * easeOutCubic(state.liftT);
+  }
+
+  function settledCycleCards(state: StackCycleState): TableCard[] {
+    const flying = cycleFlyingIds(state);
+    return cardsInStack(state.stackId).filter(
+      (card) => !flying.has(card.instanceId),
+    );
+  }
+
+  function startCycleJob(state: StackCycleState, now: number): void {
+    const settled = settledCycleCards(state);
+    const top = settled[settled.length - 1];
+    if (!top || settled.length < 2) return;
+    state.queued -= 1;
+    state.jobs.push({
+      card: top,
+      phase: "slide",
+      startMs: now,
+      fromX: top.group.position.x,
+      fromZ: top.group.position.z,
+      fromY: top.group.position.y,
+      fromYaw: top.yaw,
+    });
+  }
+
+  function cycleSlideX(state: StackCycleState, job: CycleJob): number {
+    const stackX =
+      cardsInStack(state.stackId)[0]?.stackX ?? job.card.stackX;
+    const pile = settledCycleCards(state);
+    let stackRight = cardHalfWidthX(0);
+    for (const card of pile) {
+      stackRight = Math.max(
+        stackRight,
+        card.group.position.x - stackX + cardHalfWidthX(card.yaw),
+      );
+    }
+    return (
+      stackX + stackRight + cardHalfWidthX(job.fromYaw) + CYCLE_SLIDE_CLEARANCE
+    );
+  }
+
+  function cycleSlidePose(
+    state: StackCycleState,
+    job: CycleJob,
+  ): { x: number; z: number; y: number; yaw: number } {
+    const members = cardsInStack(state.stackId);
+    const topIndex = Math.max(0, members.length - 1);
+    return {
+      x: cycleSlideX(state, job),
+      z: (members[0]?.stackZ ?? job.card.stackZ) + topIndex * STACK_OFFSET_Z,
+      y:
+        CARD_REST_Y +
+        topIndex * CARD_THICKNESS +
+        cycleLiftY(state) +
+        CYCLE_SLIDE_LIFT,
+      yaw: job.fromYaw,
+    };
+  }
+
+  function cycleTuckPose(
+    state: StackCycleState,
+    job: CycleJob,
+  ): { x: number; z: number; y: number; yaw: number } {
+    const base = cardsInStack(state.stackId)[0] ?? job.card;
+    return {
+      x: base.stackX,
+      z: base.stackZ,
+      y: CARD_REST_Y + cycleLiftY(state),
+      yaw: job.fromYaw,
+    };
+  }
+
+  function applyCycleCardPose(
+    card: TableCard,
+    x: number,
+    z: number,
+    y: number,
+    yaw: number,
+    renderOrder: number,
+  ): void {
+    card.group.position.x = x;
+    card.group.position.z = z;
+    card.group.position.y = y;
+    card.yaw = yaw;
+    applyCardRestPose(card);
+    card.frontMesh.renderOrder = renderOrder;
+    card.backMesh.renderOrder = renderOrder;
+  }
+
+  function updateStackCycles(now: number): void {
+    const dt = lastCycleMs === 0 ? 16 : Math.min(32, now - lastCycleMs);
+    lastCycleMs = now;
+    if (stackCycles.size === 0) return;
+
+    for (const state of [...stackCycles.values()]) {
+      const members = cardsInStack(state.stackId);
+      if (members.length < 2) {
+        stackCycles.delete(state.stackId);
+        if (members.length === 1) layoutStack(state.stackId, true);
+        continue;
+      }
+
+      const busy = state.queued > 0 || state.jobs.length > 0;
+      if (busy) {
+        state.liftT = Math.min(1, state.liftT + dt / CYCLE_LIFT_MS);
+      } else {
+        state.liftT = Math.max(0, state.liftT - dt / CYCLE_LOWER_MS);
+      }
+
+      const lastJob = state.jobs[state.jobs.length - 1];
+      const lastSlideDone =
+        !lastJob ||
+        lastJob.phase !== "slide" ||
+        now - lastJob.startMs >= CYCLE_SLIDE_MS;
+      if (
+        state.queued > 0 &&
+        state.liftT >= 0.92 &&
+        settledCycleCards(state).length >= 2 &&
+        lastSlideDone
+      ) {
+        startCycleJob(state, now);
+      }
+
+      for (const job of state.jobs) {
+        if (job.phase === "slide" && now - job.startMs >= CYCLE_SLIDE_MS) {
+          job.phase = job === state.jobs[0] ? "tuck" : "waitTuck";
+          job.startMs = now;
+        } else if (job.phase === "waitTuck" && job === state.jobs[0]) {
+          job.phase = "tuck";
+          job.startMs = now;
+        }
+      }
+
+      const leadJob = state.jobs[0];
+      if (
+        leadJob &&
+        leadJob.phase === "tuck" &&
+        now - leadJob.startMs >= CYCLE_TUCK_MS
+      ) {
+        rotateStackTopToBottom(state.stackId);
+        layoutStack(state.stackId);
+        state.jobs.shift();
+        const next = state.jobs[0];
+        if (next && next.phase === "waitTuck") {
+          next.phase = "tuck";
+          next.startMs = now;
+        }
+      }
+
+      const liftY = cycleLiftY(state);
+      const settled = settledCycleCards(state);
+      settled.forEach((card, index) => {
+        const targetX = card.stackX;
+        const targetZ = card.stackZ + index * STACK_OFFSET_Z;
+        const targetY = CARD_REST_Y + index * CARD_THICKNESS + liftY;
+        card.group.position.x = THREE.MathUtils.lerp(
+          card.group.position.x,
+          targetX,
+          CYCLE_SETTLE_LERP,
+        );
+        card.group.position.z = THREE.MathUtils.lerp(
+          card.group.position.z,
+          targetZ,
+          CYCLE_SETTLE_LERP,
+        );
+        card.group.position.y = THREE.MathUtils.lerp(
+          card.group.position.y,
+          targetY,
+          CYCLE_SETTLE_LERP,
+        );
+        applyCardRestPose(card);
+        card.frontMesh.renderOrder = 10 + index;
+        card.backMesh.renderOrder = 10 + index;
+      });
+
+      for (const job of state.jobs) {
+        const slide = cycleSlidePose(state, job);
+        if (job.phase === "slide") {
+          const t = easeOutCubic(
+            THREE.MathUtils.clamp((now - job.startMs) / CYCLE_SLIDE_MS, 0, 1),
+          );
+          applyCycleCardPose(
+            job.card,
+            THREE.MathUtils.lerp(job.fromX, slide.x, t),
+            THREE.MathUtils.lerp(job.fromZ, slide.z, t),
+            THREE.MathUtils.lerp(job.fromY, slide.y, t),
+            THREE.MathUtils.lerp(job.fromYaw, slide.yaw, t),
+            1200,
+          );
+        } else if (job.phase === "waitTuck") {
+          applyCycleCardPose(job.card, slide.x, slide.z, slide.y, slide.yaw, 1190);
+        } else {
+          const tuck = cycleTuckPose(state, job);
+          const t = easeInOut(now, job.startMs, CYCLE_TUCK_MS);
+          applyCycleCardPose(
+            job.card,
+            THREE.MathUtils.lerp(slide.x, tuck.x, t),
+            THREE.MathUtils.lerp(slide.z, tuck.z, t),
+            THREE.MathUtils.lerp(slide.y, tuck.y, t),
+            THREE.MathUtils.lerp(slide.yaw, tuck.yaw, t),
+            8,
+          );
+        }
+      }
+
+      if (!busy && state.liftT <= 0) {
+        stackCycles.delete(state.stackId);
+        layoutStack(state.stackId, true);
+      }
+    }
+  }
+
+  function easeInOut(now: number, startMs: number, durationMs: number): number {
+    const t = THREE.MathUtils.clamp((now - startMs) / durationMs, 0, 1);
+    return t * t * (3 - 2 * t);
   }
 
   function cardsFromHereUp(card: TableCard): TableCard[] {
@@ -644,14 +1000,6 @@ export function startBoard(
   function clearSelection(): void {
     selectedCardIds.clear();
     selectionFromMarquee = false;
-  }
-
-  function selectStack(stackId: number, additive: boolean): void {
-    if (!additive) selectedCardIds.clear();
-    selectionFromMarquee = false;
-    for (const card of cardsInStack(stackId)) {
-      selectedCardIds.add(card.instanceId);
-    }
   }
 
   function toggleStackSelection(stackId: number): void {
@@ -921,6 +1269,7 @@ export function startBoard(
   function applyGroupDrop(moves: GroupDropMove[]): void {
     for (const move of moves) {
       if (move.joinId !== null) {
+        finishStackCycleNow(move.joinId);
         joinSlice(move.cards, move.joinId);
         continue;
       }
@@ -943,6 +1292,35 @@ export function startBoard(
     const slots = CHARACTER_KIT_SLOTS.map(() => null);
     kitLoadouts.set(character.instanceId, slots);
     return slots;
+  }
+
+  function kitFilledFor(character: TableCard): boolean[] {
+    return kitSlotsFor(character).map((item) => item !== null);
+  }
+
+  function applyCharacterFront(
+    card: TableCard,
+    canvas: HTMLCanvasElement,
+    serial: number,
+  ): void {
+    if (generation !== boardGeneration) return;
+    if (card.paintSerial !== serial) return;
+    card.frontCanvas = canvas;
+    if (card.frontMat.map) card.frontMat.map.needsUpdate = true;
+    else applyCanvasTexture(card.frontMat, canvas);
+    card.faceSerial += 1;
+  }
+
+  function paintCharacterFront(card: TableCard): void {
+    const entry = catalogEntry(card);
+    if (!entry || entry.kind !== "character") return;
+    const serial = ++card.paintSerial;
+    void paintCharacterFace(entry.character, card.frontCanvas ?? undefined, {
+      openIconHover: card.openIconHover,
+      kitFilled: kitFilledFor(card),
+    }).then((canvas) => {
+      applyCharacterFront(card, canvas, serial);
+    });
   }
 
   function canvasFromCard(card: TableCard): HTMLCanvasElement | null {
@@ -982,6 +1360,7 @@ export function startBoard(
           name: entry.item.cardLabel,
           quality: entry.item.qualityLabel,
           slot: entry.item.slotLabel,
+          level: entry.item.level,
         };
       })(),
       })),
@@ -1045,21 +1424,9 @@ export function startBoard(
   }
 
   function paintOpenIconState(card: TableCard, hover: boolean): void {
-    const entry = catalogEntry(card);
-    if (!entry || entry.kind !== "character" || !card.frontCanvas) return;
     if (card.openIconHover === hover) return;
     card.openIconHover = hover;
-    const serial = ++card.paintSerial;
-    void paintCharacterFace(entry.character, card.frontCanvas, {
-      openIconHover: hover,
-    }).then((canvas) => {
-      if (generation !== boardGeneration) return;
-      if (card.paintSerial !== serial) return;
-      card.frontCanvas = canvas;
-      if (card.frontMat.map) card.frontMat.map.needsUpdate = true;
-      else applyCanvasTexture(card.frontMat, canvas);
-      card.faceSerial += 1;
-    });
+    paintCharacterFront(card);
   }
 
   function setOpenIconHover(card: TableCard | null): void {
@@ -1091,6 +1458,7 @@ export function startBoard(
     kitDragFrom = null;
     hideHeldCardOverlay();
     refreshCharacterOpen();
+    paintCharacterFront(character);
     return true;
   }
 
@@ -1105,6 +1473,7 @@ export function startBoard(
     slots[index] = null;
     returnCardToBoard(item, character);
     refreshCharacterOpen();
+    paintCharacterFront(character);
   }
 
   function hideHeldCardOverlay(): void {
@@ -1183,6 +1552,7 @@ export function startBoard(
     stashCardFromBoard(source.item);
     slots[index] = source.item;
     refreshCharacterOpen();
+    paintCharacterFront(character);
     return true;
   }
 
@@ -1196,6 +1566,7 @@ export function startBoard(
     if (!item) return;
 
     slots[index] = null;
+    paintCharacterFront(character);
     setPointerFromClient(event.clientX, event.clientY);
     let x = character.stackX;
     let z = character.stackZ;
@@ -1722,12 +2093,14 @@ export function startBoard(
           : entry.kind === "blueprint"
             ? paintBlueprintFace(entry.blueprint)
             : entry.kind === "character"
-              ? paintCharacterFace(entry.character)
+              ? paintCharacterFace(entry.character, undefined, {
+                  kitFilled: kitFilledFor(card),
+                })
               : paintTemplateFace(entry.template);
     const paintBack =
       entry.kind === "character"
         ? paintCharacterBack(entry.character)
-        : Promise.resolve(null);
+        : paintCardBack(entry, catalogBackLabel(entry));
     const paintKit =
       entry.kind === "item"
         ? paintItemFace(entry.item, undefined, { labels: false })
@@ -1740,7 +2113,7 @@ export function startBoard(
         card.kitCanvas = kitCanvas;
         card.openIconHover = false;
         applyCanvasTexture(card.frontMat, canvas);
-        if (backCanvas) applyCanvasTexture(card.backMat, backCanvas);
+        applyCanvasTexture(card.backMat, backCanvas);
         card.faceSerial += 1;
         if (isCharacterOpen()) refreshCharacterOpen();
       })
@@ -1865,6 +2238,8 @@ export function startBoard(
 
   let dragging = false;
   let heldCards: TableCard[] = [];
+  let pressedCards: TableCard[] = [];
+  let pressHoldTimer = 0;
   let kitPress: {
     slotId: CharacterKitSlotId;
     pointerId: number;
@@ -1892,6 +2267,26 @@ export function startBoard(
 
   function isHeld(card: TableCard): boolean {
     return heldCards.includes(card);
+  }
+
+  function cancelPressHold(): void {
+    if (pressHoldTimer) {
+      window.clearTimeout(pressHoldTimer);
+      pressHoldTimer = 0;
+    }
+  }
+
+  function clearPress(): void {
+    cancelPressHold();
+    pressedCards = [];
+  }
+
+  function beginPressLift(): void {
+    if (heldCards.length > 0 || pressedCards.length === 0) return;
+    cancelPressHold();
+    heldCards = pressedCards;
+    bringToTop(heldCards);
+    renderer.domElement.style.cursor = "grabbing";
   }
   let panMoved = false;
   let downX = 0;
@@ -2208,6 +2603,7 @@ export function startBoard(
   }
 
   function beginPan(): void {
+    clearPress();
     heldCards = [];
     grabbedCard = null;
     hoveredCard = null;
@@ -2241,6 +2637,8 @@ export function startBoard(
       return;
     }
 
+    cancelPendingStackFlip();
+
     const hit = hitCard(true);
     // A click that only lands on a card mid-flip should not start a marquee.
     if (!hit && hitCard()?.flipActive) return;
@@ -2259,30 +2657,40 @@ export function startBoard(
       grabbedCard = hit;
       if (additive) {
         toggleStackSelection(hit.stackId);
+        clearPress();
         heldCards = [];
         renderer.domElement.style.cursor = "grab";
         return;
       }
       if (shouldMoveCurrentSelection(hit)) {
         const group = cardsInSelectedStacks();
-        heldCards = [hit, ...group.filter((card) => card !== hit)];
+        pressedCards = [hit, ...group.filter((card) => card !== hit)];
         groupMove = true;
       } else {
-        selectStack(hit.stackId, false);
-        heldCards = cardsFromHereUp(hit);
+        // A plain click is for flip / pickup, not for selecting the whole pile.
+        clearSelection();
+        pressedCards = cardIsCycling(hit)
+          ? cardsInStack(hit.stackId)
+          : cardsFromHereUp(hit);
         groupMove = false;
       }
-      bringToTop(heldCards);
+      heldCards = [];
       dragOffset.set(
         hit.group.position.x - hitPoint.x,
         0,
         hit.group.position.z - hitPoint.z,
       );
-      renderer.domElement.style.cursor = "grabbing";
+      cancelPressHold();
+      pressHoldTimer = window.setTimeout(() => {
+        pressHoldTimer = 0;
+        beginPressLift();
+      }, HOLD_LIFT_MS);
+      renderer.domElement.style.cursor = "grab";
       return;
     }
 
     // Empty mat: drag a rectangle to select. Right/middle-drag still pans.
+    clearPress();
     heldCards = [];
     grabbedCard = null;
     hoveredCard = null;
@@ -2313,7 +2721,11 @@ export function startBoard(
     }
 
     if (
-      (heldCards.length > 0 || panning || marqueePending || marqueeBoxing) &&
+      (heldCards.length > 0 ||
+        pressedCards.length > 0 ||
+        panning ||
+        marqueePending ||
+        marqueeBoxing) &&
       event.buttons === 0
     ) {
       onPointerUp(event);
@@ -2349,6 +2761,13 @@ export function startBoard(
       return;
     }
 
+    if (pressedCards.length > 0 && heldCards.length === 0) {
+      const pressDx = event.clientX - downX;
+      const pressDy = event.clientY - downY;
+      if (Math.hypot(pressDx, pressDy) < DRAG_THRESHOLD_PX) return;
+      beginPressLift();
+    }
+
     if (heldCards.length === 0) {
       if (snapBack) {
         hoveredCard = null;
@@ -2368,13 +2787,18 @@ export function startBoard(
     const dy = event.clientY - downY;
     if (!dragging && Math.hypot(dx, dy) >= DRAG_THRESHOLD_PX) {
       dragging = true;
+      cancelPendingStackFlip();
       hideCardZoom();
       hideCardTooltip(0);
       const lead = heldCards[0];
       if (groupMove) {
+        finishCyclesForCards(heldCards);
         showGroupPickupMarkers(heldCards);
       } else {
-        if (lead) showPickupMarker(lead);
+        if (lead) {
+          finishStackCycleNow(lead.stackId);
+          showPickupMarker(lead);
+        }
         detachSlice(heldCards);
       }
       renderer.domElement.style.cursor = "grabbing";
@@ -2414,18 +2838,36 @@ export function startBoard(
     }
     kitPress = null;
 
-    if (heldCards.length === 0) return;
+    if (heldCards.length === 0 && pressedCards.length === 0) return;
 
-    const slice = heldCards;
+    const lifted = heldCards.length > 0;
+    const slice = lifted ? heldCards : pressedCards;
     const lead = grabbedCard ?? slice[0];
     const wasDragging = dragging;
+    const wasHoldLift = lifted && !dragging;
     const stacked = cardsInStack(lead.stackId).length > 1;
     const movingGroup = groupMove;
     const openFromIcon = pressedOpenIcon;
     pressedOpenIcon = false;
+    clearPress();
     heldCards = [];
     dragging = false;
     grabbedCard = null;
+
+    if (wasHoldLift) {
+      kitDragFrom = null;
+      hideHeldCardOverlay();
+      hideDropTarget();
+      hidePickupMarker();
+      if (movingGroup) {
+        const stackIds = new Set(slice.map((card) => card.stackId));
+        for (const stackId of stackIds) layoutStack(stackId, true);
+      } else {
+        layoutStack(lead.stackId, true);
+      }
+      renderer.domElement.style.cursor = "grab";
+      return;
+    }
 
     if (wasDragging) {
       hideDropTarget();
@@ -2466,6 +2908,7 @@ export function startBoard(
         return;
       }
       if (snapId !== null) {
+        finishStackCycleNow(snapId);
         joinSlice(slice, snapId);
       } else {
         placeSliceAsOwnStack(slice);
@@ -2479,13 +2922,42 @@ export function startBoard(
     hideHeldCardOverlay();
     hideDropTarget();
     hidePickupMarker();
-    layoutStack(lead.stackId);
+    layoutStack(lead.stackId, true);
     if (openFromIcon && catalogEntry(lead)?.kind === "character") {
       openCharacterKit(lead);
       return;
     }
+    const clickMs = performance.now();
+    const isDoubleClick =
+      lastClickStackId === lead.stackId &&
+      clickMs - lastClickMs <= DOUBLE_CLICK_MS &&
+      Math.hypot(event.clientX - lastClickX, event.clientY - lastClickY) <=
+        DOUBLE_CLICK_SLOP_PX;
+    lastClickMs = clickMs;
+    lastClickX = event.clientX;
+    lastClickY = event.clientY;
+    lastClickStackId = lead.stackId;
+    if (isDoubleClick && stacked) {
+      lastClickMs = 0;
+      lastClickStackId = null;
+      cancelPendingStackFlip();
+      requestStackCycle(lead.stackId);
+      return;
+    }
     if (!stacked && selectedStacks().length <= 1) {
+      clearSelection();
       startFlip(lead);
+      return;
+    }
+    if (
+      stacked &&
+      isStackTop(lead) &&
+      selectedStacks().length <= 1 &&
+      !cardIsCycling(lead) &&
+      !lead.flipActive
+    ) {
+      clearSelection();
+      scheduleStackFlip(lead);
     }
   }
 
@@ -2496,7 +2968,14 @@ export function startBoard(
 
   function updateCardLift(): void {
     for (const card of cards) {
-      if (card.flipActive || isSnapping(card) || openingDropActive) continue;
+      if (
+        card.flipActive ||
+        isSnapping(card) ||
+        openingDropActive ||
+        cardIsCycling(card)
+      ) {
+        continue;
+      }
       const target = cardTargetY(card);
       card.group.position.y = THREE.MathUtils.lerp(
         card.group.position.y,
@@ -2517,7 +2996,11 @@ export function startBoard(
     // Hold / drag / flip cast the rounded face. Resting cards keep a small contact shade.
     for (const card of cards) {
       const lift =
-        isHeld(card) || card.flipActive || isSnapping(card) || openingDropActive;
+        isHeld(card) ||
+        card.flipActive ||
+        isSnapping(card) ||
+        openingDropActive ||
+        cardIsCycling(card);
       card.frontMesh.castShadow = lift;
       card.backMesh.castShadow = lift;
     }
@@ -2529,6 +3012,7 @@ export function startBoard(
         card.flipActive ||
         isSnapping(card) ||
         openingDropActive ||
+        cardIsCycling(card) ||
         card.group.position.y > card.restY + 0.04;
       const buried = card.stackIndex > 0 && !isHeld(card) && !airborne;
       const shade = card.contactShade;
@@ -2643,7 +3127,8 @@ export function startBoard(
   ): boolean {
     const entry = catalogEntry(card);
     if (!entry || entry.kind !== "item") return false;
-    return entry.item.slotLabel.toLowerCase() === slotId;
+    const slotName = entry.item.slotLabel.split("·")[0]?.trim().toLowerCase() ?? "";
+    return slotName === slotId;
   }
 
   function spawnCatalogCard(
@@ -2826,6 +3311,7 @@ export function startBoard(
       }
       updateFlip(now);
       updateSnapBack(now);
+      updateStackCycles(now);
       updateCardLift();
       syncHeldCardOverlay();
       updateHoldFx(now);
@@ -2861,6 +3347,8 @@ export function startBoard(
     onKeyDown,
     unsubKeybinds,
     debugHud,
+    cancelPendingStackFlip,
+    cancelPressHold,
   };
 }
 
@@ -2870,6 +3358,8 @@ export function stopBoard(): void {
   boardGeneration += 1;
   openingHooks?.settle();
   openingHooks = null;
+  active.cancelPendingStackFlip();
+  active.cancelPressHold();
   cancelAnimationFrame(active.animationId);
   active.debugHud.unmount();
   active.renderer.domElement.removeEventListener(

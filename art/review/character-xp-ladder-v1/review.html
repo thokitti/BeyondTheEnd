@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Character XP staircase review</title>
+    <style>
+      @font-face {
+        font-family: "Titillium Web";
+        src: url("/demo/public/fonts/TitilliumWeb-Bold.ttf") format("truetype");
+        font-weight: 700;
+        font-style: normal;
+      }
+      :root {
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        background: #12100e;
+        color: #e8e4d8;
+        font-family: "Segoe UI", system-ui, sans-serif;
+      }
+      body {
+        padding: 24px;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 22px;
+        font-weight: 650;
+      }
+      p {
+        margin: 0 0 20px;
+        color: #b7b1a4;
+        max-width: 820px;
+        line-height: 1.45;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 12px;
+        align-items: start;
+      }
+      figure {
+        margin: 0;
+        min-width: 0;
+      }
+      canvas {
+        width: 100%;
+        height: auto;
+        display: block;
+        background: #12100e;
+      }
+      @media (max-width: 980px) {
+        .row {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      figcaption {
+        margin-top: 8px;
+        text-align: center;
+        color: #d7c7a4;
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Character XP staircase</h1>
+    <p>
+      Maya at level 48 across the tech staircase. Construction rises from
+      scavenged Crude to restored Pristine. Tracks stay empty. Level is runtime.
+    </p>
+    <div class="row" id="row"></div>
+    <script>
+      const FACE_W = 768;
+      const FACE_H = 1024;
+      const LEVEL = 48;
+      const STEPS = [
+        {
+          id: "crude",
+          label: "Crude",
+          paper: "/demo/public/art/frame/paper-crude-keyed.png",
+          frame:
+            "/art/review/character-xp-ladder-v1/character-crude-xp-frame-v2-keyed.png?v=2",
+          name: { left: 65, top: 73, right: 601, bottom: 168 },
+          art: { left: 65, top: 190, right: 701, bottom: 541 },
+          rules: { left: 65, top: 564, right: 701, bottom: 949 },
+          well: { x: 667, y: 116 },
+        },
+        {
+          id: "plain",
+          label: "Plain",
+          paper: "/demo/public/art/frame/paper-plain-keyed.png",
+          frame:
+            "/art/review/character-xp-ladder-v1/character-plain-xp-frame-v3-keyed.png?v=3",
+          name: { left: 65, top: 76, right: 601, bottom: 169 },
+          art: { left: 65, top: 191, right: 700, bottom: 541 },
+          rules: { left: 66, top: 566, right: 700, bottom: 950 },
+          well: { x: 667, y: 116 },
+        },
+        {
+          id: "good",
+          label: "Good",
+          paper: "/demo/public/art/frame/paper-good-keyed.png",
+          frame:
+            "/art/review/character-xp-ladder-v1/character-good-xp-frame-v3-keyed.png?v=3",
+          name: { left: 67, top: 77, right: 606, bottom: 171 },
+          art: { left: 67, top: 194, right: 704, bottom: 544 },
+          rules: { left: 67, top: 569, right: 705, bottom: 954 },
+          well: { x: 668, y: 118 },
+        },
+        {
+          id: "superior",
+          label: "Superior",
+          paper: "/demo/public/art/frame/paper-superior-keyed.png",
+          frame:
+            "/art/review/character-xp-ladder-v1/character-superior-xp-frame-v3-keyed.png?v=3",
+          name: { left: 78, top: 78, right: 608, bottom: 172 },
+          art: { left: 78, top: 197, right: 694, bottom: 544 },
+          rules: { left: 78, top: 571, right: 694, bottom: 956 },
+          well: { x: 668, y: 118 },
+        },
+        {
+          id: "pristine",
+          label: "Pristine",
+          paper: "/demo/public/art/frame/paper-pristine-keyed.png",
+          frame:
+            "/art/review/character-xp-ladder-v1/character-pristine-xp-frame-v3-keyed.png?v=3",
+          name: { left: 83, top: 80, right: 606, bottom: 172 },
+          art: { left: 83, top: 196, right: 690, bottom: 536 },
+          rules: { left: 83, top: 562, right: 689, bottom: 939 },
+          well: { x: 668, y: 116 },
+        },
+      ];
+
+      function loadImage(src) {
+        return new Promise((resolve, reject) => {
+          const img = new Image();
+          img.onload = () => resolve(img);
+          img.onerror = () => reject(new Error("Failed to load " + src));
+          img.src = src;
+        });
+      }
+
+      function drawCover(ctx, img, box) {
+        const tw = box.right - box.left;
+        const th = box.bottom - box.top;
+        const scale = Math.max(tw / img.width, th / img.height);
+        const sw = tw / scale;
+        const sh = th / scale;
+        const sx = (img.width - sw) / 2;
+        const sy = Math.max(0, (img.height - sh) * 0.18);
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(box.left, box.top, tw, th);
+        ctx.clip();
+        ctx.drawImage(img, sx, sy, sw, sh, box.left, box.top, tw, th);
+        ctx.restore();
+      }
+
+      function fillWindow(ctx, box, paper) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(box.left, box.top, box.right - box.left, box.bottom - box.top);
+        ctx.clip();
+        ctx.fillStyle = "#e6d7c0";
+        ctx.fillRect(box.left, box.top, box.right - box.left, box.bottom - box.top);
+        ctx.drawImage(paper, 0, 0, FACE_W, FACE_H);
+        ctx.restore();
+      }
+
+      function paintName(ctx, step) {
+        const label = "MAYA";
+        const maxWidth = step.name.right - step.name.left - 24;
+        let size = 52;
+        ctx.font = `700 ${size}px "Titillium Web", sans-serif`;
+        ctx.letterSpacing = `${size * 0.05}px`;
+        while (ctx.measureText(label).width > maxWidth && size > 30) {
+          size -= 1;
+          ctx.font = `700 ${size}px "Titillium Web", sans-serif`;
+          ctx.letterSpacing = `${size * 0.05}px`;
+        }
+        const cx = (step.name.left + step.name.right) / 2;
+        const cy = (step.name.top + step.name.bottom) / 2;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillStyle = "rgba(255, 248, 230, 0.75)";
+        ctx.fillText(label, cx, cy + 2);
+        ctx.fillStyle = "#4a3420";
+        ctx.fillText(label, cx, cy);
+        ctx.letterSpacing = "0px";
+      }
+
+      function paintTempRules(ctx, glyphs, step) {
+        const left = step.rules.left + 28;
+        const right = step.rules.right - 28;
+        const top = step.rules.top + 28;
+        const vitals = [
+          ["HEALTH", "8", left],
+          ["AMMO", "4", left + 210],
+          ["RATIONS", "3", left + 390],
+        ];
+        ctx.textAlign = "left";
+        ctx.textBaseline = "middle";
+        vitals.forEach(([label, value, x]) => {
+          ctx.fillStyle = "#4a3420";
+          ctx.font = `700 22px "Titillium Web", sans-serif`;
+          ctx.fillText(label, x, top + 16);
+          const labelW = ctx.measureText(label).width;
+          ctx.fillStyle = "#2a1c10";
+          ctx.font = `700 44px "Titillium Web", sans-serif`;
+          ctx.fillText(value, x + labelW + 12, top + 16);
+        });
+
+        ctx.strokeStyle = "#6e5540";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(left, top + 48);
+        ctx.lineTo(right, top + 48);
+        ctx.stroke();
+
+        const skills = [
+          ["melee", "3"],
+          ["ranged", "2"],
+          ["defence", "3"],
+          ["nature", "2"],
+          ["industry", "2"],
+          ["engineering", "3"],
+        ];
+        const cols = 3;
+        const cellW = (right - left) / cols;
+        const iconSize = 72;
+        skills.forEach((skill, i) => {
+          const col = i % cols;
+          const row = Math.floor(i / cols);
+          const cx = left + cellW * col + cellW / 2;
+          const cy = top + 128 + row * 108;
+          const img = glyphs[skill[0]];
+          ctx.font = `700 48px "Titillium Web", sans-serif`;
+          const numW = ctx.measureText(skill[1]).width;
+          const pairW = iconSize + 10 + numW;
+          const ix = cx - pairW / 2;
+          ctx.drawImage(img, ix, cy - iconSize / 2, iconSize, iconSize);
+          ctx.fillStyle = "#2a1c10";
+          ctx.textAlign = "left";
+          ctx.textBaseline = "middle";
+          ctx.fillText(skill[1], ix + iconSize + 10, cy);
+        });
+      }
+
+      function paintLevel(ctx, step) {
+        const text = String(LEVEL);
+        const wellCx = step.well.x;
+        const wellCy = step.well.y;
+        ctx.font = `700 48px "Titillium Web", sans-serif`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "alphabetic";
+        const metrics = ctx.measureText(text);
+        const x =
+          wellCx +
+          (metrics.actualBoundingBoxLeft - metrics.actualBoundingBoxRight) / 2;
+        const y =
+          wellCy +
+          (metrics.actualBoundingBoxAscent - metrics.actualBoundingBoxDescent) /
+            2;
+        ctx.fillStyle = "rgba(18, 14, 10, 0.55)";
+        ctx.fillText(text, x, y + 2);
+        ctx.fillStyle = "#f4efe4";
+        ctx.fillText(text, x, y);
+      }
+
+      function paint(canvas, assets, step) {
+        const ctx = canvas.getContext("2d");
+        ctx.clearRect(0, 0, FACE_W, FACE_H);
+        fillWindow(ctx, step.name, assets.papers[step.id]);
+        fillWindow(ctx, step.rules, assets.papers[step.id]);
+        drawCover(ctx, assets.portrait, step.art);
+        ctx.drawImage(assets.frames[step.id], 0, 0);
+        paintName(ctx, step);
+        paintTempRules(ctx, assets.glyphs, step);
+        paintLevel(ctx, step);
+      }
+
+      async function main() {
+        await document.fonts.load('700 52px "Titillium Web"');
+        const row = document.getElementById("row");
+        const canvases = STEPS.map((step) => {
+          const figure = document.createElement("figure");
+          const canvas = document.createElement("canvas");
+          canvas.width = FACE_W;
+          canvas.height = FACE_H;
+          canvas.id = step.id;
+          const caption = document.createElement("figcaption");
+          caption.textContent = step.label;
+          figure.append(canvas, caption);
+          row.append(figure);
+          return canvas;
+        });
+
+        const [portrait, melee, ranged, defence, nature, industry, engineering] =
+          await Promise.all([
+            loadImage("/demo/public/art/characters/portraits/maya.png"),
+            loadImage("/demo/public/art/characters/glyphs/melee.png"),
+            loadImage("/demo/public/art/characters/glyphs/ranged.png"),
+            loadImage("/demo/public/art/characters/glyphs/defence.png"),
+            loadImage("/demo/public/art/characters/glyphs/nature.png"),
+            loadImage("/demo/public/art/characters/glyphs/industry.png"),
+            loadImage("/demo/public/art/characters/glyphs/engineering.png"),
+          ]);
+
+        const papers = {};
+        const frames = {};
+        await Promise.all(
+          STEPS.map(async (step) => {
+            papers[step.id] = await loadImage(step.paper);
+            frames[step.id] = await loadImage(step.frame);
+          }),
+        );
+
+        const assets = {
+          portrait,
+          papers,
+          frames,
+          glyphs: { melee, ranged, defence, nature, industry, engineering },
+        };
+        canvases.forEach((canvas, i) => paint(canvas, assets, STEPS[i]));
+      }
+
+      main().catch((err) => {
+        document.body.insertAdjacentHTML(
+          "beforeend",
+          `<pre style="color:#f0b4b4">${err.message}</pre>`,
+        );
+      });
+    </script>
+  </body>
+</html>

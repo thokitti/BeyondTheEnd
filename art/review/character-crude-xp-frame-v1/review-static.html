@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Crude item static frame review</title>
+    <style>
+      @font-face {
+        font-family: "Titillium Web";
+        src: url("/demo/public/fonts/TitilliumWeb-Bold.ttf") format("truetype");
+        font-weight: 700;
+        font-style: normal;
+      }
+      :root {
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        background: #12100e;
+        color: #e8e4d8;
+        font-family: "Segoe UI", system-ui, sans-serif;
+      }
+      body {
+        display: grid;
+        grid-template-columns: minmax(280px, 420px) minmax(280px, 1fr);
+        gap: 28px;
+        align-items: start;
+        padding: 28px;
+      }
+      canvas {
+        width: min(100%, 420px);
+        height: auto;
+        display: block;
+        background: #12100e;
+      }
+      .panel {
+        max-width: 420px;
+        padding-top: 12px;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 22px;
+        font-weight: 650;
+      }
+      p {
+        margin: 0 0 22px;
+        color: #b7b1a4;
+        line-height: 1.45;
+      }
+      .readout {
+        margin-top: 14px;
+        color: #d7c7a4;
+        font-variant-numeric: tabular-nums;
+      }
+      @media (max-width: 820px) {
+        body {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="face" width="768" height="1024"></canvas>
+    <div class="panel">
+      <h1>Crude item static frame</h1>
+      <p>
+        Iron Pipe on the Crude item chrome. The top-right plate is baked in.
+        Level 1 is painted at runtime in the empty well.
+      </p>
+      <div class="readout">Level 1 · no XP track</div>
+    </div>
+    <script>
+      const FACE_W = 768;
+      const FACE_H = 1024;
+      const LEVEL = 1;
+      const NAME_BOX = { left: 65, top: 73, right: 599, bottom: 168 };
+      const ART_BOX = { left: 63, top: 190, right: 705, bottom: 542 };
+      const RULES_BOX = { left: 63, top: 564, right: 705, bottom: 950 };
+
+      const canvas = document.getElementById("face");
+      const ctx = canvas.getContext("2d");
+
+      function loadImage(src) {
+        return new Promise((resolve, reject) => {
+          const img = new Image();
+          img.onload = () => resolve(img);
+          img.onerror = () => reject(new Error("Failed to load " + src));
+          img.src = src;
+        });
+      }
+
+      function drawCover(img, box) {
+        const tw = box.right - box.left;
+        const th = box.bottom - box.top;
+        const scale = Math.max(tw / img.width, th / img.height);
+        const sw = tw / scale;
+        const sh = th / scale;
+        const sx = (img.width - sw) / 2;
+        const sy = (img.height - sh) / 2;
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(box.left, box.top, tw, th);
+        ctx.clip();
+        ctx.drawImage(img, sx, sy, sw, sh, box.left, box.top, tw, th);
+        ctx.restore();
+      }
+
+      function fillWindow(box, paper) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(box.left, box.top, box.right - box.left, box.bottom - box.top);
+        ctx.clip();
+        ctx.fillStyle = "#e6d7c0";
+        ctx.fillRect(box.left, box.top, box.right - box.left, box.bottom - box.top);
+        ctx.drawImage(paper, 0, 0, FACE_W, FACE_H);
+        ctx.restore();
+      }
+
+      function paintPaper(paper) {
+        fillWindow(NAME_BOX, paper);
+        fillWindow(RULES_BOX, paper);
+      }
+
+      function paintName() {
+        const label = "IRON PIPE";
+        const maxWidth = NAME_BOX.right - NAME_BOX.left - 24;
+        let size = 52;
+        ctx.font = `700 ${size}px "Titillium Web", sans-serif`;
+        ctx.letterSpacing = `${size * 0.05}px`;
+        while (ctx.measureText(label).width > maxWidth && size > 28) {
+          size -= 1;
+          ctx.font = `700 ${size}px "Titillium Web", sans-serif`;
+          ctx.letterSpacing = `${size * 0.05}px`;
+        }
+        const cx = (NAME_BOX.left + NAME_BOX.right) / 2;
+        const cy = (NAME_BOX.top + NAME_BOX.bottom) / 2;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillStyle = "rgba(255, 248, 230, 0.75)";
+        ctx.fillText(label, cx, cy + 2);
+        ctx.fillStyle = "#4a3420";
+        ctx.fillText(label, cx, cy);
+        ctx.letterSpacing = "0px";
+      }
+
+      function paintTempRules() {
+        const cx = (RULES_BOX.left + RULES_BOX.right) / 2;
+        const cy = (RULES_BOX.top + RULES_BOX.bottom) / 2;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillStyle = "#4a3420";
+        ctx.font = `700 36px "Titillium Web", sans-serif`;
+        ctx.fillText("Crude quality", cx, cy - 22);
+        ctx.font = `700 30px "Titillium Web", sans-serif`;
+        ctx.fillText("Melee", cx, cy + 22);
+      }
+
+      function paintLevel() {
+        const text = String(LEVEL);
+        const wellCx = 669;
+        const wellCy = 116;
+        ctx.font = `700 48px "Titillium Web", sans-serif`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "alphabetic";
+        const metrics = ctx.measureText(text);
+        const x =
+          wellCx +
+          (metrics.actualBoundingBoxLeft - metrics.actualBoundingBoxRight) / 2;
+        const y =
+          wellCy +
+          (metrics.actualBoundingBoxAscent - metrics.actualBoundingBoxDescent) /
+            2;
+        ctx.fillStyle = "rgba(18, 14, 10, 0.55)";
+        ctx.fillText(text, x, y + 2);
+        ctx.fillStyle = "#f4efe4";
+        ctx.fillText(text, x, y);
+      }
+
+      function paint(assets) {
+        ctx.clearRect(0, 0, FACE_W, FACE_H);
+        paintPaper(assets.paper);
+        drawCover(assets.plate, ART_BOX);
+        ctx.drawImage(assets.frame, 0, 0);
+        paintName();
+        paintTempRules();
+        paintLevel();
+      }
+
+      async function main() {
+        await document.fonts.load('700 52px "Titillium Web"');
+        const [paper, plate, frame] = await Promise.all([
+          loadImage("/demo/public/art/frame/paper-crude-keyed.png"),
+          loadImage("/demo/public/art/plates/plate-iron-pipe-v1.png"),
+          loadImage("/art/review/character-crude-xp-frame-v1/item-crude-static-frame-v1-keyed.png?v=item1"),
+        ]);
+        paint({ paper, plate, frame });
+      }
+
+      main().catch((err) => {
+        document.body.insertAdjacentHTML(
+          "beforeend",
+          `<pre style="color:#f0b4b4">${err.message}</pre>`,
+        );
+      });
+    </script>
+  </body>
+</html>

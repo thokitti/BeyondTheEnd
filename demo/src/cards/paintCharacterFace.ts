@@ -9,6 +9,17 @@ import {
 } from "../characterData";
 import { CARD_FONTS, CARD_INK } from "../locationData";
 import { paintCardHeading, paintCardTitle } from "./paintCardTitle";
+import {
+  CRUDE_XP_NAME_BOX,
+  loadCrudeXpArt,
+  loadLevelArt,
+  paintCharacterLevel,
+  paintCrudeXpFill,
+  paintCrudeXpLevel,
+  paintCrudeXpTrack,
+  type CrudeXpArt,
+  type LevelArt,
+} from "./paintCardLevel";
 import { cardBoldText, cardContentSizeCqw } from "./cardTextStyle";
 import {
   FACE_PAINT_SCALE,
@@ -22,18 +33,24 @@ const cq = (n: number) => (FACE_W * n) / 100;
 const FONT_BODY = `"${CARD_FONTS.body}", sans-serif`;
 const INK_SOFT = "#5c4834";
 const TYPE_MARK_BOX = { left: 80, top: 92, size: 52 };
-/** Open-kit stamp, mirrored from the type mark onto the right of the name. */
+/** Open-kit 3×3 slot grid on the top-right of the portrait window. */
 export const CHARACTER_OPEN_ICON = {
-  left: FACE_W - TYPE_MARK_BOX.left - TYPE_MARK_BOX.size,
-  top: TYPE_MARK_BOX.top,
-  size: TYPE_MARK_BOX.size,
+  left: FRAME_LAYOUT.art.right - 90,
+  top: FRAME_LAYOUT.art.top + 10,
+  size: 80,
+};
+
+export type CharacterFacePaintOpts = {
+  openIconHover?: boolean;
+  /** Nine kit slots, row-major, matching the open-character 3×3. */
+  kitFilled?: readonly boolean[];
 };
 
 export function characterOpenIconHit(u: number, v: number): boolean {
   const x = u * FACE_W;
   const y = (1 - v) * FACE_H;
   const box = CHARACTER_OPEN_ICON;
-  const pad = 8;
+  const pad = 10;
   return (
     x >= box.left - pad &&
     x <= box.left + box.size + pad &&
@@ -177,18 +194,21 @@ function drawFitted(
 function paintName(
   ctx: CanvasRenderingContext2D,
   label: string,
-  shiftX = 0,
+  nameBox: { left: number; top: number; right: number; bottom: number } = FRAME_LAYOUT.name,
 ): void {
+  const titleRight =
+    nameBox === CRUDE_XP_NAME_BOX
+      ? CRUDE_XP_NAME_BOX.right
+      : FRAME_LAYOUT.characterLevel.left - 12;
   const nameSize = cq(7.4);
-  const nameCx =
-    (FRAME_LAYOUT.name.left + FRAME_LAYOUT.name.right) / 2 + shiftX;
-  const nameCy = (FRAME_LAYOUT.name.top + FRAME_LAYOUT.name.bottom) / 2;
+  const nameCx = (nameBox.left + titleRight) / 2;
+  const nameCy = (nameBox.top + nameBox.bottom) / 2;
   paintCardTitle(
     ctx,
     label,
     nameCx,
     nameCy,
-    FRAME_LAYOUT.name.right - FRAME_LAYOUT.name.left,
+    titleRight - nameBox.left,
     nameSize,
   );
 }
@@ -226,9 +246,42 @@ function roundRectPath(
   ctx.closePath();
 }
 
+function paintOpenDot(
+  ctx: CanvasRenderingContext2D,
+  cx: number,
+  cy: number,
+  filled: boolean,
+  hover: boolean,
+): void {
+  const radius = hover ? 5.4 : 5;
+  if (filled) {
+    const halo = ctx.createRadialGradient(cx, cy, radius * 0.2, cx, cy, radius * 2.45);
+    halo.addColorStop(0, "rgba(168, 232, 255, 0.98)");
+    halo.addColorStop(0.38, "rgba(64, 176, 255, 0.72)");
+    halo.addColorStop(0.72, "rgba(28, 118, 255, 0.28)");
+    halo.addColorStop(1, "rgba(16, 72, 220, 0)");
+    ctx.fillStyle = halo;
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius * 2.45, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = hover ? "#d8f6ff" : "#9fe4ff";
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+    ctx.fill();
+    return;
+  }
+
+  ctx.fillStyle = hover ? "#ffffff" : "rgba(244, 246, 250, 0.94)";
+  ctx.beginPath();
+  ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+  ctx.fill();
+}
+
 function paintOpenMark(
   ctx: CanvasRenderingContext2D,
   hover = false,
+  kitFilled: readonly boolean[] = [],
 ): void {
   const { left, top, size } = CHARACTER_OPEN_ICON;
   const lift = hover ? 1.5 : 0;
@@ -237,62 +290,37 @@ function paintOpenMark(
   ctx.save();
 
   if (hover) {
-    ctx.shadowColor = "rgba(255, 214, 96, 0.95)";
-    ctx.shadowBlur = 14;
-    ctx.strokeStyle = "#f0c14a";
-    ctx.lineWidth = 3.2;
-    roundRectPath(ctx, x - 4, y - 4, size + 8, size + 8, 11);
+    ctx.shadowColor = "rgba(140, 214, 255, 0.7)";
+    ctx.shadowBlur = 12;
+    ctx.strokeStyle = "rgba(186, 230, 255, 0.9)";
+    ctx.lineWidth = 2.4;
+    roundRectPath(ctx, x - 3, y - 3, size + 6, size + 6, 12);
     ctx.stroke();
     ctx.shadowBlur = 0;
   }
 
-  ctx.fillStyle = hover ? "rgba(18, 14, 10, 0.4)" : "rgba(18, 14, 10, 0.28)";
-  roundRectPath(ctx, x + 1.6, y + 2.2, size, size, 8);
+  ctx.fillStyle = hover ? "rgba(10, 12, 16, 0.62)" : "rgba(10, 12, 16, 0.5)";
+  roundRectPath(ctx, x, y, size, size, 10);
   ctx.fill();
 
-  const face = ctx.createLinearGradient(x, y, x, y + size);
-  if (hover) {
-    face.addColorStop(0, "#fff6d8");
-    face.addColorStop(0.45, "#f0d48a");
-    face.addColorStop(1, "#d4a84a");
-  } else {
-    face.addColorStop(0, "#efe4cc");
-    face.addColorStop(0.45, "#d9c7a4");
-    face.addColorStop(1, "#b89a6e");
-  }
-  ctx.fillStyle = face;
-  roundRectPath(ctx, x, y, size, size, 8);
-  ctx.fill();
-
-  ctx.strokeStyle = hover ? "rgba(255, 252, 230, 0.98)" : "rgba(255, 248, 230, 0.85)";
-  ctx.lineWidth = hover ? 2 : 1.4;
-  ctx.beginPath();
-  ctx.moveTo(x + 8, y + 2.2);
-  ctx.lineTo(x + size - 8, y + 2.2);
-  ctx.stroke();
-
-  ctx.strokeStyle = hover ? "#6a4a12" : "#3d2c1c";
-  ctx.lineWidth = hover ? 2.6 : 2;
-  roundRectPath(ctx, x + 0.8, y + 0.8, size - 1.6, size - 1.6, 7.4);
-  ctx.stroke();
-
-  ctx.strokeStyle = "#2f5428";
-  ctx.lineWidth = 1.8;
-  ctx.strokeRect(x + 10, y + 11, 20, 15);
-  ctx.fillStyle = "rgba(47, 84, 40, 0.16)";
-  ctx.fillRect(x + 11.2, y + 12.2, 17.6, 12.6);
-
-  ctx.fillStyle = "#f4ead4";
-  ctx.fillRect(x + 20, y + 22, 22, 17);
-  ctx.strokeStyle = CARD_INK.title;
-  ctx.lineWidth = 2;
-  ctx.strokeRect(x + 20, y + 22, 22, 17);
-  ctx.strokeStyle = "#2f5428";
+  ctx.strokeStyle = hover ? "rgba(226, 240, 255, 0.55)" : "rgba(220, 228, 236, 0.28)";
   ctx.lineWidth = 1.4;
-  ctx.beginPath();
-  ctx.moveTo(x + 22, y + 27);
-  ctx.lineTo(x + 40, y + 27);
+  roundRectPath(ctx, x + 0.7, y + 0.7, size - 1.4, size - 1.4, 9.4);
   ctx.stroke();
+
+  const inset = 16;
+  const step = (size - inset * 2) / 2;
+  for (let i = 0; i < 9; i++) {
+    const col = i % 3;
+    const row = Math.floor(i / 3);
+    paintOpenDot(
+      ctx,
+      x + inset + col * step,
+      y + inset + row * step,
+      Boolean(kitFilled[i]),
+      hover,
+    );
+  }
 
   ctx.restore();
 }
@@ -596,36 +624,66 @@ async function loadCharacterArt(card: CharacterCard): Promise<{
   paper: HTMLImageElement;
   portrait: HTMLImageElement;
   glyphs: Record<keyof typeof CHARACTER_GLYPHS, HTMLImageElement>;
+  levelArt: LevelArt | null;
+  crudeXp: CrudeXpArt | null;
 }> {
+  const useCrudeXp = card.quality === "crude";
   const glyphKeys = Object.keys(CHARACTER_GLYPHS) as (keyof typeof CHARACTER_GLYPHS)[];
-  const [frame, paper, portrait, ...glyphImgs] = await Promise.all([
-    loadImage(frameSrc("character", card.quality)),
+  const [frame, paper, portrait, levelArt, crudeXp, ...glyphImgs] = await Promise.all([
+    useCrudeXp
+      ? Promise.resolve(null)
+      : loadImage(frameSrc("character", card.quality)),
     loadImage(paperSrc(card.quality)),
     loadImage(card.portraitSrc),
+    useCrudeXp ? Promise.resolve(null) : loadLevelArt(),
+    useCrudeXp ? loadCrudeXpArt() : Promise.resolve(null),
     ...glyphKeys.map((key) => loadImage(CHARACTER_GLYPHS[key])),
   ]);
   const glyphs = {} as Record<keyof typeof CHARACTER_GLYPHS, HTMLImageElement>;
   glyphKeys.forEach((key, i) => {
     glyphs[key] = glyphImgs[i];
   });
-  return { frame, paper, portrait, glyphs };
+  return {
+    frame: crudeXp?.frame ?? frame!,
+    paper,
+    portrait,
+    glyphs,
+    levelArt,
+    crudeXp,
+  };
 }
 
 export async function paintCharacterFace(
   card: CharacterCard,
   canvas?: HTMLCanvasElement,
-  opts?: { openIconHover?: boolean },
+  opts?: CharacterFacePaintOpts,
 ): Promise<HTMLCanvasElement> {
   const { canvas: c, ctx } = await prepareFace(canvas);
-  const { frame, paper, portrait, glyphs } = await loadCharacterArt(card);
+  const { frame, paper, portrait, glyphs, levelArt, crudeXp } =
+    await loadCharacterArt(card);
 
   ctx.clearRect(0, 0, FACE_W, FACE_H);
   ctx.drawImage(paper, 0, 0, FACE_W, FACE_H);
   coverCropTop(ctx, portrait, FRAME_LAYOUT.art);
+  if (crudeXp) {
+    paintCrudeXpTrack(ctx, crudeXp);
+    paintCrudeXpFill(ctx, card.xpProgress, crudeXp.overlay);
+  }
   ctx.drawImage(frame, 0, 0, FACE_W, FACE_H);
-  paintTypeMark(ctx, glyphs.character);
-  paintOpenMark(ctx, Boolean(opts?.openIconHover));
-  paintName(ctx, card.cardLabel, 8);
+  if (!crudeXp) paintTypeMark(ctx, glyphs.character);
+  paintName(ctx, card.cardLabel, crudeXp ? CRUDE_XP_NAME_BOX : FRAME_LAYOUT.name);
+  paintOpenMark(ctx, Boolean(opts?.openIconHover), opts?.kitFilled);
+  if (crudeXp) {
+    paintCrudeXpLevel(ctx, card.level);
+  } else if (levelArt) {
+    paintCharacterLevel(
+      ctx,
+      card.level,
+      card.xpProgress,
+      FRAME_LAYOUT.characterLevel,
+      levelArt,
+    );
+  }
   paintFrontRules(ctx, card, glyphs);
 
   ctx.setTransform(1, 0, 0, 1, 0, 0);

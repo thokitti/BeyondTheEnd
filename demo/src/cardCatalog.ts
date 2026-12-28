@@ -99,7 +99,13 @@ export const CATALOG_CARDS: CatalogCard[] = [
       name: item.name,
       group: item.id.startsWith("item.bulk.")
         ? "Items — Bulk"
-        : "Items — Iron Pipe",
+        : item.id.startsWith("item.helmet.")
+          ? "Items — Helmet"
+          : item.id.startsWith("item.backpack.")
+            ? "Items — Backpack"
+            : item.slotLabel === "Ranged"
+              ? "Items — Ranged"
+              : "Items — Melee",
       kind: "item",
       item,
     }),

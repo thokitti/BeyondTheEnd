@@ -32,10 +32,12 @@ Hub for the game design spec. **This folder is canon for design.**
 | [technology.md](technology.md) | Scarcity, blueprints, engineering, unlocks |
 | [blueprints.md](blueprints.md) | Blueprint card catalog |
 | [gui.md](gui.md) | Menus, HUD, stockpile UI, presentation |
+| [frames.md](frames.md) | Play-card frame creation: quality climb, type color, XP housing, static plaque |
 | [ip.md](ip.md) | Shared IP, frigate, trilogy, long-game endings — intro cards stay as written |
 | [cards/character.md](cards/character.md) | Characters (named people; Leader is a tag) |
 | [cards/location.md](cards/location.md) | Location inventories by type: External, Production, Nested farm cards, Logistics, Defense |
-| [cards/item.md](cards/item.md) | Item inventories by type: melee, ranged, Food, healing, ammunition, bulk. Weapon levels, DPS baseline, flavor, condition, rarity, drops |
+| [cards/item.md](cards/item.md) | Item inventories by type: melee, ranged, Food, healing, ammunition, bulk. Weapon levels, DPS baseline, combat rounding, flavor, condition, rarity, drops |
+| [cards/item-create.md](cards/item-create.md) | Checklist for adding an Item: design, Sogni art, frame, demo card |
 | [cards/event.md](cards/event.md) | Events / actions (in-run) |
 | [cards/story.md](cards/story.md) | Story / intro lore (not the play mat) |
 | [cards/_structure.md](cards/_structure.md) | Shared layout: intro → TOC → tables → category write-ups |
@@ -60,7 +62,7 @@ Shared mat chrome: **name on top**, so a stack still reads. Mat types share one 
 | **Blueprint** *(working)* | [blueprints.md](blueprints.md) | Scarce plans; engineer into Locations, recipes, enhancements, colony rules, story | Blue body; plan face; looks unfinished until people finish it |
 | **Story** | [cards/story.md](cards/story.md) | Intro + lore beats; **not** board adjacency | Narrative card: A3 layout; not a mat frame |
 
-**Bulk goods** (Meat, Wood, Iron ore, Iron bar, Fabric, Power Cells) are already mat cards. **Food** is the resource group for edible cards such as Meat. Whether bulk goods stay their own type or fold into **Item** is still open. Either way they need a stack-readable name band. Food-group cards also carry **feed value** and a **rot timer** — [cards/item.md](cards/item.md#10-food), [production.md](production.md#inventory).
+**Bulk goods** (Meat, Wood, Plank, Iron ore, Iron bar, Fabric, Power Cells) are already mat cards. **Food** is the resource group for edible cards such as Meat. Whether bulk goods stay their own type or fold into **Item** is still open. Either way they need a stack-readable name band. Food-group cards also carry **feed value** and a **rot timer** — [cards/item.md](cards/item.md#10-food), [production.md](production.md#inventory).
 
 **Intro:** ten story cards (Discovery → New Dawn) live in [cards/story.md](cards/story.md). Leave that sequence as written.
 

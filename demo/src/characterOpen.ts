@@ -27,6 +27,7 @@ export type CharacterOpenFaceText = {
   name: string;
   quality: string;
   slot: string;
+  level: number;
 };
 
 export type CharacterOpenSlotView = {
@@ -517,9 +518,31 @@ function fitFilledSlotFaces(): void {
     const slotLine = type.querySelector<HTMLElement>(
       ".character-open-slot-type-slot",
     );
-    if (name) name.style.fontSize = `${width * 0.074}px`;
+    const level = type.querySelector<HTMLElement>(
+      ".character-open-slot-type-level",
+    );
+    if (name) {
+      name.style.fontSize = `${width * 0.074}px`;
+      let size = width * 0.074;
+      const min = size * 0.58;
+      const maxWidth = name.clientWidth - 2;
+      const measure = document.createElement("canvas").getContext("2d");
+      const family = getComputedStyle(name).fontFamily;
+      const label = (name.textContent || "").toUpperCase();
+      const titleWidth = (drawSize: number) => {
+        if (!measure) return name.scrollWidth;
+        measure.font = `700 ${drawSize}px ${family}`;
+        measure.letterSpacing = `${drawSize * 0.05}px`;
+        return measure.measureText(label).width;
+      };
+      while (titleWidth(size) > maxWidth && size > min) {
+        size -= width * 0.002;
+        name.style.fontSize = `${size}px`;
+      }
+    }
     if (quality) quality.style.fontSize = `${width * 0.044}px`;
     if (slotLine) slotLine.style.fontSize = `${width * 0.038}px`;
+    if (level) level.style.fontSize = `${width * 0.086}px`;
   }
 }
 
@@ -631,7 +654,7 @@ export function showCharacterOpen(
           name.textContent = slot.faceText.name;
           name.style.left = nameBox.left;
           name.style.top = nameBox.top;
-          name.style.width = nameBox.width;
+          name.style.width = `${(((FRAME_LAYOUT.level.left - 12 - FRAME_LAYOUT.name.left) / FRAME_FACE.width) * 100).toFixed(3)}%`;
           name.style.height = nameBox.height;
           const quality = document.createElement("span");
           quality.className = "character-open-slot-type-quality";
@@ -642,6 +665,15 @@ export function showCharacterOpen(
           slotLine.textContent = slot.faceText.slot;
           slotLine.style.top = `${(((FRAME_LAYOUT.rules.top + 78) / FRAME_FACE.height) * 100).toFixed(3)}%`;
           type.append(name, quality, slotLine);
+          const levelBox = frameBoxCss(FRAME_LAYOUT.level);
+          const level = document.createElement("span");
+          level.className = "character-open-slot-type-level";
+          level.textContent = String(slot.faceText.level);
+          level.style.left = levelBox.left;
+          level.style.top = levelBox.top;
+          level.style.width = levelBox.width;
+          level.style.height = levelBox.height;
+          type.append(level);
           cell.appendChild(type);
         }
         cell.addEventListener("pointerdown", (event) => {

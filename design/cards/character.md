@@ -19,6 +19,8 @@ Characters are the **staffing currency** for production: a Location runs when a 
 
 Frame: shared mat master, Character olive body, portrait window, name on top. Status mark (Leader / wanderer / …) can sit on that band later. Quality uses the same five steps as every other play card — [production.md](../production.md#progression--quality), [gui.md](../gui.md#card-chrome-shared).
 
+Each character has a **level**. The face shows the metal level marker in the top-right corner, overlaying the frame and brushing the card edges. The metal housing wraps a cyan XP ring. The ring fills clockwise from the top as XP moves toward the next level. XP curve stays TBD. Demo faces use level 1 and a working fill so the ring can be read. The kit-open mark is a larger 3×3 dot grid on the top-right of the portrait window. Each dot is one kit slot in the same order as the open plane: white when that slot is empty, blue halo when it is filled.
+
 ---
 
 ## Catalog
@@ -134,7 +136,7 @@ Outside the named parameters.
 
 ## 4. Loadout slots
 
-Open the character → nine [Item](item.md) slots, 3×3. Empty slots are normal (scarcity). An Item enters a slot when equipped. Closed mat may show a small loadout cue only. Slot rules live here. Matching Item cards live in [item.md](item.md).
+Open the character → nine [Item](item.md) slots, 3×3. Empty slots are normal (scarcity). An Item enters a slot when equipped. The closed-mat cue is the 3×3 kit-open mark on the portrait: white for an empty slot, blue halo for a filled one. Slot rules live here. Matching Item cards live in [item.md](item.md).
 
 | | | |
 |--|--|--|
@@ -164,7 +166,7 @@ Body protection. Feeds **Defence** and survival flavor. Helmet stays its own slo
 
 ### 4.6 Backpack
 
-Personal trip capacity: kit carried, and haul brought home. Exact numbers TBD.
+One pack. **Traveling Backpack** adds rations, medkits, and scavenge take. **Work Pack** adds extra tools and is first available at level 20 — [item.md](item.md#backpack).
 
 ### 4.7 Melee
 
@@ -194,7 +196,7 @@ Holds ammunition for the equipped ranged weapon. Each cartridge card is spent by
 - Whether a meal spends personal Rations, colony Food, or both.
 - What a low or empty hunger bar does to staffing, HP, and the Food-0 lose.
 - Healing apply: self vs another character; whether apply occupies the person; rest recovery beside healing cards.
-- Medkit, Helmet, Backpack, and Ammo numbers — [item.md](item.md#open).
+- Medkit, Helmet, and Ammo numbers. Backpack families live in [item.md](item.md#backpack).
 - Which other Locations take nested cards, and which Item slots they use. Field and Pasture nesting lives in [location.md](location.md#nested).
 
 ### Related

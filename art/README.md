@@ -14,7 +14,7 @@ Card **art plates** (under chrome/text) land here eventually. See design discuss
 
 Approved art is the source of truth for style. The game **assembles** cards at runtime from layers under `demo/public/art/` + recipe data — do not bake every card variant as a single PNG. Icon chroma-cut helper: `_tools/cut_resource_icons.py`.
 
-**Card face aspect (game-wide):** portrait **3:4** (e.g. 768×1024). DOM, canvas paint, and 3D mesh must match — see [`design/gui.md`](../design/gui.md#face-aspect-game-wide).
+**Card face aspect (game-wide):** portrait **3:4** (e.g. 768×1024). DOM, canvas paint, and 3D mesh must match — see [`design/gui.md`](../design/gui.md#face-aspect-game-wide). Frame creation guidance: [`design/frames.md`](../design/frames.md). GPT Image is allowed for frame sheets.
 
 ## Manual Sogni flow (intent)
 

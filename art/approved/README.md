@@ -38,6 +38,7 @@ Same painterly post-collapse look; full-bleed (no frame/text). Suburbs = T2I `kr
 | `plate-smelter-krea-style-v1.png` | Smelter |
 | `plate-forest-krea-style-v1.png` | Forest |
 | `plate-mine-krea-style-v1.png` | Mine |
+| `plate-sawmill-krea-style-v1.png` | Sawmill |
 
 ## Item art plates
 
@@ -45,6 +46,32 @@ Same painterly post-collapse look; full-bleed (no frame/text). Suburbs = T2I `kr
 |------|------|
 | `plate-iron-ore-v1.png` | Iron ore |
 | `plate-iron-bar-v1.png` | Iron bar |
+| `plate-wood-v1.png` | Wood |
+| `plate-plank-v1.png` | Plank |
+| `plate-tactical-helmet-v1.png` | Tactical Helmet |
+| `plate-traveling-backpack-v1.png` | Traveling Backpack |
+| `plate-work-pack-v1.png` | Work Pack |
+| `plate-broadsword-v1.png` | Broadsword |
+| `plate-hand-axe-v1.png` | Hand Axe |
+| `plate-cudgel-v1.png` | Cudgel |
+| `plate-ragnarok-warblade-v1.png` | Ragnarok Warblade |
+| `plate-juggernaut-gauntlet-v1.png` | Juggernaut Gauntlet |
+| `plate-daggerfang-knife-v1.png` | Daggerfang Knife |
+| `plate-rusty-spinner-v1.png` | Rusty Spinner |
+| `plate-six-bang-special-v1.png` | Six-Bang Special |
+| `plate-viper-mk-7-v1.png` | Viper Mk-7 |
+| `plate-cyclone-smg-v1.png` | Cyclone SMG |
+| `plate-havoc-12-v1.png` | Havoc-12 |
+| `plate-thunderstrike-50-v1.png` | Thunderstrike .50 |
+| `plate-reaper-x9-v1.png` | Reaper X9 |
+| `plate-stormbreaker-lmg-v1.png` | Stormbreaker LMG |
+| `plate-titan-railgun-v1.png` | Titan Railgun |
+| `plate-specter-gauss-rifle-v1.png` | Specter Gauss Rifle |
+| `plate-nova-plasma-rifle-v1.png` | Nova Plasma Rifle |
+| `plate-ion-fang-pistol-v1.png` | Ion Fang Pistol |
+| `plate-helix-beam-carbine-v1.png` | Helix Beam Carbine |
+| `plate-onyx-emp-launcher-v1.png` | Onyx EMP Launcher |
+| `plate-eclipse-tactical-crossbow-v1.png` | Eclipse Tactical Crossbow |
 
 Runtime copies (+ keyed frame / cut icons) live under `demo/public/art/` and are assembled in the demo — not baked per card.
 

@@ -71,6 +71,10 @@ export const CARD_TYPE_COLOR: Record<CardTypeId, string> = {
 export const FRAME_LAYOUT = {
   art: { left: 62, top: 190, right: 706, bottom: 544 },
   name: { left: 108, top: 82, right: 668, bottom: 158 },
+  /** Metal level badge in the top-right card corner, overlaying the frame. */
+  level: { left: 594, top: 8, right: 758, bottom: 172 },
+  /** Character level badge with wrapped XP ring, same top-right corner. */
+  characterLevel: { left: 590, top: 6, right: 760, bottom: 176 },
   rules: { left: 110, top: 600, right: 658, bottom: 900 },
   theme: { left: 122, top: 612, right: 646, bottom: 742 },
   io: { left: 122, top: 748, right: 646, bottom: 896 },
@@ -78,6 +82,7 @@ export const FRAME_LAYOUT = {
 
 export const FRAME_ART_BOX = FRAME_LAYOUT.art;
 export const FRAME_NAME_BOX = FRAME_LAYOUT.name;
+export const FRAME_LEVEL_BOX = FRAME_LAYOUT.level;
 export const FRAME_RULES_BOX = FRAME_LAYOUT.rules;
 export const FRAME_THEME_BOX = FRAME_LAYOUT.theme;
 export const FRAME_IO_BOX = FRAME_LAYOUT.io;

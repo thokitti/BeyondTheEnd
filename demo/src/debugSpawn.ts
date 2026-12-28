@@ -1,7 +1,13 @@
 import { CATALOG_CARDS, type CatalogCard } from "./cardCatalog";
 import { TEMPLATE_SERIES } from "./cardLibrary";
 import { CHARACTER_CARDS } from "./characterData";
-import { BULK_ITEM_CARDS, IRON_PIPE_CARDS } from "./itemData";
+import {
+  BACKPACK_CARDS,
+  BULK_ITEM_CARDS,
+  HELMET_CARDS,
+  MELEE_WEAPONS,
+  RANGED_WEAPONS,
+} from "./itemData";
 import { EXTERNAL_LOCATIONS, PRODUCTION_LOCATIONS } from "./locationData";
 import { BLUEPRINT_CARDS } from "./blueprintData";
 import { QUALITY_STEPS } from "./cardFrame";
@@ -86,10 +92,29 @@ const SPAWN_TREE: SpawnNode[] = [
     branch("cards.items", "Items", [
       branch("cards.items.weapons", "Weapons", [
         branch(
-          "cards.items.weapons.iron-pipe",
-          "Iron pipe",
-          IRON_PIPE_CARDS.map((item) =>
-            leaf(cardById(item.id), item.qualityLabel.replace(" quality", "")),
+          "cards.items.weapons.melee",
+          "Melee",
+          MELEE_WEAPONS.map((weapon) =>
+            branch(
+              `cards.items.weapons.melee.${weapon.slug}`,
+              weapon.label,
+              weapon.cards.map((item) =>
+                leaf(cardById(item.id), item.qualityLabel.replace(" quality", "")),
+              ),
+            ),
+          ),
+        ),
+        branch(
+          "cards.items.weapons.ranged",
+          "Ranged",
+          RANGED_WEAPONS.map((weapon) =>
+            branch(
+              `cards.items.weapons.ranged.${weapon.slug}`,
+              weapon.label,
+              weapon.cards.map((item) =>
+                leaf(cardById(item.id), item.qualityLabel.replace(" quality", "")),
+              ),
+            ),
           ),
         ),
       ]),
@@ -97,6 +122,16 @@ const SPAWN_TREE: SpawnNode[] = [
         "cards.items.bulk",
         "Bulk",
         BULK_ITEM_CARDS.map((item) => leaf(cardById(item.id))),
+      ),
+      branch(
+        "cards.items.helmet",
+        "Helmet",
+        HELMET_CARDS.map((item) => leaf(cardById(item.id))),
+      ),
+      branch(
+        "cards.items.backpack",
+        "Backpack",
+        BACKPACK_CARDS.map((item) => leaf(cardById(item.id))),
       ),
     ]),
     branch(
