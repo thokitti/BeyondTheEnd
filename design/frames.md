@@ -16,6 +16,8 @@ Frames are the shared chrome for a post-apocalyptic card game. They carry three 
 
 The game assembles the face. Frames do not bake names, stats, portraits, icons, or level numbers.
 
+The backside is its own drawing: a full frame around one open field. It keeps the series look and drops the front splits and level hardware.
+
 ---
 
 ## Size and resolution
@@ -26,12 +28,15 @@ These are the targets. Generate to them so rails and XP circles stay light.
 |--------|------|-----|
 | Runtime card master | **768×1024** | Portrait 3:4. DOM, canvas, and 3D mesh use this ratio. Layout boxes are measured here. |
 | Board paint | **2×** design pixels | Still measured on the 768×1024 master. |
-| Review sheet | **2880×2304** | 5×3 grid. Each slot is **576×768**, true 3:4. |
-| GPT Image still | Multiples of 16; aspect 1:3 to 3:1 | 768×1024 and 2880×2304 both fit. |
+| Single-card GPT still | **2448×3264** | Largest true 3:4 GPT Image size. First looks and accepted edits land here. |
+| Review sheet | **2880×2304** | Optional later 5×3 grid. Each slot is **576×768**, true 3:4. |
+| GPT Image still | Multiples of 16; aspect 1:3 to 3:1 | 768×1024, 2448×3264, and 2880×2304 all fit. |
 
-A single row of five cards on a wide sheet cannot hold 3:4. Use the 5×3 sheet.
+2448×3264 is exactly 3.1875× the runtime master. Fit an accepted still to **768×1024** by uniform scale.
 
-Low sheet resolution makes GPT draw thick toy frames and oversized hardware. Generate the overview at **2880×2304**. Judge that sheet first. After the sheet is accepted, production keepers land on the **768×1024** master.
+A single row of five cards on a wide sheet cannot hold 3:4. If a later overview is needed, use the 5×3 sheet.
+
+Low resolution makes GPT draw thick toy frames and oversized hardware. Judge the single-card look first. Production keepers land on the **768×1024** master after that card is accepted.
 
 Do not stretch a wrong-aspect frame to 3:4. Circles become ovals. Uniform-scale and pad if a keeper is slightly off ratio.
 
@@ -49,6 +54,7 @@ On the **768×1024** master, width 768:
 | Rules window | About **38–39%** of card height. Starts near **55%** of card height, about **y 563** |
 | Split | Near mid-card. The spacer sits just below the middle. Rules stay a little taller than art |
 | Corner seat | Top-right. The circle ends at the name band and stays out of the picture window |
+| Back field | One open interior inside the same thin rails. Full card height. No name, art, or rules splits |
 
 On the **576×768** sheet slot, the same budget is about **29 px** rails, about **98–115 px** corner hardware, art ending near **y 407**, and rules starting near **y 422**.
 
@@ -68,6 +74,7 @@ Every play card is portrait **3:4** (width ÷ height = **0.75**). Master size is
 | Split | Near mid-card. Art ends near **53%** of card height. Rules start near **55%**. Rules stay a little taller than art. |
 | Rails | Thin and sharp. Outer rails near **5%** of card width. Open picture width near **90%**. |
 | Corner | Top-right, overlaying the frame and brushing the card edges. Same seat and outer size on every tier. XP housing and static plaque stay compact, about **17–20%** of card width. The circle ends at the name band and stays out of the picture window. |
+| Back | Separate full frame. Same outer silhouette, rails, type color, and lights. One continuous interior. No splits, no XP housing, no static plaque. |
 
 Shared silhouette across types. Type currently reads from color, not from a unique outline.
 
@@ -120,7 +127,7 @@ Category color does not have to cover the whole frame. It must identify the card
 
 The identifier can be a painted body, inner rail, inset, or strong accent. Character frames use green or olive as that identifier, not an all-green body.
 
-Keep type color separate from chroma key green `#00FF00`. Frame paint, rails, and lights stay muted or metallic. Overview sheets may return transparent PNG windows, or chroma windows that are punched later.
+Keep type color separate from chroma key green `#00FF00`. Frame paint, rails, and lights stay muted or metallic. GPT may return transparent PNG windows, or chroma windows that are punched later.
 
 Watch pairs that sit close in hue: Good copper against Location brown, and Pristine gold against Item yellow. Value, placement, and finish have to keep the type readable.
 
@@ -143,7 +150,7 @@ Used by cards that gain XP, currently Characters.
 - One thin inner lip, one recessed groove, one thin outer lip
 - The housing stays inside the 17–20% outer size. Extra stacked rings make it heavy.
 
-Runtime draws the cyan XP light and the level number. Overview row 2 may still show the empty painted track. Production Character frames have that track cut out.
+Runtime draws the cyan XP light and the level number. A filled cyan ring is for judging the look. Production Character frames have that track cut out.
 
 ### Static plaque
 
@@ -156,52 +163,99 @@ Used by cards whose level is set, such as Items and other non-character cards th
 
 ---
 
-## Review sheet
+## Backside
 
-A generation lock is a **5×3** sheet: five quality columns, three rows. Sheet size is **2880×2304**.
+Each series needs a separately drawn back.
 
-| Row | Contents | Use |
-|-----|----------|-----|
-| Top | Same frames with the XP ring fully filled by a cyan neon / lightsaber-like light | Judge the filled read. Scrap this row for production. |
-| Middle | Identical frames with the ring empty and dark | Character production frames. Cut the black XP track out after the sheet is accepted. |
-| Bottom | Same design with the static plaque | Set-level production frames. Keep the plaque painted. |
+- Same outer frame language as the accepted front: silhouette, rail weight, type identifier, lights, and quality finish
+- One continuous open field inside the rails
+- No name window, no art window, no rules window, no spacer
+- No XP housing and no static plaque
+- Runtime paints parchment and the back text into that field
 
-Each column is one design shown three ways. Row 2 matches row 1 except for the fill. Row 3 matches that frame and changes only the corner from ring to plaque.
+Reusing the front frame on the back leaves the XP housing and the front splits showing through. Draw the back as its own card.
+
+---
+
+## How we work
+
+Work one card at a time. Look early. Stop for approval before optimizing, wiring, or climbing the next variant.
+
+GPT Image is allowed for these frame jobs. Prefer Unlimited. Ask before Sparks — [`art/README.md`](../art/README.md).
 
 Review on a neutral gray ground, RGB **92, 92, 92**. Magenta review hides type color.
 
-The first deliverable is this 5×3 lookup. Judge whether the design is worth proceeding. Polish, slice, and production cleanup wait until the sheet is accepted.
+GPT follows a reference picture more than a percentage. The first look is text-to-image on a clean canvas, with no conflicting refs. After a card is accepted, the next variant is an image edit of that accepted card.
+
+### Series sequence
+
+Start a new series at the top of the quality ladder, then derive the rest from the accepted Pristine cards.
+
+1. **Pristine Character, XP ring fully filled.** Text-to-image. One true 3:4 card at **2448×3264**. Judge the look, split, rail weight, and circle size.
+2. **XP cut.** Image-edit the accepted filled Pristine. Open the black track. Runtime draws the cyan ring.
+3. **Static plaque.** Image-edit the accepted Pristine. Same seat and outer size as the XP housing. Metal plaque, empty well, no groove.
+4. **Backside.** Image-edit the accepted Pristine into a full frame with no splits and no level hardware.
+5. **Wire each accepted keeper into the demo Cards area** so it can be judged at gallery size. Leave unfinished quality tiers as blank placeholders.
+6. **Climb the other qualities** from the accepted Pristine keepers, one card at a time: Crude, then Plain, Good, and Superior. Feed the accepted Pristine picture in and ask for that tier’s wear, metal, and tech.
+7. **A 5×3 sheet** can come later, if a full staircase comparison is useful. It is not the first look.
+
+Filled cyan is review-only. Scrap it for production after the cut is accepted.
+
+### Demo check
+
+A series under Templates gets three swimlanes for every quality: front with XP circle, front with static plaque, and backside. The XP fill slider lives in the top bar and drives every drawn XP card below. Static cards ignore that slider.
+
+Judge the wired card in the gallery, including Alt inspect, before treating the series as done.
 
 ---
 
 ## Generation rules
 
-- GPT Image is allowed for these frame jobs.
-- Work one card at a time. The first look is a single Pristine Character frame with the XP ring fully filled, text-to-image on a clean canvas. Image edit comes after that card is accepted.
-- Ask for one true 3:4 card at the largest size the model allows. **2448×3264** is that size for GPT Image.
-- A 5×3 sheet can come later, after the single-card look is accepted.
+- Ask for one true 3:4 card at **2448×3264**.
 - Ask for the space budget in both percent and master pixels: rails near 5% / about 38 px on 768 width, open picture near 90% / about 691 px, compact corner hardware near 17–20% / about 131–154 px that ends at the name band, one main rail, small caps, quality from wear/metal/tech rather than extra thickness.
 - Ask for today’s split: art about 35–36% of card height and ending near 53%, rules about 38–39% of card height and starting near 55%. Rules stay a little taller than art. Do not drop the spacer into the lower half.
 - A Pristine prompt has to name the look, not only the tier. Ask for future-tech geometry and finish inspired by Transformers, Iron Man, or Thor: machine paneling, armor-like gold plates, precise small lights. “Future tech” alone lands as polished HUD chrome.
 - Keep the layout lock, then spend the rest of the prompt on that look. Layout-only prompts make clean frames that miss the quality climb.
 - Name, art, and rules windows are clean punch holes.
 - Overview wells stay empty and dark, with no baked number.
-- No portraits, names, stats, icons, letters, captions, or watermarks on the frame sheet.
+- No portraits, names, stats, icons, letters, captions, or watermarks on the frame.
 - Ask for transparent PNG windows and background when the model can return alpha.
+- A backside prompt keeps the accepted outer frame and asks for one open interior, with the splits and corner hardware removed.
+- A static-plaque prompt keeps the accepted front and changes only the corner from ring to plaque.
+- An XP-cut prompt keeps the accepted housing and opens only the groove floor.
 - Do not stretch a wrong-aspect frame to 3:4. Circles become ovals.
 
 ---
 
-## Production after a sheet is accepted
+## Review sheet
 
-Judge the 5×3 lookup first. Frame-by-frame production cleanup comes after the sheet is accepted.
+A later comparison lock is a **5×3** sheet: five quality columns, three rows. Sheet size is **2880×2304**.
 
-1. Scrap the filled top row. Runtime draws the cyan ring.
-2. Keep the empty middle row and the static bottom row.
-3. Slice those keepers. Fit each one to **768×1024** without stretching.
-4. Name, art, and rules windows must be transparent. Transparent windows do not mean the XP track is already cut.
+| Row | Contents | Use |
+|-----|----------|-----|
+| Top | Same frames with the XP ring fully filled by a cyan neon / lightsaber-like light | Judge the filled read. Scrap this row for production. |
+| Middle | Identical frames with the ring empty and dark | Character production frames. Cut the black XP track out after the look is accepted. |
+| Bottom | Same design with the static plaque | Set-level production frames. Keep the plaque painted. |
+
+Each column is one design shown three ways. Row 2 matches row 1 except for the fill. Row 3 matches that frame and changes only the corner from ring to plaque.
+
+Use this sheet only after the single-card Pristine look is accepted, and only when a staircase comparison is needed.
+
+---
+
+## Production after a card is accepted
+
+Judge the single-card lookup first. Frame-by-frame production cleanup comes after that card is accepted.
+
+1. Scrap the filled XP review. Runtime draws the cyan ring.
+2. Keep the XP-cut front, the static plaque, and the backside.
+3. Fit each keeper to **768×1024** without stretching.
+4. Name, art, and rules windows, and the backside interior, must be transparent. Transparent windows do not mean the XP track is already cut.
 5. Cut the black XP track on the empty Character frames. Image edit does this cut.
-6. Keep the static plaques painted, with an empty well and no groove.
+6. Keep the static plaques painted, with an empty well and no groove. If GPT opens the well, runtime fills a dark well behind the plaque.
+7. Build paper from the frame silhouette so parchment sits under the rails and in the punched windows. Clear enclosed holes that are not content windows.
+8. Measure layout boxes, the XP well, and the back field on the 768×1024 master.
+9. Place the XP track plate and cyan fill under the punched lips. Build that overlay from the punched groove, not from a guessed circle.
 
 The XP track is a painted recess. The depth is shadow, highlight, and worn metal. Around the well there is a bright inner lip, a dark fall into the groove, a mottled floor, a dark outer rise, and a bright outer lip. Lip shadow is often as dark as the groove floor.
 
@@ -211,6 +265,6 @@ Image edit keys or opens only the groove floor. The painted lips, rivets, well, 
 
 ---
 
-## Open after a sheet lands
+## Open after a card lands
 
-Judge the sheet against this document: aspect, split, remaining face space, rail and corner weight, quality climb, type identifier, XP track, plaque, cutouts, and column consistency. Stop here if the 5×3 lookup is not worth proceeding. Production cleanup waits until the sheet is accepted.
+Judge the card against this document: aspect, split, remaining face space, rail and corner weight, quality climb, type identifier, XP track, plaque, backside, and cutouts. Stop here if the lookup is not worth proceeding. Production cleanup and the next variant wait until that card is accepted.

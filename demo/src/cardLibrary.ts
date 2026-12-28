@@ -19,11 +19,17 @@ import {
   type FrameBox,
 } from "./cardFrame";
 import {
+  ARMOR_CRUDE_FRAME_SRC,
+  ARMOR_GOOD_FRAME_SRC,
   ARMOR_LAYOUT,
+  ARMOR_PLAIN_FRAME_SRC,
   ARMOR_PRISTINE_FRAME_SRC,
-  ARMOR_PRISTINE_PAPER_SRC,
   ARMOR_PRISTINE_BACK_FRAME_SRC,
   ARMOR_PRISTINE_STATIC_FRAME_SRC,
+  ARMOR_SUPERIOR_FRAME_SRC,
+  armorXpFrameSrc,
+  armorXpPaperSrc,
+  hasArmorXpFrame,
   isArmorSeries,
 } from "./armorFrame";
 
@@ -225,10 +231,10 @@ export function templateFaceSrc(
   quality: CardQuality,
 ): string {
   if (isArmorSeries(series.id)) {
-    if (quality !== "pristine") {
+    if (!hasArmorXpFrame(quality)) {
       throw new Error(`Iron Man series has no ${quality} frame yet`);
     }
-    return ARMOR_PRISTINE_FRAME_SRC;
+    return armorXpFrameSrc(quality);
   }
   if (series.compose === "paper-face") {
     return paperFaceSrc(series.id, quality);
@@ -240,7 +246,7 @@ export function templatePaperSrc(
   series: TemplateSeries,
   quality: CardQuality,
 ): string {
-  if (isArmorSeries(series.id)) return ARMOR_PRISTINE_PAPER_SRC;
+  if (isArmorSeries(series.id)) return armorXpPaperSrc(quality);
   return paperSrc(quality);
 }
 
@@ -342,6 +348,34 @@ export const FRAME_COMPONENTS: LibraryComponent[] = [
     kind: "frame",
     src: ARMOR_PRISTINE_BACK_FRAME_SRC,
     caption: "character-armor-pristine-back",
+  },
+  {
+    id: "component.frame.character.armor.crude",
+    name: "Iron Man series · Crude",
+    kind: "frame",
+    src: ARMOR_CRUDE_FRAME_SRC,
+    caption: "character-armor-crude",
+  },
+  {
+    id: "component.frame.character.armor.plain",
+    name: "Iron Man series · Plain",
+    kind: "frame",
+    src: ARMOR_PLAIN_FRAME_SRC,
+    caption: "character-armor-plain",
+  },
+  {
+    id: "component.frame.character.armor.good",
+    name: "Iron Man series · Good",
+    kind: "frame",
+    src: ARMOR_GOOD_FRAME_SRC,
+    caption: "character-armor-good",
+  },
+  {
+    id: "component.frame.character.armor.superior",
+    name: "Iron Man series · Superior",
+    kind: "frame",
+    src: ARMOR_SUPERIOR_FRAME_SRC,
+    caption: "character-armor-superior",
   },
 ];
 

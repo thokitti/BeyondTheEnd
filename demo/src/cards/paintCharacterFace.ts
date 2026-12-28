@@ -1,19 +1,25 @@
-import { FRAME_FACE, FRAME_LAYOUT, frameSrc, paperSrc } from "../cardFrame";
+import {
+  FRAME_FACE,
+  FRAME_LAYOUT,
+  frameSrc,
+  paperSrc,
+  type CardQuality,
+} from "../cardFrame";
 import {
   ARMOR_BACK_FIELD,
-  ARMOR_LAYOUT,
   ARMOR_PRISTINE_BACK_FRAME_SRC,
   ARMOR_PRISTINE_BACK_PAPER_SRC,
-  ARMOR_PRISTINE_FRAME_SRC,
-  ARMOR_PRISTINE_OVERLAY_SRC,
-  ARMOR_PRISTINE_PAPER_SRC,
   ARMOR_PRISTINE_STATIC_FRAME_SRC,
   ARMOR_PRISTINE_STATIC_PAPER_SRC,
-  ARMOR_PRISTINE_TRACK_SRC,
   ARMOR_STATIC_LAYOUT,
   ARMOR_STATIC_WELL,
-  ARMOR_XP_RING,
-  ARMOR_XP_WELL,
+  armorXpFrameSrc,
+  armorXpLayout,
+  armorXpOverlaySrc,
+  armorXpPaperSrc,
+  armorXpRing,
+  armorXpTrackSrc,
+  armorXpWell,
   isArmorStatic,
 } from "../armorFrame";
 import {
@@ -228,10 +234,11 @@ function paintArmorXpFill(
   ctx: CanvasRenderingContext2D,
   xpProgress: number,
   overlay: HTMLImageElement,
+  quality: CardQuality,
 ): void {
   const progress = Math.max(0, Math.min(1, xpProgress));
   if (progress <= 0) return;
-  const { cx, cy, outer } = ARMOR_XP_RING;
+  const { cx, cy, outer } = armorXpRing(quality);
   const start = -Math.PI / 2;
   ctx.save();
   ctx.beginPath();
@@ -677,6 +684,7 @@ type ArmorXpArt = {
   paper: HTMLImageElement;
   track: HTMLImageElement;
   overlay: HTMLImageElement;
+  quality: CardQuality;
 };
 
 type ArmorStaticArt = {
@@ -684,14 +692,14 @@ type ArmorStaticArt = {
   paper: HTMLImageElement;
 };
 
-async function loadArmorXpArt(): Promise<ArmorXpArt> {
+async function loadArmorXpArt(quality: CardQuality): Promise<ArmorXpArt> {
   const [frame, paper, track, overlay] = await Promise.all([
-    loadImage(ARMOR_PRISTINE_FRAME_SRC),
-    loadImage(ARMOR_PRISTINE_PAPER_SRC),
-    loadImage(ARMOR_PRISTINE_TRACK_SRC),
-    loadImage(ARMOR_PRISTINE_OVERLAY_SRC),
+    loadImage(armorXpFrameSrc(quality)),
+    loadImage(armorXpPaperSrc(quality)),
+    loadImage(armorXpTrackSrc(quality)),
+    loadImage(armorXpOverlaySrc(quality)),
   ]);
-  return { frame, paper, track, overlay };
+  return { frame, paper, track, overlay, quality };
 }
 
 async function loadArmorStaticArt(): Promise<ArmorStaticArt> {
@@ -726,7 +734,7 @@ async function loadCharacterArt(card: CharacterCard): Promise<{
       loadImage(card.portraitSrc),
       useCrudeXp || useArmor ? Promise.resolve(null) : loadLevelArt(),
       useCrudeXp ? loadCrudeXpArt() : Promise.resolve(null),
-      useArmorXp ? loadArmorXpArt() : Promise.resolve(null),
+      useArmorXp ? loadArmorXpArt(card.quality) : Promise.resolve(null),
       useArmorStatic ? loadArmorStaticArt() : Promise.resolve(null),
       ...glyphKeys.map((key) => loadImage(CHARACTER_GLYPHS[key])),
     ]);
@@ -757,7 +765,7 @@ export async function paintCharacterFace(
   const armorLayout = armorStatic
     ? ARMOR_STATIC_LAYOUT
     : armorXp
-      ? ARMOR_LAYOUT
+      ? armorXpLayout(armorXp.quality)
       : null;
   const artBox = armorLayout ? armorLayout.art : FRAME_LAYOUT.art;
   const nameBox = armorLayout
@@ -776,7 +784,7 @@ export async function paintCharacterFace(
   }
   if (armorXp) {
     ctx.drawImage(armorXp.track, 0, 0, FACE_W, FACE_H);
-    paintArmorXpFill(ctx, card.xpProgress, armorXp.overlay);
+    paintArmorXpFill(ctx, card.xpProgress, armorXp.overlay, armorXp.quality);
   }
   ctx.drawImage(frame, 0, 0, FACE_W, FACE_H);
   if (!crudeXp && !armorXp && !armorStatic) paintTypeMark(ctx, glyphs.character);
@@ -785,7 +793,7 @@ export async function paintCharacterFace(
   if (crudeXp) {
     paintCrudeXpLevel(ctx, card.level);
   } else if (armorXp) {
-    paintXpWellLevel(ctx, card.level, ARMOR_XP_WELL, 42);
+    paintXpWellLevel(ctx, card.level, armorXpWell(armorXp.quality), 42);
   } else if (armorStatic) {
     paintXpWellLevel(ctx, card.level, ARMOR_STATIC_WELL, 42);
   } else if (levelArt) {

@@ -337,8 +337,48 @@ export const CHARACTER_CARDS: CharacterCard[] = [
   },
 ];
 
-/** Complete Pristine test face for the Iron Man series swimlanes. */
+/** Complete Iron Man XP test faces for every quality. */
 export const ARMOR_CHARACTER_CARDS: CharacterCard[] = [
+  {
+    ...CHARACTER_CARDS[0],
+    id: "character.maya.armor.crude",
+    name: "Maya — Iron Man Crude",
+    quality: "crude",
+    frameSeries: "character.armor",
+    armorHardware: "xp",
+    level: 48,
+    xpProgress: 0.62,
+  },
+  {
+    ...CHARACTER_CARDS[0],
+    id: "character.maya.armor.plain",
+    name: "Maya — Iron Man Plain",
+    quality: "plain",
+    frameSeries: "character.armor",
+    armorHardware: "xp",
+    level: 48,
+    xpProgress: 0.62,
+  },
+  {
+    ...CHARACTER_CARDS[0],
+    id: "character.maya.armor.good",
+    name: "Maya — Iron Man Good",
+    quality: "good",
+    frameSeries: "character.armor",
+    armorHardware: "xp",
+    level: 48,
+    xpProgress: 0.62,
+  },
+  {
+    ...CHARACTER_CARDS[0],
+    id: "character.maya.armor.superior",
+    name: "Maya — Iron Man Superior",
+    quality: "superior",
+    frameSeries: "character.armor",
+    armorHardware: "xp",
+    level: 48,
+    xpProgress: 0.62,
+  },
   {
     ...CHARACTER_CARDS[0],
     id: "character.maya.armor",

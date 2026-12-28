@@ -32,7 +32,7 @@ Hub for the game design spec. **This folder is canon for design.**
 | [technology.md](technology.md) | Scarcity, blueprints, engineering, unlocks |
 | [blueprints.md](blueprints.md) | Blueprint card catalog |
 | [gui.md](gui.md) | Menus, HUD, stockpile UI, presentation |
-| [frames.md](frames.md) | Play-card frame creation: size and resolution targets, face space budget, art/rules split, quality climb, type color, XP housing, static plaque, production cutouts |
+| [frames.md](frames.md) | Play-card frame creation: one-card workflow, size and resolution targets, face space budget, art/rules split, quality climb, type color, XP housing, static plaque, backside, production cutouts |
 | [ip.md](ip.md) | Shared IP, frigate, trilogy, long-game endings — intro cards stay as written |
 | [cards/character.md](cards/character.md) | Characters (named people; Leader is a tag) |
 | [cards/location.md](cards/location.md) | Location inventories by type: External, Production, Nested farm cards, Logistics, Defense |
