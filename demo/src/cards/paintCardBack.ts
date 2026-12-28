@@ -7,6 +7,12 @@ import {
 import type { CatalogCard } from "../cardCatalog";
 import { catalogQuality } from "../cardCatalog";
 import { layoutForSeries, seriesById, templatePaperSrc } from "../cardLibrary";
+import {
+  ironManTypeFromSeries,
+  seriesBackField,
+  seriesBackFrameSrc,
+  seriesBackPaperSrc,
+} from "../seriesFrame";
 import { paintCardTitle } from "./paintCardTitle";
 import {
   FACE_PAINT_SCALE,
@@ -36,7 +42,16 @@ function loadImage(src: string): Promise<HTMLImageElement> {
   });
 }
 
+function catalogIronManType(entry: CatalogCard) {
+  if (entry.kind === "template") return ironManTypeFromSeries(entry.template.seriesId);
+  if (entry.kind === "item") return "item" as const;
+  if (entry.kind === "location") return "location" as const;
+  return null;
+}
+
 function catalogBackFrameSrc(entry: CatalogCard): string {
+  const ironType = catalogIronManType(entry);
+  if (ironType) return seriesBackFrameSrc(ironType, catalogQuality(entry));
   if (entry.kind === "template") return entry.template.frameSrc;
   if (entry.kind === "item") return frameSrc("item", entry.item.quality);
   if (entry.kind === "blueprint") {
@@ -50,7 +65,7 @@ function catalogBackFrameSrc(entry: CatalogCard): string {
 
 function catalogBackLayout(entry: CatalogCard) {
   if (entry.kind === "template") {
-    return layoutForSeries(seriesById(entry.template.seriesId));
+    return layoutForSeries(seriesById(entry.template.seriesId), entry.template.quality);
   }
   return FRAME_LAYOUT;
 }
@@ -113,12 +128,15 @@ export async function paintCardBack(
   ctx.imageSmoothingQuality = "high";
 
   const quality = catalogQuality(entry);
+  const ironType = catalogIronManType(entry);
   const framePromise = loadImage(catalogBackFrameSrc(entry));
   const paperPromise = catalogBackUsesPaper(entry)
     ? loadImage(
-        entry.kind === "template"
-          ? templatePaperSrc(seriesById(entry.template.seriesId), quality)
-          : paperSrc(quality),
+        ironType
+          ? seriesBackPaperSrc(ironType, quality)
+          : entry.kind === "template"
+            ? templatePaperSrc(seriesById(entry.template.seriesId), quality)
+            : paperSrc(quality),
       )
     : Promise.resolve(null);
   const [, frame, paper] = await Promise.all([
@@ -127,22 +145,36 @@ export async function paintCardBack(
     paperPromise,
   ]);
 
-  const layout = catalogBackLayout(entry);
   ctx.clearRect(0, 0, FACE_W, FACE_H);
-  if (paper) {
+  if (ironType && paper) {
+    const field = seriesBackField(ironType, quality);
     ctx.drawImage(paper, 0, 0, FACE_W, FACE_H);
-    fillArtParchment(ctx, paper, layout.art);
+    ctx.drawImage(frame, 0, 0, FACE_W, FACE_H);
+    paintCardTitle(
+      ctx,
+      label,
+      (field.left + field.right) / 2,
+      (field.top + field.bottom) / 2,
+      field.right - field.left,
+      cq(7.4),
+    );
+  } else {
+    const layout = catalogBackLayout(entry);
+    if (paper) {
+      ctx.drawImage(paper, 0, 0, FACE_W, FACE_H);
+      fillArtParchment(ctx, paper, layout.art);
+    }
+    ctx.drawImage(frame, 0, 0, FACE_W, FACE_H);
+    paintCardTitle(
+      ctx,
+      label,
+      (layout.name.left + layout.name.right) / 2,
+      (layout.name.top + layout.name.bottom) / 2,
+      layout.name.right - layout.name.left,
+      cq(7.4),
+      catalogBackLightInk(entry) ? "#e8f2f6" : undefined,
+    );
   }
-  ctx.drawImage(frame, 0, 0, FACE_W, FACE_H);
-  paintCardTitle(
-    ctx,
-    label,
-    (layout.name.left + layout.name.right) / 2,
-    (layout.name.top + layout.name.bottom) / 2,
-    layout.name.right - layout.name.left,
-    cq(7.4),
-    catalogBackLightInk(entry) ? "#e8f2f6" : undefined,
-  );
 
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   bleedTransparentRgb(ctx, c.width, c.height, 4);

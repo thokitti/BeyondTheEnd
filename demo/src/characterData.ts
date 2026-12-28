@@ -94,7 +94,7 @@ export type CharacterCard = {
   name: string;
   cardLabel: string;
   quality: CardQuality;
-  /** Optional frame series. Live characters stay on the standard set. */
+  /** Frame series. Live characters use the Iron Man quality ladder. */
   frameSeries?: "character.armor";
   /** XP housing is the default armor hardware. Static uses the plaque. */
   armorHardware?: "xp" | "static";
@@ -148,6 +148,8 @@ export const CHARACTER_CARDS: CharacterCard[] = [
     name: "Maya",
     cardLabel: "MAYA",
     quality: "crude",
+    frameSeries: "character.armor",
+    armorHardware: "xp",
     portraitSrc: "/art/characters/portraits/maya.png",
     level: 48,
     xpProgress: 0.62,
@@ -196,6 +198,8 @@ export const CHARACTER_CARDS: CharacterCard[] = [
     name: "Jonah",
     cardLabel: "JONAH",
     quality: "plain",
+    frameSeries: "character.armor",
+    armorHardware: "xp",
     portraitSrc: "/art/characters/portraits/jonah.png",
     level: 1,
     xpProgress: 0.28,
@@ -244,6 +248,8 @@ export const CHARACTER_CARDS: CharacterCard[] = [
     name: "Rhee",
     cardLabel: "RHEE",
     quality: "crude",
+    frameSeries: "character.armor",
+    armorHardware: "xp",
     portraitSrc: "/art/characters/portraits/rhee.png",
     level: 1,
     xpProgress: 0.81,
@@ -292,6 +298,8 @@ export const CHARACTER_CARDS: CharacterCard[] = [
     name: "Calder",
     cardLabel: "CALDER",
     quality: "superior",
+    frameSeries: "character.armor",
+    armorHardware: "xp",
     portraitSrc: "/art/characters/portraits/calder.png",
     level: 1,
     xpProgress: 0.14,

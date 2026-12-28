@@ -1,0 +1,886 @@
+{
+    "workflowId":  "wf_durable_workflow_4a4e904d-ec22-4d1e-8cb9-77649632ea6b",
+    "title":  "BTE location pristine back",
+    "ownerAddressSID":  304839,
+    "ownerWalletAddress":  "0x67DaafeDe4d0b92fc01302Ba9B20fe8Aa9BbeA62",
+    "idempotencyKey":  "aa73ced9-93d9-4c3a-bc69-375eed0f72ba",
+    "appSource":  "beyond-the-end-art-pipe",
+    "safeContentFilter":  true,
+    "billingMode":  "tokens",
+    "agentTelemetry":  {
+                           "appSource":  "unknown",
+                           "interactionKind":  "unknown",
+                           "workloadKind":  "unknown",
+                           "agentFramework":  "unknown",
+                           "agentSurface":  "unknown",
+                           "executionMode":  "unknown",
+                           "operationScope":  "top_level",
+                           "operationId":  "wf_durable_workflow_4a4e904d-ec22-4d1e-8cb9-77649632ea6b",
+                           "rootOperationId":  "wf_durable_workflow_4a4e904d-ec22-4d1e-8cb9-77649632ea6b",
+                           "costOwnership":  "derived"
+                       },
+    "llmAttribution":  {
+                           "authMethod":  "api_key",
+                           "apiKeyFingerprint":  "75a8d0ca29befeac",
+                           "apiKeyId":  "82cd42be-d31e-4be6-88c2-a270f07e09b2"
+                       },
+    "status":  "completed",
+    "input":  {
+                  "title":  "BTE location pristine back",
+                  "mediaReferences":  [
+                                          {
+                                              "kind":  "image",
+                                              "url":  "https://media-input.sogni.ai/2026-12-28/bte-type-back-pristine-ee438224b3/referenceImage.png?verify=1798416000-khgDdacnjpRJzh0b8D-OznXzSOE0Db_GRbZOlek9oiU"
+                                          }
+                                      ],
+                  "steps":  [
+                                {
+                                    "id":  "edit",
+                                    "toolName":  "edit_image",
+                                    "arguments":  {
+                                                      "width":  2448,
+                                                      "sourceImageIndex":  0,
+                                                      "gptImageQuality":  "high",
+                                                      "outputFormat":  "png",
+                                                      "height":  3264,
+                                                      "gptImageBackground":  "transparent",
+                                                      "model":  "gpt-image-2.6-sunburst",
+                                                      "prompt":  "Edit picture 1. Keep the same single pristine backside card, same 3:4 silhouette, same outer frame language, same wear, metal, and tech.\r\n\r\nChange only the type identifier color from olive/green to brown. The identifier can stay on the inner rail, inset, or accent. Do not paint the whole frame brown. Keep metal relations: Crude has no polished highlight, Plain is steel, Good is copper, Superior is silver, Pristine is gold. Keep Location brown distinct from Good copper metal.\r\n\r\nKeep one continuous open interior. No name window, no art window, no rules window, no spacer, no XP housing, no static plaque.\r\n\r\nKeep the background outside the card as real transparency. Keep the single interior field as real transparency. No chroma key. No painted checkerboard. No paper, no parchment, no text, no stats, no icons, no numbers, no letters, no captions, no watermark.",
+                                                      "gptImageComplexity":  "high"
+                                                  }
+                                }
+                            ],
+                  "tokenType":  "spark",
+                  "assetManifest":  {
+                                        "assets":  [
+
+                                                   ],
+                                        "next_index":  1,
+                                        "updated_at":  "2026-12-28T21:53:07.683Z"
+                                    }
+              },
+    "plan":  {
+                 "workflowId":  "wf_durable_workflow_4a4e904d-ec22-4d1e-8cb9-77649632ea6b",
+                 "status":  "completed",
+                 "backbone":  {
+                                  "schemaVersion":  "2026-07-18.1",
+                                  "modelKnowledgeVersion":  "2026-07-18.1",
+                                  "routingPolicyVersion":  "2026-04-27.1"
+                              },
+                 "title":  "BTE location pristine back",
+                 "input":  {
+                               "title":  "BTE location pristine back",
+                               "mediaReferences":  [
+                                                       {
+                                                           "kind":  "image",
+                                                           "url":  "https://media-input.sogni.ai/2026-12-28/bte-type-back-pristine-ee438224b3/referenceImage.png?verify=1798416000-khgDdacnjpRJzh0b8D-OznXzSOE0Db_GRbZOlek9oiU"
+                                                       }
+                                                   ],
+                               "steps":  [
+                                             {
+                                                 "id":  "edit",
+                                                 "toolName":  "edit_image",
+                                                 "arguments":  {
+                                                                   "width":  2448,
+                                                                   "sourceImageIndex":  0,
+                                                                   "gptImageQuality":  "high",
+                                                                   "outputFormat":  "png",
+                                                                   "height":  3264,
+                                                                   "gptImageBackground":  "transparent",
+                                                                   "model":  "gpt-image-2.6-sunburst",
+                                                                   "prompt":  "Edit picture 1. Keep the same single pristine backside card, same 3:4 silhouette, same outer frame language, same wear, metal, and tech.\r\n\r\nChange only the type identifier color from olive/green to brown. The identifier can stay on the inner rail, inset, or accent. Do not paint the whole frame brown. Keep metal relations: Crude has no polished highlight, Plain is steel, Good is copper, Superior is silver, Pristine is gold. Keep Location brown distinct from Good copper metal.\r\n\r\nKeep one continuous open interior. No name window, no art window, no rules window, no spacer, no XP housing, no static plaque.\r\n\r\nKeep the background outside the card as real transparency. Keep the single interior field as real transparency. No chroma key. No painted checkerboard. No paper, no parchment, no text, no stats, no icons, no numbers, no letters, no captions, no watermark.",
+                                                                   "gptImageComplexity":  "high"
+                                                               }
+                                             }
+                                         ],
+                               "tokenType":  "spark",
+                               "assetManifest":  {
+                                                     "assets":  [
+
+                                                                ],
+                                                     "next_index":  1,
+                                                     "updated_at":  "2026-12-28T21:53:07.683Z"
+                                                 }
+                           },
+                 "steps":  [
+                               {
+                                   "id":  "edit",
+                                   "sequence":  0,
+                                   "toolName":  "edit_image",
+                                   "arguments":  {
+                                                     "width":  2448,
+                                                     "sourceImageIndex":  0,
+                                                     "gptImageQuality":  "high",
+                                                     "outputFormat":  "png",
+                                                     "height":  3264,
+                                                     "gptImageBackground":  "transparent",
+                                                     "model":  "gpt-image-2.6-sunburst",
+                                                     "prompt":  "Edit picture 1. Keep the same single pristine backside card, same 3:4 silhouette, same outer frame language, same wear, metal, and tech.\r\n\r\nChange only the type identifier color from olive/green to brown. The identifier can stay on the inner rail, inset, or accent. Do not paint the whole frame brown. Keep metal relations: Crude has no polished highlight, Plain is steel, Good is copper, Superior is silver, Pristine is gold. Keep Location brown distinct from Good copper metal.\r\n\r\nKeep one continuous open interior. No name window, no art window, no rules window, no spacer, no XP housing, no static plaque.\r\n\r\nKeep the background outside the card as real transparency. Keep the single interior field as real transparency. No chroma key. No painted checkerboard. No paper, no parchment, no text, no stats, no icons, no numbers, no letters, no captions, no watermark.",
+                                                     "gptImageComplexity":  "high"
+                                                 }
+                               }
+                           ],
+                 "events":  [
+                                {
+                                    "id":  "evt_edit_started",
+                                    "workflowId":  "wf_durable_workflow_4a4e904d-ec22-4d1e-8cb9-77649632ea6b",
+                                    "sequence":  0,
+                                    "timestamp":  "2026-12-28T21:53:48.889Z",
+                                    "type":  "step_started",
+                                    "status":  "running",
+                                    "message":  "Executing edit_image",
+                                    "data":  {
+                                                 "stepId":  "edit",
+                                                 "toolName":  "edit_image"
+                                             }
+                                },
+                                {
+                                    "id":  "evt_edit_completed",
+                                    "workflowId":  "wf_durable_workflow_4a4e904d-ec22-4d1e-8cb9-77649632ea6b",
+                                    "sequence":  1,
+                                    "timestamp":  "2026-12-28T21:53:48.889Z",
+                                    "type":  "step_completed",
+                                    "status":  "completed",
+                                    "message":  "Completed edit_image",
+                                    "data":  {
+                                                 "stepId":  "edit",
+                                                 "toolName":  "edit_image",
+                                                 "artifactIds":  [
+                                                                     "art_wf_durable_workflow_4a4e904d-ec22-4d1e-8cb9-77649632ea6b_edit_1"
+                                                                 ],
+                                                 "billingPreview":  {
+                                                                        "authority":  "sogni-api",
+                                                                        "status":  "available",
+                                                                        "source":  "sdk-estimate-cost",
+                                                                        "requested":  {
+                                                                                          "model":  "gpt-image-2.6-sunburst",
+                                                                                          "imageCount":  1,
+                                                                                          "stepCount":  1,
+                                                                                          "previewCount":  0,
+                                                                                          "cnEnabled":  false,
+                                                                                          "tokenType":  "spark",
+                                                                                          "network":  "fast",
+                                                                                          "guidance":  1,
+                                                                                          "contextImages":  1,
+                                                                                          "width":  2448,
+                                                                                          "height":  3264,
+                                                                                          "gptImageQuality":  "high",
+                                                                                          "outputFormat":  "png",
+                                                                                          "gptImageComplexity":  "high"
+                                                                                      },
+                                                                        "quote":  {
+                                                                                      "token":  "39.87424",
+                                                                                      "usd":  "0.1993712"
+                                                                                  }
+                                                                    },
+                                                 "billingActual":  {
+                                                                       "authority":  "sogni-api",
+                                                                       "status":  "available",
+                                                                       "projectId":  "C24A1D89-6587-45C3-B461-0C9B6DA7D7CC",
+                                                                       "project":  {
+                                                                                       "source":  "sogni-project",
+                                                                                       "projectId":  "C24A1D89-6587-45C3-B461-0C9B6DA7D7CC",
+                                                                                       "projectSID":  44150385,
+                                                                                       "status":  "completed",
+                                                                                       "reason":  "allJobsCompleted",
+                                                                                       "network":  "fast",
+                                                                                       "tokenType":  "spark",
+                                                                                       "provider":  "etherlink",
+                                                                                       "txId":  "1798494791535-0",
+                                                                                       "costEstimate":  "@{rate=; quote=}",
+                                                                                       "costActual":  "@{costInRenderSec=60; costInUSD=0.189027579999999999; costInToken=37.805515999999999988; costInSpark=37.805515999999999988; costInSogni=32.213289025221540548}",
+                                                                                       "completedWorkerJobs":  ""
+                                                                                   },
+                                                                       "settlement":  {
+                                                                                          "status":  "project-cost-actual-available",
+                                                                                          "source":  "sogni-project",
+                                                                                          "txId":  "1798494791535-0",
+                                                                                          "tokenType":  "spark",
+                                                                                          "provider":  "etherlink"
+                                                                                      }
+                                                                   }
+                                             }
+                                }
+                            ],
+                 "artifacts":  [
+                                   {
+                                       "id":  "art_wf_durable_workflow_4a4e904d-ec22-4d1e-8cb9-77649632ea6b_edit_1",
+                                       "kind":  "image",
+                                       "url":  "https://media.sogni.ai/vendor/openai/gpt-image-2/2026-12-28/C24A1D89-6587-45C3-B461-0C9B6DA7D7CC-0.png?verify=1798416000-9X4E4PJXsz-W3gZm7ZVbWzhTjT6OzfSyMxasStTU-0g",
+                                       "mimeType":  "image/png",
+                                       "width":  2448,
+                                       "height":  3264,
+                                       "toolName":  "edit_image",
+                                       "stepId":  "edit",
+                                       "metadata":  {
+                                                        "modelId":  "gpt-image-2.6-sunburst",
+                                                        "projectId":  "C24A1D89-6587-45C3-B461-0C9B6DA7D7CC"
+                                                    }
+                                   }
+                               ],
+                 "timestamps":  {
+                                    "createdAt":  "2026-12-28T21:53:07.674Z",
+                                    "updatedAt":  "2026-12-28T21:53:48.911Z",
+                                    "completedAt":  "2026-12-28T21:53:48.904Z"
+                                },
+                 "quality":  {
+                                 "postflightAudits":  [
+                                                          {
+                                                              "id":  "audit_wf_durable_workflow_4a4e904d-ec22-4d1e-8cb9-77649632ea6b_edit_0",
+                                                              "workflowId":  "wf_durable_workflow_4a4e904d-ec22-4d1e-8cb9-77649632ea6b",
+                                                              "stepId":  "edit",
+                                                              "timestamp":  "2026-12-28T21:53:48.897Z",
+                                                              "ok":  true,
+                                                              "expectedCount":  1,
+                                                              "producedCount":  1,
+                                                              "fatalIssues":  [
+
+                                                                              ],
+                                                              "minorIssues":  [
+
+                                                                              ],
+                                                              "warnings":  [
+                                                                               "audit_rules_applied:1/1"
+                                                                           ]
+                                                          }
+                                                      ]
+                             }
+             },
+    "steps":  [
+                  {
+                      "id":  "edit",
+                      "workflowId":  "wf_durable_workflow_4a4e904d-ec22-4d1e-8cb9-77649632ea6b",
+                      "sequence":  0,
+                      "status":  "completed",
+                      "backbone":  {
+                                       "schemaVersion":  "2026-07-18.1",
+                                       "modelKnowledgeVersion":  "2026-07-18.1",
+                                       "routingPolicyVersion":  "2026-04-27.1"
+                                   },
+                      "implementation":  {
+                                             "runtime":  "sogni-api",
+                                             "version":  "5bd38dc39185-20261228T122037Z"
+                                         },
+                      "tool":  {
+                                   "name":  "edit_image",
+                                   "schemaVersion":  "2026-07-18.1"
+                               },
+                      "input":  {
+                                    "arguments":  {
+                                                      "width":  2448,
+                                                      "sourceImageIndex":  0,
+                                                      "gptImageQuality":  "high",
+                                                      "outputFormat":  "png",
+                                                      "height":  3264,
+                                                      "gptImageBackground":  "transparent",
+                                                      "model":  "gpt-image-2.6-sunburst",
+                                                      "prompt":  "Edit picture 1. Keep the same single pristine backside card, same 3:4 silhouette, same outer frame language, same wear, metal, and tech.\r\n\r\nChange only the type identifier color from olive/green to brown. The identifier can stay on the inner rail, inset, or accent. Do not paint the whole frame brown. Keep metal relations: Crude has no polished highlight, Plain is steel, Good is copper, Superior is silver, Pristine is gold. Keep Location brown distinct from Good copper metal.\r\n\r\nKeep one continuous open interior. No name window, no art window, no rules window, no spacer, no XP housing, no static plaque.\r\n\r\nKeep the background outside the card as real transparency. Keep the single interior field as real transparency. No chroma key. No painted checkerboard. No paper, no parchment, no text, no stats, no icons, no numbers, no letters, no captions, no watermark.",
+                                                      "gptImageComplexity":  "high"
+                                                  },
+                                    "normalizedArguments":  {
+                                                                "width":  2448,
+                                                                "sourceImageIndex":  0,
+                                                                "gptImageQuality":  "high",
+                                                                "outputFormat":  "png",
+                                                                "height":  3264,
+                                                                "gptImageBackground":  "transparent",
+                                                                "model":  "gpt-image-2.6-sunburst",
+                                                                "prompt":  "Edit picture 1. Keep the same single pristine backside card, same 3:4 silhouette, same outer frame language, same wear, metal, and tech.\r\n\r\nChange only the type identifier color from olive/green to brown. The identifier can stay on the inner rail, inset, or accent. Do not paint the whole frame brown. Keep metal relations: Crude has no polished highlight, Plain is steel, Good is copper, Superior is silver, Pristine is gold. Keep Location brown distinct from Good copper metal.\r\n\r\nKeep one continuous open interior. No name window, no art window, no rules window, no spacer, no XP housing, no static plaque.\r\n\r\nKeep the background outside the card as real transparency. Keep the single interior field as real transparency. No chroma key. No painted checkerboard. No paper, no parchment, no text, no stats, no icons, no numbers, no letters, no captions, no watermark.",
+                                                                "gptImageComplexity":  "high",
+                                                                "numberOfMedia":  1,
+                                                                "tokenType":  "spark"
+                                                            }
+                                },
+                      "generation":  {
+                                         "selectedModel":  "gpt-image-2.6-sunburst",
+                                         "params":  {
+                                                        "type":  "image",
+                                                        "modelId":  "gpt-image-2.6-sunburst",
+                                                        "positivePrompt":  "Edit picture 1. Keep the same single pristine backside card, same 3:4 silhouette, same outer frame language, same wear, metal, and tech.\r\n\r\nChange only the type identifier color from olive/green to brown. The identifier can stay on the inner rail, inset, or accent. Do not paint the whole frame brown. Keep metal relations: Crude has no polished highlight, Plain is steel, Good is copper, Superior is silver, Pristine is gold. Keep Location brown distinct from Good copper metal.\r\n\r\nKeep one continuous open interior. No name window, no art window, no rules window, no spacer, no XP housing, no static plaque.\r\n\r\nKeep the background outside the card as real transparency. Keep the single interior field as real transparency. No chroma key. No painted checkerboard. No paper, no parchment, no text, no stats, no icons, no numbers, no letters, no captions, no watermark.",
+                                                        "numberOfMedia":  1,
+                                                        "width":  2448,
+                                                        "height":  3264,
+                                                        "contextImages":  [
+                                                                              "[Blob]"
+                                                                          ],
+                                                        "gptImageQuality":  "high",
+                                                        "gptImageBackground":  "transparent",
+                                                        "gptImageComplexity":  "high",
+                                                        "outputFormat":  "png",
+                                                        "steps":  1,
+                                                        "guidance":  1,
+                                                        "numberOfPreviews":  0,
+                                                        "tokenType":  "spark"
+                                                    }
+                                     },
+                      "routing":  {
+                                      "selectedBy":  "requested-or-fallback",
+                                      "reasons":  [
+                                                      "requested model \"gpt-image-2.6-sunburst\" resolved to \"gpt-image-2.6-sunburst\""
+                                                  ],
+                                      "alternatives":  [
+                                                           {
+                                                               "modelId":  "gpt-image-2.6-sunburst",
+                                                               "available":  true,
+                                                               "reason":  "executed model"
+                                                           }
+                                                       ]
+                                  },
+                      "cost":  {
+                                   "estimate":  {
+                                                    "costClass":  "image.standard",
+                                                    "unit":  "image",
+                                                    "quantity":  1
+                                                },
+                                   "actual":  {
+                                                  "authority":  "sogni-api",
+                                                  "status":  "available",
+                                                  "projectId":  "C24A1D89-6587-45C3-B461-0C9B6DA7D7CC",
+                                                  "project":  {
+                                                                  "source":  "sogni-project",
+                                                                  "projectId":  "C24A1D89-6587-45C3-B461-0C9B6DA7D7CC",
+                                                                  "projectSID":  44150385,
+                                                                  "status":  "completed",
+                                                                  "reason":  "allJobsCompleted",
+                                                                  "network":  "fast",
+                                                                  "tokenType":  "spark",
+                                                                  "provider":  "etherlink",
+                                                                  "txId":  "1798494791535-0",
+                                                                  "costEstimate":  {
+                                                                                       "rate":  "@{costPerBaseHQRenderInUSD=0.005; marketUSDPriceSogni=0.005868; network=fast; networkCostMultiplier=1}",
+                                                                                       "quote":  "@{model=; job=; project=}"
+                                                                                   },
+                                                                  "costActual":  {
+                                                                                     "costInRenderSec":  "60",
+                                                                                     "costInUSD":  "0.189027579999999999",
+                                                                                     "costInToken":  "37.805515999999999988",
+                                                                                     "costInSpark":  "37.805515999999999988",
+                                                                                     "costInSogni":  "32.213289025221540548"
+                                                                                 },
+                                                                  "completedWorkerJobs":  [
+                                                                                              "@{id=C24A1D89-6587-45C3-B461-0C9B6DA7D7CC-0; SID=44150385-1; network=fast; costActual=}"
+                                                                                          ]
+                                                              },
+                                                  "settlement":  {
+                                                                     "status":  "project-cost-actual-available",
+                                                                     "source":  "sogni-project",
+                                                                     "txId":  "1798494791535-0",
+                                                                     "tokenType":  "spark",
+                                                                     "provider":  "etherlink"
+                                                                 }
+                                              }
+                               },
+                      "artifacts":  [
+                                        {
+                                            "id":  "art_wf_durable_workflow_4a4e904d-ec22-4d1e-8cb9-77649632ea6b_edit_1",
+                                            "kind":  "image",
+                                            "url":  "https://media.sogni.ai/vendor/openai/gpt-image-2/2026-12-28/C24A1D89-6587-45C3-B461-0C9B6DA7D7CC-0.png?verify=1798416000-9X4E4PJXsz-W3gZm7ZVbWzhTjT6OzfSyMxasStTU-0g",
+                                            "mimeType":  "image/png",
+                                            "width":  2448,
+                                            "height":  3264,
+                                            "toolName":  "edit_image",
+                                            "stepId":  "edit",
+                                            "metadata":  {
+                                                             "modelId":  "gpt-image-2.6-sunburst",
+                                                             "projectId":  "C24A1D89-6587-45C3-B461-0C9B6DA7D7CC"
+                                                         }
+                                        }
+                                    ],
+                      "idempotencyKey":  "wf_durable_workflow_4a4e904d-ec22-4d1e-8cb9-77649632ea6b:edit:v1",
+                      "retry":  {
+                                    "count":  0,
+                                    "classification":  "none"
+                                },
+                      "timestamps":  {
+                                         "createdAt":  "2026-12-28T21:53:48.889Z",
+                                         "updatedAt":  "2026-12-28T21:53:48.889Z",
+                                         "completedAt":  "2026-12-28T21:53:48.889Z"
+                                     }
+                  }
+              ],
+    "events":  [
+                   {
+                       "id":  "evt_wf_durable_workflow_4a4e904d-ec22-4d1e-8cb9-77649632ea6b_lease_lease_wf_durable_workflow_4a4e904d-ec22-4d1e-8cb9-77649632ea6b_a66146fc-463e-4cdd-99ed-ef1b7de85bdc",
+                       "workflowId":  "wf_durable_workflow_4a4e904d-ec22-4d1e-8cb9-77649632ea6b",
+                       "sequence":  0,
+                       "timestamp":  "2026-12-28T21:53:07.686Z",
+                       "type":  "workflow_progress",
+                       "status":  "running",
+                       "message":  "Workflow lease acquired by executor",
+                       "data":  {
+                                    "leaseId":  "lease_wf_durable_workflow_4a4e904d-ec22-4d1e-8cb9-77649632ea6b_a66146fc-463e-4cdd-99ed-ef1b7de85bdc",
+                                    "ownerId":  "sogni-api:local:1763078",
+                                    "expiresAt":  "2026-12-28T21:55:07.686Z",
+                                    "recovering":  false
+                                }
+                   },
+                   {
+                       "id":  "evt_edit_started",
+                       "workflowId":  "wf_durable_workflow_4a4e904d-ec22-4d1e-8cb9-77649632ea6b",
+                       "sequence":  0,
+                       "timestamp":  "2026-12-28T21:53:48.889Z",
+                       "type":  "step_started",
+                       "status":  "running",
+                       "message":  "Executing edit_image",
+                       "data":  {
+                                    "stepId":  "edit",
+                                    "toolName":  "edit_image"
+                                }
+                   },
+                   {
+                       "id":  "evt_edit_completed",
+                       "workflowId":  "wf_durable_workflow_4a4e904d-ec22-4d1e-8cb9-77649632ea6b",
+                       "sequence":  1,
+                       "timestamp":  "2026-12-28T21:53:48.889Z",
+                       "type":  "step_completed",
+                       "status":  "completed",
+                       "message":  "Completed edit_image",
+                       "data":  {
+                                    "stepId":  "edit",
+                                    "toolName":  "edit_image",
+                                    "artifactIds":  [
+                                                        "art_wf_durable_workflow_4a4e904d-ec22-4d1e-8cb9-77649632ea6b_edit_1"
+                                                    ],
+                                    "billingPreview":  {
+                                                           "authority":  "sogni-api",
+                                                           "status":  "available",
+                                                           "source":  "sdk-estimate-cost",
+                                                           "requested":  {
+                                                                             "model":  "gpt-image-2.6-sunburst",
+                                                                             "imageCount":  1,
+                                                                             "stepCount":  1,
+                                                                             "previewCount":  0,
+                                                                             "cnEnabled":  false,
+                                                                             "startingImageStrength":  null,
+                                                                             "tokenType":  "spark",
+                                                                             "network":  "fast",
+                                                                             "guidance":  1,
+                                                                             "contextImages":  1,
+                                                                             "width":  2448,
+                                                                             "height":  3264,
+                                                                             "gptImageQuality":  "high",
+                                                                             "outputFormat":  "png",
+                                                                             "gptImageComplexity":  "high"
+                                                                         },
+                                                           "quote":  {
+                                                                         "token":  "39.87424",
+                                                                         "usd":  "0.1993712"
+                                                                     }
+                                                       },
+                                    "billingActual":  {
+                                                          "authority":  "sogni-api",
+                                                          "status":  "available",
+                                                          "projectId":  "C24A1D89-6587-45C3-B461-0C9B6DA7D7CC",
+                                                          "project":  {
+                                                                          "source":  "sogni-project",
+                                                                          "projectId":  "C24A1D89-6587-45C3-B461-0C9B6DA7D7CC",
+                                                                          "projectSID":  44150385,
+                                                                          "status":  "completed",
+                                                                          "reason":  "allJobsCompleted",
+                                                                          "network":  "fast",
+                                                                          "tokenType":  "spark",
+                                                                          "provider":  "etherlink",
+                                                                          "txId":  "1798494791535-0",
+                                                                          "costEstimate":  {
+                                                                                               "rate":  "@{costPerBaseHQRenderInUSD=0.005; marketUSDPriceSogni=0.005868; network=fast; networkCostMultiplier=1}",
+                                                                                               "quote":  "@{model=; job=; project=}"
+                                                                                           },
+                                                                          "costActual":  {
+                                                                                             "costInRenderSec":  "60",
+                                                                                             "costInUSD":  "0.189027579999999999",
+                                                                                             "costInToken":  "37.805515999999999988",
+                                                                                             "costInSpark":  "37.805515999999999988",
+                                                                                             "costInSogni":  "32.213289025221540548"
+                                                                                         },
+                                                                          "completedWorkerJobs":  [
+                                                                                                      "@{id=C24A1D89-6587-45C3-B461-0C9B6DA7D7CC-0; SID=44150385-1; network=fast; costActual=}"
+                                                                                                  ]
+                                                                      },
+                                                          "settlement":  {
+                                                                             "status":  "project-cost-actual-available",
+                                                                             "source":  "sogni-project",
+                                                                             "txId":  "1798494791535-0",
+                                                                             "tokenType":  "spark",
+                                                                             "provider":  "etherlink"
+                                                                         }
+                                                      }
+                                }
+                   }
+               ],
+    "artifacts":  [
+                      {
+                          "id":  "art_wf_durable_workflow_4a4e904d-ec22-4d1e-8cb9-77649632ea6b_edit_1",
+                          "kind":  "image",
+                          "url":  "https://media.sogni.ai/vendor/openai/gpt-image-2/2026-12-28/C24A1D89-6587-45C3-B461-0C9B6DA7D7CC-0.png?verify=1798416000-9X4E4PJXsz-W3gZm7ZVbWzhTjT6OzfSyMxasStTU-0g",
+                          "mimeType":  "image/png",
+                          "width":  2448,
+                          "height":  3264,
+                          "toolName":  "edit_image",
+                          "stepId":  "edit",
+                          "metadata":  {
+                                           "modelId":  "gpt-image-2.6-sunburst",
+                                           "projectId":  "C24A1D89-6587-45C3-B461-0C9B6DA7D7CC"
+                                       }
+                      }
+                  ],
+    "billingPreviews":  [
+                            {
+                                "id":  "edit",
+                                "authority":  "sogni-api",
+                                "estimate":  {
+                                                 "costClass":  "image.standard",
+                                                 "unit":  "image",
+                                                 "quantity":  1
+                                             },
+                                "preview":  {
+                                                "authority":  "sogni-api",
+                                                "status":  "available",
+                                                "source":  "sdk-estimate-cost",
+                                                "requested":  {
+                                                                  "model":  "gpt-image-2.6-sunburst",
+                                                                  "imageCount":  1,
+                                                                  "stepCount":  1,
+                                                                  "previewCount":  0,
+                                                                  "cnEnabled":  false,
+                                                                  "startingImageStrength":  null,
+                                                                  "tokenType":  "spark",
+                                                                  "network":  "fast",
+                                                                  "guidance":  1,
+                                                                  "contextImages":  1,
+                                                                  "width":  2448,
+                                                                  "height":  3264,
+                                                                  "gptImageQuality":  "high",
+                                                                  "outputFormat":  "png",
+                                                                  "gptImageComplexity":  "high"
+                                                              },
+                                                "quote":  {
+                                                              "token":  "39.87424",
+                                                              "usd":  "0.1993712"
+                                                          }
+                                            },
+                                "actual":  {
+                                               "authority":  "sogni-api",
+                                               "status":  "available",
+                                               "projectId":  "C24A1D89-6587-45C3-B461-0C9B6DA7D7CC",
+                                               "project":  {
+                                                               "source":  "sogni-project",
+                                                               "projectId":  "C24A1D89-6587-45C3-B461-0C9B6DA7D7CC",
+                                                               "projectSID":  44150385,
+                                                               "status":  "completed",
+                                                               "reason":  "allJobsCompleted",
+                                                               "network":  "fast",
+                                                               "tokenType":  "spark",
+                                                               "provider":  "etherlink",
+                                                               "txId":  "1798494791535-0",
+                                                               "costEstimate":  {
+                                                                                    "rate":  {
+                                                                                                 "costPerBaseHQRenderInUSD":  "0.005",
+                                                                                                 "marketUSDPriceSogni":  "0.005868",
+                                                                                                 "network":  "fast",
+                                                                                                 "networkCostMultiplier":  "1"
+                                                                                             },
+                                                                                    "quote":  {
+                                                                                                  "model":  "@{weight=0.695249130938586326}",
+                                                                                                  "job":  "@{costInRenderSec=60; costInUSD=0.19133114; costInToken=38.266228; costInSpark=38.266228; costInSogni=32.605852079072937968; calculatedStepCount=1}",
+                                                                                                  "project":  "@{costInRenderSec=60; costInUSD=0.19133114; costInToken=38.266228; costInSpark=38.266228; costInSogni=32.605852079072937968}"
+                                                                                              }
+                                                                                },
+                                                               "costActual":  {
+                                                                                  "costInRenderSec":  "60",
+                                                                                  "costInUSD":  "0.189027579999999999",
+                                                                                  "costInToken":  "37.805515999999999988",
+                                                                                  "costInSpark":  "37.805515999999999988",
+                                                                                  "costInSogni":  "32.213289025221540548"
+                                                                              },
+                                                               "completedWorkerJobs":  [
+                                                                                           {
+                                                                                               "id":  "C24A1D89-6587-45C3-B461-0C9B6DA7D7CC-0",
+                                                                                               "SID":  "44150385-1",
+                                                                                               "network":  "fast",
+                                                                                               "costActual":  "@{costInRenderSec=60; costInUSD=0.189027579999999999; costInToken=37.805515999999999988; costInSpark=37.805515999999999988; costInSogni=32.213289025221540548}"
+                                                                                           }
+                                                                                       ]
+                                                           },
+                                               "settlement":  {
+                                                                  "status":  "project-cost-actual-available",
+                                                                  "source":  "sogni-project",
+                                                                  "txId":  "1798494791535-0",
+                                                                  "tokenType":  "spark",
+                                                                  "provider":  "etherlink"
+                                                              }
+                                           }
+                            }
+                        ],
+    "dispatchLedgerVersion":  1,
+    "createTime":  1798494787676,
+    "updateTime":  1798494828911,
+    "dispatchLedger":  [
+                           {
+                               "entryId":  "edit:1:985b423b-b0f2-4849-bc85-82a5e00af4d2",
+                               "toolCallId":  "wf_durable_workflow_4a4e904d-ec22-4d1e-8cb9-77649632ea6b_edit",
+                               "toolName":  "edit_image",
+                               "stepId":  "edit",
+                               "attempt":  1,
+                               "state":  "resolved",
+                               "projectIds":  [
+                                                  "C24A1D89-6587-45C3-B461-0C9B6DA7D7CC"
+                                              ],
+                               "appSource":  "beyond-the-end-art-pipe",
+                               "createdAt":  1798494787702,
+                               "updatedAt":  1798494828894,
+                               "createStartedAt":  1798494788793,
+                               "result":  {
+                                              "content":  "{\"success\":true,\"message\":\"Successfully generated 1 image using gpt-image-2.6-sunburst. The result is already displayed to the user. Do NOT include any URLs or links in your response.\",\"mediaType\":\"image\",\"resultCount\":1,\"startIndex\":0,\"indices\":[0]}",
+                                              "mediaUrls":  [
+                                                                {
+                                                                    "url":  "https://media.sogni.ai/vendor/openai/gpt-image-2/2026-12-28/C24A1D89-6587-45C3-B461-0C9B6DA7D7CC-0.png?verify=1798416000-9X4E4PJXsz-W3gZm7ZVbWzhTjT6OzfSyMxasStTU-0g",
+                                                                    "mediaType":  "image",
+                                                                    "width":  2448,
+                                                                    "height":  3264,
+                                                                    "modelKey":  "gpt-image-2.6-sunburst",
+                                                                    "modelDisplayName":  "GPT Image 2.6 Sunburst",
+                                                                    "toolName":  "edit_image"
+                                                                }
+                                                            ],
+                                              "creativeAgent":  {
+                                                                    "workflowId":  "wf_durable_workflow_4a4e904d-ec22-4d1e-8cb9-77649632ea6b",
+                                                                    "status":  "completed",
+                                                                    "step":  {
+                                                                                 "id":  "edit",
+                                                                                 "workflowId":  "wf_durable_workflow_4a4e904d-ec22-4d1e-8cb9-77649632ea6b",
+                                                                                 "sequence":  0,
+                                                                                 "status":  "completed",
+                                                                                 "backbone":  {
+                                                                                                  "schemaVersion":  "2026-07-18.1",
+                                                                                                  "modelKnowledgeVersion":  "2026-07-18.1",
+                                                                                                  "routingPolicyVersion":  "2026-04-27.1"
+                                                                                              },
+                                                                                 "implementation":  {
+                                                                                                        "runtime":  "sogni-api",
+                                                                                                        "version":  "5bd38dc39185-20261228T122037Z"
+                                                                                                    },
+                                                                                 "tool":  {
+                                                                                              "name":  "edit_image",
+                                                                                              "schemaVersion":  "2026-07-18.1"
+                                                                                          },
+                                                                                 "input":  {
+                                                                                               "arguments":  "@{width=2448; sourceImageIndex=0; gptImageQuality=high; outputFormat=png; height=3264; gptImageBackground=transparent; model=gpt-image-2.6-sunburst; prompt=Edit picture 1. Keep the same single pristine backside card, same 3:4 silhouette, same outer frame language, same wear, metal, and tech.\r\n\r\nChange only the type identifier color from olive/green to brown. The identifier can stay on the inner rail, inset, or accent. Do not paint the whole frame brown. Keep metal relations: Crude has no polished highlight, Plain is steel, Good is copper, Superior is silver, Pristine is gold. Keep Location brown distinct from Good copper metal.\r\n\r\nKeep one continuous open interior. No name window, no art window, no rules window, no spacer, no XP housing, no static plaque.\r\n\r\nKeep the background outside the card as real transparency. Keep the single interior field as real transparency. No chroma key. No painted checkerboard. No paper, no parchment, no text, no stats, no icons, no numbers, no letters, no captions, no watermark.; gptImageComplexity=high}",
+                                                                                               "normalizedArguments":  "@{width=2448; sourceImageIndex=0; gptImageQuality=high; outputFormat=png; height=3264; gptImageBackground=transparent; model=gpt-image-2.6-sunburst; prompt=Edit picture 1. Keep the same single pristine backside card, same 3:4 silhouette, same outer frame language, same wear, metal, and tech.\r\n\r\nChange only the type identifier color from olive/green to brown. The identifier can stay on the inner rail, inset, or accent. Do not paint the whole frame brown. Keep metal relations: Crude has no polished highlight, Plain is steel, Good is copper, Superior is silver, Pristine is gold. Keep Location brown distinct from Good copper metal.\r\n\r\nKeep one continuous open interior. No name window, no art window, no rules window, no spacer, no XP housing, no static plaque.\r\n\r\nKeep the background outside the card as real transparency. Keep the single interior field as real transparency. No chroma key. No painted checkerboard. No paper, no parchment, no text, no stats, no icons, no numbers, no letters, no captions, no watermark.; gptImageComplexity=high; numberOfMedia=1; tokenType=spark}"
+                                                                                           },
+                                                                                 "generation":  {
+                                                                                                    "selectedModel":  "gpt-image-2.6-sunburst",
+                                                                                                    "params":  "@{type=image; modelId=gpt-image-2.6-sunburst; positivePrompt=Edit picture 1. Keep the same single pristine backside card, same 3:4 silhouette, same outer frame language, same wear, metal, and tech.\r\n\r\nChange only the type identifier color from olive/green to brown. The identifier can stay on the inner rail, inset, or accent. Do not paint the whole frame brown. Keep metal relations: Crude has no polished highlight, Plain is steel, Good is copper, Superior is silver, Pristine is gold. Keep Location brown distinct from Good copper metal.\r\n\r\nKeep one continuous open interior. No name window, no art window, no rules window, no spacer, no XP housing, no static plaque.\r\n\r\nKeep the background outside the card as real transparency. Keep the single interior field as real transparency. No chroma key. No painted checkerboard. No paper, no parchment, no text, no stats, no icons, no numbers, no letters, no captions, no watermark.; numberOfMedia=1; width=2448; height=3264; contextImages=System.Object[]; gptImageQuality=high; gptImageBackground=transparent; gptImageComplexity=high; outputFormat=png; steps=1; guidance=1; numberOfPreviews=0; tokenType=spark}"
+                                                                                                },
+                                                                                 "routing":  {
+                                                                                                 "selectedBy":  "requested-or-fallback",
+                                                                                                 "reasons":  "requested model \"gpt-image-2.6-sunburst\" resolved to \"gpt-image-2.6-sunburst\"",
+                                                                                                 "alternatives":  ""
+                                                                                             },
+                                                                                 "cost":  {
+                                                                                              "estimate":  "@{costClass=image.standard; unit=image; quantity=1}",
+                                                                                              "actual":  "@{authority=sogni-api; status=available; projectId=C24A1D89-6587-45C3-B461-0C9B6DA7D7CC; project=; settlement=}"
+                                                                                          },
+                                                                                 "artifacts":  [
+                                                                                                   "@{id=art_wf_durable_workflow_4a4e904d-ec22-4d1e-8cb9-77649632ea6b_edit_1; kind=image; url=https://media.sogni.ai/vendor/openai/gpt-image-2/2026-12-28/C24A1D89-6587-45C3-B461-0C9B6DA7D7CC-0.png?verify=1798416000-9X4E4PJXsz-W3gZm7ZVbWzhTjT6OzfSyMxasStTU-0g; mimeType=image/png; width=2448; height=3264; toolName=edit_image; stepId=edit; metadata=}"
+                                                                                               ],
+                                                                                 "idempotencyKey":  "wf_durable_workflow_4a4e904d-ec22-4d1e-8cb9-77649632ea6b:edit:v1",
+                                                                                 "retry":  {
+                                                                                               "count":  0,
+                                                                                               "classification":  "none"
+                                                                                           },
+                                                                                 "timestamps":  {
+                                                                                                    "createdAt":  "2026-12-28T21:53:48.889Z",
+                                                                                                    "updatedAt":  "2026-12-28T21:53:48.889Z",
+                                                                                                    "completedAt":  "2026-12-28T21:53:48.889Z"
+                                                                                                }
+                                                                             },
+                                                                    "events":  [
+                                                                                   {
+                                                                                       "id":  "evt_edit_started",
+                                                                                       "workflowId":  "wf_durable_workflow_4a4e904d-ec22-4d1e-8cb9-77649632ea6b",
+                                                                                       "sequence":  0,
+                                                                                       "timestamp":  "2026-12-28T21:53:48.889Z",
+                                                                                       "type":  "step_started",
+                                                                                       "status":  "running",
+                                                                                       "message":  "Executing edit_image",
+                                                                                       "data":  "@{stepId=edit; toolName=edit_image}"
+                                                                                   },
+                                                                                   {
+                                                                                       "id":  "evt_edit_completed",
+                                                                                       "workflowId":  "wf_durable_workflow_4a4e904d-ec22-4d1e-8cb9-77649632ea6b",
+                                                                                       "sequence":  1,
+                                                                                       "timestamp":  "2026-12-28T21:53:48.889Z",
+                                                                                       "type":  "step_completed",
+                                                                                       "status":  "completed",
+                                                                                       "message":  "Completed edit_image",
+                                                                                       "data":  "@{stepId=edit; toolName=edit_image; artifactIds=System.Object[]; billingPreview=; billingActual=}"
+                                                                                   }
+                                                                               ],
+                                                                    "artifacts":  [
+                                                                                      {
+                                                                                          "id":  "art_wf_durable_workflow_4a4e904d-ec22-4d1e-8cb9-77649632ea6b_edit_1",
+                                                                                          "kind":  "image",
+                                                                                          "url":  "https://media.sogni.ai/vendor/openai/gpt-image-2/2026-12-28/C24A1D89-6587-45C3-B461-0C9B6DA7D7CC-0.png?verify=1798416000-9X4E4PJXsz-W3gZm7ZVbWzhTjT6OzfSyMxasStTU-0g",
+                                                                                          "mimeType":  "image/png",
+                                                                                          "width":  2448,
+                                                                                          "height":  3264,
+                                                                                          "toolName":  "edit_image",
+                                                                                          "stepId":  "edit",
+                                                                                          "metadata":  "@{modelId=gpt-image-2.6-sunburst; projectId=C24A1D89-6587-45C3-B461-0C9B6DA7D7CC}"
+                                                                                      }
+                                                                                  ],
+                                                                    "billingPreview":  {
+                                                                                           "authority":  "sogni-api",
+                                                                                           "estimate":  {
+                                                                                                            "costClass":  "image.standard",
+                                                                                                            "unit":  "image",
+                                                                                                            "quantity":  1
+                                                                                                        },
+                                                                                           "preview":  {
+                                                                                                           "authority":  "sogni-api",
+                                                                                                           "status":  "available",
+                                                                                                           "source":  "sdk-estimate-cost",
+                                                                                                           "requested":  "@{model=gpt-image-2.6-sunburst; imageCount=1; stepCount=1; previewCount=0; cnEnabled=False; tokenType=spark; network=fast; guidance=1; contextImages=1; width=2448; height=3264; gptImageQuality=high; outputFormat=png; gptImageComplexity=high}",
+                                                                                                           "quote":  "@{token=39.87424; usd=0.1993712}"
+                                                                                                       },
+                                                                                           "actual":  {
+                                                                                                          "authority":  "sogni-api",
+                                                                                                          "status":  "available",
+                                                                                                          "projectId":  "C24A1D89-6587-45C3-B461-0C9B6DA7D7CC",
+                                                                                                          "project":  "@{source=sogni-project; projectId=C24A1D89-6587-45C3-B461-0C9B6DA7D7CC; projectSID=44150385; status=completed; reason=allJobsCompleted; network=fast; tokenType=spark; provider=etherlink; txId=1798494791535-0; costEstimate=; costActual=; completedWorkerJobs=System.Object[]}",
+                                                                                                          "settlement":  "@{status=project-cost-actual-available; source=sogni-project; txId=1798494791535-0; tokenType=spark; provider=etherlink}"
+                                                                                                      }
+                                                                                       }
+                                                                }
+                                          },
+                               "checkpointed":  true
+                           }
+                       ],
+    "billingPreview":  {
+                           "authority":  "sogni-api",
+                           "estimate":  {
+                                            "costClass":  "image.standard",
+                                            "unit":  "image",
+                                            "quantity":  1
+                                        },
+                           "preview":  {
+                                           "authority":  "sogni-api",
+                                           "status":  "available",
+                                           "source":  "sdk-estimate-cost",
+                                           "requested":  {
+                                                             "model":  "gpt-image-2.6-sunburst",
+                                                             "imageCount":  1,
+                                                             "stepCount":  1,
+                                                             "previewCount":  0,
+                                                             "cnEnabled":  false,
+                                                             "tokenType":  "spark",
+                                                             "network":  "fast",
+                                                             "guidance":  1,
+                                                             "contextImages":  1,
+                                                             "width":  2448,
+                                                             "height":  3264,
+                                                             "gptImageQuality":  "high",
+                                                             "outputFormat":  "png",
+                                                             "gptImageComplexity":  "high"
+                                                         },
+                                           "quote":  {
+                                                         "token":  "39.87424",
+                                                         "usd":  "0.1993712"
+                                                     }
+                                       },
+                           "actual":  {
+                                          "authority":  "sogni-api",
+                                          "status":  "available",
+                                          "projectId":  "C24A1D89-6587-45C3-B461-0C9B6DA7D7CC",
+                                          "project":  {
+                                                          "source":  "sogni-project",
+                                                          "projectId":  "C24A1D89-6587-45C3-B461-0C9B6DA7D7CC",
+                                                          "projectSID":  44150385,
+                                                          "status":  "completed",
+                                                          "reason":  "allJobsCompleted",
+                                                          "network":  "fast",
+                                                          "tokenType":  "spark",
+                                                          "provider":  "etherlink",
+                                                          "txId":  "1798494791535-0",
+                                                          "costEstimate":  {
+                                                                               "rate":  {
+                                                                                            "costPerBaseHQRenderInUSD":  "0.005",
+                                                                                            "marketUSDPriceSogni":  "0.005868",
+                                                                                            "network":  "fast",
+                                                                                            "networkCostMultiplier":  "1"
+                                                                                        },
+                                                                               "quote":  {
+                                                                                             "model":  {
+                                                                                                           "weight":  "0.695249130938586326"
+                                                                                                       },
+                                                                                             "job":  {
+                                                                                                         "costInRenderSec":  "60",
+                                                                                                         "costInUSD":  "0.19133114",
+                                                                                                         "costInToken":  "38.266228",
+                                                                                                         "costInSpark":  "38.266228",
+                                                                                                         "costInSogni":  "32.605852079072937968",
+                                                                                                         "calculatedStepCount":  1
+                                                                                                     },
+                                                                                             "project":  {
+                                                                                                             "costInRenderSec":  "60",
+                                                                                                             "costInUSD":  "0.19133114",
+                                                                                                             "costInToken":  "38.266228",
+                                                                                                             "costInSpark":  "38.266228",
+                                                                                                             "costInSogni":  "32.605852079072937968"
+                                                                                                         }
+                                                                                         }
+                                                                           },
+                                                          "costActual":  {
+                                                                             "costInRenderSec":  "60",
+                                                                             "costInUSD":  "0.189027579999999999",
+                                                                             "costInToken":  "37.805515999999999988",
+                                                                             "costInSpark":  "37.805515999999999988",
+                                                                             "costInSogni":  "32.213289025221540548"
+                                                                         },
+                                                          "completedWorkerJobs":  [
+                                                                                      {
+                                                                                          "id":  "C24A1D89-6587-45C3-B461-0C9B6DA7D7CC-0",
+                                                                                          "SID":  "44150385-1",
+                                                                                          "network":  "fast",
+                                                                                          "costActual":  {
+                                                                                                             "costInRenderSec":  "60",
+                                                                                                             "costInUSD":  "0.189027579999999999",
+                                                                                                             "costInToken":  "37.805515999999999988",
+                                                                                                             "costInSpark":  "37.805515999999999988",
+                                                                                                             "costInSogni":  "32.213289025221540548"
+                                                                                                         }
+                                                                                      }
+                                                                                  ]
+                                                      },
+                                          "settlement":  {
+                                                             "status":  "project-cost-actual-available",
+                                                             "source":  "sogni-project",
+                                                             "txId":  "1798494791535-0",
+                                                             "tokenType":  "spark",
+                                                             "provider":  "etherlink"
+                                                         }
+                                      }
+                       },
+    "quality":  {
+                    "postflightAudits":  [
+                                             {
+                                                 "id":  "audit_wf_durable_workflow_4a4e904d-ec22-4d1e-8cb9-77649632ea6b_edit_0",
+                                                 "workflowId":  "wf_durable_workflow_4a4e904d-ec22-4d1e-8cb9-77649632ea6b",
+                                                 "stepId":  "edit",
+                                                 "timestamp":  "2026-12-28T21:53:48.897Z",
+                                                 "ok":  true,
+                                                 "expectedCount":  1,
+                                                 "producedCount":  1,
+                                                 "fatalIssues":  [
+
+                                                                 ],
+                                                 "minorIssues":  [
+
+                                                                 ],
+                                                 "warnings":  [
+                                                                  "audit_rules_applied:1/1"
+                                                              ]
+                                             }
+                                         ]
+                }
+}

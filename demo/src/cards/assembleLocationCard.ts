@@ -1,4 +1,9 @@
-import { FRAME_LAYOUT, frameBoxCss, frameSrc, paperSrc } from "../cardFrame";
+import { frameBoxCss } from "../cardFrame";
+import {
+  seriesStaticFrameSrc,
+  seriesStaticLayout,
+  seriesStaticPaperSrc,
+} from "../seriesFrame";
 import {
   ICON_META,
   chancePoolTooltipDetail,
@@ -22,10 +27,11 @@ export function assembleLocationCard(loc: StarterLocation): HTMLElement {
   root.style.setProperty("--loc-bg", loc.faceBg);
   root.style.setProperty("--loc-fg", loc.faceFg);
 
-  const artCss = frameBoxCss(FRAME_LAYOUT.art);
-  const nameCss = frameBoxCss(FRAME_LAYOUT.name);
-  const themeCss = frameBoxCss(FRAME_LAYOUT.theme);
-  const ioCss = frameBoxCss(FRAME_LAYOUT.io);
+  const layout = seriesStaticLayout("location", loc.quality);
+  const artCss = frameBoxCss(layout.art);
+  const nameCss = frameBoxCss(layout.name);
+  const themeCss = frameBoxCss(layout.theme);
+  const ioCss = frameBoxCss(layout.io);
 
   root.innerHTML = `
     <div class="loc-card-visual">
@@ -101,9 +107,9 @@ export function assembleLocationCard(loc: StarterLocation): HTMLElement {
     height: ioCss.height,
   });
 
-  paper.src = paperSrc(loc.quality);
+  paper.src = seriesStaticPaperSrc("location", loc.quality);
   plate.src = plateSrc(loc);
-  frame.src = frameSrc("location", loc.quality);
+  frame.src = seriesStaticFrameSrc("location", loc.quality);
   nameEl.textContent = loc.cardLabel;
   themeEl.textContent = loc.theme;
 

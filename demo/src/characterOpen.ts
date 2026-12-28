@@ -2,12 +2,16 @@
 
 import {
   FRAME_FACE,
-  FRAME_LAYOUT,
   frameBoxCss,
   frameSrc,
   paperSrc,
   type CardQuality,
 } from "./cardFrame";
+import {
+  seriesStaticLayout,
+  seriesStaticWell,
+  seriesWellBox,
+} from "./seriesFrame";
 
 export const CHARACTER_KIT_SLOTS = [
   { id: "medkit", label: "Medkit" },
@@ -26,6 +30,7 @@ export type CharacterKitSlotId = (typeof CHARACTER_KIT_SLOTS)[number]["id"];
 export type CharacterOpenFaceText = {
   name: string;
   quality: string;
+  qualityId?: import("./cardFrame").CardQuality;
   slot: string;
   level: number;
 };
@@ -648,24 +653,26 @@ export function showCharacterOpen(
         if (slot.faceText) {
           const type = document.createElement("div");
           type.className = "character-open-slot-type";
-          const nameBox = frameBoxCss(FRAME_LAYOUT.name);
+          const itemQuality = slot.faceText.qualityId ?? "plain";
+          const itemLayout = seriesStaticLayout("item", itemQuality);
+          const nameBox = frameBoxCss(itemLayout.name);
           const name = document.createElement("span");
           name.className = "character-open-slot-type-name";
           name.textContent = slot.faceText.name;
           name.style.left = nameBox.left;
           name.style.top = nameBox.top;
-          name.style.width = `${(((FRAME_LAYOUT.level.left - 12 - FRAME_LAYOUT.name.left) / FRAME_FACE.width) * 100).toFixed(3)}%`;
+          name.style.width = nameBox.width;
           name.style.height = nameBox.height;
           const quality = document.createElement("span");
           quality.className = "character-open-slot-type-quality";
           quality.textContent = slot.faceText.quality;
-          quality.style.top = `${(((FRAME_LAYOUT.rules.top + 36) / FRAME_FACE.height) * 100).toFixed(3)}%`;
+          quality.style.top = `${(((itemLayout.rules.top + 36) / FRAME_FACE.height) * 100).toFixed(3)}%`;
           const slotLine = document.createElement("span");
           slotLine.className = "character-open-slot-type-slot";
           slotLine.textContent = slot.faceText.slot;
-          slotLine.style.top = `${(((FRAME_LAYOUT.rules.top + 78) / FRAME_FACE.height) * 100).toFixed(3)}%`;
+          slotLine.style.top = `${(((itemLayout.rules.top + 78) / FRAME_FACE.height) * 100).toFixed(3)}%`;
           type.append(name, quality, slotLine);
-          const levelBox = frameBoxCss(FRAME_LAYOUT.level);
+          const levelBox = frameBoxCss(seriesWellBox(seriesStaticWell("item", itemQuality)));
           const level = document.createElement("span");
           level.className = "character-open-slot-type-level";
           level.textContent = String(slot.faceText.level);

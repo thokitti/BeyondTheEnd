@@ -7,6 +7,8 @@ import {
 import { assembleItemCard } from "./cards/assembleItemCard";
 import { assembleLocationCard } from "./cards/assembleLocationCard";
 import { assembleTemplateCard } from "./cards/assembleTemplateCard";
+import { paintCardBack } from "./cards/paintCardBack";
+import { catalogCardById } from "./cardCatalog";
 import { BLUEPRINT_CARDS } from "./blueprintData";
 import {
   CORNER_CAP_COMPONENTS,
@@ -367,6 +369,57 @@ function repaintDrawnXpCards(stage: HTMLElement): void {
   }
 }
 
+function makeCanvasSlot(paint: () => Promise<HTMLCanvasElement>, caption: string): HTMLElement {
+  const slot = document.createElement("div");
+  slot.className = "card-gallery-slot";
+  const root = document.createElement("article");
+  root.className = "loc-card loc-card-canvas";
+  const canvas = document.createElement("canvas");
+  canvas.className = "loc-card-canvas-face";
+  root.appendChild(canvas);
+  void paint().then((painted) => {
+    canvas.width = painted.width;
+    canvas.height = painted.height;
+    canvas.getContext("2d")?.drawImage(painted, 0, 0);
+  });
+  slot.appendChild(root);
+  const cap = document.createElement("p");
+  cap.className = "card-gallery-caption";
+  cap.textContent = caption;
+  slot.appendChild(cap);
+  return slot;
+}
+
+function addIronManTypeLanes(
+  stage: HTMLElement,
+  seriesId: TemplateCard["seriesId"],
+  title: string,
+): void {
+  stage.appendChild(
+    makeLane(`${title} — static`, (row) => {
+      for (const card of templatesForSeries(seriesId)) {
+        row.appendChild(makeSlot(assembleTemplateCard(card), card.id));
+      }
+    }),
+  );
+  stage.appendChild(
+    makeLane(`${title} — back`, (row) => {
+      for (const card of templatesForSeries(seriesId)) {
+        const entry = catalogCardById(card.id);
+        row.appendChild(
+          makeCanvasSlot(
+            () =>
+              entry
+                ? paintCardBack(entry, card.cardLabel)
+                : Promise.reject(new Error(`Missing catalog card ${card.id}`)),
+            `${card.id} back`,
+          ),
+        );
+      }
+    }),
+  );
+}
+
 function addLocationLane(
   stage: HTMLElement,
   title: string,
@@ -408,6 +461,10 @@ function populateStage(stage: HTMLElement, selected: string): void {
       }
       if (series.id === "character.armor") {
         addIronManSeriesLanes(stage, series.name);
+        continue;
+      }
+      if (series.family === "iron-man") {
+        addIronManTypeLanes(stage, series.id, series.name);
         continue;
       }
       addTemplateLane(stage, series.id, series.name);

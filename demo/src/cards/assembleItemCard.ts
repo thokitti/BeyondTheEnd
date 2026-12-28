@@ -1,10 +1,11 @@
+import { FRAME_FACE, frameBoxCss } from "../cardFrame";
 import {
-  FRAME_FACE,
-  FRAME_LAYOUT,
-  frameBoxCss,
-  frameSrc,
-  paperSrc,
-} from "../cardFrame";
+  seriesStaticFrameSrc,
+  seriesStaticLayout,
+  seriesStaticPaperSrc,
+  seriesStaticWell,
+  seriesWellBox,
+} from "../seriesFrame";
 import { type ItemCard } from "../itemData";
 import { CARD_FONTS } from "../locationData";
 
@@ -14,10 +15,12 @@ export function assembleItemCard(item: ItemCard): HTMLElement {
   root.className = "loc-card";
   root.dataset.itemId = item.id;
 
-  const artCss = frameBoxCss(FRAME_LAYOUT.art);
-  const nameCss = frameBoxCss(FRAME_LAYOUT.name);
-  const levelCss = frameBoxCss(FRAME_LAYOUT.level);
-  const rulesCss = frameBoxCss(FRAME_LAYOUT.rules);
+  const layout = seriesStaticLayout("item", item.quality);
+  const well = seriesStaticWell("item", item.quality);
+  const artCss = frameBoxCss(layout.art);
+  const nameCss = frameBoxCss(layout.name);
+  const levelCss = frameBoxCss(seriesWellBox(well));
+  const rulesCss = frameBoxCss(layout.rules);
 
   root.innerHTML = `
     <div class="loc-card-visual">
@@ -65,7 +68,7 @@ export function assembleItemCard(item: ItemCard): HTMLElement {
   Object.assign(nameplate.style, {
     left: nameCss.left,
     top: nameCss.top,
-    width: `${(((FRAME_LAYOUT.level.left - 12 - FRAME_LAYOUT.name.left) / FRAME_FACE.width) * 100).toFixed(3)}%`,
+    width: `${(((layout.name.right - layout.name.left) / FRAME_FACE.width) * 100).toFixed(3)}%`,
     height: nameCss.height,
   });
   Object.assign(levelEl.style, {
@@ -81,13 +84,13 @@ export function assembleItemCard(item: ItemCard): HTMLElement {
     height: rulesCss.height,
   });
 
-  paper.src = paperSrc(item.quality);
+  paper.src = seriesStaticPaperSrc("item", item.quality);
   plate.src = item.plateSrc;
-  frame.src = frameSrc("item", item.quality);
+  frame.src = seriesStaticFrameSrc("item", item.quality);
   nameEl.textContent = item.cardLabel;
   levelEl.hidden = false;
   levelEl.textContent = String(item.level);
-  root.classList.add("loc-card-has-level");
+  root.classList.add("loc-card-has-level", "loc-card-level-well");
   rulesEl.textContent = `${item.qualityLabel} · ${item.slotLabel}`;
   fitDomCardTitle(nameEl as HTMLElement);
 

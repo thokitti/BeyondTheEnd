@@ -1,0 +1,18 @@
+---
+description: Require a Premium Spark cost estimate before any Spark-billed job
+alwaysApply: true
+---
+
+# Premium Spark cost estimate
+
+Before any Premium Spark job, stop and give a cost estimate. Wait for explicit approval.
+
+Include:
+- model and job type
+- number of runs
+- estimated Spark per run and total
+- current Spark balance if known
+
+Do not start GPT Image, Seedream, Seedance, or any other Spark-only path until that estimate is approved.
+
+Prefer Unlimited. If Unlimited cannot run the job, still stop and ask. Do not auto-fallback to Sparks.

@@ -2,7 +2,7 @@ import type { CardQuality, FrameBox } from "./cardFrame";
 
 /** Iron Man character series. XP, static, and back are filled for every quality. */
 export const ARMOR_SERIES_ID = "character.armor" as const;
-export const IRON_MAN_SERIES_NAME = "Iron Man series";
+export const IRON_MAN_SERIES_NAME = "Iron Man green";
 
 export const ARMOR_PRISTINE_FRAME_SRC =
   "/art/frame/character-armor-pristine-xp-cut.png";

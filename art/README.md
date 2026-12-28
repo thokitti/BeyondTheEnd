@@ -49,4 +49,6 @@ Sogni rate-limits / can lock accounts that mint **new app IDs** every call (SDK 
 
 If a job **cannot** run on Unlimited, **stop and ask** before spending Sparks — don’t auto-fallback.
 
+Before any Premium Spark job, give a cost estimate first: model, run count, Spark per run, total, and balance if known. Wait for explicit approval. Do not start the job on the estimate alone.
+
 Refs: [Unlimited plans](https://docs.sogni.ai/pricing/unlimited-plan-details/), [Billing](https://docs.sogni.ai/sogni-intelligence/billing-and-cost-control/).

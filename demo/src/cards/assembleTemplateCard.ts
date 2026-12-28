@@ -11,7 +11,7 @@ export function assembleTemplateCard(card: TemplateCard): HTMLElement {
   root.dataset.seriesId = card.seriesId;
 
   const series = seriesById(card.seriesId);
-  const layout = layoutForSeries(series);
+  const layout = layoutForSeries(series, card.quality);
   const artCss = frameBoxCss(layout.art);
   const nameCss = frameBoxCss(layout.name);
   const rulesCss = frameBoxCss(layout.rules);

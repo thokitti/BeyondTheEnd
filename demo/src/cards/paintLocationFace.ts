@@ -1,11 +1,14 @@
 import {
   FRAME_FACE,
-  FRAME_LAYOUT,
   allFrameSrcs,
   allPaperSrcs,
-  frameSrc,
-  paperSrc,
+  QUALITY_STEPS,
 } from "../cardFrame";
+import {
+  seriesStaticFrameSrc,
+  seriesStaticLayout,
+  seriesStaticPaperSrc,
+} from "../seriesFrame";
 import {
   CARD_FONTS,
   CARD_INK,
@@ -79,6 +82,10 @@ export async function preloadLocationArt(
   const urls = new Set<string>([
     ...allFrameSrcs(),
     ...allPaperSrcs(),
+    ...QUALITY_STEPS.flatMap((step) => [
+      seriesStaticFrameSrc("location", step.id),
+      seriesStaticPaperSrc("location", step.id),
+    ]),
     ...locations.map((l) => plateSrc(l)),
     ...Object.values(ICON_META).map((m) => m.src),
   ]);
@@ -107,8 +114,8 @@ export async function paintLocationFace(
 
   const [, frame, paper, plate, ...iconImgs] = await Promise.all([
     ensureCardFonts(),
-    loadImage(frameSrc("location", loc.quality)),
-    loadImage(paperSrc(loc.quality)),
+    loadImage(seriesStaticFrameSrc("location", loc.quality)),
+    loadImage(seriesStaticPaperSrc("location", loc.quality)),
     loadImage(plateSrc(loc)),
     ...(Object.keys(ICON_META) as ResourceIconId[]).map((id) =>
       loadImage(ICON_META[id].src),
@@ -119,11 +126,12 @@ export async function paintLocationFace(
     iconIds.map((id, i) => [id, iconImgs[i]]),
   ) as Record<ResourceIconId, HTMLImageElement>;
 
+  const layout = seriesStaticLayout("location", loc.quality);
   ctx.clearRect(0, 0, FACE_W, FACE_H);
   ctx.drawImage(paper, 0, 0, FACE_W, FACE_H);
 
-  const aw = FRAME_LAYOUT.art.right - FRAME_LAYOUT.art.left;
-  const ah = FRAME_LAYOUT.art.bottom - FRAME_LAYOUT.art.top;
+  const aw = layout.art.right - layout.art.left;
+  const ah = layout.art.bottom - layout.art.top;
   // object-fit: cover into art window (no stretch) — reuse plates as-is
   const scale = Math.max(aw / plate.naturalWidth, ah / plate.naturalHeight);
   const sw = aw / scale;
@@ -131,8 +139,8 @@ export async function paintLocationFace(
   const sx = (plate.naturalWidth - sw) / 2;
   const sy = (plate.naturalHeight - sh) / 2;
   ctx.save();
-  const ax = FRAME_LAYOUT.art.left;
-  const ay = FRAME_LAYOUT.art.top;
+  const ax = layout.art.left;
+  const ay = layout.art.top;
   // Rectangular fill — frame overlay supplies the rounded inset.
   ctx.beginPath();
   ctx.rect(ax, ay, aw, ah);
@@ -165,18 +173,18 @@ export async function paintLocationFace(
 
   // Name rail — Titillium Bold with the kit-slot stamp treatment.
   const nameSize = cq(7.4);
-  const nameCx = (FRAME_LAYOUT.name.left + FRAME_LAYOUT.name.right) / 2;
-  const nameCy = (FRAME_LAYOUT.name.top + FRAME_LAYOUT.name.bottom) / 2;
+  const nameCx = (layout.name.left + layout.name.right) / 2;
+  const nameCy = (layout.name.top + layout.name.bottom) / 2;
   paintCardTitle(
     ctx,
     loc.cardLabel,
     nameCx,
     nameCy,
-    FRAME_LAYOUT.name.right - FRAME_LAYOUT.name.left,
+    layout.name.right - layout.name.left,
     nameSize,
   );
 
-  paintRules(ctx, loc, icons);
+  paintRules(ctx, loc, icons, layout);
 
   // Keep alpha holes, but bleed nearby RGB so mipmaps don't fringe black.
   ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -235,6 +243,7 @@ function paintRules(
   ctx: CanvasRenderingContext2D,
   loc: StarterLocation,
   icons: Record<ResourceIconId, HTMLImageElement>,
+  layout: ReturnType<typeof seriesStaticLayout>,
 ): void {
   const chip = cq(20);
   const chipGap = cq(1.5);
@@ -244,10 +253,10 @@ function paintRules(
   const arrowGap = cq(2.8);
 
   // Theme — fixed upper band
-  const themeLeft = FRAME_LAYOUT.theme.left;
-  const themeRight = FRAME_LAYOUT.theme.right;
-  const themeBottom = FRAME_LAYOUT.io.top + 10;
-  let y = FRAME_LAYOUT.theme.top;
+  const themeLeft = layout.theme.left;
+  const themeRight = layout.theme.right;
+  const themeBottom = layout.io.top + 10;
+  let y = layout.theme.top;
   ctx.font = `700 ${themeSize}px ${FONT_BODY}`;
   ctx.letterSpacing = `${themeSize * 0.08}px`;
   ctx.textAlign = "left";
@@ -261,10 +270,10 @@ function paintRules(
   }
 
   // Icons — fixed lower band (same Y on every card)
-  const ioMid = (FRAME_LAYOUT.io.left + FRAME_LAYOUT.io.right) / 2;
+  const ioMid = (layout.io.left + layout.io.right) / 2;
   const gridY =
-    FRAME_LAYOUT.io.top +
-    (FRAME_LAYOUT.io.bottom - FRAME_LAYOUT.io.top - chip) / 2;
+    layout.io.top +
+    (layout.io.bottom - layout.io.top - chip) / 2;
 
   const { inputs, emptyIn, outs } = faceRecipeSlots(loc);
   const nOut = Math.max(outs.length, 1);

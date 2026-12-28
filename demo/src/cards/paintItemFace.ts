@@ -1,8 +1,14 @@
-import { FRAME_FACE, FRAME_LAYOUT, frameSrc, paperSrc } from "../cardFrame";
+import { FRAME_FACE } from "../cardFrame";
 import { CARD_FONTS, CARD_INK } from "../locationData";
 import { type ItemCard } from "../itemData";
+import {
+  seriesStaticFrameSrc,
+  seriesStaticLayout,
+  seriesStaticPaperSrc,
+  seriesStaticWell,
+} from "../seriesFrame";
 import { fitCardTitleSize, paintCardTitle } from "./paintCardTitle";
-import { loadLevelArt, paintCardLevel } from "./paintCardLevel";
+import { paintXpWellLevel } from "./paintCardLevel";
 import {
   FACE_PAINT_SCALE,
   bleedTransparentRgb,
@@ -47,26 +53,26 @@ export async function paintItemFace(
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = "high";
 
-  const [, frame, paper, plate, levelArt] = await Promise.all([
+  const layout = seriesStaticLayout("item", item.quality);
+  const [, frame, paper, plate] = await Promise.all([
     ensureCardFonts(),
-    loadImage(frameSrc("item", item.quality)),
-    loadImage(paperSrc(item.quality)),
+    loadImage(seriesStaticFrameSrc("item", item.quality)),
+    loadImage(seriesStaticPaperSrc("item", item.quality)),
     loadImage(item.plateSrc),
-    loadLevelArt(),
   ]);
 
   ctx.clearRect(0, 0, FACE_W, FACE_H);
   ctx.drawImage(paper, 0, 0, FACE_W, FACE_H);
 
-  const aw = FRAME_LAYOUT.art.right - FRAME_LAYOUT.art.left;
-  const ah = FRAME_LAYOUT.art.bottom - FRAME_LAYOUT.art.top;
+  const aw = layout.art.right - layout.art.left;
+  const ah = layout.art.bottom - layout.art.top;
   const scale = Math.max(aw / plate.naturalWidth, ah / plate.naturalHeight);
   const sw = aw / scale;
   const sh = ah / scale;
   const sx = (plate.naturalWidth - sw) / 2;
   const sy = (plate.naturalHeight - sh) / 2;
-  const ax = FRAME_LAYOUT.art.left;
-  const ay = FRAME_LAYOUT.art.top;
+  const ax = layout.art.left;
+  const ay = layout.art.top;
   ctx.save();
   ctx.beginPath();
   ctx.rect(ax, ay, aw, ah);
@@ -77,10 +83,10 @@ export async function paintItemFace(
   ctx.drawImage(frame, 0, 0, FACE_W, FACE_H);
 
   if (opts?.labels !== false) {
-    const titleRight = FRAME_LAYOUT.level.left - 12;
-    const nameCx = (FRAME_LAYOUT.name.left + titleRight) / 2;
-    const nameCy = (FRAME_LAYOUT.name.top + FRAME_LAYOUT.name.bottom) / 2;
-    const nameMax = titleRight - FRAME_LAYOUT.name.left;
+    const titleRight = layout.name.right;
+    const nameCx = (layout.name.left + titleRight) / 2;
+    const nameCy = (layout.name.top + layout.name.bottom) / 2;
+    const nameMax = titleRight - layout.name.left;
     const nameSize = fitCardTitleSize(ctx, item.cardLabel, nameMax, cq(7.4));
     paintCardTitle(
       ctx,
@@ -90,16 +96,16 @@ export async function paintItemFace(
       nameMax,
       nameSize,
     );
-    paintCardLevel(ctx, item.level, FRAME_LAYOUT.level, levelArt.badge);
+    paintXpWellLevel(ctx, item.level, seriesStaticWell("item", item.quality), 42);
 
-    const rulesCx = (FRAME_LAYOUT.rules.left + FRAME_LAYOUT.rules.right) / 2;
+    const rulesCx = (layout.rules.left + layout.rules.right) / 2;
     ctx.fillStyle = CARD_INK.theme;
     ctx.font = `700 ${cq(4.4)}px ${FONT_BODY}`;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.fillText(item.qualityLabel, rulesCx, FRAME_LAYOUT.rules.top + 36);
+    ctx.fillText(item.qualityLabel, rulesCx, layout.rules.top + 36);
     ctx.font = `600 ${cq(3.8)}px ${FONT_BODY}`;
-    ctx.fillText(item.slotLabel, rulesCx, FRAME_LAYOUT.rules.top + 78);
+    ctx.fillText(item.slotLabel, rulesCx, layout.rules.top + 78);
   }
 
   ctx.setTransform(1, 0, 0, 1, 0, 0);

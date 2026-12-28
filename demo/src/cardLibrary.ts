@@ -34,6 +34,12 @@ import {
   hasArmorXpFrame,
   isArmorSeries,
 } from "./armorFrame";
+import {
+  ironManTypeFromSeries,
+  seriesStaticFrameSrc,
+  seriesStaticLayout,
+  seriesStaticPaperSrc,
+} from "./seriesFrame";
 
 export type TemplateSeriesId =
   | "standard.character"
@@ -45,14 +51,17 @@ export type TemplateSeriesId =
   | "blueprint.whiteprint"
   | "blueprint.found"
   | "blueprint.soft"
-  | "character.armor";
+  | "character.armor"
+  | "location.armor"
+  | "item.armor"
+  | "event.armor";
 
 export type TemplateCompose = "standard" | "paper-face";
 
 export type TemplateSeries = {
   id: TemplateSeriesId;
   name: string;
-  family: "standard" | "blueprint-paper" | "character-armor";
+  family: "standard" | "blueprint-paper" | "character-armor" | "iron-man";
   typeId: CardTypeId;
   compose: TemplateCompose;
   /** Working default for this card type until a series is chosen. */
@@ -84,7 +93,7 @@ export const TEMPLATE_SERIES: TemplateSeries[] = [
     family: "standard",
     typeId: "character",
     compose: "standard",
-    liveDefault: true,
+    liveDefault: false,
   },
   {
     id: "standard.location",
@@ -92,7 +101,7 @@ export const TEMPLATE_SERIES: TemplateSeries[] = [
     family: "standard",
     typeId: "location",
     compose: "standard",
-    liveDefault: true,
+    liveDefault: false,
   },
   {
     id: "standard.item",
@@ -100,7 +109,7 @@ export const TEMPLATE_SERIES: TemplateSeries[] = [
     family: "standard",
     typeId: "item",
     compose: "standard",
-    liveDefault: true,
+    liveDefault: false,
   },
   {
     id: "standard.event",
@@ -108,7 +117,7 @@ export const TEMPLATE_SERIES: TemplateSeries[] = [
     family: "standard",
     typeId: "event",
     compose: "standard",
-    liveDefault: true,
+    liveDefault: false,
   },
   {
     id: "standard.blueprint",
@@ -152,11 +161,35 @@ export const TEMPLATE_SERIES: TemplateSeries[] = [
   },
   {
     id: "character.armor",
-    name: "Iron Man series",
+    name: "Iron Man green",
     family: "character-armor",
     typeId: "character",
     compose: "standard",
-    liveDefault: false,
+    liveDefault: true,
+  },
+  {
+    id: "location.armor",
+    name: "Iron Man brown",
+    family: "iron-man",
+    typeId: "location",
+    compose: "standard",
+    liveDefault: true,
+  },
+  {
+    id: "item.armor",
+    name: "Iron Man yellow",
+    family: "iron-man",
+    typeId: "item",
+    compose: "standard",
+    liveDefault: true,
+  },
+  {
+    id: "event.armor",
+    name: "Iron Man rust",
+    family: "iron-man",
+    typeId: "event",
+    compose: "standard",
+    liveDefault: true,
   },
 ];
 
@@ -234,10 +267,12 @@ export function templateFaceSrc(
 ): string {
   if (isArmorSeries(series.id)) {
     if (!hasArmorXpFrame(quality)) {
-      throw new Error(`Iron Man series has no ${quality} frame yet`);
+      throw new Error(`Iron Man green has no ${quality} frame yet`);
     }
     return armorXpFrameSrc(quality);
   }
+  const ironType = ironManTypeFromSeries(series.id);
+  if (ironType) return seriesStaticFrameSrc(ironType, quality);
   if (series.compose === "paper-face") {
     return paperFaceSrc(series.id, quality);
   }
@@ -249,10 +284,15 @@ export function templatePaperSrc(
   quality: CardQuality,
 ): string {
   if (isArmorSeries(series.id)) return armorXpPaperSrc(quality);
+  const ironType = ironManTypeFromSeries(series.id);
+  if (ironType) return seriesStaticPaperSrc(ironType, quality);
   return paperSrc(quality);
 }
 
-export function layoutForSeries(series: TemplateSeries): {
+export function layoutForSeries(
+  series: TemplateSeries,
+  quality: CardQuality = "plain",
+): {
   art: FrameBox;
   name: FrameBox;
   rules: FrameBox;
@@ -264,6 +304,11 @@ export function layoutForSeries(series: TemplateSeries): {
       name: ARMOR_LAYOUT.name,
       rules: ARMOR_LAYOUT.rules,
     };
+  }
+  const ironType = ironManTypeFromSeries(series.id);
+  if (ironType) {
+    const layout = seriesStaticLayout(ironType, quality);
+    return { art: layout.art, name: layout.name, rules: layout.rules };
   }
   return {
     art: FRAME_LAYOUT.art,
@@ -332,109 +377,127 @@ export const FRAME_COMPONENTS: LibraryComponent[] = [
   ),
   {
     id: "component.frame.character.armor.pristine",
-    name: "Iron Man series · Pristine",
+    name: "Iron Man green · Pristine",
     kind: "frame",
     src: ARMOR_PRISTINE_FRAME_SRC,
     caption: "character-armor-pristine",
   },
   {
     id: "component.frame.character.armor.pristine.static",
-    name: "Iron Man series · Pristine static",
+    name: "Iron Man green · Pristine static",
     kind: "frame",
     src: ARMOR_PRISTINE_STATIC_FRAME_SRC,
     caption: "character-armor-pristine-static",
   },
   {
     id: "component.frame.character.armor.pristine.back",
-    name: "Iron Man series · Pristine back",
+    name: "Iron Man green · Pristine back",
     kind: "frame",
     src: ARMOR_PRISTINE_BACK_FRAME_SRC,
     caption: "character-armor-pristine-back",
   },
   {
     id: "component.frame.character.armor.crude",
-    name: "Iron Man series · Crude",
+    name: "Iron Man green · Crude",
     kind: "frame",
     src: ARMOR_CRUDE_FRAME_SRC,
     caption: "character-armor-crude",
   },
   {
     id: "component.frame.character.armor.plain",
-    name: "Iron Man series · Plain",
+    name: "Iron Man green · Plain",
     kind: "frame",
     src: ARMOR_PLAIN_FRAME_SRC,
     caption: "character-armor-plain",
   },
   {
     id: "component.frame.character.armor.good",
-    name: "Iron Man series · Good",
+    name: "Iron Man green · Good",
     kind: "frame",
     src: ARMOR_GOOD_FRAME_SRC,
     caption: "character-armor-good",
   },
   {
     id: "component.frame.character.armor.superior",
-    name: "Iron Man series · Superior",
+    name: "Iron Man green · Superior",
     kind: "frame",
     src: ARMOR_SUPERIOR_FRAME_SRC,
     caption: "character-armor-superior",
   },
   {
     id: "component.frame.character.armor.crude.static",
-    name: "Iron Man series · Crude static",
+    name: "Iron Man green · Crude static",
     kind: "frame",
     src: armorStaticFrameSrc("crude"),
     caption: "character-armor-crude-static",
   },
   {
     id: "component.frame.character.armor.plain.static",
-    name: "Iron Man series · Plain static",
+    name: "Iron Man green · Plain static",
     kind: "frame",
     src: armorStaticFrameSrc("plain"),
     caption: "character-armor-plain-static",
   },
   {
     id: "component.frame.character.armor.good.static",
-    name: "Iron Man series · Good static",
+    name: "Iron Man green · Good static",
     kind: "frame",
     src: armorStaticFrameSrc("good"),
     caption: "character-armor-good-static",
   },
   {
     id: "component.frame.character.armor.superior.static",
-    name: "Iron Man series · Superior static",
+    name: "Iron Man green · Superior static",
     kind: "frame",
     src: armorStaticFrameSrc("superior"),
     caption: "character-armor-superior-static",
   },
   {
     id: "component.frame.character.armor.crude.back",
-    name: "Iron Man series · Crude back",
+    name: "Iron Man green · Crude back",
     kind: "frame",
     src: armorBackFrameSrc("crude"),
     caption: "character-armor-crude-back",
   },
   {
     id: "component.frame.character.armor.plain.back",
-    name: "Iron Man series · Plain back",
+    name: "Iron Man green · Plain back",
     kind: "frame",
     src: armorBackFrameSrc("plain"),
     caption: "character-armor-plain-back",
   },
   {
     id: "component.frame.character.armor.good.back",
-    name: "Iron Man series · Good back",
+    name: "Iron Man green · Good back",
     kind: "frame",
     src: armorBackFrameSrc("good"),
     caption: "character-armor-good-back",
   },
   {
     id: "component.frame.character.armor.superior.back",
-    name: "Iron Man series · Superior back",
+    name: "Iron Man green · Superior back",
     kind: "frame",
     src: armorBackFrameSrc("superior"),
     caption: "character-armor-superior-back",
   },
+  ...(["location", "item", "event"] as const).flatMap((typeId) =>
+    QUALITY_STEPS.flatMap((step) => [
+      {
+        id: `component.frame.${typeId}.armor.${step.id}.static`,
+        name: `${typeId === "location" ? "Iron Man brown" : typeId === "item" ? "Iron Man yellow" : "Iron Man rust"} · ${step.label} static`,
+        kind: "frame" as const,
+        src: seriesStaticFrameSrc(typeId, step.id),
+        caption: `${typeId}-armor-${step.id}-static`,
+      },
+      {
+        id: `component.frame.${typeId}.armor.${step.id}.back`,
+        name: `${typeId === "location" ? "Iron Man brown" : typeId === "item" ? "Iron Man yellow" : "Iron Man rust"} · ${step.label} back`,
+        kind: "frame" as const,
+        src: `/art/frame/series-${typeId}-${step.id}-back.png`,
+        caption: `${typeId}-armor-${step.id}-back`,
+      },
+    ]),
+  ),
 ];
 
 

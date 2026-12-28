@@ -1359,6 +1359,7 @@ export function startBoard(
         return {
           name: entry.item.cardLabel,
           quality: entry.item.qualityLabel,
+          qualityId: entry.item.quality,
           slot: entry.item.slotLabel,
           level: entry.item.level,
         };

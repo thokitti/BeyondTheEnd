@@ -51,7 +51,7 @@ export async function paintTemplateFace(
   ctx.imageSmoothingQuality = "high";
 
   const series = seriesById(card.seriesId);
-  const layout = layoutForSeries(series);
+  const layout = layoutForSeries(series, card.quality);
   const frame = await loadImage(card.frameSrc);
 
   ctx.clearRect(0, 0, FACE_W, FACE_H);
