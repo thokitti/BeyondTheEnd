@@ -391,8 +391,48 @@ export const ARMOR_CHARACTER_CARDS: CharacterCard[] = [
   },
 ];
 
-/** Complete Pristine static-plaque face for the Iron Man static swimlane. */
+/** Complete Iron Man static-plaque faces for every quality. */
 export const ARMOR_STATIC_CARDS: CharacterCard[] = [
+  {
+    ...CHARACTER_CARDS[0],
+    id: "character.maya.armor.static.crude",
+    name: "Maya — Iron Man Crude static",
+    quality: "crude",
+    frameSeries: "character.armor",
+    armorHardware: "static",
+    level: 48,
+    xpProgress: 0.62,
+  },
+  {
+    ...CHARACTER_CARDS[0],
+    id: "character.maya.armor.static.plain",
+    name: "Maya — Iron Man Plain static",
+    quality: "plain",
+    frameSeries: "character.armor",
+    armorHardware: "static",
+    level: 48,
+    xpProgress: 0.62,
+  },
+  {
+    ...CHARACTER_CARDS[0],
+    id: "character.maya.armor.static.good",
+    name: "Maya — Iron Man Good static",
+    quality: "good",
+    frameSeries: "character.armor",
+    armorHardware: "static",
+    level: 48,
+    xpProgress: 0.62,
+  },
+  {
+    ...CHARACTER_CARDS[0],
+    id: "character.maya.armor.static.superior",
+    name: "Maya — Iron Man Superior static",
+    quality: "superior",
+    frameSeries: "character.armor",
+    armorHardware: "static",
+    level: 48,
+    xpProgress: 0.62,
+  },
   {
     ...CHARACTER_CARDS[0],
     id: "character.maya.armor.static",

@@ -334,7 +334,7 @@ function addIronManSeriesLanes(stage: HTMLElement, title: string): void {
         const card = ARMOR_CHARACTER_CARDS.find(
           (entry) => entry.quality === step.id,
         );
-        if (!card || step.id !== "pristine") {
+        if (!card) {
           row.appendChild(
             makePlaceholderSlot(
               step.label,

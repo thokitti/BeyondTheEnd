@@ -1,6 +1,6 @@
 import type { CardQuality, FrameBox } from "./cardFrame";
 
-/** Iron Man character series. All five XP fronts are filled. */
+/** Iron Man character series. XP, static, and back are filled for every quality. */
 export const ARMOR_SERIES_ID = "character.armor" as const;
 export const IRON_MAN_SERIES_NAME = "Iron Man series";
 
@@ -59,6 +59,40 @@ export const ARMOR_SUPERIOR_TRACK_SRC =
 export const ARMOR_SUPERIOR_OVERLAY_SRC =
   "/art/frame/character-armor-superior-xp-overlay.png";
 
+export const ARMOR_CRUDE_STATIC_FRAME_SRC =
+  "/art/frame/character-armor-crude-static.png";
+export const ARMOR_CRUDE_STATIC_PAPER_SRC =
+  "/art/frame/character-armor-crude-static-paper.png";
+export const ARMOR_PLAIN_STATIC_FRAME_SRC =
+  "/art/frame/character-armor-plain-static.png";
+export const ARMOR_PLAIN_STATIC_PAPER_SRC =
+  "/art/frame/character-armor-plain-static-paper.png";
+export const ARMOR_GOOD_STATIC_FRAME_SRC =
+  "/art/frame/character-armor-good-static.png";
+export const ARMOR_GOOD_STATIC_PAPER_SRC =
+  "/art/frame/character-armor-good-static-paper.png";
+export const ARMOR_SUPERIOR_STATIC_FRAME_SRC =
+  "/art/frame/character-armor-superior-static.png";
+export const ARMOR_SUPERIOR_STATIC_PAPER_SRC =
+  "/art/frame/character-armor-superior-static-paper.png";
+
+export const ARMOR_CRUDE_BACK_FRAME_SRC =
+  "/art/frame/character-armor-crude-back.png";
+export const ARMOR_CRUDE_BACK_PAPER_SRC =
+  "/art/frame/character-armor-crude-back-paper.png";
+export const ARMOR_PLAIN_BACK_FRAME_SRC =
+  "/art/frame/character-armor-plain-back.png";
+export const ARMOR_PLAIN_BACK_PAPER_SRC =
+  "/art/frame/character-armor-plain-back-paper.png";
+export const ARMOR_GOOD_BACK_FRAME_SRC =
+  "/art/frame/character-armor-good-back.png";
+export const ARMOR_GOOD_BACK_PAPER_SRC =
+  "/art/frame/character-armor-good-back-paper.png";
+export const ARMOR_SUPERIOR_BACK_FRAME_SRC =
+  "/art/frame/character-armor-superior-back.png";
+export const ARMOR_SUPERIOR_BACK_PAPER_SRC =
+  "/art/frame/character-armor-superior-back-paper.png";
+
 /** Measured on the 768×1024 master after the XP groove cut. */
 export const ARMOR_LAYOUT = {
   name: { left: 64, top: 68, right: 548, bottom: 152 },
@@ -94,19 +128,71 @@ export const ARMOR_SUPERIOR_LAYOUT = {
   rules: { left: 55, top: 589, right: 712, bottom: 965 },
 } as const satisfies Record<string, FrameBox>;
 
-/** Measured on the 768×1024 static plaque master. */
+/** Measured on the 768×1024 Pristine static plaque master. */
 export const ARMOR_STATIC_LAYOUT = {
   name: { left: 62, top: 67, right: 560, bottom: 149 },
   art: { left: 50, top: 181, right: 716, bottom: 540 },
   rules: { left: 56, top: 590, right: 711, bottom: 963 },
 } as const satisfies Record<string, FrameBox>;
 
-/** Measured interior of the 768×1024 backside master, inset for skill text. */
+export const ARMOR_CRUDE_STATIC_LAYOUT = {
+  name: { left: 63, top: 71, right: 560, bottom: 155 },
+  art: { left: 55, top: 182, right: 712, bottom: 543 },
+  rules: { left: 63, top: 589, right: 703, bottom: 957 },
+} as const satisfies Record<string, FrameBox>;
+
+export const ARMOR_PLAIN_STATIC_LAYOUT = {
+  name: { left: 59, top: 66, right: 560, bottom: 155 },
+  art: { left: 46, top: 182, right: 720, bottom: 544 },
+  rules: { left: 54, top: 592, right: 712, bottom: 961 },
+} as const satisfies Record<string, FrameBox>;
+
+export const ARMOR_GOOD_STATIC_LAYOUT = {
+  name: { left: 59, top: 72, right: 560, bottom: 161 },
+  art: { left: 46, top: 183, right: 720, bottom: 547 },
+  rules: { left: 54, top: 590, right: 712, bottom: 964 },
+} as const satisfies Record<string, FrameBox>;
+
+export const ARMOR_SUPERIOR_STATIC_LAYOUT = {
+  name: { left: 62, top: 67, right: 560, bottom: 151 },
+  art: { left: 47, top: 177, right: 721, bottom: 544 },
+  rules: { left: 56, top: 589, right: 712, bottom: 965 },
+} as const satisfies Record<string, FrameBox>;
+
+/** Measured interior of the 768×1024 Pristine backside master, inset for skill text. */
 export const ARMOR_BACK_FIELD = {
   left: 53,
   top: 63,
   right: 714,
   bottom: 966,
+} as const satisfies FrameBox;
+
+export const ARMOR_CRUDE_BACK_FIELD = {
+  left: 62,
+  top: 68,
+  right: 707,
+  bottom: 958,
+} as const satisfies FrameBox;
+
+export const ARMOR_PLAIN_BACK_FIELD = {
+  left: 51,
+  top: 65,
+  right: 715,
+  bottom: 963,
+} as const satisfies FrameBox;
+
+export const ARMOR_GOOD_BACK_FIELD = {
+  left: 54,
+  top: 73,
+  right: 712,
+  bottom: 965,
+} as const satisfies FrameBox;
+
+export const ARMOR_SUPERIOR_BACK_FIELD = {
+  left: 54,
+  top: 68,
+  right: 713,
+  bottom: 965,
 } as const satisfies FrameBox;
 
 export const ARMOR_XP_RING = { cx: 668.35, cy: 101.15, outer: 79 };
@@ -120,6 +206,10 @@ export const ARMOR_GOOD_XP_WELL = { cx: 665.47, cy: 106.73 };
 export const ARMOR_SUPERIOR_XP_RING = { cx: 668.88, cy: 100.58, outer: 77.4 };
 export const ARMOR_SUPERIOR_XP_WELL = { cx: 668.88, cy: 100.58 };
 export const ARMOR_STATIC_WELL = { cx: 666.62, cy: 105.39 };
+export const ARMOR_CRUDE_STATIC_WELL = { cx: 665.53, cy: 101.55 };
+export const ARMOR_PLAIN_STATIC_WELL = { cx: 665.42, cy: 105.21 };
+export const ARMOR_GOOD_STATIC_WELL = { cx: 662.86, cy: 110.33 };
+export const ARMOR_SUPERIOR_STATIC_WELL = { cx: 666.64, cy: 103.02 };
 
 const ARMOR_XP_FRAME_SRC: Record<CardQuality, string> = {
   crude: ARMOR_CRUDE_FRAME_SRC,
@@ -183,6 +273,65 @@ const ARMOR_XP_WELL_BY_QUALITY: Record<CardQuality, { cx: number; cy: number }> 
   pristine: ARMOR_XP_WELL,
 };
 
+const ARMOR_STATIC_FRAME_SRC: Record<CardQuality, string> = {
+  crude: ARMOR_CRUDE_STATIC_FRAME_SRC,
+  plain: ARMOR_PLAIN_STATIC_FRAME_SRC,
+  good: ARMOR_GOOD_STATIC_FRAME_SRC,
+  superior: ARMOR_SUPERIOR_STATIC_FRAME_SRC,
+  pristine: ARMOR_PRISTINE_STATIC_FRAME_SRC,
+};
+
+const ARMOR_STATIC_PAPER_SRC: Record<CardQuality, string> = {
+  crude: ARMOR_CRUDE_STATIC_PAPER_SRC,
+  plain: ARMOR_PLAIN_STATIC_PAPER_SRC,
+  good: ARMOR_GOOD_STATIC_PAPER_SRC,
+  superior: ARMOR_SUPERIOR_STATIC_PAPER_SRC,
+  pristine: ARMOR_PRISTINE_STATIC_PAPER_SRC,
+};
+
+const ARMOR_STATIC_LAYOUT_BY_QUALITY: Record<
+  CardQuality,
+  { name: FrameBox; art: FrameBox; rules: FrameBox }
+> = {
+  crude: ARMOR_CRUDE_STATIC_LAYOUT,
+  plain: ARMOR_PLAIN_STATIC_LAYOUT,
+  good: ARMOR_GOOD_STATIC_LAYOUT,
+  superior: ARMOR_SUPERIOR_STATIC_LAYOUT,
+  pristine: ARMOR_STATIC_LAYOUT,
+};
+
+const ARMOR_STATIC_WELL_BY_QUALITY: Record<CardQuality, { cx: number; cy: number }> = {
+  crude: ARMOR_CRUDE_STATIC_WELL,
+  plain: ARMOR_PLAIN_STATIC_WELL,
+  good: ARMOR_GOOD_STATIC_WELL,
+  superior: ARMOR_SUPERIOR_STATIC_WELL,
+  pristine: ARMOR_STATIC_WELL,
+};
+
+const ARMOR_BACK_FRAME_SRC: Record<CardQuality, string> = {
+  crude: ARMOR_CRUDE_BACK_FRAME_SRC,
+  plain: ARMOR_PLAIN_BACK_FRAME_SRC,
+  good: ARMOR_GOOD_BACK_FRAME_SRC,
+  superior: ARMOR_SUPERIOR_BACK_FRAME_SRC,
+  pristine: ARMOR_PRISTINE_BACK_FRAME_SRC,
+};
+
+const ARMOR_BACK_PAPER_SRC: Record<CardQuality, string> = {
+  crude: ARMOR_CRUDE_BACK_PAPER_SRC,
+  plain: ARMOR_PLAIN_BACK_PAPER_SRC,
+  good: ARMOR_GOOD_BACK_PAPER_SRC,
+  superior: ARMOR_SUPERIOR_BACK_PAPER_SRC,
+  pristine: ARMOR_PRISTINE_BACK_PAPER_SRC,
+};
+
+const ARMOR_BACK_FIELD_BY_QUALITY: Record<CardQuality, FrameBox> = {
+  crude: ARMOR_CRUDE_BACK_FIELD,
+  plain: ARMOR_PLAIN_BACK_FIELD,
+  good: ARMOR_GOOD_BACK_FIELD,
+  superior: ARMOR_SUPERIOR_BACK_FIELD,
+  pristine: ARMOR_BACK_FIELD,
+};
+
 export type ArmorHardware = "xp" | "static";
 
 export function isArmorStatic(hardware?: ArmorHardware): boolean {
@@ -223,4 +372,32 @@ export function armorXpRing(quality: CardQuality) {
 
 export function armorXpWell(quality: CardQuality) {
   return ARMOR_XP_WELL_BY_QUALITY[quality];
+}
+
+export function armorStaticFrameSrc(quality: CardQuality): string {
+  return ARMOR_STATIC_FRAME_SRC[quality];
+}
+
+export function armorStaticPaperSrc(quality: CardQuality): string {
+  return ARMOR_STATIC_PAPER_SRC[quality];
+}
+
+export function armorStaticLayout(quality: CardQuality) {
+  return ARMOR_STATIC_LAYOUT_BY_QUALITY[quality];
+}
+
+export function armorStaticWell(quality: CardQuality) {
+  return ARMOR_STATIC_WELL_BY_QUALITY[quality];
+}
+
+export function armorBackFrameSrc(quality: CardQuality): string {
+  return ARMOR_BACK_FRAME_SRC[quality];
+}
+
+export function armorBackPaperSrc(quality: CardQuality): string {
+  return ARMOR_BACK_PAPER_SRC[quality];
+}
+
+export function armorBackField(quality: CardQuality) {
+  return ARMOR_BACK_FIELD_BY_QUALITY[quality];
 }

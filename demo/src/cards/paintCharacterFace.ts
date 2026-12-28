@@ -6,13 +6,13 @@ import {
   type CardQuality,
 } from "../cardFrame";
 import {
-  ARMOR_BACK_FIELD,
-  ARMOR_PRISTINE_BACK_FRAME_SRC,
-  ARMOR_PRISTINE_BACK_PAPER_SRC,
-  ARMOR_PRISTINE_STATIC_FRAME_SRC,
-  ARMOR_PRISTINE_STATIC_PAPER_SRC,
-  ARMOR_STATIC_LAYOUT,
-  ARMOR_STATIC_WELL,
+  armorBackField,
+  armorBackFrameSrc,
+  armorBackPaperSrc,
+  armorStaticFrameSrc,
+  armorStaticLayout,
+  armorStaticPaperSrc,
+  armorStaticWell,
   armorXpFrameSrc,
   armorXpLayout,
   armorXpOverlaySrc,
@@ -116,11 +116,10 @@ function backSkillLayout(field: BackField) {
 }
 
 const BACK_SKILL_LAYOUT = backSkillLayout(BACK_FIELD);
-const ARMOR_BACK_SKILL_LAYOUT = backSkillLayout(ARMOR_BACK_FIELD);
 
 function backLayoutFor(card?: CharacterCard) {
   return card?.frameSeries === "character.armor"
-    ? ARMOR_BACK_SKILL_LAYOUT
+    ? backSkillLayout(armorBackField(card.quality))
     : BACK_SKILL_LAYOUT;
 }
 
@@ -690,6 +689,7 @@ type ArmorXpArt = {
 type ArmorStaticArt = {
   frame: HTMLImageElement;
   paper: HTMLImageElement;
+  quality: CardQuality;
 };
 
 async function loadArmorXpArt(quality: CardQuality): Promise<ArmorXpArt> {
@@ -702,12 +702,12 @@ async function loadArmorXpArt(quality: CardQuality): Promise<ArmorXpArt> {
   return { frame, paper, track, overlay, quality };
 }
 
-async function loadArmorStaticArt(): Promise<ArmorStaticArt> {
+async function loadArmorStaticArt(quality: CardQuality): Promise<ArmorStaticArt> {
   const [frame, paper] = await Promise.all([
-    loadImage(ARMOR_PRISTINE_STATIC_FRAME_SRC),
-    loadImage(ARMOR_PRISTINE_STATIC_PAPER_SRC),
+    loadImage(armorStaticFrameSrc(quality)),
+    loadImage(armorStaticPaperSrc(quality)),
   ]);
-  return { frame, paper };
+  return { frame, paper, quality };
 }
 
 async function loadCharacterArt(card: CharacterCard): Promise<{
@@ -735,7 +735,7 @@ async function loadCharacterArt(card: CharacterCard): Promise<{
       useCrudeXp || useArmor ? Promise.resolve(null) : loadLevelArt(),
       useCrudeXp ? loadCrudeXpArt() : Promise.resolve(null),
       useArmorXp ? loadArmorXpArt(card.quality) : Promise.resolve(null),
-      useArmorStatic ? loadArmorStaticArt() : Promise.resolve(null),
+      useArmorStatic ? loadArmorStaticArt(card.quality) : Promise.resolve(null),
       ...glyphKeys.map((key) => loadImage(CHARACTER_GLYPHS[key])),
     ]);
   const glyphs = {} as Record<keyof typeof CHARACTER_GLYPHS, HTMLImageElement>;
@@ -763,7 +763,7 @@ export async function paintCharacterFace(
   const { frame, paper, portrait, glyphs, levelArt, crudeXp, armorXp, armorStatic } =
     await loadCharacterArt(card);
   const armorLayout = armorStatic
-    ? ARMOR_STATIC_LAYOUT
+    ? armorStaticLayout(armorStatic.quality)
     : armorXp
       ? armorXpLayout(armorXp.quality)
       : null;
@@ -795,7 +795,7 @@ export async function paintCharacterFace(
   } else if (armorXp) {
     paintXpWellLevel(ctx, card.level, armorXpWell(armorXp.quality), 42);
   } else if (armorStatic) {
-    paintXpWellLevel(ctx, card.level, ARMOR_STATIC_WELL, 42);
+    paintXpWellLevel(ctx, card.level, armorStaticWell(armorStatic.quality), 42);
   } else if (levelArt) {
     paintCharacterLevel(
       ctx,
@@ -820,9 +820,9 @@ export async function paintCharacterBack(
   const useArmor = card.frameSeries === "character.armor";
   const [frame, paper] = await Promise.all([
     loadImage(
-      useArmor ? ARMOR_PRISTINE_BACK_FRAME_SRC : frameSrc("character", card.quality),
+      useArmor ? armorBackFrameSrc(card.quality) : frameSrc("character", card.quality),
     ),
-    loadImage(useArmor ? ARMOR_PRISTINE_BACK_PAPER_SRC : paperSrc(card.quality)),
+    loadImage(useArmor ? armorBackPaperSrc(card.quality) : paperSrc(card.quality)),
   ]);
 
   ctx.clearRect(0, 0, FACE_W, FACE_H);
