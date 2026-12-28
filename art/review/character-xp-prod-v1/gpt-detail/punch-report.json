@@ -1,0 +1,352 @@
+{
+  "crude": {
+    "ring": {
+      "cx": 665.4,
+      "cy": 118.4,
+      "well": 59.6,
+      "inner": 71.8,
+      "outer": 80.6,
+      "housing": 91.0,
+      "fill0": 72.0,
+      "fill1": 80.4
+    },
+    "plaque": {
+      "cx": 666.5,
+      "cy": 114.8,
+      "housing": 104.0
+    },
+    "groove": 72,
+    "empty": {
+      "name": {
+        "left": 55,
+        "top": 60,
+        "right": 591,
+        "bottom": 166
+      },
+      "art": {
+        "left": 55,
+        "top": 181,
+        "right": 710,
+        "bottom": 612
+      },
+      "rules": {
+        "left": 56,
+        "top": 633,
+        "right": 710,
+        "bottom": 964
+      },
+      "card": {
+        "left": 4,
+        "top": 4,
+        "right": 767,
+        "bottom": 1018
+      }
+    },
+    "static": {
+      "name": {
+        "left": 52,
+        "top": 60,
+        "right": 601,
+        "bottom": 166
+      },
+      "art": {
+        "left": 52,
+        "top": 179,
+        "right": 713,
+        "bottom": 618
+      },
+      "rules": {
+        "left": 52,
+        "top": 639,
+        "right": 714,
+        "bottom": 974
+      },
+      "card": {
+        "left": 7,
+        "top": 4,
+        "right": 764,
+        "bottom": 1018
+      }
+    }
+  },
+  "plain": {
+    "ring": {
+      "cx": 665.0,
+      "cy": 116.6,
+      "well": 60.4,
+      "inner": 80.0,
+      "outer": 86.2,
+      "housing": 94.0,
+      "fill0": 80.2,
+      "fill1": 86.0
+    },
+    "plaque": {
+      "cx": 647.2,
+      "cy": 115.4,
+      "housing": 108.0
+    },
+    "groove": 72,
+    "empty": {
+      "name": {
+        "left": 49,
+        "top": 56,
+        "right": 591,
+        "bottom": 164
+      },
+      "art": {
+        "left": 49,
+        "top": 177,
+        "right": 719,
+        "bottom": 613
+      },
+      "rules": {
+        "left": 49,
+        "top": 632,
+        "right": 719,
+        "bottom": 969
+      },
+      "card": {
+        "left": 4,
+        "top": 4,
+        "right": 765,
+        "bottom": 1021
+      }
+    },
+    "static": {
+      "name": {
+        "left": 52,
+        "top": 58,
+        "right": 576,
+        "bottom": 166
+      },
+      "art": {
+        "left": 52,
+        "top": 177,
+        "right": 698,
+        "bottom": 613
+      },
+      "rules": {
+        "left": 52,
+        "top": 634,
+        "right": 698,
+        "bottom": 972
+      },
+      "card": {
+        "left": 10,
+        "top": 7,
+        "right": 742,
+        "bottom": 1018
+      }
+    }
+  },
+  "good": {
+    "ring": {
+      "cx": 661.7,
+      "cy": 116.7,
+      "well": 60.7,
+      "inner": 79.8,
+      "outer": 85.4,
+      "housing": 93.0,
+      "fill0": 80.0,
+      "fill1": 85.2
+    },
+    "plaque": {
+      "cx": 653.4,
+      "cy": 116.9,
+      "housing": 108.0
+    },
+    "groove": 72,
+    "empty": {
+      "name": {
+        "left": 52,
+        "top": 56,
+        "right": 584,
+        "bottom": 161
+      },
+      "art": {
+        "left": 52,
+        "top": 177,
+        "right": 716,
+        "bottom": 607
+      },
+      "rules": {
+        "left": 52,
+        "top": 625,
+        "right": 716,
+        "bottom": 962
+      },
+      "card": {
+        "left": 9,
+        "top": 6,
+        "right": 759,
+        "bottom": 1014
+      }
+    },
+    "static": {
+      "name": {
+        "left": 45,
+        "top": 53,
+        "right": 590,
+        "bottom": 166
+      },
+      "art": {
+        "left": 45,
+        "top": 179,
+        "right": 720,
+        "bottom": 611
+      },
+      "rules": {
+        "left": 45,
+        "top": 628,
+        "right": 720,
+        "bottom": 965
+      },
+      "card": {
+        "left": 7,
+        "top": 8,
+        "right": 760,
+        "bottom": 1016
+      }
+    }
+  },
+  "superior": {
+    "ring": {
+      "cx": 661.8,
+      "cy": 117.6,
+      "well": 60.8,
+      "inner": 82.8,
+      "outer": 87.6,
+      "housing": 96.0,
+      "fill0": 83.0,
+      "fill1": 87.4
+    },
+    "plaque": {
+      "cx": 653.2,
+      "cy": 115.8,
+      "housing": 108.0
+    },
+    "groove": 72,
+    "empty": {
+      "name": {
+        "left": 50,
+        "top": 57,
+        "right": 584,
+        "bottom": 163
+      },
+      "art": {
+        "left": 50,
+        "top": 177,
+        "right": 718,
+        "bottom": 604
+      },
+      "rules": {
+        "left": 50,
+        "top": 620,
+        "right": 718,
+        "bottom": 963
+      },
+      "card": {
+        "left": 8,
+        "top": 2,
+        "right": 761,
+        "bottom": 1015
+      }
+    },
+    "static": {
+      "name": {
+        "left": 50,
+        "top": 57,
+        "right": 586,
+        "bottom": 166
+      },
+      "art": {
+        "left": 50,
+        "top": 175,
+        "right": 718,
+        "bottom": 608
+      },
+      "rules": {
+        "left": 50,
+        "top": 629,
+        "right": 718,
+        "bottom": 965
+      },
+      "card": {
+        "left": 10,
+        "top": 7,
+        "right": 758,
+        "bottom": 1015
+      }
+    }
+  },
+  "pristine": {
+    "ring": {
+      "cx": 661.3,
+      "cy": 115.7,
+      "well": 61.7,
+      "inner": 79.0,
+      "outer": 83.4,
+      "housing": 94.0,
+      "fill0": 79.2,
+      "fill1": 83.2
+    },
+    "plaque": {
+      "cx": 659.1,
+      "cy": 117.4,
+      "housing": 110.0
+    },
+    "groove": 72,
+    "empty": {
+      "name": {
+        "left": 53,
+        "top": 57,
+        "right": 584,
+        "bottom": 165
+      },
+      "art": {
+        "left": 53,
+        "top": 178,
+        "right": 717,
+        "bottom": 609
+      },
+      "rules": {
+        "left": 53,
+        "top": 627,
+        "right": 717,
+        "bottom": 964
+      },
+      "card": {
+        "left": 5,
+        "top": 4,
+        "right": 764,
+        "bottom": 1018
+      }
+    },
+    "static": {
+      "name": {
+        "left": 55,
+        "top": 59,
+        "right": 589,
+        "bottom": 165
+      },
+      "art": {
+        "left": 55,
+        "top": 178,
+        "right": 714,
+        "bottom": 611
+      },
+      "rules": {
+        "left": 55,
+        "top": 632,
+        "right": 714,
+        "bottom": 967
+      },
+      "card": {
+        "left": 5,
+        "top": 5,
+        "right": 764,
+        "bottom": 1021
+      }
+    }
+  }
+}

@@ -19,6 +19,7 @@ export type CardsUiState = {
   selectedNode: string;
   expandedNodes: string[];
   galleryBackground: string;
+  xpFill: number;
 };
 
 const defaultCardsUi: CardsUiState = {
@@ -37,6 +38,7 @@ const defaultCardsUi: CardsUiState = {
     "cards.items",
   ],
   galleryBackground: "dark",
+  xpFill: 0.62,
 };
 
 export function setUiScreen(screen: UiScreen): void {
@@ -96,6 +98,7 @@ export function loadCardsUi(): CardsUiState {
                 "cards.locations.production.location.building.mine",
                 "cards.locations.external.location.external.mine",
               )
+              .replace(/^cards\.armor(?:\..*)?$/, "templates.character.armor")
           : defaultCardsUi.selectedNode,
       expandedNodes: Array.isArray(parsed.expandedNodes)
         ? parsed.expandedNodes
@@ -113,6 +116,10 @@ export function loadCardsUi(): CardsUiState {
         typeof parsed.galleryBackground === "string" && parsed.galleryBackground
           ? parsed.galleryBackground
           : defaultCardsUi.galleryBackground,
+      xpFill:
+        typeof parsed.xpFill === "number" && Number.isFinite(parsed.xpFill)
+          ? Math.min(1, Math.max(0, parsed.xpFill))
+          : defaultCardsUi.xpFill,
     };
   } catch {
     return { ...defaultCardsUi, expandedNodes: [...defaultCardsUi.expandedNodes] };

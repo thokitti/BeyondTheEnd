@@ -1887,7 +1887,7 @@ export function startBoard(
       hideCardTooltip();
       return;
     }
-    const hit = characterBackSkillAtUv(face.u, face.v);
+    const hit = characterBackSkillAtUv(face.u, face.v, entry.character);
     const tip = hit ? characterSkillBreakdown(entry.character, hit.skillId) : null;
     if (!tip) {
       hideCardTooltip();

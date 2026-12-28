@@ -1,5 +1,6 @@
-import { frameBoxCss, paperSrc } from "../cardFrame";
-import { layoutForSeries, seriesById } from "../cardLibrary";
+import { ARMOR_PRISTINE_TRACK_SRC, isArmorSeries } from "../armorFrame";
+import { frameBoxCss } from "../cardFrame";
+import { layoutForSeries, seriesById, templatePaperSrc } from "../cardLibrary";
 import type { TemplateCard } from "../templateData";
 
 /** Runtime DOM template card: layered standard set, or a paper-face series. */
@@ -30,6 +31,7 @@ export function assembleTemplateCard(card: TemplateCard): HTMLElement {
       <div class="loc-card-visual">
         <img class="loc-card-paper" alt="" draggable="false" />
         <div class="loc-card-art-window"></div>
+        <img class="loc-card-xp-track" alt="" draggable="false" hidden />
         <img class="loc-card-frame" alt="" draggable="false" />
       </div>
       <div class="loc-card-nameplate loc-card-nameplate-center">
@@ -72,7 +74,12 @@ export function assembleTemplateCard(card: TemplateCard): HTMLElement {
       width: artCss.width,
       height: artCss.height,
     });
-    paper.src = paperSrc(card.quality);
+    paper.src = templatePaperSrc(series, card.quality);
+    const track = root.querySelector<HTMLImageElement>(".loc-card-xp-track");
+    if (track && isArmorSeries(series.id)) {
+      track.hidden = false;
+      track.src = ARMOR_PRISTINE_TRACK_SRC;
+    }
   }
 
   frame.src = card.frameSrc;

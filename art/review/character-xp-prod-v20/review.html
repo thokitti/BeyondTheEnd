@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Character XP production test</title>
+    <style>
+      @font-face {
+        font-family: "Titillium Web";
+        src: url("/demo/public/fonts/TitilliumWeb-Bold.ttf") format("truetype");
+        font-weight: 700;
+        font-style: normal;
+      }
+      :root {
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        background: #5c5c5c;
+        color: #f2f2f2;
+        font-family: "Segoe UI", system-ui, sans-serif;
+      }
+      body {
+        padding: 24px;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 22px;
+        font-weight: 650;
+      }
+      p {
+        margin: 0 0 18px;
+        max-width: 980px;
+        line-height: 1.45;
+        color: #ececec;
+      }
+      h2 {
+        margin: 28px 0 10px;
+        font-size: 16px;
+        font-weight: 650;
+      }
+      .toolbar {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        display: grid;
+        gap: 10px;
+        max-width: 720px;
+        margin-bottom: 22px;
+        padding: 14px 16px;
+        background: #4a4a4a;
+        border: 1px solid #6a6a6a;
+      }
+      label {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 14px;
+      }
+      input[type="range"] {
+        width: 100%;
+        accent-color: #3ec8d8;
+      }
+      .readout {
+        color: #d7f4f7;
+        font-variant-numeric: tabular-nums;
+      }
+      .row {
+        display: flex;
+        gap: 16px;
+        overflow-x: auto;
+        padding-bottom: 8px;
+      }
+      figure {
+        margin: 0;
+        flex: 0 0 auto;
+      }
+      canvas,
+      img.punch {
+        display: block;
+        width: 280px;
+        height: auto;
+        background: #5c5c5c;
+      }
+      canvas.hero {
+        width: min(100%, 420px);
+      }
+      figcaption {
+        margin-top: 8px;
+        text-align: center;
+        font-size: 14px;
+      }
+      .hero-wrap {
+        display: grid;
+        grid-template-columns: minmax(280px, 420px) minmax(220px, 1fr);
+        gap: 24px;
+        align-items: start;
+      }
+      .picks {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      button {
+        border: 1px solid #8a8a8a;
+        background: #3f3f3f;
+        color: #f2f2f2;
+        padding: 8px 12px;
+        cursor: pointer;
+      }
+      button.active {
+        border-color: #3ec8d8;
+        color: #d7f4f7;
+      }
+      @media (max-width: 860px) {
+        .hero-wrap {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Character XP production test</h1>
+    <p>
+      v20 keepers at 768×1024. The filled XP row was scrapped. Empty XP tracks
+      are cut out so the cyan ring draws beneath the frame. Circles stay circular.
+      Drag the slider from 0% to 100%.
+    </p>
+    <div class="toolbar">
+      <label for="xp">
+        <span>XP fill</span>
+        <span id="xpValue">62%</span>
+      </label>
+      <input id="xp" type="range" min="0" max="100" value="62" />
+      <div class="readout">Level 48 · radial fill clockwise from the top</div>
+    </div>
+
+    <div class="hero-wrap">
+      <canvas id="hero" class="hero" width="768" height="1024"></canvas>
+      <div>
+        <h2>Focus card</h2>
+        <div class="picks" id="picks"></div>
+      </div>
+    </div>
+
+    <h2>Empty XP frames, Crude to Pristine</h2>
+    <div class="row" id="xpRow"></div>
+
+    <h2>Static level plaques</h2>
+    <div class="row" id="staticRow"></div>
+
+    <h2>Cut-out XP tracks</h2>
+    <div class="row" id="punchRow"></div>
+
+    <script>
+      const FACE_W = 768;
+      const FACE_H = 1024;
+      const LEVEL = 48;
+      const TIERS = ["crude", "plain", "good", "superior", "pristine"];
+      const LABELS = {
+        crude: "Crude",
+        plain: "Plain",
+        good: "Good",
+        superior: "Superior",
+        pristine: "Pristine",
+      };
+      const ROOT = "/art/review/character-xp-prod-v20";
+      const V = "prod1";
+
+      const slider = document.getElementById("xp");
+      const xpValue = document.getElementById("xpValue");
+      const hero = document.getElementById("hero");
+      const picks = document.getElementById("picks");
+      let focusTier = "plain";
+      let assets = null;
+
+      function loadImage(src) {
+        return new Promise((resolve, reject) => {
+          const img = new Image();
+          img.onload = () => resolve(img);
+          img.onerror = () => reject(new Error("Failed to load " + src));
+          img.src = src;
+        });
+      }
+
+      function drawCover(ctx, img, box) {
+        const tw = box.right - box.left;
+        const th = box.bottom - box.top;
+        const scale = Math.max(tw / img.width, th / img.height);
+        const sw = tw / scale;
+        const sh = th / scale;
+        const sx = (img.width - sw) / 2;
+        const sy = Math.max(0, (img.height - sh) * 0.18);
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(box.left, box.top, tw, th);
+        ctx.clip();
+        ctx.drawImage(img, sx, sy, sw, sh, box.left, box.top, tw, th);
+        ctx.restore();
+      }
+
+      function paintName(ctx, box, ring) {
+        const label = "MAYA";
+        const right = ring ? ring.cx - ring.housing - 10 : box.right;
+        const maxWidth = Math.max(80, right - box.left - 16);
+        let size = 52;
+        ctx.font = `700 ${size}px "Titillium Web", sans-serif`;
+        ctx.letterSpacing = `${size * 0.05}px`;
+        while (ctx.measureText(label).width > maxWidth && size > 28) {
+          size -= 1;
+          ctx.font = `700 ${size}px "Titillium Web", sans-serif`;
+          ctx.letterSpacing = `${size * 0.05}px`;
+        }
+        const top = Math.max(box.top, 54);
+        const cx = (box.left + right) / 2;
+        const cy = (top + box.bottom) / 2;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillStyle = "rgba(255, 248, 230, 0.75)";
+        ctx.fillText(label, cx, cy + 2);
+        ctx.fillStyle = "#4a3420";
+        ctx.fillText(label, cx, cy);
+        ctx.letterSpacing = "0px";
+      }
+
+      function paintTempRules(ctx, box, glyphs) {
+        const left = box.left + 24;
+        const right = box.right - 24;
+        const top = box.top + 24;
+        const vitals = [
+          ["HEALTH", "8", left],
+          ["AMMO", "4", left + 200],
+          ["RATIONS", "3", left + 370],
+        ];
+        ctx.textAlign = "left";
+        ctx.textBaseline = "middle";
+        vitals.forEach(([label, value, x]) => {
+          ctx.fillStyle = "#4a3420";
+          ctx.font = `700 22px "Titillium Web", sans-serif`;
+          ctx.fillText(label, x, top + 16);
+          const labelW = ctx.measureText(label).width;
+          ctx.fillStyle = "#2a1c10";
+          ctx.font = `700 44px "Titillium Web", sans-serif`;
+          ctx.fillText(value, x + labelW + 12, top + 16);
+        });
+        ctx.strokeStyle = "#6e5540";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(left, top + 48);
+        ctx.lineTo(right, top + 48);
+        ctx.stroke();
+        const skills = [
+          ["melee", "3"],
+          ["ranged", "2"],
+          ["defence", "3"],
+          ["nature", "2"],
+          ["industry", "2"],
+          ["engineering", "3"],
+        ];
+        const cols = 3;
+        const cellW = (right - left) / cols;
+        const iconSize = 72;
+        skills.forEach((skill, i) => {
+          const col = i % cols;
+          const row = Math.floor(i / cols);
+          const cx = left + cellW * col + cellW / 2;
+          const cy = top + 128 + row * 108;
+          const img = glyphs[skill[0]];
+          ctx.font = `700 48px "Titillium Web", sans-serif`;
+          const numW = ctx.measureText(skill[1]).width;
+          const pairW = iconSize + 10 + numW;
+          const ix = cx - pairW / 2;
+          ctx.drawImage(img, ix, cy - iconSize / 2, iconSize, iconSize);
+          ctx.fillStyle = "#2a1c10";
+          ctx.textAlign = "left";
+          ctx.textBaseline = "middle";
+          ctx.fillText(skill[1], ix + iconSize + 10, cy);
+        });
+      }
+
+      function paintLevel(ctx, cx, cy) {
+        const text = String(LEVEL);
+        ctx.font = `700 48px "Titillium Web", sans-serif`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "alphabetic";
+        const metrics = ctx.measureText(text);
+        const x =
+          cx +
+          (metrics.actualBoundingBoxLeft - metrics.actualBoundingBoxRight) / 2;
+        const y =
+          cy +
+          (metrics.actualBoundingBoxAscent - metrics.actualBoundingBoxDescent) /
+            2;
+        ctx.fillStyle = "rgba(18, 14, 10, 0.55)";
+        ctx.fillText(text, x, y + 2);
+        ctx.fillStyle = "#f4efe4";
+        ctx.fillText(text, x, y);
+      }
+
+      function paintXpFill(ctx, progress, overlay, ring) {
+        if (progress <= 0) return;
+        const start = -Math.PI / 2;
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(ring.cx, ring.cy);
+        ctx.arc(ring.cx, ring.cy, ring.outer + 1.2, start, start + progress * Math.PI * 2);
+        ctx.closePath();
+        ctx.clip();
+        ctx.drawImage(overlay, 0, 0);
+        ctx.restore();
+      }
+
+      function paintXpCard(canvas, tier, progress) {
+        const ctx = canvas.getContext("2d");
+        const pack = assets.xp[tier];
+        const layout = pack.layout;
+        ctx.clearRect(0, 0, FACE_W, FACE_H);
+        ctx.fillStyle = "#5c5c5c";
+        ctx.fillRect(0, 0, FACE_W, FACE_H);
+        ctx.fillStyle = "#e6d7c0";
+        ctx.fillRect(0, 0, FACE_W, FACE_H);
+        ctx.drawImage(pack.paper, 0, 0, FACE_W, FACE_H);
+        drawCover(ctx, assets.portrait, layout.art);
+        ctx.drawImage(pack.track, 0, 0);
+        paintXpFill(ctx, progress, pack.overlay, pack.ring);
+        ctx.drawImage(pack.frame, 0, 0);
+        paintName(ctx, layout.name, pack.ring);
+        paintTempRules(ctx, layout.rules, assets.glyphs);
+        paintLevel(ctx, pack.ring.cx, pack.ring.cy);
+      }
+
+      function paintStaticCard(canvas, tier) {
+        const ctx = canvas.getContext("2d");
+        const pack = assets.stat[tier];
+        const layout = pack.layout;
+        const well = pack.plaque;
+        ctx.clearRect(0, 0, FACE_W, FACE_H);
+        ctx.fillStyle = "#5c5c5c";
+        ctx.fillRect(0, 0, FACE_W, FACE_H);
+        ctx.fillStyle = "#e6d7c0";
+        ctx.fillRect(0, 0, FACE_W, FACE_H);
+        ctx.drawImage(pack.paper, 0, 0, FACE_W, FACE_H);
+        drawCover(ctx, assets.portrait, layout.art);
+        ctx.drawImage(pack.frame, 0, 0);
+        paintName(ctx, layout.name, well);
+        paintTempRules(ctx, layout.rules, assets.glyphs);
+        paintLevel(ctx, well.cx, well.cy);
+      }
+
+      function makeCard(parent, id) {
+        const figure = document.createElement("figure");
+        const canvas = document.createElement("canvas");
+        canvas.width = FACE_W;
+        canvas.height = FACE_H;
+        canvas.id = id;
+        const caption = document.createElement("figcaption");
+        figure.append(canvas, caption);
+        parent.append(figure);
+        return { canvas, caption };
+      }
+
+      function redraw() {
+        const pct = Number(slider.value);
+        xpValue.textContent = pct + "%";
+        const progress = pct / 100;
+        paintXpCard(hero, focusTier, progress);
+        TIERS.forEach((tier) => {
+          paintXpCard(document.getElementById("xp-" + tier), tier, progress);
+          paintStaticCard(document.getElementById("st-" + tier), tier);
+        });
+      }
+
+      async function main() {
+        await document.fonts.load('700 52px "Titillium Web"');
+        const layout = await fetch(ROOT + "/layout.json?" + V).then((r) => r.json());
+        const [portrait, melee, ranged, defence, nature, industry, engineering] =
+          await Promise.all([
+            loadImage("/demo/public/art/characters/portraits/maya.png"),
+            loadImage("/demo/public/art/characters/glyphs/melee.png"),
+            loadImage("/demo/public/art/characters/glyphs/ranged.png"),
+            loadImage("/demo/public/art/characters/glyphs/defence.png"),
+            loadImage("/demo/public/art/characters/glyphs/nature.png"),
+            loadImage("/demo/public/art/characters/glyphs/industry.png"),
+            loadImage("/demo/public/art/characters/glyphs/engineering.png"),
+          ]);
+        assets = {
+          portrait,
+          glyphs: { melee, ranged, defence, nature, industry, engineering },
+          xp: {},
+          stat: {},
+        };
+        await Promise.all(
+          TIERS.map(async (tier) => {
+            const [paper, frame, track, overlay, staticFrame] = await Promise.all([
+              loadImage("/demo/public/art/frame/paper-" + tier + "-keyed.png"),
+              loadImage(ROOT + "/empty-" + tier + "-keyed.png?" + V),
+              loadImage(ROOT + "/" + tier + "-xp-track.png?" + V),
+              loadImage(ROOT + "/" + tier + "-xp-overlay.png?" + V),
+              loadImage(ROOT + "/static-" + tier + "-keyed.png?" + V),
+            ]);
+            assets.xp[tier] = {
+              paper,
+              frame,
+              track,
+              overlay,
+              layout: layout.qualities[tier].empty.layout,
+              ring: layout.qualities[tier].empty.ring,
+            };
+            assets.stat[tier] = {
+              paper,
+              frame: staticFrame,
+              layout: layout.qualities[tier].static.layout,
+              plaque: layout.qualities[tier].static.plaque,
+            };
+          }),
+        );
+
+        const xpRow = document.getElementById("xpRow");
+        const staticRow = document.getElementById("staticRow");
+        const punchRow = document.getElementById("punchRow");
+        TIERS.forEach((tier) => {
+          const xpCard = makeCard(xpRow, "xp-" + tier);
+          xpCard.caption.textContent = LABELS[tier];
+          const stCard = makeCard(staticRow, "st-" + tier);
+          stCard.caption.textContent = LABELS[tier] + " plaque";
+          const punch = document.createElement("figure");
+          const img = document.createElement("img");
+          img.className = "punch";
+          img.src = ROOT + "/empty-" + tier + "-punch.png?" + V;
+          img.alt = LABELS[tier] + " cut-out XP track";
+          const cap = document.createElement("figcaption");
+          cap.textContent = LABELS[tier] + " cut-out";
+          punch.append(img, cap);
+          punchRow.append(punch);
+          const button = document.createElement("button");
+          button.type = "button";
+          button.textContent = LABELS[tier];
+          button.dataset.tier = tier;
+          button.addEventListener("click", () => {
+            focusTier = tier;
+            [...picks.children].forEach((el) =>
+              el.classList.toggle("active", el.dataset.tier === focusTier),
+            );
+            redraw();
+          });
+          picks.append(button);
+        });
+        picks.querySelector('[data-tier="plain"]').classList.add("active");
+        slider.addEventListener("input", redraw);
+        redraw();
+      }
+
+      main().catch((err) => {
+        document.body.insertAdjacentHTML(
+          "beforeend",
+          `<pre style="color:#f0b4b4">${err.message}</pre>`,
+        );
+      });
+    </script>
+  </body>
+</html>

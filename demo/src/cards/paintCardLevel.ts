@@ -200,15 +200,17 @@ export function paintCrudeXpFill(
   ctx.restore();
 }
 
-/** Runtime level numeral in the crude XP well. */
-export function paintCrudeXpLevel(
+/** Runtime level numeral in a punched XP well. */
+export function paintXpWellLevel(
   ctx: CanvasRenderingContext2D,
   level: number,
+  well: { cx: number; cy: number },
+  fontSize = 48,
 ): void {
   const text = String(level);
-  const { cx, cy } = CRUDE_XP_WELL;
+  const { cx, cy } = well;
   ctx.save();
-  ctx.font = `700 48px ${FONT_BODY}`;
+  ctx.font = `700 ${fontSize}px ${FONT_BODY}`;
   ctx.textAlign = "center";
   ctx.textBaseline = "alphabetic";
   ctx.letterSpacing = "0px";
@@ -221,4 +223,12 @@ export function paintCrudeXpLevel(
   ctx.fillStyle = "#f4efe4";
   ctx.fillText(text, x, y);
   ctx.restore();
+}
+
+/** Runtime level numeral in the crude XP well. */
+export function paintCrudeXpLevel(
+  ctx: CanvasRenderingContext2D,
+  level: number,
+): void {
+  paintXpWellLevel(ctx, level, CRUDE_XP_WELL, 48);
 }

@@ -2,6 +2,7 @@ import { assembleBlueprintCard } from "./cards/assembleBlueprintCard";
 import {
   assembleCharacterBack,
   assembleCharacterCard,
+  repaintCharacterCard,
 } from "./cards/assembleCharacterCard";
 import { assembleItemCard } from "./cards/assembleItemCard";
 import { assembleLocationCard } from "./cards/assembleLocationCard";
@@ -17,7 +18,13 @@ import {
   backgroundById,
   type LibraryComponent,
 } from "./cardLibrary";
-import { CHARACTER_CARDS } from "./characterData";
+import {
+  ARMOR_CHARACTER_CARDS,
+  ARMOR_STATIC_CARDS,
+  CHARACTER_CARDS,
+  type CharacterCard,
+} from "./characterData";
+import { QUALITY_STEPS } from "./cardFrame";
 import {
   BACKPACK_CARDS,
   BULK_ITEM_CARDS,
@@ -56,6 +63,23 @@ let onKey: ((e: KeyboardEvent) => void) | null = null;
 let onWheel: ((e: WheelEvent) => void) | null = null;
 let persistTimer: number | null = null;
 let unbindInspect: (() => void) | null = null;
+let galleryXpFill = 0.62;
+
+const GALLERY_XP_CARDS: CharacterCard[] = [
+  ...CHARACTER_CARDS,
+  ...ARMOR_CHARACTER_CARDS,
+];
+
+function galleryXpCardById(id: string): CharacterCard | undefined {
+  return GALLERY_XP_CARDS.find((card) => card.id === id);
+}
+
+function applyGalleryXpFill(progress: number): void {
+  galleryXpFill = Math.min(1, Math.max(0, progress));
+  for (const card of GALLERY_XP_CARDS) {
+    card.xpProgress = galleryXpFill;
+  }
+}
 
 const TREE: TreeNode[] = [
   {
@@ -230,6 +254,20 @@ function makeLane(title: string, populate: (row: HTMLElement) => void): HTMLElem
   return section;
 }
 
+function makePlaceholderSlot(qualityLabel: string, caption: string): HTMLElement {
+  const slot = document.createElement("div");
+  slot.className = "card-gallery-slot";
+  const blank = document.createElement("div");
+  blank.className = "card-gallery-placeholder";
+  blank.textContent = qualityLabel;
+  slot.appendChild(blank);
+  const cap = document.createElement("p");
+  cap.className = "card-gallery-caption";
+  cap.textContent = caption;
+  slot.appendChild(cap);
+  return slot;
+}
+
 function addTemplateLane(stage: HTMLElement, seriesId: TemplateCard["seriesId"], title: string): void {
   stage.appendChild(
     makeLane(title, (row) => {
@@ -238,6 +276,95 @@ function addTemplateLane(stage: HTMLElement, seriesId: TemplateCard["seriesId"],
       }
     }),
   );
+}
+
+function addIronManSeriesLanes(stage: HTMLElement, title: string): void {
+  stage.appendChild(
+    makeLane(`${title} — XP`, (row) => {
+      for (const step of QUALITY_STEPS) {
+        const card = ARMOR_CHARACTER_CARDS.find(
+          (entry) => entry.quality === step.id,
+        );
+        if (!card) {
+          row.appendChild(
+            makePlaceholderSlot(
+              step.label,
+              `template.character.armor.xp.${step.id}`,
+            ),
+          );
+          continue;
+        }
+        card.xpProgress = galleryXpFill;
+        row.appendChild(
+          makeSlot(
+            assembleCharacterCard(card),
+            `template.character.armor.xp.${step.id}`,
+          ),
+        );
+      }
+    }),
+  );
+  stage.appendChild(
+    makeLane(`${title} — static`, (row) => {
+      for (const step of QUALITY_STEPS) {
+        const card = ARMOR_STATIC_CARDS.find(
+          (entry) => entry.quality === step.id,
+        );
+        if (!card) {
+          row.appendChild(
+            makePlaceholderSlot(
+              step.label,
+              `template.character.armor.static.${step.id}`,
+            ),
+          );
+          continue;
+        }
+        row.appendChild(
+          makeSlot(
+            assembleCharacterCard(card),
+            `template.character.armor.static.${step.id}`,
+          ),
+        );
+      }
+    }),
+  );
+  stage.appendChild(
+    makeLane(`${title} — back`, (row) => {
+      for (const step of QUALITY_STEPS) {
+        const card = ARMOR_CHARACTER_CARDS.find(
+          (entry) => entry.quality === step.id,
+        );
+        if (!card) {
+          row.appendChild(
+            makePlaceholderSlot(
+              step.label,
+              `template.character.armor.back.${step.id}`,
+            ),
+          );
+          continue;
+        }
+        row.appendChild(
+          makeSlot(
+            assembleCharacterBack(card),
+            `template.character.armor.back.${step.id}`,
+          ),
+        );
+      }
+    }),
+  );
+}
+
+function repaintDrawnXpCards(stage: HTMLElement): void {
+  for (const face of stage.querySelectorAll<HTMLElement>(
+    '[data-character-id][data-face="front"]',
+  )) {
+    const id = face.dataset.characterId;
+    if (!id) continue;
+    const card = galleryXpCardById(id);
+    if (!card) continue;
+    card.xpProgress = galleryXpFill;
+    repaintCharacterCard(face, card);
+  }
 }
 
 function addLocationLane(
@@ -279,6 +406,10 @@ function populateStage(stage: HTMLElement, selected: string): void {
       ) {
         continue;
       }
+      if (series.id === "character.armor") {
+        addIronManSeriesLanes(stage, series.name);
+        continue;
+      }
       addTemplateLane(stage, series.id, series.name);
     }
   }
@@ -302,6 +433,7 @@ function populateStage(stage: HTMLElement, selected: string): void {
       stage.appendChild(
         makeLane("Characters", (row) => {
           for (const card of characters) {
+            card.xpProgress = galleryXpFill;
             row.appendChild(makeSlot(assembleCharacterCard(card), card.id));
             row.appendChild(
               makeSlot(assembleCharacterBack(card), `${card.id} back`),
@@ -534,6 +666,11 @@ export function startCardGallery(options: CardGalleryOptions): void {
         Background
         <select id="cg-background"></select>
       </label>
+      <label class="card-gallery-xp" id="cg-xp">
+        <span>XP fill</span>
+        <input type="range" id="cg-xp-fill" min="0" max="100" step="1" value="62" aria-label="XP fill" />
+        <span id="cg-xp-value">62%</span>
+      </label>
       <div class="card-gallery-toggles">
         <label class="card-gallery-toggle">
           <input type="checkbox" id="cg-debug-regions" />
@@ -569,6 +706,9 @@ export function startCardGallery(options: CardGalleryOptions): void {
   const zoomOut = root.querySelector<HTMLButtonElement>("#cg-zoom-out");
   const zoomIn = root.querySelector<HTMLButtonElement>("#cg-zoom-in");
   const bgSelect = root.querySelector<HTMLSelectElement>("#cg-background");
+  const xpWrap = root.querySelector<HTMLElement>("#cg-xp");
+  const xpSlider = root.querySelector<HTMLInputElement>("#cg-xp-fill");
+  const xpValue = root.querySelector<HTMLElement>("#cg-xp-value");
   if (
     !stage ||
     !viewport ||
@@ -580,7 +720,10 @@ export function startCardGallery(options: CardGalleryOptions): void {
     !zoomLabel ||
     !zoomOut ||
     !zoomIn ||
-    !bgSelect
+    !bgSelect ||
+    !xpWrap ||
+    !xpSlider ||
+    !xpValue
   ) {
     throw new Error("card-gallery markup incomplete");
   }
@@ -594,6 +737,7 @@ export function startCardGallery(options: CardGalleryOptions): void {
 
   let zoom = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, saved.zoom));
   let galleryBackground = backgroundById(saved.galleryBackground).id;
+  applyGalleryXpFill(saved.xpFill);
 
   const applyBackground = () => {
     const bg = backgroundById(galleryBackground);
@@ -613,6 +757,7 @@ export function startCardGallery(options: CardGalleryOptions): void {
     selectedNode,
     expandedNodes: [...expanded],
     galleryBackground,
+    xpFill: galleryXpFill,
   });
 
   const persistSoon = () => {
@@ -635,6 +780,7 @@ export function startCardGallery(options: CardGalleryOptions): void {
       selectedNode = "library";
       renderTree();
       populateStage(stage, selectedNode);
+      syncXpSlider();
       persistSoon();
     });
     treeEl.appendChild(libraryBtn);
@@ -674,6 +820,7 @@ export function startCardGallery(options: CardGalleryOptions): void {
           if (node.children?.length) expanded.add(node.id);
           renderTree();
           populateStage(stage, selectedNode);
+          syncXpSlider();
           persistSoon();
         });
         row.appendChild(btn);
@@ -699,11 +846,29 @@ export function startCardGallery(options: CardGalleryOptions): void {
     applyZoom();
   };
 
+  const syncXpSlider = () => {
+    const pct = Math.round(galleryXpFill * 100);
+    xpSlider.value = String(pct);
+    xpValue.textContent = `${pct}%`;
+    const hasXpCards = Boolean(
+      stage.querySelector('[data-character-id][data-face="front"]'),
+    );
+    xpWrap.hidden = !hasXpCards;
+  };
+
   bgSelect.value = galleryBackground;
   applyBackground();
   renderTree();
   populateStage(stage, selectedNode);
+  syncXpSlider();
   applyZoom();
+
+  xpSlider.addEventListener("input", () => {
+    applyGalleryXpFill(Number(xpSlider.value) / 100);
+    xpValue.textContent = `${Math.round(galleryXpFill * 100)}%`;
+    repaintDrawnXpCards(stage);
+    persistSoon();
+  });
 
   togRegions.checked = saved.debugRegions;
   togCaptions.checked = saved.showCaptions;

@@ -1,0 +1,102 @@
+{
+  "empty-crude": {
+    "cx": 649.0,
+    "cy": 91.0,
+    "well": 40.0,
+    "inner": 45.8,
+    "outer": 57.2,
+    "housing": 97.5,
+    "fill0": 46.0,
+    "fill1": 57.0,
+    "valley": 49.5,
+    "inner_peak": 45.0,
+    "outer_peak": 58.0,
+    "fill_w": 11.0,
+    "housing_pct": 25.39
+  },
+  "empty-plain": {
+    "cx": 645.0,
+    "cy": 89.0,
+    "well": 39.5,
+    "inner": 46.3,
+    "outer": 57.7,
+    "housing": 97.5,
+    "fill0": 46.5,
+    "fill1": 57.5,
+    "valley": 49.5,
+    "inner_peak": 45.5,
+    "outer_peak": 58.5,
+    "fill_w": 11.0,
+    "housing_pct": 25.39
+  },
+  "empty-good": {
+    "cx": 642.0,
+    "cy": 87.0,
+    "well": 39.0,
+    "inner": 45.3,
+    "outer": 57.2,
+    "housing": 97.5,
+    "fill0": 45.5,
+    "fill1": 57.0,
+    "valley": 48.5,
+    "inner_peak": 44.5,
+    "outer_peak": 58.0,
+    "fill_w": 11.5,
+    "housing_pct": 25.39
+  },
+  "empty-superior": {
+    "cx": 641.0,
+    "cy": 87.0,
+    "well": 38.0,
+    "inner": 43.8,
+    "outer": 57.2,
+    "housing": 97.5,
+    "fill0": 44.0,
+    "fill1": 57.0,
+    "valley": 48.5,
+    "inner_peak": 43.0,
+    "outer_peak": 58.0,
+    "fill_w": 13.0,
+    "housing_pct": 25.39
+  },
+  "empty-pristine": {
+    "cx": 704.0,
+    "cy": 93.0,
+    "well": 80.5,
+    "inner": 82.3,
+    "outer": 92.7,
+    "housing": 101.5,
+    "fill0": 82.5,
+    "fill1": 92.5,
+    "valley": 91.5,
+    "inner_peak": 81.5,
+    "outer_peak": 93.5,
+    "fill_w": 10.0,
+    "housing_pct": 26.43
+  },
+  "static-crude": {
+    "cx": 649.0,
+    "cy": 95.0,
+    "housing": 97.5
+  },
+  "static-plain": {
+    "cx": 682.0,
+    "cy": 91.0,
+    "housing": 72.0
+  },
+  "static-good": {
+    "cx": 693.0,
+    "cy": 90.0,
+    "housing": 72.0
+  },
+  "static-superior": {
+    "cx": 621.0,
+    "cy": 93.0,
+    "housing": 97.5
+  },
+  "static-pristine": {
+    "cx": 696.0,
+    "cy": 93.0,
+    "housing": 72.0
+  }
+}

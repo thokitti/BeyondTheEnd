@@ -40,7 +40,7 @@ function bindBackSkillTips(
     }
     const x = ((event.clientX - rect.left) / rect.width) * FRAME_FACE.width;
     const y = ((event.clientY - rect.top) / rect.height) * FRAME_FACE.height;
-    const hit = characterBackSkillAtFace(x, y);
+    const hit = characterBackSkillAtFace(x, y, card);
     const tip = hit ? characterSkillBreakdown(card, hit.skillId) : null;
     if (!tip) {
       hideCardTooltip();
@@ -55,6 +55,16 @@ function bindBackSkillTips(
 /** Runtime character front: paper, portrait, frame, vitals, six face skills. */
 export function assembleCharacterCard(card: CharacterCard): HTMLElement {
   return makeFaceCard(card, "front");
+}
+
+/** Repaint a gallery character face after XP or other live test changes. */
+export function repaintCharacterCard(
+  root: HTMLElement,
+  card: CharacterCard,
+): void {
+  const canvas = root.querySelector<HTMLCanvasElement>("canvas");
+  if (!canvas) return;
+  void paintCharacterFace(card, canvas);
 }
 
 /** Runtime character back: same outer frame, one parchment field, grouped skills. */

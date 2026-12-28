@@ -6,7 +6,7 @@ import {
 } from "../cardFrame";
 import type { CatalogCard } from "../cardCatalog";
 import { catalogQuality } from "../cardCatalog";
-import { layoutForSeries, seriesById } from "../cardLibrary";
+import { layoutForSeries, seriesById, templatePaperSrc } from "../cardLibrary";
 import { paintCardTitle } from "./paintCardTitle";
 import {
   FACE_PAINT_SCALE,
@@ -115,7 +115,11 @@ export async function paintCardBack(
   const quality = catalogQuality(entry);
   const framePromise = loadImage(catalogBackFrameSrc(entry));
   const paperPromise = catalogBackUsesPaper(entry)
-    ? loadImage(paperSrc(quality))
+    ? loadImage(
+        entry.kind === "template"
+          ? templatePaperSrc(seriesById(entry.template.seriesId), quality)
+          : paperSrc(quality),
+      )
     : Promise.resolve(null);
   const [, frame, paper] = await Promise.all([
     ensureCardFonts(),

@@ -44,7 +44,9 @@ function templateId(seriesId: TemplateSeriesId, quality: CardQuality): string {
 }
 
 export const TEMPLATE_CARDS: TemplateCard[] = TEMPLATE_SERIES.flatMap((series) =>
-  QUALITY_STEPS.map((step) => ({
+  QUALITY_STEPS.filter(
+    (step) => series.family !== "character-armor" || step.id === "pristine",
+  ).map((step) => ({
     id: templateId(series.id, step.id),
     name: `${series.name} — ${step.label}`,
     cardLabel: series.family === "blueprint-paper" ? "BLUEPRINT" : typeLabel(series.typeId).toUpperCase(),

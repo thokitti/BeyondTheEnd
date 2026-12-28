@@ -1,5 +1,22 @@
 import { FRAME_FACE, FRAME_LAYOUT, frameSrc, paperSrc } from "../cardFrame";
 import {
+  ARMOR_BACK_FIELD,
+  ARMOR_LAYOUT,
+  ARMOR_PRISTINE_BACK_FRAME_SRC,
+  ARMOR_PRISTINE_BACK_PAPER_SRC,
+  ARMOR_PRISTINE_FRAME_SRC,
+  ARMOR_PRISTINE_OVERLAY_SRC,
+  ARMOR_PRISTINE_PAPER_SRC,
+  ARMOR_PRISTINE_STATIC_FRAME_SRC,
+  ARMOR_PRISTINE_STATIC_PAPER_SRC,
+  ARMOR_PRISTINE_TRACK_SRC,
+  ARMOR_STATIC_LAYOUT,
+  ARMOR_STATIC_WELL,
+  ARMOR_XP_RING,
+  ARMOR_XP_WELL,
+  isArmorStatic,
+} from "../armorFrame";
+import {
   CHARACTER_GLYPHS,
   CHARACTER_SKILL_GROUPS,
   FRONT_SKILLS,
@@ -17,6 +34,7 @@ import {
   paintCrudeXpFill,
   paintCrudeXpLevel,
   paintCrudeXpTrack,
+  paintXpWellLevel,
   type CrudeXpArt,
   type LevelArt,
 } from "./paintCardLevel";
@@ -60,18 +78,21 @@ export function characterOpenIconHit(u: number, v: number): boolean {
 }
 /** Inner parchment that covers the front's punched windows and divider bars. */
 const BACK_FIELD = { left: 50, top: 62, right: 718, bottom: 950 };
-const BACK_SKILL_LAYOUT = (() => {
+
+type BackField = { left: number; top: number; right: number; bottom: number };
+
+function backSkillLayout(field: BackField) {
   const pairCount = 3;
   const rowsPerGroup = 4;
   const groupGap = 36;
   const fieldPadY = 42;
-  const contentTop = BACK_FIELD.top + fieldPadY;
-  const contentBottom = BACK_FIELD.bottom - fieldPadY;
+  const contentTop = field.top + fieldPadY;
+  const contentBottom = field.bottom - fieldPadY;
   const lineStep =
     (contentBottom - contentTop - groupGap * (pairCount - 1)) /
     (pairCount * rowsPerGroup);
-  const left = BACK_FIELD.left + 36;
-  const right = BACK_FIELD.right - 36;
+  const left = field.left + 36;
+  const right = field.right - 36;
   const mid = (left + right) / 2;
   const colGap = 34;
   return {
@@ -84,8 +105,18 @@ const BACK_SKILL_LAYOUT = (() => {
     right,
     mid,
     colGap,
+    contentBottom: field.bottom - 42,
   };
-})();
+}
+
+const BACK_SKILL_LAYOUT = backSkillLayout(BACK_FIELD);
+const ARMOR_BACK_SKILL_LAYOUT = backSkillLayout(ARMOR_BACK_FIELD);
+
+function backLayoutFor(card?: CharacterCard) {
+  return card?.frameSeries === "character.armor"
+    ? ARMOR_BACK_SKILL_LAYOUT
+    : BACK_SKILL_LAYOUT;
+}
 
 export type CharacterBackSkillHit = {
   skillId: CharacterSkillId;
@@ -96,8 +127,9 @@ export type CharacterBackSkillHit = {
 export function characterBackSkillAtFace(
   x: number,
   y: number,
+  card?: CharacterCard,
 ): CharacterBackSkillHit | null {
-  const layout = BACK_SKILL_LAYOUT;
+  const layout = backLayoutFor(card);
   const leftGroups = CHARACTER_SKILL_GROUPS.filter((group) => group.column === 0);
   const rightGroups = CHARACTER_SKILL_GROUPS.filter((group) => group.column === 1);
   for (let i = 0; i < layout.pairCount; i++) {
@@ -132,8 +164,9 @@ export function characterBackSkillAtFace(
 export function characterBackSkillAtUv(
   u: number,
   v: number,
+  card?: CharacterCard,
 ): CharacterBackSkillHit | null {
-  return characterBackSkillAtFace(u * FACE_W, (1 - v) * FACE_H);
+  return characterBackSkillAtFace(u * FACE_W, (1 - v) * FACE_H, card);
 }
 
 const imageCache = new Map<string, HTMLImageElement>();
@@ -191,15 +224,34 @@ function drawFitted(
   ctx.restore();
 }
 
+function paintArmorXpFill(
+  ctx: CanvasRenderingContext2D,
+  xpProgress: number,
+  overlay: HTMLImageElement,
+): void {
+  const progress = Math.max(0, Math.min(1, xpProgress));
+  if (progress <= 0) return;
+  const { cx, cy, outer } = ARMOR_XP_RING;
+  const start = -Math.PI / 2;
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(cx, cy);
+  ctx.arc(cx, cy, outer + 1.2, start, start + progress * Math.PI * 2);
+  ctx.closePath();
+  ctx.clip();
+  ctx.drawImage(overlay, 0, 0);
+  ctx.restore();
+}
+
 function paintName(
   ctx: CanvasRenderingContext2D,
   label: string,
   nameBox: { left: number; top: number; right: number; bottom: number } = FRAME_LAYOUT.name,
 ): void {
   const titleRight =
-    nameBox === CRUDE_XP_NAME_BOX
-      ? CRUDE_XP_NAME_BOX.right
-      : FRAME_LAYOUT.characterLevel.left - 12;
+    nameBox === FRAME_LAYOUT.name
+      ? FRAME_LAYOUT.characterLevel.left - 12
+      : nameBox.right;
   const nameSize = cq(7.4);
   const nameCx = (nameBox.left + titleRight) / 2;
   const nameCy = (nameBox.top + nameBox.bottom) / 2;
@@ -345,10 +397,11 @@ function paintFrontRules(
   ctx: CanvasRenderingContext2D,
   card: CharacterCard,
   glyphs: Record<keyof typeof CHARACTER_GLYPHS, HTMLImageElement>,
+  rulesBox: { left: number; top: number; right: number; bottom: number } = FRAME_LAYOUT.rules,
 ): void {
-  const left = FRAME_LAYOUT.rules.left;
-  const top = FRAME_LAYOUT.rules.top;
-  const right = FRAME_LAYOUT.rules.right;
+  const left = rulesBox.left;
+  const top = rulesBox.top;
+  const right = rulesBox.right;
   const vitalFont = cq(3.6);
   const skillFont = cq(5.2);
 
@@ -426,9 +479,9 @@ function paintFrontRules(
 function fillBackParchment(
   ctx: CanvasRenderingContext2D,
   paper: HTMLImageElement,
+  dest: BackField = BACK_FIELD,
 ): void {
   const src = FRAME_LAYOUT.rules;
-  const dest = BACK_FIELD;
   ctx.save();
   ctx.beginPath();
   ctx.rect(
@@ -469,9 +522,9 @@ function paintBackSkills(
     right,
     mid,
     colGap,
-  } = BACK_SKILL_LAYOUT;
+    contentBottom,
+  } = backLayoutFor(card);
   const skillIndent = 18;
-  const contentBottom = BACK_FIELD.bottom - 42;
 
   ctx.strokeStyle = INK_SOFT;
   ctx.lineWidth = 1;
@@ -619,6 +672,36 @@ async function prepareFace(
   return { canvas: c, ctx };
 }
 
+type ArmorXpArt = {
+  frame: HTMLImageElement;
+  paper: HTMLImageElement;
+  track: HTMLImageElement;
+  overlay: HTMLImageElement;
+};
+
+type ArmorStaticArt = {
+  frame: HTMLImageElement;
+  paper: HTMLImageElement;
+};
+
+async function loadArmorXpArt(): Promise<ArmorXpArt> {
+  const [frame, paper, track, overlay] = await Promise.all([
+    loadImage(ARMOR_PRISTINE_FRAME_SRC),
+    loadImage(ARMOR_PRISTINE_PAPER_SRC),
+    loadImage(ARMOR_PRISTINE_TRACK_SRC),
+    loadImage(ARMOR_PRISTINE_OVERLAY_SRC),
+  ]);
+  return { frame, paper, track, overlay };
+}
+
+async function loadArmorStaticArt(): Promise<ArmorStaticArt> {
+  const [frame, paper] = await Promise.all([
+    loadImage(ARMOR_PRISTINE_STATIC_FRAME_SRC),
+    loadImage(ARMOR_PRISTINE_STATIC_PAPER_SRC),
+  ]);
+  return { frame, paper };
+}
+
 async function loadCharacterArt(card: CharacterCard): Promise<{
   frame: HTMLImageElement;
   paper: HTMLImageElement;
@@ -626,30 +709,40 @@ async function loadCharacterArt(card: CharacterCard): Promise<{
   glyphs: Record<keyof typeof CHARACTER_GLYPHS, HTMLImageElement>;
   levelArt: LevelArt | null;
   crudeXp: CrudeXpArt | null;
+  armorXp: ArmorXpArt | null;
+  armorStatic: ArmorStaticArt | null;
 }> {
-  const useCrudeXp = card.quality === "crude";
+  const useArmor = card.frameSeries === "character.armor";
+  const useArmorStatic = useArmor && isArmorStatic(card.armorHardware);
+  const useArmorXp = useArmor && !useArmorStatic;
+  const useCrudeXp = !useArmor && card.quality === "crude";
   const glyphKeys = Object.keys(CHARACTER_GLYPHS) as (keyof typeof CHARACTER_GLYPHS)[];
-  const [frame, paper, portrait, levelArt, crudeXp, ...glyphImgs] = await Promise.all([
-    useCrudeXp
-      ? Promise.resolve(null)
-      : loadImage(frameSrc("character", card.quality)),
-    loadImage(paperSrc(card.quality)),
-    loadImage(card.portraitSrc),
-    useCrudeXp ? Promise.resolve(null) : loadLevelArt(),
-    useCrudeXp ? loadCrudeXpArt() : Promise.resolve(null),
-    ...glyphKeys.map((key) => loadImage(CHARACTER_GLYPHS[key])),
-  ]);
+  const [frame, paper, portrait, levelArt, crudeXp, armorXp, armorStatic, ...glyphImgs] =
+    await Promise.all([
+      useCrudeXp || useArmor
+        ? Promise.resolve(null)
+        : loadImage(frameSrc("character", card.quality)),
+      useArmor ? Promise.resolve(null) : loadImage(paperSrc(card.quality)),
+      loadImage(card.portraitSrc),
+      useCrudeXp || useArmor ? Promise.resolve(null) : loadLevelArt(),
+      useCrudeXp ? loadCrudeXpArt() : Promise.resolve(null),
+      useArmorXp ? loadArmorXpArt() : Promise.resolve(null),
+      useArmorStatic ? loadArmorStaticArt() : Promise.resolve(null),
+      ...glyphKeys.map((key) => loadImage(CHARACTER_GLYPHS[key])),
+    ]);
   const glyphs = {} as Record<keyof typeof CHARACTER_GLYPHS, HTMLImageElement>;
   glyphKeys.forEach((key, i) => {
     glyphs[key] = glyphImgs[i];
   });
   return {
-    frame: crudeXp?.frame ?? frame!,
-    paper,
+    frame: armorStatic?.frame ?? armorXp?.frame ?? crudeXp?.frame ?? frame!,
+    paper: armorStatic?.paper ?? armorXp?.paper ?? paper!,
     portrait,
     glyphs,
     levelArt,
     crudeXp,
+    armorXp,
+    armorStatic,
   };
 }
 
@@ -659,22 +752,42 @@ export async function paintCharacterFace(
   opts?: CharacterFacePaintOpts,
 ): Promise<HTMLCanvasElement> {
   const { canvas: c, ctx } = await prepareFace(canvas);
-  const { frame, paper, portrait, glyphs, levelArt, crudeXp } =
+  const { frame, paper, portrait, glyphs, levelArt, crudeXp, armorXp, armorStatic } =
     await loadCharacterArt(card);
+  const armorLayout = armorStatic
+    ? ARMOR_STATIC_LAYOUT
+    : armorXp
+      ? ARMOR_LAYOUT
+      : null;
+  const artBox = armorLayout ? armorLayout.art : FRAME_LAYOUT.art;
+  const nameBox = armorLayout
+    ? armorLayout.name
+    : crudeXp
+      ? CRUDE_XP_NAME_BOX
+      : FRAME_LAYOUT.name;
+  const rulesBox = armorLayout ? armorLayout.rules : FRAME_LAYOUT.rules;
 
   ctx.clearRect(0, 0, FACE_W, FACE_H);
   ctx.drawImage(paper, 0, 0, FACE_W, FACE_H);
-  coverCropTop(ctx, portrait, FRAME_LAYOUT.art);
+  coverCropTop(ctx, portrait, artBox);
   if (crudeXp) {
     paintCrudeXpTrack(ctx, crudeXp);
     paintCrudeXpFill(ctx, card.xpProgress, crudeXp.overlay);
   }
+  if (armorXp) {
+    ctx.drawImage(armorXp.track, 0, 0, FACE_W, FACE_H);
+    paintArmorXpFill(ctx, card.xpProgress, armorXp.overlay);
+  }
   ctx.drawImage(frame, 0, 0, FACE_W, FACE_H);
-  if (!crudeXp) paintTypeMark(ctx, glyphs.character);
-  paintName(ctx, card.cardLabel, crudeXp ? CRUDE_XP_NAME_BOX : FRAME_LAYOUT.name);
+  if (!crudeXp && !armorXp && !armorStatic) paintTypeMark(ctx, glyphs.character);
+  paintName(ctx, card.cardLabel, nameBox);
   paintOpenMark(ctx, Boolean(opts?.openIconHover), opts?.kitFilled);
   if (crudeXp) {
     paintCrudeXpLevel(ctx, card.level);
+  } else if (armorXp) {
+    paintXpWellLevel(ctx, card.level, ARMOR_XP_WELL, 42);
+  } else if (armorStatic) {
+    paintXpWellLevel(ctx, card.level, ARMOR_STATIC_WELL, 42);
   } else if (levelArt) {
     paintCharacterLevel(
       ctx,
@@ -684,7 +797,7 @@ export async function paintCharacterFace(
       levelArt,
     );
   }
-  paintFrontRules(ctx, card, glyphs);
+  paintFrontRules(ctx, card, glyphs, rulesBox);
 
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   bleedTransparentRgb(ctx, c.width, c.height, 4);
@@ -696,15 +809,23 @@ export async function paintCharacterBack(
   canvas?: HTMLCanvasElement,
 ): Promise<HTMLCanvasElement> {
   const { canvas: c, ctx } = await prepareFace(canvas);
+  const useArmor = card.frameSeries === "character.armor";
   const [frame, paper] = await Promise.all([
-    loadImage(frameSrc("character", card.quality)),
-    loadImage(paperSrc(card.quality)),
+    loadImage(
+      useArmor ? ARMOR_PRISTINE_BACK_FRAME_SRC : frameSrc("character", card.quality),
+    ),
+    loadImage(useArmor ? ARMOR_PRISTINE_BACK_PAPER_SRC : paperSrc(card.quality)),
   ]);
 
   ctx.clearRect(0, 0, FACE_W, FACE_H);
-  fillBackParchment(ctx, paper);
-  ctx.drawImage(frame, 0, 0, FACE_W, FACE_H);
-  fillBackParchment(ctx, paper);
+  if (useArmor) {
+    ctx.drawImage(paper, 0, 0, FACE_W, FACE_H);
+    ctx.drawImage(frame, 0, 0, FACE_W, FACE_H);
+  } else {
+    fillBackParchment(ctx, paper);
+    ctx.drawImage(frame, 0, 0, FACE_W, FACE_H);
+    fillBackParchment(ctx, paper);
+  }
   paintBackSkills(ctx, card);
 
   ctx.setTransform(1, 0, 0, 1, 0, 0);

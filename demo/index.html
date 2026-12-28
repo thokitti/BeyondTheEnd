@@ -1204,6 +1204,20 @@
         display: block;
         pointer-events: none;
       }
+      .loc-card-xp-track {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: fill;
+        pointer-events: none;
+        display: block;
+        z-index: 1;
+        background: transparent;
+      }
+      .loc-card-xp-track[hidden] {
+        display: none;
+      }
       .loc-card-frame {
         position: absolute;
         inset: 0;
@@ -1679,6 +1693,39 @@
       .card-gallery-slot {
         width: 220px;
         flex-shrink: 0;
+      }
+      .card-gallery-placeholder {
+        width: 100%;
+        aspect-ratio: 3 / 4;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px dashed rgba(180, 188, 176, 0.45);
+        border-radius: 8px;
+        color: var(--muted);
+        font-size: 0.78rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        background: rgba(18, 20, 18, 0.35);
+      }
+      .card-gallery-xp {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        min-width: 180px;
+        font-size: 0.8rem;
+        color: var(--muted);
+      }
+      .card-gallery-xp[hidden] {
+        display: none;
+      }
+      .card-gallery-xp input[type="range"] {
+        width: 120px;
+        accent-color: #3ec8d8;
+      }
+      .card-gallery-xp #cg-xp-value {
+        min-width: 2.4rem;
+        color: var(--text);
       }
       .card-gallery-slot .loc-card {
         width: 100%;

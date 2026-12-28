@@ -80,14 +80,14 @@ function copyCanvas(source: HTMLCanvasElement): HTMLCanvasElement {
   return canvas;
 }
 
-function present(key: string, node: HTMLElement): void {
+function present(key: string, node: HTMLElement, refresh = false): void {
   const host = ensureOverlay();
   const wasVisible = visible && host.overlay.classList.contains("is-on");
   clearHideTimer();
   hiding = false;
   hideCardTooltip(0);
   applyPlacement();
-  if (shownKey !== key || host.stage.childElementCount === 0) {
+  if (refresh || shownKey !== key || host.stage.childElementCount === 0) {
     host.stage.replaceChildren(node);
     shownKey = key;
   }
@@ -116,7 +116,7 @@ export function showCardZoomCanvas(
     applyPlacement();
     return;
   }
-  present(key, copyCanvas(source));
+  present(key, copyCanvas(source), true);
 }
 
 export function showCardZoomElement(source: HTMLElement, key: string): void {
@@ -180,6 +180,11 @@ export function bindDomCardInspect(root: HTMLElement): () => void {
     hovered = cardFromPoint();
     if (!isActionHeld("inspectCard") || !hovered) {
       hideCardZoom();
+      return;
+    }
+    const canvas = hovered.querySelector("canvas");
+    if (canvas instanceof HTMLCanvasElement && canvas.width > 0) {
+      showCardZoomCanvas(canvas, `${domZoomKey(hovered)}:canvas`);
       return;
     }
     showCardZoomElement(hovered, domZoomKey(hovered));

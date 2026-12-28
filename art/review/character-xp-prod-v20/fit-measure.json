@@ -1,0 +1,387 @@
+{
+  "empty-crude": {
+    "layout": {
+      "name": {
+        "left": 90,
+        "top": 69,
+        "right": 564,
+        "bottom": 179
+      },
+      "art": {
+        "left": 90,
+        "top": 205,
+        "right": 688,
+        "bottom": 619
+      },
+      "rules": {
+        "left": 90,
+        "top": 651,
+        "right": 686,
+        "bottom": 949
+      },
+      "card": {
+        "left": 9,
+        "top": 6,
+        "right": 758,
+        "bottom": 1018
+      }
+    },
+    "hardware": {
+      "cx": 651.1,
+      "cy": 115.9,
+      "well": 74.4,
+      "inner_peak": 85.4,
+      "valley": 96.4,
+      "outer_peak": 100.4,
+      "inner": 86.0,
+      "outer": 99.8,
+      "housing": 115.9,
+      "fill0": 86.0,
+      "fill1": 99.8,
+      "fill_w": 13.8,
+      "housing_pct": 30.18
+    }
+  },
+  "empty-plain": {
+    "layout": {
+      "name": {
+        "left": 82,
+        "top": 67,
+        "right": 556,
+        "bottom": 178
+      },
+      "art": {
+        "left": 82,
+        "top": 204,
+        "right": 678,
+        "bottom": 620
+      },
+      "rules": {
+        "left": 82,
+        "top": 652,
+        "right": 678,
+        "bottom": 952
+      },
+      "card": {
+        "left": 20,
+        "top": 7,
+        "right": 747,
+        "bottom": 1018
+      }
+    },
+    "hardware": {
+      "cx": 641.9,
+      "cy": 111.8,
+      "well": 76.5,
+      "inner_peak": 86.0,
+      "valley": 96.0,
+      "outer_peak": 102.5,
+      "inner": 86.6,
+      "outer": 101.9,
+      "housing": 118.0,
+      "fill0": 86.6,
+      "fill1": 101.9,
+      "fill_w": 15.3,
+      "housing_pct": 30.72
+    }
+  },
+  "empty-good": {
+    "layout": {
+      "name": {
+        "left": 83,
+        "top": 65,
+        "right": 558,
+        "bottom": 176
+      },
+      "art": {
+        "left": 83,
+        "top": 202,
+        "right": 682,
+        "bottom": 619
+      },
+      "rules": {
+        "left": 83,
+        "top": 651,
+        "right": 682,
+        "bottom": 951
+      },
+      "card": {
+        "left": 17,
+        "top": 6,
+        "right": 748,
+        "bottom": 1017
+      }
+    },
+    "hardware": {
+      "cx": 644.2,
+      "cy": 110.7,
+      "well": 77.2,
+      "inner_peak": 86.2,
+      "valley": 96.2,
+      "outer_peak": 101.7,
+      "inner": 86.8,
+      "outer": 101.1,
+      "housing": 117.7,
+      "fill0": 86.8,
+      "fill1": 101.1,
+      "fill_w": 14.3,
+      "housing_pct": 30.65
+    }
+  },
+  "empty-superior": {
+    "layout": {
+      "name": {
+        "left": 87,
+        "top": 67,
+        "right": 555,
+        "bottom": 177
+      },
+      "art": {
+        "left": 87,
+        "top": 204,
+        "right": 676,
+        "bottom": 619
+      },
+      "rules": {
+        "left": 87,
+        "top": 652,
+        "right": 676,
+        "bottom": 951
+      },
+      "card": {
+        "left": 20,
+        "top": 7,
+        "right": 747,
+        "bottom": 1017
+      }
+    },
+    "hardware": {
+      "cx": 643.6,
+      "cy": 110.9,
+      "well": 76.8,
+      "inner_peak": 86.8,
+      "valley": 94.8,
+      "outer_peak": 102.8,
+      "inner": 87.4,
+      "outer": 102.2,
+      "housing": 117.3,
+      "fill0": 87.4,
+      "fill1": 102.2,
+      "fill_w": 14.8,
+      "housing_pct": 30.54
+    }
+  },
+  "empty-pristine": {
+    "layout": {
+      "name": {
+        "left": 85,
+        "top": 65,
+        "right": 562,
+        "bottom": 176
+      },
+      "art": {
+        "left": 84,
+        "top": 202,
+        "right": 684,
+        "bottom": 619
+      },
+      "rules": {
+        "left": 84,
+        "top": 651,
+        "right": 684,
+        "bottom": 951
+      },
+      "card": {
+        "left": 15,
+        "top": 6,
+        "right": 751,
+        "bottom": 1018
+      }
+    },
+    "hardware": {
+      "cx": 651.3,
+      "cy": 113.2,
+      "well": 75.4,
+      "inner_peak": 85.9,
+      "valley": 93.9,
+      "outer_peak": 102.9,
+      "inner": 86.5,
+      "outer": 102.3,
+      "housing": 116.9,
+      "fill0": 86.5,
+      "fill1": 102.3,
+      "fill_w": 15.8,
+      "housing_pct": 30.43
+    }
+  },
+  "static-crude": {
+    "layout": {
+      "name": {
+        "left": 90,
+        "top": 71,
+        "right": 564,
+        "bottom": 178
+      },
+      "art": {
+        "left": 90,
+        "top": 204,
+        "right": 687,
+        "bottom": 613
+      },
+      "rules": {
+        "left": 90,
+        "top": 642,
+        "right": 686,
+        "bottom": 945
+      },
+      "card": {
+        "left": 10,
+        "top": 7,
+        "right": 758,
+        "bottom": 1017
+      }
+    },
+    "hardware": {
+      "cx": 650.5,
+      "cy": 123.1,
+      "well": 71.3,
+      "housing": 105.3
+    }
+  },
+  "static-plain": {
+    "layout": {
+      "name": {
+        "left": 83,
+        "top": 69,
+        "right": 560,
+        "bottom": 175
+      },
+      "art": {
+        "left": 82,
+        "top": 202,
+        "right": 679,
+        "bottom": 613
+      },
+      "rules": {
+        "left": 82,
+        "top": 644,
+        "right": 679,
+        "bottom": 949
+      },
+      "card": {
+        "left": 19,
+        "top": 7,
+        "right": 748,
+        "bottom": 1017
+      }
+    },
+    "hardware": {
+      "cx": 643.8,
+      "cy": 114.9,
+      "well": 74.7,
+      "housing": 108.7
+    }
+  },
+  "static-good": {
+    "layout": {
+      "name": {
+        "left": 84,
+        "top": 67,
+        "right": 559,
+        "bottom": 175
+      },
+      "art": {
+        "left": 84,
+        "top": 202,
+        "right": 683,
+        "bottom": 614
+      },
+      "rules": {
+        "left": 84,
+        "top": 643,
+        "right": 683,
+        "bottom": 949
+      },
+      "card": {
+        "left": 17,
+        "top": 7,
+        "right": 749,
+        "bottom": 1017
+      }
+    },
+    "hardware": {
+      "cx": 644.4,
+      "cy": 115.6,
+      "well": 74.8,
+      "housing": 108.8
+    }
+  },
+  "static-superior": {
+    "layout": {
+      "name": {
+        "left": 85,
+        "top": 70,
+        "right": 556,
+        "bottom": 175
+      },
+      "art": {
+        "left": 85,
+        "top": 202,
+        "right": 676,
+        "bottom": 613
+      },
+      "rules": {
+        "left": 85,
+        "top": 643,
+        "right": 676,
+        "bottom": 950
+      },
+      "card": {
+        "left": 18,
+        "top": 7,
+        "right": 749,
+        "bottom": 1018
+      }
+    },
+    "hardware": {
+      "cx": 645.3,
+      "cy": 114.5,
+      "well": 76.7,
+      "housing": 110.7
+    }
+  },
+  "static-pristine": {
+    "layout": {
+      "name": {
+        "left": 85,
+        "top": 67,
+        "right": 563,
+        "bottom": 175
+      },
+      "art": {
+        "left": 84,
+        "top": 202,
+        "right": 685,
+        "bottom": 614
+      },
+      "rules": {
+        "left": 85,
+        "top": 643,
+        "right": 685,
+        "bottom": 949
+      },
+      "card": {
+        "left": 15,
+        "top": 7,
+        "right": 753,
+        "bottom": 1018
+      }
+    },
+    "hardware": {
+      "cx": 652.3,
+      "cy": 117.3,
+      "well": 75.0,
+      "housing": 109.0
+    }
+  }
+}

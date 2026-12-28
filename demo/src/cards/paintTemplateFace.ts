@@ -1,5 +1,9 @@
-import { FRAME_FACE, paperSrc } from "../cardFrame";
-import { layoutForSeries, seriesById } from "../cardLibrary";
+import { FRAME_FACE } from "../cardFrame";
+import { layoutForSeries, seriesById, templatePaperSrc } from "../cardLibrary";
+import {
+  ARMOR_PRISTINE_TRACK_SRC,
+  isArmorSeries,
+} from "../armorFrame";
 import { CARD_FONTS, CARD_INK } from "../locationData";
 import type { TemplateCard } from "../templateData";
 import { paintCardTitle } from "./paintCardTitle";
@@ -52,9 +56,13 @@ export async function paintTemplateFace(
 
   ctx.clearRect(0, 0, FACE_W, FACE_H);
   if (card.compose === "standard") {
-    const paper = await loadImage(paperSrc(card.quality));
+    const paper = await loadImage(templatePaperSrc(series, card.quality));
     await ensureCardFonts();
     ctx.drawImage(paper, 0, 0, FACE_W, FACE_H);
+    if (isArmorSeries(series.id)) {
+      const track = await loadImage(ARMOR_PRISTINE_TRACK_SRC);
+      ctx.drawImage(track, 0, 0, FACE_W, FACE_H);
+    }
   } else {
     await ensureCardFonts();
   }

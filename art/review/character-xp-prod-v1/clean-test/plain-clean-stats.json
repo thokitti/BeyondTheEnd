@@ -1,0 +1,30 @@
+{
+  "card": {
+    "left": 4,
+    "top": 3,
+    "right": 764,
+    "bottom": 1020
+  },
+  "windows": {
+    "name": {
+      "left": 47,
+      "top": 54,
+      "right": 594,
+      "bottom": 165
+    },
+    "art": {
+      "left": 47,
+      "top": 174,
+      "right": 721,
+      "bottom": 616
+    },
+    "rules": {
+      "left": 47,
+      "top": 629,
+      "right": 722,
+      "bottom": 971
+    }
+  },
+  "opaque": 190954,
+  "punch": 595478
+}

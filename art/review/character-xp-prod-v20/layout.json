@@ -1,0 +1,448 @@
+{
+  "face": {
+    "width": 768,
+    "height": 1024
+  },
+  "qualities": {
+    "crude": {
+      "empty": {
+        "kind": "empty",
+        "tier": "crude",
+        "src": "empty-crude-keyed.png",
+        "layout": {
+          "name": {
+            "left": 90,
+            "top": 69,
+            "right": 564,
+            "bottom": 179
+          },
+          "art": {
+            "left": 90,
+            "top": 205,
+            "right": 688,
+            "bottom": 619
+          },
+          "rules": {
+            "left": 90,
+            "top": 651,
+            "right": 686,
+            "bottom": 949
+          },
+          "card": {
+            "left": 9,
+            "top": 6,
+            "right": 758,
+            "bottom": 1018
+          }
+        },
+        "size": [
+          768,
+          1024
+        ],
+        "ring": {
+          "cx": 651.1,
+          "cy": 115.9,
+          "well": 66.5,
+          "inner": 88.5,
+          "outer": 99.0,
+          "housing": 108.0,
+          "fill0": 89.0,
+          "fill1": 98.5
+        }
+      },
+      "static": {
+        "kind": "static",
+        "tier": "crude",
+        "src": "static-crude-keyed.png",
+        "layout": {
+          "name": {
+            "left": 90,
+            "top": 71,
+            "right": 564,
+            "bottom": 178
+          },
+          "art": {
+            "left": 90,
+            "top": 204,
+            "right": 687,
+            "bottom": 613
+          },
+          "rules": {
+            "left": 90,
+            "top": 642,
+            "right": 686,
+            "bottom": 945
+          },
+          "card": {
+            "left": 10,
+            "top": 7,
+            "right": 758,
+            "bottom": 1017
+          }
+        },
+        "size": [
+          768,
+          1024
+        ],
+        "plaque": {
+          "cx": 650.5,
+          "cy": 123.1,
+          "well": 66.0,
+          "housing": 102.0
+        }
+      }
+    },
+    "plain": {
+      "empty": {
+        "kind": "empty",
+        "tier": "plain",
+        "src": "empty-plain-keyed.png",
+        "layout": {
+          "name": {
+            "left": 82,
+            "top": 67,
+            "right": 556,
+            "bottom": 178
+          },
+          "art": {
+            "left": 82,
+            "top": 204,
+            "right": 678,
+            "bottom": 620
+          },
+          "rules": {
+            "left": 82,
+            "top": 652,
+            "right": 678,
+            "bottom": 952
+          },
+          "card": {
+            "left": 20,
+            "top": 7,
+            "right": 747,
+            "bottom": 1018
+          }
+        },
+        "size": [
+          768,
+          1024
+        ],
+        "ring": {
+          "cx": 641.9,
+          "cy": 111.8,
+          "well": 66.0,
+          "inner": 90.0,
+          "outer": 100.5,
+          "housing": 110.0,
+          "fill0": 90.5,
+          "fill1": 100.0
+        }
+      },
+      "static": {
+        "kind": "static",
+        "tier": "plain",
+        "src": "static-plain-keyed.png",
+        "layout": {
+          "name": {
+            "left": 83,
+            "top": 69,
+            "right": 560,
+            "bottom": 175
+          },
+          "art": {
+            "left": 82,
+            "top": 202,
+            "right": 679,
+            "bottom": 613
+          },
+          "rules": {
+            "left": 82,
+            "top": 644,
+            "right": 679,
+            "bottom": 949
+          },
+          "card": {
+            "left": 19,
+            "top": 7,
+            "right": 748,
+            "bottom": 1017
+          }
+        },
+        "size": [
+          768,
+          1024
+        ],
+        "plaque": {
+          "cx": 643.8,
+          "cy": 114.9,
+          "well": 66.0,
+          "housing": 104.0
+        }
+      }
+    },
+    "good": {
+      "empty": {
+        "kind": "empty",
+        "tier": "good",
+        "src": "empty-good-keyed.png",
+        "layout": {
+          "name": {
+            "left": 83,
+            "top": 65,
+            "right": 558,
+            "bottom": 176
+          },
+          "art": {
+            "left": 83,
+            "top": 202,
+            "right": 682,
+            "bottom": 619
+          },
+          "rules": {
+            "left": 83,
+            "top": 651,
+            "right": 682,
+            "bottom": 951
+          },
+          "card": {
+            "left": 17,
+            "top": 6,
+            "right": 748,
+            "bottom": 1017
+          }
+        },
+        "size": [
+          768,
+          1024
+        ],
+        "ring": {
+          "cx": 644.2,
+          "cy": 110.7,
+          "well": 66.5,
+          "inner": 90.0,
+          "outer": 101.0,
+          "housing": 110.0,
+          "fill0": 90.5,
+          "fill1": 100.5
+        }
+      },
+      "static": {
+        "kind": "static",
+        "tier": "good",
+        "src": "static-good-keyed.png",
+        "layout": {
+          "name": {
+            "left": 84,
+            "top": 67,
+            "right": 559,
+            "bottom": 175
+          },
+          "art": {
+            "left": 84,
+            "top": 202,
+            "right": 683,
+            "bottom": 614
+          },
+          "rules": {
+            "left": 84,
+            "top": 643,
+            "right": 683,
+            "bottom": 949
+          },
+          "card": {
+            "left": 17,
+            "top": 7,
+            "right": 749,
+            "bottom": 1017
+          }
+        },
+        "size": [
+          768,
+          1024
+        ],
+        "plaque": {
+          "cx": 644.4,
+          "cy": 115.6,
+          "well": 66.0,
+          "housing": 104.0
+        }
+      }
+    },
+    "superior": {
+      "empty": {
+        "kind": "empty",
+        "tier": "superior",
+        "src": "empty-superior-keyed.png",
+        "layout": {
+          "name": {
+            "left": 87,
+            "top": 67,
+            "right": 555,
+            "bottom": 177
+          },
+          "art": {
+            "left": 87,
+            "top": 204,
+            "right": 676,
+            "bottom": 619
+          },
+          "rules": {
+            "left": 87,
+            "top": 652,
+            "right": 676,
+            "bottom": 951
+          },
+          "card": {
+            "left": 20,
+            "top": 7,
+            "right": 747,
+            "bottom": 1017
+          }
+        },
+        "size": [
+          768,
+          1024
+        ],
+        "ring": {
+          "cx": 643.6,
+          "cy": 110.9,
+          "well": 65.5,
+          "inner": 90.0,
+          "outer": 100.5,
+          "housing": 110.0,
+          "fill0": 90.5,
+          "fill1": 100.0
+        }
+      },
+      "static": {
+        "kind": "static",
+        "tier": "superior",
+        "src": "static-superior-keyed.png",
+        "layout": {
+          "name": {
+            "left": 85,
+            "top": 70,
+            "right": 556,
+            "bottom": 175
+          },
+          "art": {
+            "left": 85,
+            "top": 202,
+            "right": 676,
+            "bottom": 613
+          },
+          "rules": {
+            "left": 85,
+            "top": 643,
+            "right": 676,
+            "bottom": 950
+          },
+          "card": {
+            "left": 18,
+            "top": 7,
+            "right": 749,
+            "bottom": 1018
+          }
+        },
+        "size": [
+          768,
+          1024
+        ],
+        "plaque": {
+          "cx": 645.3,
+          "cy": 114.5,
+          "well": 66.0,
+          "housing": 104.0
+        }
+      }
+    },
+    "pristine": {
+      "empty": {
+        "kind": "empty",
+        "tier": "pristine",
+        "src": "empty-pristine-keyed.png",
+        "layout": {
+          "name": {
+            "left": 85,
+            "top": 65,
+            "right": 562,
+            "bottom": 176
+          },
+          "art": {
+            "left": 84,
+            "top": 202,
+            "right": 684,
+            "bottom": 619
+          },
+          "rules": {
+            "left": 84,
+            "top": 651,
+            "right": 684,
+            "bottom": 951
+          },
+          "card": {
+            "left": 15,
+            "top": 6,
+            "right": 751,
+            "bottom": 1018
+          }
+        },
+        "size": [
+          768,
+          1024
+        ],
+        "ring": {
+          "cx": 651.3,
+          "cy": 113.2,
+          "well": 67.0,
+          "inner": 90.0,
+          "outer": 100.0,
+          "housing": 110.0,
+          "fill0": 90.5,
+          "fill1": 99.5
+        }
+      },
+      "static": {
+        "kind": "static",
+        "tier": "pristine",
+        "src": "static-pristine-keyed.png",
+        "layout": {
+          "name": {
+            "left": 85,
+            "top": 67,
+            "right": 563,
+            "bottom": 175
+          },
+          "art": {
+            "left": 84,
+            "top": 202,
+            "right": 685,
+            "bottom": 614
+          },
+          "rules": {
+            "left": 85,
+            "top": 643,
+            "right": 685,
+            "bottom": 949
+          },
+          "card": {
+            "left": 15,
+            "top": 7,
+            "right": 753,
+            "bottom": 1018
+          }
+        },
+        "size": [
+          768,
+          1024
+        ],
+        "plaque": {
+          "cx": 652.3,
+          "cy": 117.3,
+          "well": 66.0,
+          "housing": 104.0
+        }
+      }
+    }
+  }
+}

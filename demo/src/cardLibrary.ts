@@ -18,6 +18,14 @@ import {
   type CardTypeId,
   type FrameBox,
 } from "./cardFrame";
+import {
+  ARMOR_LAYOUT,
+  ARMOR_PRISTINE_FRAME_SRC,
+  ARMOR_PRISTINE_PAPER_SRC,
+  ARMOR_PRISTINE_BACK_FRAME_SRC,
+  ARMOR_PRISTINE_STATIC_FRAME_SRC,
+  isArmorSeries,
+} from "./armorFrame";
 
 export type TemplateSeriesId =
   | "standard.character"
@@ -28,14 +36,15 @@ export type TemplateSeriesId =
   | "blueprint.cyanotype"
   | "blueprint.whiteprint"
   | "blueprint.found"
-  | "blueprint.soft";
+  | "blueprint.soft"
+  | "character.armor";
 
 export type TemplateCompose = "standard" | "paper-face";
 
 export type TemplateSeries = {
   id: TemplateSeriesId;
   name: string;
-  family: "standard" | "blueprint-paper";
+  family: "standard" | "blueprint-paper" | "character-armor";
   typeId: CardTypeId;
   compose: TemplateCompose;
   /** Working default for this card type until a series is chosen. */
@@ -133,6 +142,14 @@ export const TEMPLATE_SERIES: TemplateSeries[] = [
     compose: "paper-face",
     liveDefault: false,
   },
+  {
+    id: "character.armor",
+    name: "Iron Man series",
+    family: "character-armor",
+    typeId: "character",
+    compose: "standard",
+    liveDefault: false,
+  },
 ];
 
 export const GALLERY_BACKGROUNDS: GalleryBackground[] = [
@@ -207,10 +224,24 @@ export function templateFaceSrc(
   series: TemplateSeries,
   quality: CardQuality,
 ): string {
+  if (isArmorSeries(series.id)) {
+    if (quality !== "pristine") {
+      throw new Error(`Iron Man series has no ${quality} frame yet`);
+    }
+    return ARMOR_PRISTINE_FRAME_SRC;
+  }
   if (series.compose === "paper-face") {
     return paperFaceSrc(series.id, quality);
   }
   return frameSrc(series.typeId, quality);
+}
+
+export function templatePaperSrc(
+  series: TemplateSeries,
+  quality: CardQuality,
+): string {
+  if (isArmorSeries(series.id)) return ARMOR_PRISTINE_PAPER_SRC;
+  return paperSrc(quality);
 }
 
 export function layoutForSeries(series: TemplateSeries): {
@@ -219,6 +250,13 @@ export function layoutForSeries(series: TemplateSeries): {
   rules: FrameBox;
 } {
   if (series.compose === "paper-face") return PAPER_FACE_LAYOUT;
+  if (isArmorSeries(series.id)) {
+    return {
+      art: ARMOR_LAYOUT.art,
+      name: ARMOR_LAYOUT.name,
+      rules: ARMOR_LAYOUT.rules,
+    };
+  }
   return {
     art: FRAME_LAYOUT.art,
     name: FRAME_LAYOUT.name,
@@ -273,16 +311,39 @@ export const CORNER_CAP_COMPONENTS: LibraryComponent[] = [
   ),
 ];
 
-export const FRAME_COMPONENTS: LibraryComponent[] = TEMPLATE_SERIES.filter(
-  (series) => series.family === "standard",
-).flatMap((series) =>
-  QUALITY_STEPS.map((step) => ({
-    id: `component.frame.${series.typeId}.${step.id}`,
-    name: `${series.name} · ${step.label}`,
-    kind: "frame" as const,
-    src: frameSrc(series.typeId, step.id),
-    caption: `${series.typeId}-${step.id}`,
-  })),
-);
+export const FRAME_COMPONENTS: LibraryComponent[] = [
+  ...TEMPLATE_SERIES.filter((series) => series.family === "standard").flatMap(
+    (series) =>
+      QUALITY_STEPS.map((step) => ({
+        id: `component.frame.${series.typeId}.${step.id}`,
+        name: `${series.name} · ${step.label}`,
+        kind: "frame" as const,
+        src: frameSrc(series.typeId, step.id),
+        caption: `${series.typeId}-${step.id}`,
+      })),
+  ),
+  {
+    id: "component.frame.character.armor.pristine",
+    name: "Iron Man series · Pristine",
+    kind: "frame",
+    src: ARMOR_PRISTINE_FRAME_SRC,
+    caption: "character-armor-pristine",
+  },
+  {
+    id: "component.frame.character.armor.pristine.static",
+    name: "Iron Man series · Pristine static",
+    kind: "frame",
+    src: ARMOR_PRISTINE_STATIC_FRAME_SRC,
+    caption: "character-armor-pristine-static",
+  },
+  {
+    id: "component.frame.character.armor.pristine.back",
+    name: "Iron Man series · Pristine back",
+    kind: "frame",
+    src: ARMOR_PRISTINE_BACK_FRAME_SRC,
+    caption: "character-armor-pristine-back",
+  },
+];
+
 
 export { CARD_TYPE_COLOR, CARD_TYPE_STEPS, FRAME_FACE, QUALITY_STEPS };

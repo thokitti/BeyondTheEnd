@@ -62,7 +62,9 @@ const SPAWN_TREE: SpawnNode[] = [
       branch(
         `templates.${series.id}`,
         series.name,
-        QUALITY_STEPS.map((step) => {
+        QUALITY_STEPS.filter(
+          (step) => series.family !== "character-armor" || step.id === "pristine",
+        ).map((step) => {
           const id = series.id.startsWith("standard.")
             ? `template.${series.id.slice("standard.".length)}.${step.id}`
             : `template.${series.id}.${step.id}`;

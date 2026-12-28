@@ -94,6 +94,10 @@ export type CharacterCard = {
   name: string;
   cardLabel: string;
   quality: CardQuality;
+  /** Optional frame series. Live characters stay on the standard set. */
+  frameSeries?: "character.armor";
+  /** XP housing is the default armor hardware. Static uses the plaque. */
+  armorHardware?: "xp" | "static";
   portraitSrc: string;
   /** Character level. Demo faces use 1 until a later card says otherwise. */
   level: number;
@@ -330,5 +334,33 @@ export const CHARACTER_CARDS: CharacterCard[] = [
       diplomacy: 3,
       trading: 2,
     },
+  },
+];
+
+/** Complete Pristine test face for the Iron Man series swimlanes. */
+export const ARMOR_CHARACTER_CARDS: CharacterCard[] = [
+  {
+    ...CHARACTER_CARDS[0],
+    id: "character.maya.armor",
+    name: "Maya — Iron Man Pristine",
+    quality: "pristine",
+    frameSeries: "character.armor",
+    armorHardware: "xp",
+    level: 48,
+    xpProgress: 0.62,
+  },
+];
+
+/** Complete Pristine static-plaque face for the Iron Man static swimlane. */
+export const ARMOR_STATIC_CARDS: CharacterCard[] = [
+  {
+    ...CHARACTER_CARDS[0],
+    id: "character.maya.armor.static",
+    name: "Maya — Iron Man Pristine static",
+    quality: "pristine",
+    frameSeries: "character.armor",
+    armorHardware: "static",
+    level: 48,
+    xpProgress: 0.62,
   },
 ];
