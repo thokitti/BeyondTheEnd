@@ -32,7 +32,7 @@ Tech demo reference: [`demo/`](../demo/) — 3D mat, pick/drop, flip FX (not fin
 |---------|--------|------|
 | **Stockpile bar** | Food, Meat, Wood, Plank, Iron ore, Iron bar, Fabric, Power Cells totals | Optional read of bulk cards in stacks + storage. **Food** is the resource-group total. Food-group cards still need feed value and remaining rot readable on the card — [cards/item.md](cards/item.md#10-food) |
 | **Hand / staging** | Unplaced cards (cap ~3–5) | Scarce blueprints, new characters, spare Items, finished Locations — [gameplay.md](gameplay.md#hand--staging-working) |
-| **Clock / pause** | Running vs paused; optional speed | Make jobs, wounds, and stalled chains readable while time runs |
+| **Clock / pause** | Play / pause; **Day 1 Hour 1** on a 24-hour day; **Space** toggles | Make jobs, wounds, and stalled chains readable while time runs. 1 real minute = 1 colony hour. Timed jobs carry the shared radial overlay on the card picture — [clock.md](clock.md) |
 | **Leader capacity** | How much board you can run | Tied to leader [character](cards/character.md) |
 | **Alerts** | Blocked recipes, full output stack, full storage, starved chain, fridge unpowered, low hunger | Prefer spatial cues on board + light HUD toast |
 
@@ -66,7 +66,7 @@ If we ever ship a desktop wrap (Electron/Tauri), Quit can appear there only — 
 | Screen | Purpose | Status |
 |--------|---------|--------|
 | **Intro story** | 10 story cards before first board ([cards/story.md](cards/story.md)) | Skip option open |
-| Pause | Resume / abandon run (back to main) | Minimal |
+| Leave run | Resume later / abandon run (back to main). Clock pause stays on the mat — [clock.md](clock.md) | Minimal |
 | End screen | Win/lose summary | Tie to [gameplay.md](gameplay.md#win--lose-first-scenario-working) |
 
 Faction / scenario pick on New game: deferred for MVP (one default scenario).
@@ -177,7 +177,7 @@ Location demo faces now use the shared Location color frame: name on the top ban
 | Region | Content |
 |--------|---------|
 | Art window | Plate only (`FRAME_LAYOUT.art`) |
-| Name rail | Card title on the **top** band (`FRAME_LAYOUT.name`) — no tooltip. Item and Location faces show the metal level marker in the top-right well. Other non-character cards use that same marker when they carry a level. Character faces show that marker with a wrapped cyan XP ring that fills radially. The character kit-open mark is a 3×3 dot grid on the top-right of the portrait: white for an empty kit slot, blue halo when that slot is filled |
+| Name rail | Card title on the **top** band (`FRAME_LAYOUT.name`) — no tooltip. Item and Location faces show the metal level marker in the top-right well. Other non-character cards use that same marker when they carry a level. Character faces show that marker with a wrapped cyan XP ring that fills radially. The character kit-open mark is a 3×3 dot grid on the top-right of the portrait: white for an empty kit slot, blue halo when that slot is filled. Character content uses two rows of weapon-style icons: Health and Armor, then Melee, Ranged, and Ammo |
 | Theme band | Location flavour text (`FRAME_LAYOUT.theme`) — upper parchment |
 | Icon band | Recipe chips + arrow (`FRAME_LAYOUT.io`) — fixed Y on every Location card |
 | Rules band | Item / template readout (`FRAME_LAYOUT.rules`) |
@@ -194,7 +194,7 @@ Per-type notes in [cards/](cards/).
 
 ## Interaction cues (prototype → game)
 
-- Lift / drag / drop on mat ([`demo/`](../demo/)). Illegal stack drops shoot the card back to a dashed origin marker. Double-click a stack to cycle the top card to the bottom. Click a card to flip it. Hold a card to lift it for a move. Drop a held Item onto a character to equip it in the matching empty kit slot: the Item flies into the character. Hold a kit Item over a character whose matching slot is already filled to compare the two cards’ stats. The equipped card is marked (equipped). A missing stat compares as 0 and is colored from that. Dropping onto that filled slot swaps the Items: the Item that was inside slides straight out to the held Item’s start position, and once it is clear of the character the held Item drops in.
+- Lift / drag / drop on mat ([`demo/`](../demo/)). Illegal stack drops shoot the card back to a dashed origin marker. Double-click a stack to cycle the top card to the bottom. Click a card to flip it. Hold a card to lift it for a move. Drop a held Item onto a closed character to equip it in the matching empty kit slot: the Item flies into the character. Drop a held Item onto that character’s open inventory plane to equip it in the matching slot: the Item drops into the slot. Hold a kit Item over a character whose matching slot is already filled to compare the two cards’ stats. The equipped card is marked (equipped). A missing stat compares as 0 and is colored from that. Dropping onto that filled slot swaps the Items: the Item that was inside slides straight out to the held Item’s start position, and once it is clear of the character or the open slot the held Item drops in. Same-caliber ammo dropped onto a character that already holds 1 or 2 packs of that caliber stacks in the Ammo slot instead of swapping, up to **3** packs.
 - Flip / reveal FX as juice — not required for rules.
 - Hold-up glow/sparkle = juice only unless we later tie to “activated” or “powered.”
 

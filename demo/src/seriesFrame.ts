@@ -24,7 +24,7 @@ export function ironManTypeFromSeries(seriesId: string): IronManTypeId | null {
 }
 
 const LOCATION_STATIC_LAYOUT: Record<CardQuality, { name: FrameBox; art: FrameBox; rules: FrameBox; theme: FrameBox; io: FrameBox }> = {
-  crude: { name: { left: 62, top: 71, right: 560, bottom: 155 }, art: { left: 55, top: 183, right: 711, bottom: 542 }, rules: { left: 63, top: 590, right: 703, bottom: 956 }, theme: { left: 75, top: 602, right: 691, bottom: 744 }, io: { left: 75, top: 750, right: 691, bottom: 948 } },
+  crude: { name: { left: 54, top: 66, right: 559, bottom: 155 }, art: { left: 46, top: 185, right: 705, bottom: 542 }, rules: { left: 48, top: 591, right: 701, bottom: 960 }, theme: { left: 60, top: 603, right: 689, bottom: 745 }, io: { left: 60, top: 751, right: 689, bottom: 952 } },
   plain: { name: { left: 60, top: 66, right: 560, bottom: 157 }, art: { left: 47, top: 184, right: 719, bottom: 543 }, rules: { left: 55, top: 593, right: 711, bottom: 961 }, theme: { left: 67, top: 605, right: 699, bottom: 748 }, io: { left: 67, top: 754, right: 699, bottom: 953 } },
   good: { name: { left: 59, top: 72, right: 560, bottom: 161 }, art: { left: 46, top: 184, right: 719, bottom: 546 }, rules: { left: 54, top: 590, right: 712, bottom: 963 }, theme: { left: 66, top: 602, right: 700, bottom: 747 }, io: { left: 66, top: 753, right: 700, bottom: 955 } },
   superior: { name: { left: 62, top: 67, right: 560, bottom: 150 }, art: { left: 48, top: 177, right: 720, bottom: 543 }, rules: { left: 56, top: 590, right: 712, bottom: 965 }, theme: { left: 68, top: 602, right: 700, bottom: 748 }, io: { left: 68, top: 754, right: 700, bottom: 957 } },
@@ -32,7 +32,7 @@ const LOCATION_STATIC_LAYOUT: Record<CardQuality, { name: FrameBox; art: FrameBo
 };
 
 const LOCATION_STATIC_WELL: Record<CardQuality, { cx: number; cy: number }> = {
-  crude: { cx: 664.93, cy: 101.34 },
+  crude: { cx: 657.9, cy: 103.91 },
   plain: { cx: 664.62, cy: 105.15 },
   good: { cx: 662.61, cy: 109.8 },
   superior: { cx: 666.37, cy: 103.11 },
@@ -40,7 +40,7 @@ const LOCATION_STATIC_WELL: Record<CardQuality, { cx: number; cy: number }> = {
 };
 
 const LOCATION_BACK_FIELD: Record<CardQuality, FrameBox> = {
-  crude: { left: 62, top: 69, right: 706, bottom: 959 },
+  crude: { left: 49, top: 65, right: 716, bottom: 963 },
   plain: { left: 52, top: 65, right: 715, bottom: 962 },
   good: { left: 55, top: 74, right: 712, bottom: 964 },
   superior: { left: 55, top: 69, right: 712, bottom: 965 },
@@ -48,7 +48,7 @@ const LOCATION_BACK_FIELD: Record<CardQuality, FrameBox> = {
 };
 
 const ITEM_STATIC_LAYOUT: Record<CardQuality, { name: FrameBox; art: FrameBox; rules: FrameBox; theme: FrameBox; io: FrameBox }> = {
-  crude: { name: { left: 63, top: 70, right: 560, bottom: 155 }, art: { left: 55, top: 182, right: 712, bottom: 542 }, rules: { left: 64, top: 590, right: 702, bottom: 957 }, theme: { left: 76, top: 602, right: 690, bottom: 744 }, io: { left: 76, top: 750, right: 690, bottom: 949 } },
+  crude: { name: { left: 54, top: 66, right: 559, bottom: 155 }, art: { left: 46, top: 185, right: 705, bottom: 542 }, rules: { left: 48, top: 591, right: 701, bottom: 960 }, theme: { left: 60, top: 603, right: 689, bottom: 745 }, io: { left: 60, top: 751, right: 689, bottom: 952 } },
   plain: { name: { left: 60, top: 66, right: 560, bottom: 155 }, art: { left: 47, top: 183, right: 719, bottom: 542 }, rules: { left: 55, top: 593, right: 712, bottom: 960 }, theme: { left: 67, top: 605, right: 700, bottom: 747 }, io: { left: 67, top: 753, right: 700, bottom: 952 } },
   good: { name: { left: 59, top: 72, right: 560, bottom: 161 }, art: { left: 47, top: 184, right: 720, bottom: 547 }, rules: { left: 54, top: 591, right: 712, bottom: 964 }, theme: { left: 66, top: 603, right: 700, bottom: 748 }, io: { left: 66, top: 754, right: 700, bottom: 956 } },
   superior: { name: { left: 61, top: 66, right: 560, bottom: 151 }, art: { left: 47, top: 178, right: 721, bottom: 545 }, rules: { left: 56, top: 590, right: 712, bottom: 966 }, theme: { left: 68, top: 602, right: 700, bottom: 748 }, io: { left: 68, top: 754, right: 700, bottom: 958 } },
@@ -56,7 +56,7 @@ const ITEM_STATIC_LAYOUT: Record<CardQuality, { name: FrameBox; art: FrameBox; r
 };
 
 const ITEM_STATIC_WELL: Record<CardQuality, { cx: number; cy: number }> = {
-  crude: { cx: 664.97, cy: 100.95 },
+  crude: { cx: 657.92, cy: 103.9 },
   plain: { cx: 664.89, cy: 105.26 },
   good: { cx: 662.39, cy: 110.31 },
   superior: { cx: 666.69, cy: 102.86 },
@@ -64,7 +64,7 @@ const ITEM_STATIC_WELL: Record<CardQuality, { cx: number; cy: number }> = {
 };
 
 const ITEM_BACK_FIELD: Record<CardQuality, FrameBox> = {
-  crude: { left: 63, top: 69, right: 706, bottom: 957 },
+  crude: { left: 49, top: 64, right: 716, bottom: 963 },
   plain: { left: 51, top: 65, right: 715, bottom: 964 },
   good: { left: 54, top: 73, right: 713, bottom: 965 },
   superior: { left: 55, top: 69, right: 713, bottom: 965 },
@@ -72,7 +72,7 @@ const ITEM_BACK_FIELD: Record<CardQuality, FrameBox> = {
 };
 
 const EVENT_STATIC_LAYOUT: Record<CardQuality, { name: FrameBox; art: FrameBox; rules: FrameBox; theme: FrameBox; io: FrameBox }> = {
-  crude: { name: { left: 63, top: 70, right: 560, bottom: 156 }, art: { left: 55, top: 183, right: 712, bottom: 542 }, rules: { left: 62, top: 591, right: 704, bottom: 958 }, theme: { left: 74, top: 603, right: 692, bottom: 745 }, io: { left: 74, top: 751, right: 692, bottom: 950 } },
+  crude: { name: { left: 54, top: 66, right: 559, bottom: 155 }, art: { left: 46, top: 185, right: 705, bottom: 542 }, rules: { left: 48, top: 591, right: 701, bottom: 960 }, theme: { left: 60, top: 603, right: 689, bottom: 745 }, io: { left: 60, top: 751, right: 689, bottom: 952 } },
   plain: { name: { left: 59, top: 67, right: 560, bottom: 156 }, art: { left: 46, top: 184, right: 720, bottom: 543 }, rules: { left: 54, top: 592, right: 712, bottom: 961 }, theme: { left: 66, top: 604, right: 700, bottom: 747 }, io: { left: 66, top: 753, right: 700, bottom: 953 } },
   good: { name: { left: 58, top: 71, right: 560, bottom: 161 }, art: { left: 46, top: 184, right: 721, bottom: 548 }, rules: { left: 54, top: 590, right: 713, bottom: 964 }, theme: { left: 66, top: 602, right: 701, bottom: 747 }, io: { left: 66, top: 753, right: 701, bottom: 956 } },
   superior: { name: { left: 61, top: 66, right: 560, bottom: 151 }, art: { left: 47, top: 177, right: 721, bottom: 544 }, rules: { left: 56, top: 589, right: 712, bottom: 965 }, theme: { left: 68, top: 601, right: 700, bottom: 747 }, io: { left: 68, top: 753, right: 700, bottom: 957 } },
@@ -80,7 +80,7 @@ const EVENT_STATIC_LAYOUT: Record<CardQuality, { name: FrameBox; art: FrameBox; 
 };
 
 const EVENT_STATIC_WELL: Record<CardQuality, { cx: number; cy: number }> = {
-  crude: { cx: 665.13, cy: 100.86 },
+  crude: { cx: 657.92, cy: 103.91 },
   plain: { cx: 664.99, cy: 105.53 },
   good: { cx: 662.5, cy: 109.87 },
   superior: { cx: 666.46, cy: 102.46 },
@@ -88,7 +88,7 @@ const EVENT_STATIC_WELL: Record<CardQuality, { cx: number; cy: number }> = {
 };
 
 const EVENT_BACK_FIELD: Record<CardQuality, FrameBox> = {
-  crude: { left: 63, top: 69, right: 706, bottom: 956 },
+  crude: { left: 49, top: 65, right: 716, bottom: 963 },
   plain: { left: 53, top: 65, right: 714, bottom: 962 },
   good: { left: 53, top: 72, right: 712, bottom: 965 },
   superior: { left: 55, top: 68, right: 712, bottom: 965 },

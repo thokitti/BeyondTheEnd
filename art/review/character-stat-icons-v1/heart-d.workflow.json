@@ -1,0 +1,1277 @@
+{
+  "status": "success",
+  "data": {
+    "workflow": {
+      "workflowId": "wf_durable_workflow_fe99e67e-c012-455a-a6c7-150fddfc15a0",
+      "title": "BTE character stat icon heart-d v1b",
+      "ownerAddressSID": 304839,
+      "ownerWalletAddress": "0x67DaafeDe4d0b92fc01302Ba9B20fe8Aa9BbeA62",
+      "idempotencyKey": "e76020c1-c5d9-4cc4-bfae-2e051760f424",
+      "appSource": "beyond-the-end-art-pipe",
+      "safeContentFilter": true,
+      "billingMode": "subscription",
+      "agentTelemetry": {
+        "appSource": "unknown",
+        "interactionKind": "unknown",
+        "workloadKind": "unknown",
+        "agentFramework": "unknown",
+        "agentSurface": "unknown",
+        "executionMode": "unknown",
+        "operationScope": "top_level",
+        "operationId": "wf_durable_workflow_fe99e67e-c012-455a-a6c7-150fddfc15a0",
+        "rootOperationId": "wf_durable_workflow_fe99e67e-c012-455a-a6c7-150fddfc15a0",
+        "costOwnership": "derived"
+      },
+      "llmAttribution": {
+        "authMethod": "api_key",
+        "apiKeyFingerprint": "75a8d0ca29befeac",
+        "apiKeyId": "82cd42be-d31e-4be6-88c2-a270f07e09b2"
+      },
+      "status": "completed",
+      "input": {
+        "title": "BTE character stat icon heart-d v1b",
+        "steps": [
+          {
+            "id": "heart-d",
+            "toolName": "generate_image",
+            "arguments": {
+              "model": "krea-2-turbo",
+              "width": 1024,
+              "height": 1024,
+              "prompt": "A single simple game UI icon, centered, filling most of the square. The icon sits alone on a flat chroma-key background of pure bright green #00FF00. No rounded square, no circular badge, no tile, no plaque, no frame, no plate, no button, no app icon behind the icon. Isolated object only. Bold stamp icon with a hard readable silhouette and a slight carved bevel. Color: dark umber brown and charcoal gray, with a little mid gray-brown only on the bevel. Darker than parchment. Hard contrast. Minimal detail. Not beige, not tan, not gold, not pure black. No tiny scratches, no photoreal rust, no hairline marks. No text, no numbers, no labels, no extra objects, no hands, no scenery. Icon: Health. One thick simple heart, classic playing-card heart, slightly wider than tall. Readable at tiny size."
+            }
+          }
+        ],
+        "assetManifest": {
+          "assets": [],
+          "next_index": 1,
+          "updated_at": "2026-12-29T12:34:14.867Z"
+        }
+      },
+      "plan": {
+        "workflowId": "wf_durable_workflow_fe99e67e-c012-455a-a6c7-150fddfc15a0",
+        "status": "completed",
+        "backbone": {
+          "schemaVersion": "2026-07-18.1",
+          "modelKnowledgeVersion": "2026-07-18.1",
+          "routingPolicyVersion": "2026-04-27.1"
+        },
+        "title": "BTE character stat icon heart-d v1b",
+        "input": {
+          "title": "BTE character stat icon heart-d v1b",
+          "steps": [
+            {
+              "id": "heart-d",
+              "toolName": "generate_image",
+              "arguments": {
+                "model": "krea-2-turbo",
+                "width": 1024,
+                "height": 1024,
+                "prompt": "A single simple game UI icon, centered, filling most of the square. The icon sits alone on a flat chroma-key background of pure bright green #00FF00. No rounded square, no circular badge, no tile, no plaque, no frame, no plate, no button, no app icon behind the icon. Isolated object only. Bold stamp icon with a hard readable silhouette and a slight carved bevel. Color: dark umber brown and charcoal gray, with a little mid gray-brown only on the bevel. Darker than parchment. Hard contrast. Minimal detail. Not beige, not tan, not gold, not pure black. No tiny scratches, no photoreal rust, no hairline marks. No text, no numbers, no labels, no extra objects, no hands, no scenery. Icon: Health. One thick simple heart, classic playing-card heart, slightly wider than tall. Readable at tiny size."
+              }
+            }
+          ],
+          "assetManifest": {
+            "assets": [],
+            "next_index": 1,
+            "updated_at": "2026-12-29T12:34:14.867Z"
+          }
+        },
+        "steps": [
+          {
+            "id": "heart-d",
+            "sequence": 0,
+            "toolName": "generate_image",
+            "arguments": {
+              "model": "krea-2-turbo",
+              "width": 1024,
+              "height": 1024,
+              "prompt": "A single simple game UI icon, centered, filling most of the square. The icon sits alone on a flat chroma-key background of pure bright green #00FF00. No rounded square, no circular badge, no tile, no plaque, no frame, no plate, no button, no app icon behind the icon. Isolated object only. Bold stamp icon with a hard readable silhouette and a slight carved bevel. Color: dark umber brown and charcoal gray, with a little mid gray-brown only on the bevel. Darker than parchment. Hard contrast. Minimal detail. Not beige, not tan, not gold, not pure black. No tiny scratches, no photoreal rust, no hairline marks. No text, no numbers, no labels, no extra objects, no hands, no scenery. Icon: Health. One thick simple heart, classic playing-card heart, slightly wider than tall. Readable at tiny size."
+            }
+          }
+        ],
+        "events": [
+          {
+            "id": "evt_heart-d_started",
+            "workflowId": "wf_durable_workflow_fe99e67e-c012-455a-a6c7-150fddfc15a0",
+            "sequence": 0,
+            "timestamp": "2026-12-29T12:34:26.240Z",
+            "type": "step_started",
+            "status": "running",
+            "message": "Executing generate_image",
+            "data": {
+              "stepId": "heart-d",
+              "toolName": "generate_image"
+            }
+          },
+          {
+            "id": "evt_heart-d_completed",
+            "workflowId": "wf_durable_workflow_fe99e67e-c012-455a-a6c7-150fddfc15a0",
+            "sequence": 1,
+            "timestamp": "2026-12-29T12:34:26.240Z",
+            "type": "step_completed",
+            "status": "completed",
+            "message": "Completed generate_image",
+            "data": {
+              "stepId": "heart-d",
+              "toolName": "generate_image",
+              "artifactIds": [
+                "art_wf_durable_workflow_fe99e67e-c012-455a-a6c7-150fddfc15a0_heart-d_1"
+              ],
+              "billingPreview": {
+                "authority": "sogni-api",
+                "status": "available",
+                "source": "sdk-estimate-cost",
+                "requested": {
+                  "model": "krea2_turbo_fp8_scaled",
+                  "imageCount": 1,
+                  "stepCount": 20,
+                  "previewCount": 0,
+                  "cnEnabled": false,
+                  "tokenType": "spark",
+                  "network": "fast",
+                  "guidance": 0,
+                  "contextImages": 0,
+                  "width": 1024,
+                  "height": 1024
+                },
+                "quote": {
+                  "token": "3.650057937427578",
+                  "usd": "0.018250289687137725"
+                }
+              },
+              "billingActual": {
+                "authority": "sogni-api",
+                "status": "available",
+                "projectId": "FCCFBAAC-06D9-4116-989C-BF6802A394B8",
+                "project": {
+                  "source": "sogni-project",
+                  "projectId": "FCCFBAAC-06D9-4116-989C-BF6802A394B8",
+                  "projectSID": 44395199,
+                  "status": "completed",
+                  "reason": "allJobsCompleted",
+                  "network": "fast",
+                  "tokenType": "spark",
+                  "costEstimate": {
+                    "rate": {
+                      "costPerBaseHQRenderInUSD": "0.005",
+                      "marketUSDPriceSogni": "0.005705",
+                      "costPerRenderSecUSD": "0.000057937427578215",
+                      "costPerRenderSecToken": "0.011587485515643105",
+                      "costPerRenderSecSpark": "0.011587485515643105",
+                      "costPerRenderSecSogni": "0.010155552599161354",
+                      "network": "fast",
+                      "networkCostMultiplier": "1"
+                    },
+                    "quote": {
+                      "model": {
+                        "weight": "2.433371958285052143",
+                        "secPerStep": "26.25",
+                        "secPerPreview": "0",
+                        "secForCN": "0"
+                      },
+                      "job": {
+                        "costInRenderSec": "210",
+                        "costInUSD": "0.01216685979142515",
+                        "costInToken": "2.43337195828505205",
+                        "costInSpark": "2.43337195828505205",
+                        "costInSogni": "2.13266604582388434",
+                        "calculatedStepCount": 8
+                      },
+                      "project": {
+                        "costInRenderSec": "210",
+                        "costInUSD": "0.01216685979142515",
+                        "costInToken": "2.43337195828505205",
+                        "costInSpark": "2.43337195828505205",
+                        "costInSogni": "2.13266604582388434"
+                      }
+                    }
+                  },
+                  "costActual": {
+                    "costInRenderSec": "210",
+                    "costInUSD": "0.01216685979142515",
+                    "costInToken": "2.43337195828505205",
+                    "costInSpark": "2.43337195828505205",
+                    "costInSogni": "2.13266604582388434"
+                  },
+                  "completedWorkerJobs": [
+                    {
+                      "id": "FCCFBAAC-06D9-4116-989C-BF6802A394B8-0",
+                      "SID": "44395199-1",
+                      "network": "fast",
+                      "costActual": {
+                        "costInRenderSec": "210",
+                        "costInUSD": "0.01216685979142515",
+                        "costInToken": "2.43337195828505205",
+                        "costInSpark": "2.43337195828505205",
+                        "costInSogni": "2.13266604582388434"
+                      }
+                    }
+                  ]
+                },
+                "settlement": {
+                  "status": "project-cost-actual-available",
+                  "source": "sogni-project",
+                  "tokenType": "spark"
+                }
+              }
+            }
+          }
+        ],
+        "artifacts": [
+          {
+            "id": "art_wf_durable_workflow_fe99e67e-c012-455a-a6c7-150fddfc15a0_heart-d_1",
+            "kind": "image",
+            "url": "https://media.sogni.ai/2026-12-29/FCCFBAAC-06D9-4116-989C-BF6802A394B8/complete-2A73CFD5-9F12-4502-A694-0EB7AD73A0B4.png?verify=1798502400-AKsFDnbgPNt3xXX1v6tl1t2k63WG6374SoLZDfhfrgw",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "toolName": "generate_image",
+            "stepId": "heart-d",
+            "metadata": {
+              "modelId": "krea2_turbo_fp8_scaled",
+              "projectId": "FCCFBAAC-06D9-4116-989C-BF6802A394B8"
+            }
+          }
+        ],
+        "timestamps": {
+          "createdAt": "2026-12-29T12:34:14.861Z",
+          "updatedAt": "2026-12-29T12:34:26.264Z",
+          "completedAt": "2026-12-29T12:34:26.258Z"
+        },
+        "quality": {
+          "postflightAudits": [
+            {
+              "id": "audit_wf_durable_workflow_fe99e67e-c012-455a-a6c7-150fddfc15a0_heart-d_0",
+              "workflowId": "wf_durable_workflow_fe99e67e-c012-455a-a6c7-150fddfc15a0",
+              "stepId": "heart-d",
+              "timestamp": "2026-12-29T12:34:26.251Z",
+              "ok": true,
+              "expectedCount": 1,
+              "producedCount": 1,
+              "fatalIssues": [],
+              "minorIssues": [],
+              "warnings": [
+                "audit_rules_applied:1/1"
+              ]
+            }
+          ]
+        }
+      },
+      "steps": [
+        {
+          "id": "heart-d",
+          "workflowId": "wf_durable_workflow_fe99e67e-c012-455a-a6c7-150fddfc15a0",
+          "sequence": 0,
+          "status": "completed",
+          "backbone": {
+            "schemaVersion": "2026-07-18.1",
+            "modelKnowledgeVersion": "2026-07-18.1",
+            "routingPolicyVersion": "2026-04-27.1"
+          },
+          "implementation": {
+            "runtime": "sogni-api",
+            "version": "adc0b2e07de0-20261229T045516Z"
+          },
+          "tool": {
+            "name": "generate_image",
+            "schemaVersion": "2026-07-18.1"
+          },
+          "input": {
+            "arguments": {
+              "model": "krea-2-turbo",
+              "width": 1024,
+              "height": 1024,
+              "prompt": "A single simple game UI icon, centered, filling most of the square. The icon sits alone on a flat chroma-key background of pure bright green #00FF00. No rounded square, no circular badge, no tile, no plaque, no frame, no plate, no button, no app icon behind the icon. Isolated object only. Bold stamp icon with a hard readable silhouette and a slight carved bevel. Color: dark umber brown and charcoal gray, with a little mid gray-brown only on the bevel. Darker than parchment. Hard contrast. Minimal detail. Not beige, not tan, not gold, not pure black. No tiny scratches, no photoreal rust, no hairline marks. No text, no numbers, no labels, no extra objects, no hands, no scenery. Icon: Health. One thick simple heart, classic playing-card heart, slightly wider than tall. Readable at tiny size."
+            },
+            "normalizedArguments": {
+              "model": "krea2_turbo_fp8_scaled",
+              "width": 1024,
+              "height": 1024,
+              "prompt": "A single simple game UI icon, centered, filling most of the square. The icon sits alone on a flat chroma-key background of pure bright green #00FF00. No rounded square, no circular badge, no tile, no plaque, no frame, no plate, no button, no app icon behind the icon. Isolated object only. Bold stamp icon with a hard readable silhouette and a slight carved bevel. Color: dark umber brown and charcoal gray, with a little mid gray-brown only on the bevel. Darker than parchment. Hard contrast. Minimal detail. Not beige, not tan, not gold, not pure black. No tiny scratches, no photoreal rust, no hairline marks. No text, no numbers, no labels, no extra objects, no hands, no scenery. Icon: Health. One thick simple heart, classic playing-card heart, slightly wider than tall. Readable at tiny size.",
+              "numberOfMedia": 1
+            }
+          },
+          "generation": {
+            "selectedModel": "krea2_turbo_fp8_scaled",
+            "params": {
+              "type": "image",
+              "modelId": "krea2_turbo_fp8_scaled",
+              "positivePrompt": "A single simple game UI icon, centered, filling most of the square. The icon sits alone on a flat chroma-key background of pure bright green #00FF00. No rounded square, no circular badge, no tile, no plaque, no frame, no plate, no button, no app icon behind the icon. Isolated object only. Bold stamp icon with a hard readable silhouette and a slight carved bevel. Color: dark umber brown and charcoal gray, with a little mid gray-brown only on the bevel. Darker than parchment. Hard contrast. Minimal detail. Not beige, not tan, not gold, not pure black. No tiny scratches, no photoreal rust, no hairline marks. No text, no numbers, no labels, no extra objects, no hands, no scenery. Icon: Health. One thick simple heart, classic playing-card heart, slightly wider than tall. Readable at tiny size.",
+              "numberOfMedia": 1,
+              "width": 1024,
+              "height": 1024
+            }
+          },
+          "routing": {
+            "selectedBy": "requested-or-fallback",
+            "reasons": [
+              "requested model \"krea-2-turbo\" resolved to \"krea2_turbo_fp8_scaled\""
+            ],
+            "alternatives": [
+              {
+                "modelId": "krea2_turbo_fp8_scaled",
+                "available": true,
+                "reason": "executed model"
+              }
+            ]
+          },
+          "cost": {
+            "estimate": {
+              "costClass": "image.standard",
+              "unit": "image",
+              "quantity": 1
+            },
+            "actual": {
+              "authority": "sogni-api",
+              "status": "available",
+              "projectId": "FCCFBAAC-06D9-4116-989C-BF6802A394B8",
+              "project": {
+                "source": "sogni-project",
+                "projectId": "FCCFBAAC-06D9-4116-989C-BF6802A394B8",
+                "projectSID": 44395199,
+                "status": "completed",
+                "reason": "allJobsCompleted",
+                "network": "fast",
+                "tokenType": "spark",
+                "costEstimate": {
+                  "rate": {
+                    "costPerBaseHQRenderInUSD": "0.005",
+                    "marketUSDPriceSogni": "0.005705",
+                    "costPerRenderSecUSD": "0.000057937427578215",
+                    "costPerRenderSecToken": "0.011587485515643105",
+                    "costPerRenderSecSpark": "0.011587485515643105",
+                    "costPerRenderSecSogni": "0.010155552599161354",
+                    "network": "fast",
+                    "networkCostMultiplier": "1"
+                  },
+                  "quote": {
+                    "model": {
+                      "weight": "2.433371958285052143",
+                      "secPerStep": "26.25",
+                      "secPerPreview": "0",
+                      "secForCN": "0"
+                    },
+                    "job": {
+                      "costInRenderSec": "210",
+                      "costInUSD": "0.01216685979142515",
+                      "costInToken": "2.43337195828505205",
+                      "costInSpark": "2.43337195828505205",
+                      "costInSogni": "2.13266604582388434",
+                      "calculatedStepCount": 8
+                    },
+                    "project": {
+                      "costInRenderSec": "210",
+                      "costInUSD": "0.01216685979142515",
+                      "costInToken": "2.43337195828505205",
+                      "costInSpark": "2.43337195828505205",
+                      "costInSogni": "2.13266604582388434"
+                    }
+                  }
+                },
+                "costActual": {
+                  "costInRenderSec": "210",
+                  "costInUSD": "0.01216685979142515",
+                  "costInToken": "2.43337195828505205",
+                  "costInSpark": "2.43337195828505205",
+                  "costInSogni": "2.13266604582388434"
+                },
+                "completedWorkerJobs": [
+                  {
+                    "id": "FCCFBAAC-06D9-4116-989C-BF6802A394B8-0",
+                    "SID": "44395199-1",
+                    "network": "fast",
+                    "costActual": {
+                      "costInRenderSec": "210",
+                      "costInUSD": "0.01216685979142515",
+                      "costInToken": "2.43337195828505205",
+                      "costInSpark": "2.43337195828505205",
+                      "costInSogni": "2.13266604582388434"
+                    }
+                  }
+                ]
+              },
+              "settlement": {
+                "status": "project-cost-actual-available",
+                "source": "sogni-project",
+                "tokenType": "spark"
+              }
+            }
+          },
+          "artifacts": [
+            {
+              "id": "art_wf_durable_workflow_fe99e67e-c012-455a-a6c7-150fddfc15a0_heart-d_1",
+              "kind": "image",
+              "url": "https://media.sogni.ai/2026-12-29/FCCFBAAC-06D9-4116-989C-BF6802A394B8/complete-2A73CFD5-9F12-4502-A694-0EB7AD73A0B4.png?verify=1798502400-AKsFDnbgPNt3xXX1v6tl1t2k63WG6374SoLZDfhfrgw",
+              "mimeType": "image/png",
+              "width": 1024,
+              "height": 1024,
+              "toolName": "generate_image",
+              "stepId": "heart-d",
+              "metadata": {
+                "modelId": "krea2_turbo_fp8_scaled",
+                "projectId": "FCCFBAAC-06D9-4116-989C-BF6802A394B8"
+              }
+            }
+          ],
+          "idempotencyKey": "wf_durable_workflow_fe99e67e-c012-455a-a6c7-150fddfc15a0:heart-d:v1",
+          "retry": {
+            "count": 0,
+            "classification": "none"
+          },
+          "timestamps": {
+            "createdAt": "2026-12-29T12:34:26.240Z",
+            "updatedAt": "2026-12-29T12:34:26.240Z",
+            "completedAt": "2026-12-29T12:34:26.240Z"
+          }
+        }
+      ],
+      "events": [
+        {
+          "id": "evt_wf_durable_workflow_fe99e67e-c012-455a-a6c7-150fddfc15a0_lease_lease_wf_durable_workflow_fe99e67e-c012-455a-a6c7-150fddfc15a0_8177d621-bae6-40da-a50c-3c75dd88da51",
+          "workflowId": "wf_durable_workflow_fe99e67e-c012-455a-a6c7-150fddfc15a0",
+          "sequence": 0,
+          "timestamp": "2026-12-29T12:34:14.870Z",
+          "type": "workflow_progress",
+          "status": "running",
+          "message": "Workflow lease acquired by executor",
+          "data": {
+            "leaseId": "lease_wf_durable_workflow_fe99e67e-c012-455a-a6c7-150fddfc15a0_8177d621-bae6-40da-a50c-3c75dd88da51",
+            "ownerId": "sogni-api:local:2432446",
+            "expiresAt": "2026-12-29T12:36:14.870Z",
+            "recovering": false
+          }
+        },
+        {
+          "id": "evt_heart-d_started",
+          "workflowId": "wf_durable_workflow_fe99e67e-c012-455a-a6c7-150fddfc15a0",
+          "sequence": 0,
+          "timestamp": "2026-12-29T12:34:26.240Z",
+          "type": "step_started",
+          "status": "running",
+          "message": "Executing generate_image",
+          "data": {
+            "stepId": "heart-d",
+            "toolName": "generate_image"
+          }
+        },
+        {
+          "id": "evt_heart-d_completed",
+          "workflowId": "wf_durable_workflow_fe99e67e-c012-455a-a6c7-150fddfc15a0",
+          "sequence": 1,
+          "timestamp": "2026-12-29T12:34:26.240Z",
+          "type": "step_completed",
+          "status": "completed",
+          "message": "Completed generate_image",
+          "data": {
+            "stepId": "heart-d",
+            "toolName": "generate_image",
+            "artifactIds": [
+              "art_wf_durable_workflow_fe99e67e-c012-455a-a6c7-150fddfc15a0_heart-d_1"
+            ],
+            "billingPreview": {
+              "authority": "sogni-api",
+              "status": "available",
+              "source": "sdk-estimate-cost",
+              "requested": {
+                "model": "krea2_turbo_fp8_scaled",
+                "imageCount": 1,
+                "stepCount": 20,
+                "previewCount": 0,
+                "cnEnabled": false,
+                "startingImageStrength": null,
+                "tokenType": "spark",
+                "network": "fast",
+                "guidance": 0,
+                "contextImages": 0,
+                "width": 1024,
+                "height": 1024
+              },
+              "quote": {
+                "token": "3.650057937427578",
+                "usd": "0.018250289687137725"
+              }
+            },
+            "billingActual": {
+              "authority": "sogni-api",
+              "status": "available",
+              "projectId": "FCCFBAAC-06D9-4116-989C-BF6802A394B8",
+              "project": {
+                "source": "sogni-project",
+                "projectId": "FCCFBAAC-06D9-4116-989C-BF6802A394B8",
+                "projectSID": 44395199,
+                "status": "completed",
+                "reason": "allJobsCompleted",
+                "network": "fast",
+                "tokenType": "spark",
+                "costEstimate": {
+                  "rate": {
+                    "costPerBaseHQRenderInUSD": "0.005",
+                    "marketUSDPriceSogni": "0.005705",
+                    "costPerRenderSecUSD": "0.000057937427578215",
+                    "costPerRenderSecToken": "0.011587485515643105",
+                    "costPerRenderSecSpark": "0.011587485515643105",
+                    "costPerRenderSecSogni": "0.010155552599161354",
+                    "network": "fast",
+                    "networkCostMultiplier": "1"
+                  },
+                  "quote": {
+                    "model": {
+                      "weight": "2.433371958285052143",
+                      "secPerStep": "26.25",
+                      "secPerPreview": "0",
+                      "secForCN": "0"
+                    },
+                    "job": {
+                      "costInRenderSec": "210",
+                      "costInUSD": "0.01216685979142515",
+                      "costInToken": "2.43337195828505205",
+                      "costInSpark": "2.43337195828505205",
+                      "costInSogni": "2.13266604582388434",
+                      "calculatedStepCount": 8
+                    },
+                    "project": {
+                      "costInRenderSec": "210",
+                      "costInUSD": "0.01216685979142515",
+                      "costInToken": "2.43337195828505205",
+                      "costInSpark": "2.43337195828505205",
+                      "costInSogni": "2.13266604582388434"
+                    }
+                  }
+                },
+                "costActual": {
+                  "costInRenderSec": "210",
+                  "costInUSD": "0.01216685979142515",
+                  "costInToken": "2.43337195828505205",
+                  "costInSpark": "2.43337195828505205",
+                  "costInSogni": "2.13266604582388434"
+                },
+                "completedWorkerJobs": [
+                  {
+                    "id": "FCCFBAAC-06D9-4116-989C-BF6802A394B8-0",
+                    "SID": "44395199-1",
+                    "network": "fast",
+                    "costActual": {
+                      "costInRenderSec": "210",
+                      "costInUSD": "0.01216685979142515",
+                      "costInToken": "2.43337195828505205",
+                      "costInSpark": "2.43337195828505205",
+                      "costInSogni": "2.13266604582388434"
+                    }
+                  }
+                ]
+              },
+              "settlement": {
+                "status": "project-cost-actual-available",
+                "source": "sogni-project",
+                "tokenType": "spark"
+              }
+            }
+          }
+        }
+      ],
+      "artifacts": [
+        {
+          "id": "art_wf_durable_workflow_fe99e67e-c012-455a-a6c7-150fddfc15a0_heart-d_1",
+          "kind": "image",
+          "url": "https://media.sogni.ai/2026-12-29/FCCFBAAC-06D9-4116-989C-BF6802A394B8/complete-2A73CFD5-9F12-4502-A694-0EB7AD73A0B4.png?verify=1798502400-AKsFDnbgPNt3xXX1v6tl1t2k63WG6374SoLZDfhfrgw",
+          "mimeType": "image/png",
+          "width": 1024,
+          "height": 1024,
+          "toolName": "generate_image",
+          "stepId": "heart-d",
+          "metadata": {
+            "modelId": "krea2_turbo_fp8_scaled",
+            "projectId": "FCCFBAAC-06D9-4116-989C-BF6802A394B8"
+          }
+        }
+      ],
+      "billingPreviews": [
+        {
+          "id": "heart-d",
+          "authority": "sogni-api",
+          "estimate": {
+            "costClass": "image.standard",
+            "unit": "image",
+            "quantity": 1
+          },
+          "preview": {
+            "authority": "sogni-api",
+            "status": "available",
+            "source": "sdk-estimate-cost",
+            "requested": {
+              "model": "krea2_turbo_fp8_scaled",
+              "imageCount": 1,
+              "stepCount": 20,
+              "previewCount": 0,
+              "cnEnabled": false,
+              "startingImageStrength": null,
+              "tokenType": "spark",
+              "network": "fast",
+              "guidance": 0,
+              "contextImages": 0,
+              "width": 1024,
+              "height": 1024
+            },
+            "quote": {
+              "token": "3.650057937427578",
+              "usd": "0.018250289687137725"
+            }
+          },
+          "actual": {
+            "authority": "sogni-api",
+            "status": "available",
+            "projectId": "FCCFBAAC-06D9-4116-989C-BF6802A394B8",
+            "project": {
+              "source": "sogni-project",
+              "projectId": "FCCFBAAC-06D9-4116-989C-BF6802A394B8",
+              "projectSID": 44395199,
+              "status": "completed",
+              "reason": "allJobsCompleted",
+              "network": "fast",
+              "tokenType": "spark",
+              "costEstimate": {
+                "rate": {
+                  "costPerBaseHQRenderInUSD": "0.005",
+                  "marketUSDPriceSogni": "0.005705",
+                  "costPerRenderSecUSD": "0.000057937427578215",
+                  "costPerRenderSecToken": "0.011587485515643105",
+                  "costPerRenderSecSpark": "0.011587485515643105",
+                  "costPerRenderSecSogni": "0.010155552599161354",
+                  "network": "fast",
+                  "networkCostMultiplier": "1"
+                },
+                "quote": {
+                  "model": {
+                    "weight": "2.433371958285052143",
+                    "secPerStep": "26.25",
+                    "secPerPreview": "0",
+                    "secForCN": "0"
+                  },
+                  "job": {
+                    "costInRenderSec": "210",
+                    "costInUSD": "0.01216685979142515",
+                    "costInToken": "2.43337195828505205",
+                    "costInSpark": "2.43337195828505205",
+                    "costInSogni": "2.13266604582388434",
+                    "calculatedStepCount": 8
+                  },
+                  "project": {
+                    "costInRenderSec": "210",
+                    "costInUSD": "0.01216685979142515",
+                    "costInToken": "2.43337195828505205",
+                    "costInSpark": "2.43337195828505205",
+                    "costInSogni": "2.13266604582388434"
+                  }
+                }
+              },
+              "costActual": {
+                "costInRenderSec": "210",
+                "costInUSD": "0.01216685979142515",
+                "costInToken": "2.43337195828505205",
+                "costInSpark": "2.43337195828505205",
+                "costInSogni": "2.13266604582388434"
+              },
+              "completedWorkerJobs": [
+                {
+                  "id": "FCCFBAAC-06D9-4116-989C-BF6802A394B8-0",
+                  "SID": "44395199-1",
+                  "network": "fast",
+                  "costActual": {
+                    "costInRenderSec": "210",
+                    "costInUSD": "0.01216685979142515",
+                    "costInToken": "2.43337195828505205",
+                    "costInSpark": "2.43337195828505205",
+                    "costInSogni": "2.13266604582388434"
+                  }
+                }
+              ]
+            },
+            "settlement": {
+              "status": "project-cost-actual-available",
+              "source": "sogni-project",
+              "tokenType": "spark"
+            }
+          }
+        }
+      ],
+      "dispatchLedgerVersion": 1,
+      "createTime": 1798547654862,
+      "updateTime": 1798547666264,
+      "dispatchLedger": [
+        {
+          "entryId": "heart-d:1:4adef9c7-c301-486d-bcff-d8ce10ecd1ac",
+          "toolCallId": "wf_durable_workflow_fe99e67e-c012-455a-a6c7-150fddfc15a0_heart-d",
+          "toolName": "generate_image",
+          "stepId": "heart-d",
+          "attempt": 1,
+          "state": "resolved",
+          "projectIds": [
+            "FCCFBAAC-06D9-4116-989C-BF6802A394B8"
+          ],
+          "appSource": "beyond-the-end-art-pipe",
+          "createdAt": 1798547654893,
+          "updatedAt": 1798547666246,
+          "createStartedAt": 1798547654903,
+          "result": {
+            "content": "{\"success\":true,\"message\":\"Successfully generated 1 image using krea2_turbo_fp8_scaled. The result is already displayed to the user. Do NOT include any URLs or links in your response.\",\"mediaType\":\"image\",\"resultCount\":1,\"startIndex\":0,\"indices\":[0]}",
+            "mediaUrls": [
+              {
+                "url": "https://media.sogni.ai/2026-12-29/FCCFBAAC-06D9-4116-989C-BF6802A394B8/complete-2A73CFD5-9F12-4502-A694-0EB7AD73A0B4.png?verify=1798502400-AKsFDnbgPNt3xXX1v6tl1t2k63WG6374SoLZDfhfrgw",
+                "mediaType": "image",
+                "width": 1024,
+                "height": 1024,
+                "modelKey": "krea-2-turbo",
+                "modelDisplayName": "Krea 2 Turbo",
+                "toolName": "generate_image"
+              }
+            ],
+            "creativeAgent": {
+              "workflowId": "wf_durable_workflow_fe99e67e-c012-455a-a6c7-150fddfc15a0",
+              "status": "completed",
+              "step": {
+                "id": "heart-d",
+                "workflowId": "wf_durable_workflow_fe99e67e-c012-455a-a6c7-150fddfc15a0",
+                "sequence": 0,
+                "status": "completed",
+                "backbone": {
+                  "schemaVersion": "2026-07-18.1",
+                  "modelKnowledgeVersion": "2026-07-18.1",
+                  "routingPolicyVersion": "2026-04-27.1"
+                },
+                "implementation": {
+                  "runtime": "sogni-api",
+                  "version": "adc0b2e07de0-20261229T045516Z"
+                },
+                "tool": {
+                  "name": "generate_image",
+                  "schemaVersion": "2026-07-18.1"
+                },
+                "input": {
+                  "arguments": {
+                    "model": "krea-2-turbo",
+                    "width": 1024,
+                    "height": 1024,
+                    "prompt": "A single simple game UI icon, centered, filling most of the square. The icon sits alone on a flat chroma-key background of pure bright green #00FF00. No rounded square, no circular badge, no tile, no plaque, no frame, no plate, no button, no app icon behind the icon. Isolated object only. Bold stamp icon with a hard readable silhouette and a slight carved bevel. Color: dark umber brown and charcoal gray, with a little mid gray-brown only on the bevel. Darker than parchment. Hard contrast. Minimal detail. Not beige, not tan, not gold, not pure black. No tiny scratches, no photoreal rust, no hairline marks. No text, no numbers, no labels, no extra objects, no hands, no scenery. Icon: Health. One thick simple heart, classic playing-card heart, slightly wider than tall. Readable at tiny size."
+                  },
+                  "normalizedArguments": {
+                    "model": "krea2_turbo_fp8_scaled",
+                    "width": 1024,
+                    "height": 1024,
+                    "prompt": "A single simple game UI icon, centered, filling most of the square. The icon sits alone on a flat chroma-key background of pure bright green #00FF00. No rounded square, no circular badge, no tile, no plaque, no frame, no plate, no button, no app icon behind the icon. Isolated object only. Bold stamp icon with a hard readable silhouette and a slight carved bevel. Color: dark umber brown and charcoal gray, with a little mid gray-brown only on the bevel. Darker than parchment. Hard contrast. Minimal detail. Not beige, not tan, not gold, not pure black. No tiny scratches, no photoreal rust, no hairline marks. No text, no numbers, no labels, no extra objects, no hands, no scenery. Icon: Health. One thick simple heart, classic playing-card heart, slightly wider than tall. Readable at tiny size.",
+                    "numberOfMedia": 1
+                  }
+                },
+                "generation": {
+                  "selectedModel": "krea2_turbo_fp8_scaled",
+                  "params": {
+                    "type": "image",
+                    "modelId": "krea2_turbo_fp8_scaled",
+                    "positivePrompt": "A single simple game UI icon, centered, filling most of the square. The icon sits alone on a flat chroma-key background of pure bright green #00FF00. No rounded square, no circular badge, no tile, no plaque, no frame, no plate, no button, no app icon behind the icon. Isolated object only. Bold stamp icon with a hard readable silhouette and a slight carved bevel. Color: dark umber brown and charcoal gray, with a little mid gray-brown only on the bevel. Darker than parchment. Hard contrast. Minimal detail. Not beige, not tan, not gold, not pure black. No tiny scratches, no photoreal rust, no hairline marks. No text, no numbers, no labels, no extra objects, no hands, no scenery. Icon: Health. One thick simple heart, classic playing-card heart, slightly wider than tall. Readable at tiny size.",
+                    "numberOfMedia": 1,
+                    "width": 1024,
+                    "height": 1024
+                  }
+                },
+                "routing": {
+                  "selectedBy": "requested-or-fallback",
+                  "reasons": [
+                    "requested model \"krea-2-turbo\" resolved to \"krea2_turbo_fp8_scaled\""
+                  ],
+                  "alternatives": [
+                    {
+                      "modelId": "krea2_turbo_fp8_scaled",
+                      "available": true,
+                      "reason": "executed model"
+                    }
+                  ]
+                },
+                "cost": {
+                  "estimate": {
+                    "costClass": "image.standard",
+                    "unit": "image",
+                    "quantity": 1
+                  },
+                  "actual": {
+                    "authority": "sogni-api",
+                    "status": "available",
+                    "projectId": "FCCFBAAC-06D9-4116-989C-BF6802A394B8",
+                    "project": {
+                      "source": "sogni-project",
+                      "projectId": "FCCFBAAC-06D9-4116-989C-BF6802A394B8",
+                      "projectSID": 44395199,
+                      "status": "completed",
+                      "reason": "allJobsCompleted",
+                      "network": "fast",
+                      "tokenType": "spark",
+                      "costEstimate": {
+                        "rate": {
+                          "costPerBaseHQRenderInUSD": "0.005",
+                          "marketUSDPriceSogni": "0.005705",
+                          "costPerRenderSecUSD": "0.000057937427578215",
+                          "costPerRenderSecToken": "0.011587485515643105",
+                          "costPerRenderSecSpark": "0.011587485515643105",
+                          "costPerRenderSecSogni": "0.010155552599161354",
+                          "network": "fast",
+                          "networkCostMultiplier": "1"
+                        },
+                        "quote": {
+                          "model": {
+                            "weight": "2.433371958285052143",
+                            "secPerStep": "26.25",
+                            "secPerPreview": "0",
+                            "secForCN": "0"
+                          },
+                          "job": {
+                            "costInRenderSec": "210",
+                            "costInUSD": "0.01216685979142515",
+                            "costInToken": "2.43337195828505205",
+                            "costInSpark": "2.43337195828505205",
+                            "costInSogni": "2.13266604582388434",
+                            "calculatedStepCount": 8
+                          },
+                          "project": {
+                            "costInRenderSec": "210",
+                            "costInUSD": "0.01216685979142515",
+                            "costInToken": "2.43337195828505205",
+                            "costInSpark": "2.43337195828505205",
+                            "costInSogni": "2.13266604582388434"
+                          }
+                        }
+                      },
+                      "costActual": {
+                        "costInRenderSec": "210",
+                        "costInUSD": "0.01216685979142515",
+                        "costInToken": "2.43337195828505205",
+                        "costInSpark": "2.43337195828505205",
+                        "costInSogni": "2.13266604582388434"
+                      },
+                      "completedWorkerJobs": [
+                        {
+                          "id": "FCCFBAAC-06D9-4116-989C-BF6802A394B8-0",
+                          "SID": "44395199-1",
+                          "network": "fast",
+                          "costActual": {
+                            "costInRenderSec": "210",
+                            "costInUSD": "0.01216685979142515",
+                            "costInToken": "2.43337195828505205",
+                            "costInSpark": "2.43337195828505205",
+                            "costInSogni": "2.13266604582388434"
+                          }
+                        }
+                      ]
+                    },
+                    "settlement": {
+                      "status": "project-cost-actual-available",
+                      "source": "sogni-project",
+                      "tokenType": "spark"
+                    }
+                  }
+                },
+                "artifacts": [
+                  {
+                    "id": "art_wf_durable_workflow_fe99e67e-c012-455a-a6c7-150fddfc15a0_heart-d_1",
+                    "kind": "image",
+                    "url": "https://media.sogni.ai/2026-12-29/FCCFBAAC-06D9-4116-989C-BF6802A394B8/complete-2A73CFD5-9F12-4502-A694-0EB7AD73A0B4.png?verify=1798502400-AKsFDnbgPNt3xXX1v6tl1t2k63WG6374SoLZDfhfrgw",
+                    "mimeType": "image/png",
+                    "width": 1024,
+                    "height": 1024,
+                    "toolName": "generate_image",
+                    "stepId": "heart-d",
+                    "metadata": {
+                      "modelId": "krea2_turbo_fp8_scaled",
+                      "projectId": "FCCFBAAC-06D9-4116-989C-BF6802A394B8"
+                    }
+                  }
+                ],
+                "idempotencyKey": "wf_durable_workflow_fe99e67e-c012-455a-a6c7-150fddfc15a0:heart-d:v1",
+                "retry": {
+                  "count": 0,
+                  "classification": "none"
+                },
+                "timestamps": {
+                  "createdAt": "2026-12-29T12:34:26.240Z",
+                  "updatedAt": "2026-12-29T12:34:26.240Z",
+                  "completedAt": "2026-12-29T12:34:26.240Z"
+                }
+              },
+              "events": [
+                {
+                  "id": "evt_heart-d_started",
+                  "workflowId": "wf_durable_workflow_fe99e67e-c012-455a-a6c7-150fddfc15a0",
+                  "sequence": 0,
+                  "timestamp": "2026-12-29T12:34:26.240Z",
+                  "type": "step_started",
+                  "status": "running",
+                  "message": "Executing generate_image",
+                  "data": {
+                    "stepId": "heart-d",
+                    "toolName": "generate_image"
+                  }
+                },
+                {
+                  "id": "evt_heart-d_completed",
+                  "workflowId": "wf_durable_workflow_fe99e67e-c012-455a-a6c7-150fddfc15a0",
+                  "sequence": 1,
+                  "timestamp": "2026-12-29T12:34:26.240Z",
+                  "type": "step_completed",
+                  "status": "completed",
+                  "message": "Completed generate_image",
+                  "data": {
+                    "stepId": "heart-d",
+                    "toolName": "generate_image",
+                    "artifactIds": [
+                      "art_wf_durable_workflow_fe99e67e-c012-455a-a6c7-150fddfc15a0_heart-d_1"
+                    ],
+                    "billingPreview": {
+                      "authority": "sogni-api",
+                      "status": "available",
+                      "source": "sdk-estimate-cost",
+                      "requested": {
+                        "model": "krea2_turbo_fp8_scaled",
+                        "imageCount": 1,
+                        "stepCount": 20,
+                        "previewCount": 0,
+                        "cnEnabled": false,
+                        "tokenType": "spark",
+                        "network": "fast",
+                        "guidance": 0,
+                        "contextImages": 0,
+                        "width": 1024,
+                        "height": 1024
+                      },
+                      "quote": {
+                        "token": "3.650057937427578",
+                        "usd": "0.018250289687137725"
+                      }
+                    },
+                    "billingActual": {
+                      "authority": "sogni-api",
+                      "status": "available",
+                      "projectId": "FCCFBAAC-06D9-4116-989C-BF6802A394B8",
+                      "project": {
+                        "source": "sogni-project",
+                        "projectId": "FCCFBAAC-06D9-4116-989C-BF6802A394B8",
+                        "projectSID": 44395199,
+                        "status": "completed",
+                        "reason": "allJobsCompleted",
+                        "network": "fast",
+                        "tokenType": "spark",
+                        "costEstimate": {
+                          "rate": {
+                            "costPerBaseHQRenderInUSD": "0.005",
+                            "marketUSDPriceSogni": "0.005705",
+                            "costPerRenderSecUSD": "0.000057937427578215",
+                            "costPerRenderSecToken": "0.011587485515643105",
+                            "costPerRenderSecSpark": "0.011587485515643105",
+                            "costPerRenderSecSogni": "0.010155552599161354",
+                            "network": "fast",
+                            "networkCostMultiplier": "1"
+                          },
+                          "quote": {
+                            "model": {
+                              "weight": "2.433371958285052143",
+                              "secPerStep": "26.25",
+                              "secPerPreview": "0",
+                              "secForCN": "0"
+                            },
+                            "job": {
+                              "costInRenderSec": "210",
+                              "costInUSD": "0.01216685979142515",
+                              "costInToken": "2.43337195828505205",
+                              "costInSpark": "2.43337195828505205",
+                              "costInSogni": "2.13266604582388434",
+                              "calculatedStepCount": 8
+                            },
+                            "project": {
+                              "costInRenderSec": "210",
+                              "costInUSD": "0.01216685979142515",
+                              "costInToken": "2.43337195828505205",
+                              "costInSpark": "2.43337195828505205",
+                              "costInSogni": "2.13266604582388434"
+                            }
+                          }
+                        },
+                        "costActual": {
+                          "costInRenderSec": "210",
+                          "costInUSD": "0.01216685979142515",
+                          "costInToken": "2.43337195828505205",
+                          "costInSpark": "2.43337195828505205",
+                          "costInSogni": "2.13266604582388434"
+                        },
+                        "completedWorkerJobs": [
+                          {
+                            "id": "FCCFBAAC-06D9-4116-989C-BF6802A394B8-0",
+                            "SID": "44395199-1",
+                            "network": "fast",
+                            "costActual": {
+                              "costInRenderSec": "210",
+                              "costInUSD": "0.01216685979142515",
+                              "costInToken": "2.43337195828505205",
+                              "costInSpark": "2.43337195828505205",
+                              "costInSogni": "2.13266604582388434"
+                            }
+                          }
+                        ]
+                      },
+                      "settlement": {
+                        "status": "project-cost-actual-available",
+                        "source": "sogni-project",
+                        "tokenType": "spark"
+                      }
+                    }
+                  }
+                }
+              ],
+              "artifacts": [
+                {
+                  "id": "art_wf_durable_workflow_fe99e67e-c012-455a-a6c7-150fddfc15a0_heart-d_1",
+                  "kind": "image",
+                  "url": "https://media.sogni.ai/2026-12-29/FCCFBAAC-06D9-4116-989C-BF6802A394B8/complete-2A73CFD5-9F12-4502-A694-0EB7AD73A0B4.png?verify=1798502400-AKsFDnbgPNt3xXX1v6tl1t2k63WG6374SoLZDfhfrgw",
+                  "mimeType": "image/png",
+                  "width": 1024,
+                  "height": 1024,
+                  "toolName": "generate_image",
+                  "stepId": "heart-d",
+                  "metadata": {
+                    "modelId": "krea2_turbo_fp8_scaled",
+                    "projectId": "FCCFBAAC-06D9-4116-989C-BF6802A394B8"
+                  }
+                }
+              ],
+              "billingPreview": {
+                "authority": "sogni-api",
+                "estimate": {
+                  "costClass": "image.standard",
+                  "unit": "image",
+                  "quantity": 1
+                },
+                "preview": {
+                  "authority": "sogni-api",
+                  "status": "available",
+                  "source": "sdk-estimate-cost",
+                  "requested": {
+                    "model": "krea2_turbo_fp8_scaled",
+                    "imageCount": 1,
+                    "stepCount": 20,
+                    "previewCount": 0,
+                    "cnEnabled": false,
+                    "tokenType": "spark",
+                    "network": "fast",
+                    "guidance": 0,
+                    "contextImages": 0,
+                    "width": 1024,
+                    "height": 1024
+                  },
+                  "quote": {
+                    "token": "3.650057937427578",
+                    "usd": "0.018250289687137725"
+                  }
+                },
+                "actual": {
+                  "authority": "sogni-api",
+                  "status": "available",
+                  "projectId": "FCCFBAAC-06D9-4116-989C-BF6802A394B8",
+                  "project": {
+                    "source": "sogni-project",
+                    "projectId": "FCCFBAAC-06D9-4116-989C-BF6802A394B8",
+                    "projectSID": 44395199,
+                    "status": "completed",
+                    "reason": "allJobsCompleted",
+                    "network": "fast",
+                    "tokenType": "spark",
+                    "costEstimate": {
+                      "rate": {
+                        "costPerBaseHQRenderInUSD": "0.005",
+                        "marketUSDPriceSogni": "0.005705",
+                        "costPerRenderSecUSD": "0.000057937427578215",
+                        "costPerRenderSecToken": "0.011587485515643105",
+                        "costPerRenderSecSpark": "0.011587485515643105",
+                        "costPerRenderSecSogni": "0.010155552599161354",
+                        "network": "fast",
+                        "networkCostMultiplier": "1"
+                      },
+                      "quote": {
+                        "model": {
+                          "weight": "2.433371958285052143",
+                          "secPerStep": "26.25",
+                          "secPerPreview": "0",
+                          "secForCN": "0"
+                        },
+                        "job": {
+                          "costInRenderSec": "210",
+                          "costInUSD": "0.01216685979142515",
+                          "costInToken": "2.43337195828505205",
+                          "costInSpark": "2.43337195828505205",
+                          "costInSogni": "2.13266604582388434",
+                          "calculatedStepCount": 8
+                        },
+                        "project": {
+                          "costInRenderSec": "210",
+                          "costInUSD": "0.01216685979142515",
+                          "costInToken": "2.43337195828505205",
+                          "costInSpark": "2.43337195828505205",
+                          "costInSogni": "2.13266604582388434"
+                        }
+                      }
+                    },
+                    "costActual": {
+                      "costInRenderSec": "210",
+                      "costInUSD": "0.01216685979142515",
+                      "costInToken": "2.43337195828505205",
+                      "costInSpark": "2.43337195828505205",
+                      "costInSogni": "2.13266604582388434"
+                    },
+                    "completedWorkerJobs": [
+                      {
+                        "id": "FCCFBAAC-06D9-4116-989C-BF6802A394B8-0",
+                        "SID": "44395199-1",
+                        "network": "fast",
+                        "costActual": {
+                          "costInRenderSec": "210",
+                          "costInUSD": "0.01216685979142515",
+                          "costInToken": "2.43337195828505205",
+                          "costInSpark": "2.43337195828505205",
+                          "costInSogni": "2.13266604582388434"
+                        }
+                      }
+                    ]
+                  },
+                  "settlement": {
+                    "status": "project-cost-actual-available",
+                    "source": "sogni-project",
+                    "tokenType": "spark"
+                  }
+                }
+              }
+            }
+          },
+          "checkpointed": true
+        }
+      ],
+      "billingPreview": {
+        "authority": "sogni-api",
+        "estimate": {
+          "costClass": "image.standard",
+          "unit": "image",
+          "quantity": 1
+        },
+        "preview": {
+          "authority": "sogni-api",
+          "status": "available",
+          "source": "sdk-estimate-cost",
+          "requested": {
+            "model": "krea2_turbo_fp8_scaled",
+            "imageCount": 1,
+            "stepCount": 20,
+            "previewCount": 0,
+            "cnEnabled": false,
+            "tokenType": "spark",
+            "network": "fast",
+            "guidance": 0,
+            "contextImages": 0,
+            "width": 1024,
+            "height": 1024
+          },
+          "quote": {
+            "token": "3.650057937427578",
+            "usd": "0.018250289687137725"
+          }
+        },
+        "actual": {
+          "authority": "sogni-api",
+          "status": "available",
+          "projectId": "FCCFBAAC-06D9-4116-989C-BF6802A394B8",
+          "project": {
+            "source": "sogni-project",
+            "projectId": "FCCFBAAC-06D9-4116-989C-BF6802A394B8",
+            "projectSID": 44395199,
+            "status": "completed",
+            "reason": "allJobsCompleted",
+            "network": "fast",
+            "tokenType": "spark",
+            "costEstimate": {
+              "rate": {
+                "costPerBaseHQRenderInUSD": "0.005",
+                "marketUSDPriceSogni": "0.005705",
+                "costPerRenderSecUSD": "0.000057937427578215",
+                "costPerRenderSecToken": "0.011587485515643105",
+                "costPerRenderSecSpark": "0.011587485515643105",
+                "costPerRenderSecSogni": "0.010155552599161354",
+                "network": "fast",
+                "networkCostMultiplier": "1"
+              },
+              "quote": {
+                "model": {
+                  "weight": "2.433371958285052143",
+                  "secPerStep": "26.25",
+                  "secPerPreview": "0",
+                  "secForCN": "0"
+                },
+                "job": {
+                  "costInRenderSec": "210",
+                  "costInUSD": "0.01216685979142515",
+                  "costInToken": "2.43337195828505205",
+                  "costInSpark": "2.43337195828505205",
+                  "costInSogni": "2.13266604582388434",
+                  "calculatedStepCount": 8
+                },
+                "project": {
+                  "costInRenderSec": "210",
+                  "costInUSD": "0.01216685979142515",
+                  "costInToken": "2.43337195828505205",
+                  "costInSpark": "2.43337195828505205",
+                  "costInSogni": "2.13266604582388434"
+                }
+              }
+            },
+            "costActual": {
+              "costInRenderSec": "210",
+              "costInUSD": "0.01216685979142515",
+              "costInToken": "2.43337195828505205",
+              "costInSpark": "2.43337195828505205",
+              "costInSogni": "2.13266604582388434"
+            },
+            "completedWorkerJobs": [
+              {
+                "id": "FCCFBAAC-06D9-4116-989C-BF6802A394B8-0",
+                "SID": "44395199-1",
+                "network": "fast",
+                "costActual": {
+                  "costInRenderSec": "210",
+                  "costInUSD": "0.01216685979142515",
+                  "costInToken": "2.43337195828505205",
+                  "costInSpark": "2.43337195828505205",
+                  "costInSogni": "2.13266604582388434"
+                }
+              }
+            ]
+          },
+          "settlement": {
+            "status": "project-cost-actual-available",
+            "source": "sogni-project",
+            "tokenType": "spark"
+          }
+        }
+      },
+      "quality": {
+        "postflightAudits": [
+          {
+            "id": "audit_wf_durable_workflow_fe99e67e-c012-455a-a6c7-150fddfc15a0_heart-d_0",
+            "workflowId": "wf_durable_workflow_fe99e67e-c012-455a-a6c7-150fddfc15a0",
+            "stepId": "heart-d",
+            "timestamp": "2026-12-29T12:34:26.251Z",
+            "ok": true,
+            "expectedCount": 1,
+            "producedCount": 1,
+            "fatalIssues": [],
+            "minorIssues": [],
+            "warnings": [
+              "audit_rules_applied:1/1"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

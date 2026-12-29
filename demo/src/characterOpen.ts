@@ -12,13 +12,8 @@ import {
   paperSrc,
   type CardQuality,
 } from "./cardFrame";
-import {
-  cardContentBlockTop,
-  itemContentTopInset,
-} from "./cards/cardTextStyle";
 import { bindHotZone } from "./cards/tooltip";
 import {
-  seriesStaticLayout,
   seriesStaticWell,
   seriesWellBox,
 } from "./seriesFrame";
@@ -38,10 +33,7 @@ export const CHARACTER_KIT_SLOTS = [
 export type CharacterKitSlotId = (typeof CHARACTER_KIT_SLOTS)[number]["id"];
 
 export type CharacterOpenFaceText = {
-  name: string;
-  lines: string[];
   qualityId?: import("./cardFrame").CardQuality;
-  level: number;
   tipTitle?: string;
   tipDetail?: string;
 };
@@ -50,6 +42,8 @@ export type CharacterOpenSlotView = {
   id: CharacterKitSlotId;
   label: string;
   canvas: HTMLCanvasElement | null;
+  /** Slot faces bottom to top. Ammo can show a same-caliber pile. */
+  stackCanvases?: readonly HTMLCanvasElement[];
   faceText?: CharacterOpenFaceText | null;
 };
 
@@ -621,7 +615,10 @@ function fitFilledSlotFaces(): void {
   for (const slot of gridEl.querySelectorAll<HTMLElement>(
     ".character-open-slot.is-filled",
   )) {
-    const face = slot.querySelector<HTMLCanvasElement>(".character-open-slot-face");
+    const faces = [
+      ...slot.querySelectorAll<HTMLCanvasElement>(".character-open-slot-face"),
+    ];
+    const face = faces[faces.length - 1];
     if (!face) continue;
     const bounds = opaqueBounds(face);
     const slotW = slot.clientWidth;
@@ -634,51 +631,20 @@ function fitFilledSlotFaces(): void {
     const height = face.height * cover;
     const left = (slotW - bounds.w * cover) / 2 - bounds.x * cover;
     const top = (slotH - bounds.h * cover) / 2 - bounds.y * cover;
-    face.style.width = `${width}px`;
-    face.style.height = `${height}px`;
-    face.style.left = `${left}px`;
-    face.style.top = `${top}px`;
+    const peek = Math.max(4, slotH * 0.045);
+    faces.forEach((layer, index) => {
+      const under = faces.length - 1 - index;
+      layer.style.width = `${width}px`;
+      layer.style.height = `${height}px`;
+      layer.style.left = `${left}px`;
+      layer.style.top = `${top + under * peek}px`;
+    });
     const type = slot.querySelector<HTMLElement>(".character-open-slot-type");
     if (!type) continue;
     type.style.width = `${width}px`;
     type.style.height = `${height}px`;
     type.style.left = `${left}px`;
     type.style.top = `${top}px`;
-    const name = type.querySelector<HTMLElement>(".character-open-slot-type-name");
-    const quality = type.querySelector<HTMLElement>(
-      ".character-open-slot-type-quality",
-    );
-    const slotLine = type.querySelector<HTMLElement>(
-      ".character-open-slot-type-slot",
-    );
-    const level = type.querySelector<HTMLElement>(
-      ".character-open-slot-type-level",
-    );
-    if (name) {
-      name.style.fontSize = `${width * 0.074}px`;
-      let size = width * 0.074;
-      const min = size * 0.58;
-      const maxWidth = name.clientWidth - 2;
-      const measure = document.createElement("canvas").getContext("2d");
-      const family = getComputedStyle(name).fontFamily;
-      const label = (name.textContent || "").toUpperCase();
-      const titleWidth = (drawSize: number) => {
-        if (!measure) return name.scrollWidth;
-        measure.font = `700 ${drawSize}px ${family}`;
-        measure.letterSpacing = `${drawSize * 0.05}px`;
-        return measure.measureText(label).width;
-      };
-      while (titleWidth(size) > maxWidth && size > min) {
-        size -= width * 0.002;
-        name.style.fontSize = `${size}px`;
-      }
-    }
-    if (quality) quality.style.fontSize = `${width * (10 / 168)}px`;
-    if (slotLine) slotLine.style.fontSize = `${width * (10 / 168)}px`;
-    if (level) {
-      const wide = (level.textContent || "").length > 1;
-      level.style.fontSize = `${width * (wide ? 0.0885 : 0.1042)}px`;
-    }
   }
 }
 
@@ -770,55 +736,36 @@ export function showCharacterOpen(
       cell.type = "button";
       cell.className = "character-open-slot";
       cell.dataset.slotId = slot.id;
-      cell.classList.toggle("is-filled", Boolean(slot.canvas));
+      const stackCanvases =
+        slot.stackCanvases && slot.stackCanvases.length > 0
+          ? slot.stackCanvases
+          : slot.canvas
+            ? [slot.canvas]
+            : [];
+      cell.classList.toggle("is-filled", stackCanvases.length > 0);
+      cell.classList.toggle("is-stacked", stackCanvases.length > 1);
       const label = document.createElement("span");
       label.className = "character-open-slot-label";
       label.textContent = slot.label;
       cell.appendChild(label);
-      if (slot.canvas) {
-        const face = document.createElement("canvas");
-        face.className = "character-open-slot-face";
-        face.width = slot.canvas.width;
-        face.height = slot.canvas.height;
-        const ctx = face.getContext("2d");
-        ctx?.drawImage(slot.canvas, 0, 0);
-        cell.appendChild(face);
+      if (stackCanvases.length > 0) {
+        stackCanvases.forEach((source, index) => {
+          const face = document.createElement("canvas");
+          face.className = "character-open-slot-face";
+          face.classList.toggle("is-stack-under", index < stackCanvases.length - 1);
+          face.width = source.width;
+          face.height = source.height;
+          const ctx = face.getContext("2d");
+          ctx?.drawImage(source, 0, 0);
+          cell.appendChild(face);
+        });
         if (slot.faceText) {
           const type = document.createElement("div");
           type.className = "character-open-slot-type";
           const itemQuality = slot.faceText.qualityId ?? "plain";
-          const itemLayout = seriesStaticLayout("item", itemQuality);
-          const nameBox = frameBoxCss(itemLayout.name);
-          const name = document.createElement("span");
-          name.className = "character-open-slot-type-name";
-          name.textContent = slot.faceText.name;
-          name.style.left = nameBox.left;
-          name.style.top = nameBox.top;
-          name.style.width = nameBox.width;
-          name.style.height = nameBox.height;
-          const contentLines = slot.faceText.lines.filter((line) => line.length > 0);
-          const contentLine = (10 * FRAME_FACE.width) / 168;
-          const lineCount = Math.max(1, contentLines.length);
-          const rulesTop = cardContentBlockTop(
-            itemLayout.rules,
-            lineCount,
-            contentLine,
-            itemContentTopInset(FRAME_FACE.width),
-          );
-          const firstLine = document.createElement("span");
-          firstLine.className = "character-open-slot-type-quality";
-          firstLine.textContent = contentLines[0] ?? "";
-          firstLine.style.top = `${((rulesTop / FRAME_FACE.height) * 100).toFixed(3)}%`;
-          const secondLine = document.createElement("span");
-          secondLine.className = "character-open-slot-type-slot";
-          secondLine.textContent = contentLines[1] ?? "";
-          secondLine.hidden = !contentLines[1];
-          secondLine.style.top = `${(((rulesTop + contentLine) / FRAME_FACE.height) * 100).toFixed(3)}%`;
-          type.append(name, firstLine, secondLine);
           const levelBox = frameBoxCss(seriesWellBox(seriesStaticWell("item", itemQuality)));
           const level = document.createElement("span");
           level.className = "character-open-slot-type-level";
-          level.textContent = String(slot.faceText.level);
           level.style.left = levelBox.left;
           level.style.top = levelBox.top;
           level.style.width = levelBox.width;
@@ -876,9 +823,20 @@ export function clearCharacterOpenSlot(slotId: CharacterKitSlotId): void {
     `.character-open-slot[data-slot-id="${slotId}"]`,
   );
   if (!cell) return;
-  cell.classList.remove("is-filled");
-  cell.querySelector(".character-open-slot-face")?.remove();
+  cell.classList.remove("is-filled", "is-stacked");
+  cell.querySelectorAll(".character-open-slot-face").forEach((node) => {
+    node.remove();
+  });
   cell.querySelector(".character-open-slot-type")?.remove();
+}
+
+export function characterOpenSlotRect(
+  slotId: CharacterKitSlotId,
+): DOMRect | null {
+  const cell = gridEl?.querySelector<HTMLElement>(
+    `.character-open-slot[data-slot-id="${slotId}"]`,
+  );
+  return cell ? cell.getBoundingClientRect() : null;
 }
 
 export function characterOpenSlotAt(

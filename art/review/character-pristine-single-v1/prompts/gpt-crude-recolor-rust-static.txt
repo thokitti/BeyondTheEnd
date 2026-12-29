@@ -1,0 +1,11 @@
+Edit picture 1.
+
+Keep the same single Crude static card, same silhouette, same rails, same wear, same plaque, same empty windows.
+
+Change only the type identifier color from olive/green to rust red.
+The identifier stays on the inner rail and plaque accent. Do not paint the whole frame rust red.
+Keep Crude rust wear distinct from the Event rust-red identifier. No polished highlight.
+
+Keep the plaque empty well dark, with no number.
+Keep windows empty.
+No text, no numbers.

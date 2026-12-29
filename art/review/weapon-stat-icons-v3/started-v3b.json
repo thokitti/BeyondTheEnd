@@ -1,0 +1,42 @@
+[
+  {
+    "id": "melee-c-krea",
+    "workflowId": "wf_durable_workflow_1726b8e3-4877-4c86-b4a3-76f826936b7f",
+    "model": "krea-2-turbo"
+  },
+  {
+    "id": "melee-d-krea",
+    "workflowId": "wf_durable_workflow_aac549f1-c53b-49fb-ae2c-79349b88cbe1",
+    "model": "krea-2-turbo"
+  },
+  {
+    "id": "ranged-c-krea",
+    "workflowId": "wf_durable_workflow_0235d0f7-ce93-49db-b4b4-59ee48d011a8",
+    "model": "krea-2-turbo"
+  },
+  {
+    "id": "ranged-d-krea",
+    "workflowId": "wf_durable_workflow_68799302-4398-4281-8dc6-2f3e13066859",
+    "model": "krea-2-turbo"
+  },
+  {
+    "id": "melee-c-flux",
+    "workflowId": "wf_durable_workflow_3d9ab19c-60ef-415f-aff0-d2881cc58bdf",
+    "model": "flux-3-klein"
+  },
+  {
+    "id": "ranged-c-flux",
+    "workflowId": "wf_durable_workflow_03227764-7d01-4b5a-8b4d-fea6ea1fe0f7",
+    "model": "flux-3-klein"
+  },
+  {
+    "id": "ranged-d-flux",
+    "workflowId": "wf_durable_workflow_8f50bc8b-38b6-425b-82d3-a0d769b028d4",
+    "model": "flux-3-klein"
+  },
+  {
+    "id": "ranged-e-krea",
+    "workflowId": "wf_durable_workflow_95ba1b3d-d20b-4631-ae6f-aa89494b54a5",
+    "model": "krea-2-turbo"
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "id": "heart-d",
+    "workflowId": "wf_durable_workflow_fe99e67e-c012-455a-a6c7-150fddfc15a0",
+    "model": "krea-2-turbo"
+  },
+  {
+    "id": "heart-e",
+    "workflowId": "wf_durable_workflow_a3e4f720-01e5-4d73-8282-0d7c7fbce6fe",
+    "model": "krea-2-turbo"
+  },
+  {
+    "id": "heart-f",
+    "workflowId": "wf_durable_workflow_db073821-6c33-4e7d-9bd3-e171d618ad58",
+    "model": "krea-2-turbo"
+  }
+]

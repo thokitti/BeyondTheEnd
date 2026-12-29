@@ -1,0 +1,1275 @@
+﻿{
+    "status":  "success",
+    "data":  {
+                 "workflow":  {
+                                  "workflowId":  "wf_durable_workflow_68fe12c5-ea70-478b-befc-1e5f37ef2a43",
+                                  "title":  "BTE weapon stat icons GPT sheet v1",
+                                  "ownerAddressSID":  304839,
+                                  "ownerWalletAddress":  "0x67DaafeDe4d0b92fc01302Ba9B20fe8Aa9BbeA62",
+                                  "idempotencyKey":  "bc5b20c1-a6b5-4182-b5aa-43d504410778",
+                                  "appSource":  "beyond-the-end-art-pipe",
+                                  "safeContentFilter":  true,
+                                  "billingMode":  "tokens",
+                                  "agentTelemetry":  {
+                                                         "appSource":  "unknown",
+                                                         "interactionKind":  "unknown",
+                                                         "workloadKind":  "unknown",
+                                                         "agentFramework":  "unknown",
+                                                         "agentSurface":  "unknown",
+                                                         "executionMode":  "unknown",
+                                                         "operationScope":  "top_level",
+                                                         "operationId":  "wf_durable_workflow_68fe12c5-ea70-478b-befc-1e5f37ef2a43",
+                                                         "rootOperationId":  "wf_durable_workflow_68fe12c5-ea70-478b-befc-1e5f37ef2a43",
+                                                         "costOwnership":  "derived"
+                                                     },
+                                  "llmAttribution":  {
+                                                         "authMethod":  "api_key",
+                                                         "apiKeyFingerprint":  "75a8d0ca29befeac",
+                                                         "apiKeyId":  "82cd42be-d31e-4be6-88c2-a270f07e09b2"
+                                                     },
+                                  "status":  "completed",
+                                  "input":  {
+                                                "title":  "BTE weapon stat icons GPT sheet v1",
+                                                "steps":  [
+                                                              {
+                                                                  "id":  "sheet",
+                                                                  "toolName":  "generate_image",
+                                                                  "arguments":  {
+                                                                                    "model":  "gpt-image-2.6-sunburst",
+                                                                                    "width":  1024,
+                                                                                    "gptImageBackground":  "transparent",
+                                                                                    "outputFormat":  "png",
+                                                                                    "height":  1024,
+                                                                                    "prompt":  "Create a 2 by 2 sheet of four small game UI stat icons for a post-apocalyptic card game.\r\n\r\nThe canvas is 1024 by 1024. The background is real transparency. No parchment, no paper square, no card frame, no drop-shadow plate, no colored backdrop, no checkerboard, no chroma green.\r\n\r\nLayout: four equal cells with generous empty gaps. One icon per cell, centered, same optical size. No overlap.\r\n\r\nTop-left: Damage. A compact struck-hit mark: a short heavy impact with a small blade nick, readable as damage for any weapon.\r\nTop-right: Speed / Time. A small worn pocket watch or simple clock, readable as pace between hits.\r\nBottom-left: Ammo. One rifle cartridge or a short magazine, readable as loaded rounds.\r\nBottom-right: Reload. Two thick circular arrows around a small cartridge, readable as filling the gun.\r\n\r\nStyle, matching salvaged military dossier card icons:\r\n- modeled volume and slight bevel, like stamped metal or carved wood\r\n- gray scale and brown scale only: warm taupe, umber, ash gray, worn iron\r\n- not pure black, not bright color, not gold, not neon\r\n- thick readable silhouette at tiny size\r\n- light wear, dust, and a little depth\r\n- one object or one mark per icon\r\n- same lighting on all four, from upper left\r\n\r\nNo text, no numbers, no letters, no labels, no captions, no watermark, no extra objects, no hands, no people, no full guns, no scenery.",
+                                                                                    "gptImageComplexity":  "high",
+                                                                                    "gptImageQuality":  "high"
+                                                                                }
+                                                              }
+                                                          ],
+                                                "tokenType":  "spark",
+                                                "assetManifest":  {
+                                                                      "assets":  [
+
+                                                                                 ],
+                                                                      "next_index":  1,
+                                                                      "updated_at":  "2026-12-29T11:25:19.073Z"
+                                                                  }
+                                            },
+                                  "plan":  {
+                                               "workflowId":  "wf_durable_workflow_68fe12c5-ea70-478b-befc-1e5f37ef2a43",
+                                               "status":  "completed",
+                                               "backbone":  {
+                                                                "schemaVersion":  "2026-07-18.1",
+                                                                "modelKnowledgeVersion":  "2026-07-18.1",
+                                                                "routingPolicyVersion":  "2026-04-27.1"
+                                                            },
+                                               "title":  "BTE weapon stat icons GPT sheet v1",
+                                               "input":  {
+                                                             "title":  "BTE weapon stat icons GPT sheet v1",
+                                                             "steps":  [
+                                                                           {
+                                                                               "id":  "sheet",
+                                                                               "toolName":  "generate_image",
+                                                                               "arguments":  {
+                                                                                                 "model":  "gpt-image-2.6-sunburst",
+                                                                                                 "width":  1024,
+                                                                                                 "gptImageBackground":  "transparent",
+                                                                                                 "outputFormat":  "png",
+                                                                                                 "height":  1024,
+                                                                                                 "prompt":  "Create a 2 by 2 sheet of four small game UI stat icons for a post-apocalyptic card game.\r\n\r\nThe canvas is 1024 by 1024. The background is real transparency. No parchment, no paper square, no card frame, no drop-shadow plate, no colored backdrop, no checkerboard, no chroma green.\r\n\r\nLayout: four equal cells with generous empty gaps. One icon per cell, centered, same optical size. No overlap.\r\n\r\nTop-left: Damage. A compact struck-hit mark: a short heavy impact with a small blade nick, readable as damage for any weapon.\r\nTop-right: Speed / Time. A small worn pocket watch or simple clock, readable as pace between hits.\r\nBottom-left: Ammo. One rifle cartridge or a short magazine, readable as loaded rounds.\r\nBottom-right: Reload. Two thick circular arrows around a small cartridge, readable as filling the gun.\r\n\r\nStyle, matching salvaged military dossier card icons:\r\n- modeled volume and slight bevel, like stamped metal or carved wood\r\n- gray scale and brown scale only: warm taupe, umber, ash gray, worn iron\r\n- not pure black, not bright color, not gold, not neon\r\n- thick readable silhouette at tiny size\r\n- light wear, dust, and a little depth\r\n- one object or one mark per icon\r\n- same lighting on all four, from upper left\r\n\r\nNo text, no numbers, no letters, no labels, no captions, no watermark, no extra objects, no hands, no people, no full guns, no scenery.",
+                                                                                                 "gptImageComplexity":  "high",
+                                                                                                 "gptImageQuality":  "high"
+                                                                                             }
+                                                                           }
+                                                                       ],
+                                                             "tokenType":  "spark",
+                                                             "assetManifest":  {
+                                                                                   "assets":  [
+
+                                                                                              ],
+                                                                                   "next_index":  1,
+                                                                                   "updated_at":  "2026-12-29T11:25:19.073Z"
+                                                                               }
+                                                         },
+                                               "steps":  [
+                                                             {
+                                                                 "id":  "sheet",
+                                                                 "sequence":  0,
+                                                                 "toolName":  "generate_image",
+                                                                 "arguments":  {
+                                                                                   "model":  "gpt-image-2.6-sunburst",
+                                                                                   "width":  1024,
+                                                                                   "gptImageBackground":  "transparent",
+                                                                                   "outputFormat":  "png",
+                                                                                   "height":  1024,
+                                                                                   "prompt":  "Create a 2 by 2 sheet of four small game UI stat icons for a post-apocalyptic card game.\r\n\r\nThe canvas is 1024 by 1024. The background is real transparency. No parchment, no paper square, no card frame, no drop-shadow plate, no colored backdrop, no checkerboard, no chroma green.\r\n\r\nLayout: four equal cells with generous empty gaps. One icon per cell, centered, same optical size. No overlap.\r\n\r\nTop-left: Damage. A compact struck-hit mark: a short heavy impact with a small blade nick, readable as damage for any weapon.\r\nTop-right: Speed / Time. A small worn pocket watch or simple clock, readable as pace between hits.\r\nBottom-left: Ammo. One rifle cartridge or a short magazine, readable as loaded rounds.\r\nBottom-right: Reload. Two thick circular arrows around a small cartridge, readable as filling the gun.\r\n\r\nStyle, matching salvaged military dossier card icons:\r\n- modeled volume and slight bevel, like stamped metal or carved wood\r\n- gray scale and brown scale only: warm taupe, umber, ash gray, worn iron\r\n- not pure black, not bright color, not gold, not neon\r\n- thick readable silhouette at tiny size\r\n- light wear, dust, and a little depth\r\n- one object or one mark per icon\r\n- same lighting on all four, from upper left\r\n\r\nNo text, no numbers, no letters, no labels, no captions, no watermark, no extra objects, no hands, no people, no full guns, no scenery.",
+                                                                                   "gptImageComplexity":  "high",
+                                                                                   "gptImageQuality":  "high"
+                                                                               }
+                                                             }
+                                                         ],
+                                               "events":  [
+                                                              {
+                                                                  "id":  "evt_sheet_started",
+                                                                  "workflowId":  "wf_durable_workflow_68fe12c5-ea70-478b-befc-1e5f37ef2a43",
+                                                                  "sequence":  0,
+                                                                  "timestamp":  "2026-12-29T11:26:00.138Z",
+                                                                  "type":  "step_started",
+                                                                  "status":  "running",
+                                                                  "message":  "Executing generate_image",
+                                                                  "data":  {
+                                                                               "stepId":  "sheet",
+                                                                               "toolName":  "generate_image"
+                                                                           }
+                                                              },
+                                                              {
+                                                                  "id":  "evt_sheet_completed",
+                                                                  "workflowId":  "wf_durable_workflow_68fe12c5-ea70-478b-befc-1e5f37ef2a43",
+                                                                  "sequence":  1,
+                                                                  "timestamp":  "2026-12-29T11:26:00.138Z",
+                                                                  "type":  "step_completed",
+                                                                  "status":  "completed",
+                                                                  "message":  "Completed generate_image",
+                                                                  "data":  {
+                                                                               "stepId":  "sheet",
+                                                                               "toolName":  "generate_image",
+                                                                               "artifactIds":  [
+                                                                                                   "art_wf_durable_workflow_68fe12c5-ea70-478b-befc-1e5f37ef2a43_sheet_1"
+                                                                                               ],
+                                                                               "billingPreview":  {
+                                                                                                      "authority":  "sogni-api",
+                                                                                                      "status":  "available",
+                                                                                                      "source":  "sdk-estimate-cost",
+                                                                                                      "requested":  {
+                                                                                                                        "model":  "gpt-image-2.6-sunburst",
+                                                                                                                        "imageCount":  1,
+                                                                                                                        "stepCount":  1,
+                                                                                                                        "previewCount":  0,
+                                                                                                                        "cnEnabled":  false,
+                                                                                                                        "tokenType":  "spark",
+                                                                                                                        "network":  "fast",
+                                                                                                                        "guidance":  1,
+                                                                                                                        "contextImages":  0,
+                                                                                                                        "width":  1024,
+                                                                                                                        "height":  1024,
+                                                                                                                        "gptImageQuality":  "high",
+                                                                                                                        "outputFormat":  "png",
+                                                                                                                        "gptImageComplexity":  "high"
+                                                                                                                    },
+                                                                                                      "quote":  {
+                                                                                                                    "token":  "14.929599999999999",
+                                                                                                                    "usd":  "0.07464799999999999"
+                                                                                                                }
+                                                                                                  },
+                                                                               "billingActual":  {
+                                                                                                     "authority":  "sogni-api",
+                                                                                                     "status":  "available",
+                                                                                                     "projectId":  "C7862F6C-CDBE-4FBF-BF00-91F7D1EE7FB1",
+                                                                                                     "project":  {
+                                                                                                                     "source":  "sogni-project",
+                                                                                                                     "projectId":  "C7862F6C-CDBE-4FBF-BF00-91F7D1EE7FB1",
+                                                                                                                     "projectSID":  44375818,
+                                                                                                                     "status":  "completed",
+                                                                                                                     "reason":  "allJobsCompleted",
+                                                                                                                     "network":  "fast",
+                                                                                                                     "tokenType":  "spark",
+                                                                                                                     "provider":  "etherlink",
+                                                                                                                     "txId":  "1798543519320-0",
+                                                                                                                     "costEstimate":  {
+                                                                                                                                          "rate":  {
+                                                                                                                                                       "costPerBaseHQRenderInUSD":  "0.005",
+                                                                                                                                                       "marketUSDPriceSogni":  "0.005712",
+                                                                                                                                                       "network":  "fast",
+                                                                                                                                                       "networkCostMultiplier":  "1"
+                                                                                                                                                   },
+                                                                                                                                          "quote":  {
+                                                                                                                                                        "model":  {
+                                                                                                                                                                      "weight":  "0.695249130938586326"
+                                                                                                                                                                  },
+                                                                                                                                                        "job":  {
+                                                                                                                                                                    "costInRenderSec":  "60",
+                                                                                                                                                                    "costInUSD":  "0.07396129999999999",
+                                                                                                                                                                    "costInToken":  "14.7922599999999981",
+                                                                                                                                                                    "costInSpark":  "14.7922599999999981",
+                                                                                                                                                                    "costInSogni":  "12.948406862745096375",
+                                                                                                                                                                    "calculatedStepCount":  1
+                                                                                                                                                                },
+                                                                                                                                                        "project":  {
+                                                                                                                                                                        "costInRenderSec":  "60",
+                                                                                                                                                                        "costInUSD":  "0.07396129999999999",
+                                                                                                                                                                        "costInToken":  "14.7922599999999981",
+                                                                                                                                                                        "costInSpark":  "14.7922599999999981",
+                                                                                                                                                                        "costInSogni":  "12.948406862745096375"
+                                                                                                                                                                    }
+                                                                                                                                                    }
+                                                                                                                                      },
+                                                                                                                     "costActual":  {
+                                                                                                                                        "costInRenderSec":  "60",
+                                                                                                                                        "costInUSD":  "0.07219904999999999",
+                                                                                                                                        "costInToken":  "14.439809999999998141",
+                                                                                                                                        "costInSpark":  "14.439809999999998141",
+                                                                                                                                        "costInSogni":  "12.639889705882351313"
+                                                                                                                                    },
+                                                                                                                     "completedWorkerJobs":  [
+                                                                                                                                                 {
+                                                                                                                                                     "id":  "C7862F6C-CDBE-4FBF-BF00-91F7D1EE7FB1-0",
+                                                                                                                                                     "SID":  "44375818-1",
+                                                                                                                                                     "network":  "fast",
+                                                                                                                                                     "costActual":  {
+                                                                                                                                                                        "costInRenderSec":  "60",
+                                                                                                                                                                        "costInUSD":  "0.07219904999999999",
+                                                                                                                                                                        "costInToken":  "14.439809999999998141",
+                                                                                                                                                                        "costInSpark":  "14.439809999999998141",
+                                                                                                                                                                        "costInSogni":  "12.639889705882351313"
+                                                                                                                                                                    }
+                                                                                                                                                 }
+                                                                                                                                             ]
+                                                                                                                 },
+                                                                                                     "settlement":  {
+                                                                                                                        "status":  "project-cost-actual-available",
+                                                                                                                        "source":  "sogni-project",
+                                                                                                                        "txId":  "1798543519320-0",
+                                                                                                                        "tokenType":  "spark",
+                                                                                                                        "provider":  "etherlink"
+                                                                                                                    }
+                                                                                                 }
+                                                                           }
+                                                              }
+                                                          ],
+                                               "artifacts":  [
+                                                                 {
+                                                                     "id":  "art_wf_durable_workflow_68fe12c5-ea70-478b-befc-1e5f37ef2a43_sheet_1",
+                                                                     "kind":  "image",
+                                                                     "url":  "https://media.sogni.ai/vendor/openai/gpt-image-2/2026-12-29/C7862F6C-CDBE-4FBF-BF00-91F7D1EE7FB1-0.png?verify=1798502400-jZGFtmlPUfm9mODZHmYCKaUH6b9yBGAbWBCZjI8MXBk",
+                                                                     "mimeType":  "image/png",
+                                                                     "width":  1024,
+                                                                     "height":  1024,
+                                                                     "toolName":  "generate_image",
+                                                                     "stepId":  "sheet",
+                                                                     "metadata":  {
+                                                                                      "modelId":  "gpt-image-2.6-sunburst",
+                                                                                      "projectId":  "C7862F6C-CDBE-4FBF-BF00-91F7D1EE7FB1"
+                                                                                  }
+                                                                 }
+                                                             ],
+                                               "timestamps":  {
+                                                                  "createdAt":  "2026-12-29T11:25:19.064Z",
+                                                                  "updatedAt":  "2026-12-29T11:26:00.162Z",
+                                                                  "completedAt":  "2026-12-29T11:26:00.155Z"
+                                                              },
+                                               "quality":  {
+                                                               "postflightAudits":  [
+                                                                                        {
+                                                                                            "id":  "audit_wf_durable_workflow_68fe12c5-ea70-478b-befc-1e5f37ef2a43_sheet_0",
+                                                                                            "workflowId":  "wf_durable_workflow_68fe12c5-ea70-478b-befc-1e5f37ef2a43",
+                                                                                            "stepId":  "sheet",
+                                                                                            "timestamp":  "2026-12-29T11:26:00.147Z",
+                                                                                            "ok":  true,
+                                                                                            "expectedCount":  1,
+                                                                                            "producedCount":  1,
+                                                                                            "fatalIssues":  [
+
+                                                                                                            ],
+                                                                                            "minorIssues":  [
+
+                                                                                                            ],
+                                                                                            "warnings":  [
+                                                                                                             "audit_rules_applied:1/1"
+                                                                                                         ]
+                                                                                        }
+                                                                                    ]
+                                                           }
+                                           },
+                                  "steps":  [
+                                                {
+                                                    "id":  "sheet",
+                                                    "workflowId":  "wf_durable_workflow_68fe12c5-ea70-478b-befc-1e5f37ef2a43",
+                                                    "sequence":  0,
+                                                    "status":  "completed",
+                                                    "backbone":  {
+                                                                     "schemaVersion":  "2026-07-18.1",
+                                                                     "modelKnowledgeVersion":  "2026-07-18.1",
+                                                                     "routingPolicyVersion":  "2026-04-27.1"
+                                                                 },
+                                                    "implementation":  {
+                                                                           "runtime":  "sogni-api",
+                                                                           "version":  "adc0b2e07de0-20261229T045516Z"
+                                                                       },
+                                                    "tool":  {
+                                                                 "name":  "generate_image",
+                                                                 "schemaVersion":  "2026-07-18.1"
+                                                             },
+                                                    "input":  {
+                                                                  "arguments":  {
+                                                                                    "model":  "gpt-image-2.6-sunburst",
+                                                                                    "width":  1024,
+                                                                                    "gptImageBackground":  "transparent",
+                                                                                    "outputFormat":  "png",
+                                                                                    "height":  1024,
+                                                                                    "prompt":  "Create a 2 by 2 sheet of four small game UI stat icons for a post-apocalyptic card game.\r\n\r\nThe canvas is 1024 by 1024. The background is real transparency. No parchment, no paper square, no card frame, no drop-shadow plate, no colored backdrop, no checkerboard, no chroma green.\r\n\r\nLayout: four equal cells with generous empty gaps. One icon per cell, centered, same optical size. No overlap.\r\n\r\nTop-left: Damage. A compact struck-hit mark: a short heavy impact with a small blade nick, readable as damage for any weapon.\r\nTop-right: Speed / Time. A small worn pocket watch or simple clock, readable as pace between hits.\r\nBottom-left: Ammo. One rifle cartridge or a short magazine, readable as loaded rounds.\r\nBottom-right: Reload. Two thick circular arrows around a small cartridge, readable as filling the gun.\r\n\r\nStyle, matching salvaged military dossier card icons:\r\n- modeled volume and slight bevel, like stamped metal or carved wood\r\n- gray scale and brown scale only: warm taupe, umber, ash gray, worn iron\r\n- not pure black, not bright color, not gold, not neon\r\n- thick readable silhouette at tiny size\r\n- light wear, dust, and a little depth\r\n- one object or one mark per icon\r\n- same lighting on all four, from upper left\r\n\r\nNo text, no numbers, no letters, no labels, no captions, no watermark, no extra objects, no hands, no people, no full guns, no scenery.",
+                                                                                    "gptImageComplexity":  "high",
+                                                                                    "gptImageQuality":  "high"
+                                                                                },
+                                                                  "normalizedArguments":  {
+                                                                                              "model":  "gpt-image-2.6-sunburst",
+                                                                                              "width":  1024,
+                                                                                              "gptImageBackground":  "transparent",
+                                                                                              "outputFormat":  "png",
+                                                                                              "height":  1024,
+                                                                                              "prompt":  "Create a 2 by 2 sheet of four small game UI stat icons for a post-apocalyptic card game.\r\n\r\nThe canvas is 1024 by 1024. The background is real transparency. No parchment, no paper square, no card frame, no drop-shadow plate, no colored backdrop, no checkerboard, no chroma green.\r\n\r\nLayout: four equal cells with generous empty gaps. One icon per cell, centered, same optical size. No overlap.\r\n\r\nTop-left: Damage. A compact struck-hit mark: a short heavy impact with a small blade nick, readable as damage for any weapon.\r\nTop-right: Speed / Time. A small worn pocket watch or simple clock, readable as pace between hits.\r\nBottom-left: Ammo. One rifle cartridge or a short magazine, readable as loaded rounds.\r\nBottom-right: Reload. Two thick circular arrows around a small cartridge, readable as filling the gun.\r\n\r\nStyle, matching salvaged military dossier card icons:\r\n- modeled volume and slight bevel, like stamped metal or carved wood\r\n- gray scale and brown scale only: warm taupe, umber, ash gray, worn iron\r\n- not pure black, not bright color, not gold, not neon\r\n- thick readable silhouette at tiny size\r\n- light wear, dust, and a little depth\r\n- one object or one mark per icon\r\n- same lighting on all four, from upper left\r\n\r\nNo text, no numbers, no letters, no labels, no captions, no watermark, no extra objects, no hands, no people, no full guns, no scenery.",
+                                                                                              "gptImageComplexity":  "high",
+                                                                                              "gptImageQuality":  "high",
+                                                                                              "numberOfMedia":  1,
+                                                                                              "tokenType":  "spark"
+                                                                                          }
+                                                              },
+                                                    "generation":  {
+                                                                       "selectedModel":  "gpt-image-2.6-sunburst",
+                                                                       "params":  {
+                                                                                      "type":  "image",
+                                                                                      "modelId":  "gpt-image-2.6-sunburst",
+                                                                                      "positivePrompt":  "Create a 2 by 2 sheet of four small game UI stat icons for a post-apocalyptic card game.\r\n\r\nThe canvas is 1024 by 1024. The background is real transparency. No parchment, no paper square, no card frame, no drop-shadow plate, no colored backdrop, no checkerboard, no chroma green.\r\n\r\nLayout: four equal cells with generous empty gaps. One icon per cell, centered, same optical size. No overlap.\r\n\r\nTop-left: Damage. A compact struck-hit mark: a short heavy impact with a small blade nick, readable as damage for any weapon.\r\nTop-right: Speed / Time. A small worn pocket watch or simple clock, readable as pace between hits.\r\nBottom-left: Ammo. One rifle cartridge or a short magazine, readable as loaded rounds.\r\nBottom-right: Reload. Two thick circular arrows around a small cartridge, readable as filling the gun.\r\n\r\nStyle, matching salvaged military dossier card icons:\r\n- modeled volume and slight bevel, like stamped metal or carved wood\r\n- gray scale and brown scale only: warm taupe, umber, ash gray, worn iron\r\n- not pure black, not bright color, not gold, not neon\r\n- thick readable silhouette at tiny size\r\n- light wear, dust, and a little depth\r\n- one object or one mark per icon\r\n- same lighting on all four, from upper left\r\n\r\nNo text, no numbers, no letters, no labels, no captions, no watermark, no extra objects, no hands, no people, no full guns, no scenery.",
+                                                                                      "numberOfMedia":  1,
+                                                                                      "width":  1024,
+                                                                                      "height":  1024,
+                                                                                      "gptImageQuality":  "high",
+                                                                                      "gptImageBackground":  "transparent",
+                                                                                      "gptImageComplexity":  "high",
+                                                                                      "outputFormat":  "png",
+                                                                                      "steps":  1,
+                                                                                      "guidance":  1,
+                                                                                      "numberOfPreviews":  0,
+                                                                                      "tokenType":  "spark"
+                                                                                  }
+                                                                   },
+                                                    "routing":  {
+                                                                    "selectedBy":  "requested-or-fallback",
+                                                                    "reasons":  [
+                                                                                    "requested model \"gpt-image-2.6-sunburst\" resolved to \"gpt-image-2.6-sunburst\""
+                                                                                ],
+                                                                    "alternatives":  [
+                                                                                         {
+                                                                                             "modelId":  "gpt-image-2.6-sunburst",
+                                                                                             "available":  true,
+                                                                                             "reason":  "executed model"
+                                                                                         }
+                                                                                     ]
+                                                                },
+                                                    "cost":  {
+                                                                 "estimate":  {
+                                                                                  "costClass":  "image.standard",
+                                                                                  "unit":  "image",
+                                                                                  "quantity":  1
+                                                                              },
+                                                                 "actual":  {
+                                                                                "authority":  "sogni-api",
+                                                                                "status":  "available",
+                                                                                "projectId":  "C7862F6C-CDBE-4FBF-BF00-91F7D1EE7FB1",
+                                                                                "project":  {
+                                                                                                "source":  "sogni-project",
+                                                                                                "projectId":  "C7862F6C-CDBE-4FBF-BF00-91F7D1EE7FB1",
+                                                                                                "projectSID":  44375818,
+                                                                                                "status":  "completed",
+                                                                                                "reason":  "allJobsCompleted",
+                                                                                                "network":  "fast",
+                                                                                                "tokenType":  "spark",
+                                                                                                "provider":  "etherlink",
+                                                                                                "txId":  "1798543519320-0",
+                                                                                                "costEstimate":  {
+                                                                                                                     "rate":  {
+                                                                                                                                  "costPerBaseHQRenderInUSD":  "0.005",
+                                                                                                                                  "marketUSDPriceSogni":  "0.005712",
+                                                                                                                                  "network":  "fast",
+                                                                                                                                  "networkCostMultiplier":  "1"
+                                                                                                                              },
+                                                                                                                     "quote":  {
+                                                                                                                                   "model":  {
+                                                                                                                                                 "weight":  "0.695249130938586326"
+                                                                                                                                             },
+                                                                                                                                   "job":  {
+                                                                                                                                               "costInRenderSec":  "60",
+                                                                                                                                               "costInUSD":  "0.07396129999999999",
+                                                                                                                                               "costInToken":  "14.7922599999999981",
+                                                                                                                                               "costInSpark":  "14.7922599999999981",
+                                                                                                                                               "costInSogni":  "12.948406862745096375",
+                                                                                                                                               "calculatedStepCount":  1
+                                                                                                                                           },
+                                                                                                                                   "project":  {
+                                                                                                                                                   "costInRenderSec":  "60",
+                                                                                                                                                   "costInUSD":  "0.07396129999999999",
+                                                                                                                                                   "costInToken":  "14.7922599999999981",
+                                                                                                                                                   "costInSpark":  "14.7922599999999981",
+                                                                                                                                                   "costInSogni":  "12.948406862745096375"
+                                                                                                                                               }
+                                                                                                                               }
+                                                                                                                 },
+                                                                                                "costActual":  {
+                                                                                                                   "costInRenderSec":  "60",
+                                                                                                                   "costInUSD":  "0.07219904999999999",
+                                                                                                                   "costInToken":  "14.439809999999998141",
+                                                                                                                   "costInSpark":  "14.439809999999998141",
+                                                                                                                   "costInSogni":  "12.639889705882351313"
+                                                                                                               },
+                                                                                                "completedWorkerJobs":  [
+                                                                                                                            {
+                                                                                                                                "id":  "C7862F6C-CDBE-4FBF-BF00-91F7D1EE7FB1-0",
+                                                                                                                                "SID":  "44375818-1",
+                                                                                                                                "network":  "fast",
+                                                                                                                                "costActual":  {
+                                                                                                                                                   "costInRenderSec":  "60",
+                                                                                                                                                   "costInUSD":  "0.07219904999999999",
+                                                                                                                                                   "costInToken":  "14.439809999999998141",
+                                                                                                                                                   "costInSpark":  "14.439809999999998141",
+                                                                                                                                                   "costInSogni":  "12.639889705882351313"
+                                                                                                                                               }
+                                                                                                                            }
+                                                                                                                        ]
+                                                                                            },
+                                                                                "settlement":  {
+                                                                                                   "status":  "project-cost-actual-available",
+                                                                                                   "source":  "sogni-project",
+                                                                                                   "txId":  "1798543519320-0",
+                                                                                                   "tokenType":  "spark",
+                                                                                                   "provider":  "etherlink"
+                                                                                               }
+                                                                            }
+                                                             },
+                                                    "artifacts":  [
+                                                                      {
+                                                                          "id":  "art_wf_durable_workflow_68fe12c5-ea70-478b-befc-1e5f37ef2a43_sheet_1",
+                                                                          "kind":  "image",
+                                                                          "url":  "https://media.sogni.ai/vendor/openai/gpt-image-2/2026-12-29/C7862F6C-CDBE-4FBF-BF00-91F7D1EE7FB1-0.png?verify=1798502400-jZGFtmlPUfm9mODZHmYCKaUH6b9yBGAbWBCZjI8MXBk",
+                                                                          "mimeType":  "image/png",
+                                                                          "width":  1024,
+                                                                          "height":  1024,
+                                                                          "toolName":  "generate_image",
+                                                                          "stepId":  "sheet",
+                                                                          "metadata":  {
+                                                                                           "modelId":  "gpt-image-2.6-sunburst",
+                                                                                           "projectId":  "C7862F6C-CDBE-4FBF-BF00-91F7D1EE7FB1"
+                                                                                       }
+                                                                      }
+                                                                  ],
+                                                    "idempotencyKey":  "wf_durable_workflow_68fe12c5-ea70-478b-befc-1e5f37ef2a43:sheet:v1",
+                                                    "retry":  {
+                                                                  "count":  0,
+                                                                  "classification":  "none"
+                                                              },
+                                                    "timestamps":  {
+                                                                       "createdAt":  "2026-12-29T11:26:00.138Z",
+                                                                       "updatedAt":  "2026-12-29T11:26:00.138Z",
+                                                                       "completedAt":  "2026-12-29T11:26:00.138Z"
+                                                                   }
+                                                }
+                                            ],
+                                  "events":  [
+                                                 {
+                                                     "id":  "evt_wf_durable_workflow_68fe12c5-ea70-478b-befc-1e5f37ef2a43_lease_lease_wf_durable_workflow_68fe12c5-ea70-478b-befc-1e5f37ef2a43_880e9faf-fbf0-4cb4-85b0-e3b9de7abf58",
+                                                     "workflowId":  "wf_durable_workflow_68fe12c5-ea70-478b-befc-1e5f37ef2a43",
+                                                     "sequence":  0,
+                                                     "timestamp":  "2026-12-29T11:25:19.075Z",
+                                                     "type":  "workflow_progress",
+                                                     "status":  "running",
+                                                     "message":  "Workflow lease acquired by executor",
+                                                     "data":  {
+                                                                  "leaseId":  "lease_wf_durable_workflow_68fe12c5-ea70-478b-befc-1e5f37ef2a43_880e9faf-fbf0-4cb4-85b0-e3b9de7abf58",
+                                                                  "ownerId":  "sogni-api:local:2432491",
+                                                                  "expiresAt":  "2026-12-29T11:27:19.075Z",
+                                                                  "recovering":  false
+                                                              }
+                                                 },
+                                                 {
+                                                     "id":  "evt_sheet_started",
+                                                     "workflowId":  "wf_durable_workflow_68fe12c5-ea70-478b-befc-1e5f37ef2a43",
+                                                     "sequence":  0,
+                                                     "timestamp":  "2026-12-29T11:26:00.138Z",
+                                                     "type":  "step_started",
+                                                     "status":  "running",
+                                                     "message":  "Executing generate_image",
+                                                     "data":  {
+                                                                  "stepId":  "sheet",
+                                                                  "toolName":  "generate_image"
+                                                              }
+                                                 },
+                                                 {
+                                                     "id":  "evt_sheet_completed",
+                                                     "workflowId":  "wf_durable_workflow_68fe12c5-ea70-478b-befc-1e5f37ef2a43",
+                                                     "sequence":  1,
+                                                     "timestamp":  "2026-12-29T11:26:00.138Z",
+                                                     "type":  "step_completed",
+                                                     "status":  "completed",
+                                                     "message":  "Completed generate_image",
+                                                     "data":  {
+                                                                  "stepId":  "sheet",
+                                                                  "toolName":  "generate_image",
+                                                                  "artifactIds":  [
+                                                                                      "art_wf_durable_workflow_68fe12c5-ea70-478b-befc-1e5f37ef2a43_sheet_1"
+                                                                                  ],
+                                                                  "billingPreview":  {
+                                                                                         "authority":  "sogni-api",
+                                                                                         "status":  "available",
+                                                                                         "source":  "sdk-estimate-cost",
+                                                                                         "requested":  {
+                                                                                                           "model":  "gpt-image-2.6-sunburst",
+                                                                                                           "imageCount":  1,
+                                                                                                           "stepCount":  1,
+                                                                                                           "previewCount":  0,
+                                                                                                           "cnEnabled":  false,
+                                                                                                           "startingImageStrength":  null,
+                                                                                                           "tokenType":  "spark",
+                                                                                                           "network":  "fast",
+                                                                                                           "guidance":  1,
+                                                                                                           "contextImages":  0,
+                                                                                                           "width":  1024,
+                                                                                                           "height":  1024,
+                                                                                                           "gptImageQuality":  "high",
+                                                                                                           "outputFormat":  "png",
+                                                                                                           "gptImageComplexity":  "high"
+                                                                                                       },
+                                                                                         "quote":  {
+                                                                                                       "token":  "14.929599999999999",
+                                                                                                       "usd":  "0.07464799999999999"
+                                                                                                   }
+                                                                                     },
+                                                                  "billingActual":  {
+                                                                                        "authority":  "sogni-api",
+                                                                                        "status":  "available",
+                                                                                        "projectId":  "C7862F6C-CDBE-4FBF-BF00-91F7D1EE7FB1",
+                                                                                        "project":  {
+                                                                                                        "source":  "sogni-project",
+                                                                                                        "projectId":  "C7862F6C-CDBE-4FBF-BF00-91F7D1EE7FB1",
+                                                                                                        "projectSID":  44375818,
+                                                                                                        "status":  "completed",
+                                                                                                        "reason":  "allJobsCompleted",
+                                                                                                        "network":  "fast",
+                                                                                                        "tokenType":  "spark",
+                                                                                                        "provider":  "etherlink",
+                                                                                                        "txId":  "1798543519320-0",
+                                                                                                        "costEstimate":  {
+                                                                                                                             "rate":  {
+                                                                                                                                          "costPerBaseHQRenderInUSD":  "0.005",
+                                                                                                                                          "marketUSDPriceSogni":  "0.005712",
+                                                                                                                                          "network":  "fast",
+                                                                                                                                          "networkCostMultiplier":  "1"
+                                                                                                                                      },
+                                                                                                                             "quote":  {
+                                                                                                                                           "model":  {
+                                                                                                                                                         "weight":  "0.695249130938586326"
+                                                                                                                                                     },
+                                                                                                                                           "job":  {
+                                                                                                                                                       "costInRenderSec":  "60",
+                                                                                                                                                       "costInUSD":  "0.07396129999999999",
+                                                                                                                                                       "costInToken":  "14.7922599999999981",
+                                                                                                                                                       "costInSpark":  "14.7922599999999981",
+                                                                                                                                                       "costInSogni":  "12.948406862745096375",
+                                                                                                                                                       "calculatedStepCount":  1
+                                                                                                                                                   },
+                                                                                                                                           "project":  {
+                                                                                                                                                           "costInRenderSec":  "60",
+                                                                                                                                                           "costInUSD":  "0.07396129999999999",
+                                                                                                                                                           "costInToken":  "14.7922599999999981",
+                                                                                                                                                           "costInSpark":  "14.7922599999999981",
+                                                                                                                                                           "costInSogni":  "12.948406862745096375"
+                                                                                                                                                       }
+                                                                                                                                       }
+                                                                                                                         },
+                                                                                                        "costActual":  {
+                                                                                                                           "costInRenderSec":  "60",
+                                                                                                                           "costInUSD":  "0.07219904999999999",
+                                                                                                                           "costInToken":  "14.439809999999998141",
+                                                                                                                           "costInSpark":  "14.439809999999998141",
+                                                                                                                           "costInSogni":  "12.639889705882351313"
+                                                                                                                       },
+                                                                                                        "completedWorkerJobs":  [
+                                                                                                                                    {
+                                                                                                                                        "id":  "C7862F6C-CDBE-4FBF-BF00-91F7D1EE7FB1-0",
+                                                                                                                                        "SID":  "44375818-1",
+                                                                                                                                        "network":  "fast",
+                                                                                                                                        "costActual":  {
+                                                                                                                                                           "costInRenderSec":  "60",
+                                                                                                                                                           "costInUSD":  "0.07219904999999999",
+                                                                                                                                                           "costInToken":  "14.439809999999998141",
+                                                                                                                                                           "costInSpark":  "14.439809999999998141",
+                                                                                                                                                           "costInSogni":  "12.639889705882351313"
+                                                                                                                                                       }
+                                                                                                                                    }
+                                                                                                                                ]
+                                                                                                    },
+                                                                                        "settlement":  {
+                                                                                                           "status":  "project-cost-actual-available",
+                                                                                                           "source":  "sogni-project",
+                                                                                                           "txId":  "1798543519320-0",
+                                                                                                           "tokenType":  "spark",
+                                                                                                           "provider":  "etherlink"
+                                                                                                       }
+                                                                                    }
+                                                              }
+                                                 }
+                                             ],
+                                  "artifacts":  [
+                                                    {
+                                                        "id":  "art_wf_durable_workflow_68fe12c5-ea70-478b-befc-1e5f37ef2a43_sheet_1",
+                                                        "kind":  "image",
+                                                        "url":  "https://media.sogni.ai/vendor/openai/gpt-image-2/2026-12-29/C7862F6C-CDBE-4FBF-BF00-91F7D1EE7FB1-0.png?verify=1798502400-jZGFtmlPUfm9mODZHmYCKaUH6b9yBGAbWBCZjI8MXBk",
+                                                        "mimeType":  "image/png",
+                                                        "width":  1024,
+                                                        "height":  1024,
+                                                        "toolName":  "generate_image",
+                                                        "stepId":  "sheet",
+                                                        "metadata":  {
+                                                                         "modelId":  "gpt-image-2.6-sunburst",
+                                                                         "projectId":  "C7862F6C-CDBE-4FBF-BF00-91F7D1EE7FB1"
+                                                                     }
+                                                    }
+                                                ],
+                                  "billingPreviews":  [
+                                                          {
+                                                              "id":  "sheet",
+                                                              "authority":  "sogni-api",
+                                                              "estimate":  {
+                                                                               "costClass":  "image.standard",
+                                                                               "unit":  "image",
+                                                                               "quantity":  1
+                                                                           },
+                                                              "preview":  {
+                                                                              "authority":  "sogni-api",
+                                                                              "status":  "available",
+                                                                              "source":  "sdk-estimate-cost",
+                                                                              "requested":  {
+                                                                                                "model":  "gpt-image-2.6-sunburst",
+                                                                                                "imageCount":  1,
+                                                                                                "stepCount":  1,
+                                                                                                "previewCount":  0,
+                                                                                                "cnEnabled":  false,
+                                                                                                "startingImageStrength":  null,
+                                                                                                "tokenType":  "spark",
+                                                                                                "network":  "fast",
+                                                                                                "guidance":  1,
+                                                                                                "contextImages":  0,
+                                                                                                "width":  1024,
+                                                                                                "height":  1024,
+                                                                                                "gptImageQuality":  "high",
+                                                                                                "outputFormat":  "png",
+                                                                                                "gptImageComplexity":  "high"
+                                                                                            },
+                                                                              "quote":  {
+                                                                                            "token":  "14.929599999999999",
+                                                                                            "usd":  "0.07464799999999999"
+                                                                                        }
+                                                                          },
+                                                              "actual":  {
+                                                                             "authority":  "sogni-api",
+                                                                             "status":  "available",
+                                                                             "projectId":  "C7862F6C-CDBE-4FBF-BF00-91F7D1EE7FB1",
+                                                                             "project":  {
+                                                                                             "source":  "sogni-project",
+                                                                                             "projectId":  "C7862F6C-CDBE-4FBF-BF00-91F7D1EE7FB1",
+                                                                                             "projectSID":  44375818,
+                                                                                             "status":  "completed",
+                                                                                             "reason":  "allJobsCompleted",
+                                                                                             "network":  "fast",
+                                                                                             "tokenType":  "spark",
+                                                                                             "provider":  "etherlink",
+                                                                                             "txId":  "1798543519320-0",
+                                                                                             "costEstimate":  {
+                                                                                                                  "rate":  {
+                                                                                                                               "costPerBaseHQRenderInUSD":  "0.005",
+                                                                                                                               "marketUSDPriceSogni":  "0.005712",
+                                                                                                                               "network":  "fast",
+                                                                                                                               "networkCostMultiplier":  "1"
+                                                                                                                           },
+                                                                                                                  "quote":  {
+                                                                                                                                "model":  {
+                                                                                                                                              "weight":  "0.695249130938586326"
+                                                                                                                                          },
+                                                                                                                                "job":  {
+                                                                                                                                            "costInRenderSec":  "60",
+                                                                                                                                            "costInUSD":  "0.07396129999999999",
+                                                                                                                                            "costInToken":  "14.7922599999999981",
+                                                                                                                                            "costInSpark":  "14.7922599999999981",
+                                                                                                                                            "costInSogni":  "12.948406862745096375",
+                                                                                                                                            "calculatedStepCount":  1
+                                                                                                                                        },
+                                                                                                                                "project":  {
+                                                                                                                                                "costInRenderSec":  "60",
+                                                                                                                                                "costInUSD":  "0.07396129999999999",
+                                                                                                                                                "costInToken":  "14.7922599999999981",
+                                                                                                                                                "costInSpark":  "14.7922599999999981",
+                                                                                                                                                "costInSogni":  "12.948406862745096375"
+                                                                                                                                            }
+                                                                                                                            }
+                                                                                                              },
+                                                                                             "costActual":  {
+                                                                                                                "costInRenderSec":  "60",
+                                                                                                                "costInUSD":  "0.07219904999999999",
+                                                                                                                "costInToken":  "14.439809999999998141",
+                                                                                                                "costInSpark":  "14.439809999999998141",
+                                                                                                                "costInSogni":  "12.639889705882351313"
+                                                                                                            },
+                                                                                             "completedWorkerJobs":  [
+                                                                                                                         {
+                                                                                                                             "id":  "C7862F6C-CDBE-4FBF-BF00-91F7D1EE7FB1-0",
+                                                                                                                             "SID":  "44375818-1",
+                                                                                                                             "network":  "fast",
+                                                                                                                             "costActual":  {
+                                                                                                                                                "costInRenderSec":  "60",
+                                                                                                                                                "costInUSD":  "0.07219904999999999",
+                                                                                                                                                "costInToken":  "14.439809999999998141",
+                                                                                                                                                "costInSpark":  "14.439809999999998141",
+                                                                                                                                                "costInSogni":  "12.639889705882351313"
+                                                                                                                                            }
+                                                                                                                         }
+                                                                                                                     ]
+                                                                                         },
+                                                                             "settlement":  {
+                                                                                                "status":  "project-cost-actual-available",
+                                                                                                "source":  "sogni-project",
+                                                                                                "txId":  "1798543519320-0",
+                                                                                                "tokenType":  "spark",
+                                                                                                "provider":  "etherlink"
+                                                                                            }
+                                                                         }
+                                                          }
+                                                      ],
+                                  "dispatchLedgerVersion":  1,
+                                  "createTime":  1798543519065,
+                                  "updateTime":  1798543560162,
+                                  "dispatchLedger":  [
+                                                         {
+                                                             "entryId":  "sheet:1:24255478-0051-43ae-b561-f3298f31849d",
+                                                             "toolCallId":  "wf_durable_workflow_68fe12c5-ea70-478b-befc-1e5f37ef2a43_sheet",
+                                                             "toolName":  "generate_image",
+                                                             "stepId":  "sheet",
+                                                             "attempt":  1,
+                                                             "state":  "resolved",
+                                                             "projectIds":  [
+                                                                                "C7862F6C-CDBE-4FBF-BF00-91F7D1EE7FB1"
+                                                                            ],
+                                                             "appSource":  "beyond-the-end-art-pipe",
+                                                             "createdAt":  1798543519105,
+                                                             "updatedAt":  1798543560144,
+                                                             "createStartedAt":  1798543519119,
+                                                             "result":  {
+                                                                            "content":  "{\"success\":true,\"message\":\"Successfully generated 1 image using gpt-image-2.6-sunburst. The result is already displayed to the user. Do NOT include any URLs or links in your response.\",\"mediaType\":\"image\",\"resultCount\":1,\"startIndex\":0,\"indices\":[0]}",
+                                                                            "mediaUrls":  [
+                                                                                              {
+                                                                                                  "url":  "https://media.sogni.ai/vendor/openai/gpt-image-2/2026-12-29/C7862F6C-CDBE-4FBF-BF00-91F7D1EE7FB1-0.png?verify=1798502400-jZGFtmlPUfm9mODZHmYCKaUH6b9yBGAbWBCZjI8MXBk",
+                                                                                                  "mediaType":  "image",
+                                                                                                  "width":  1024,
+                                                                                                  "height":  1024,
+                                                                                                  "modelKey":  "gpt-image-2.6-sunburst",
+                                                                                                  "modelDisplayName":  "GPT Image 2.6 Sunburst",
+                                                                                                  "toolName":  "generate_image"
+                                                                                              }
+                                                                                          ],
+                                                                            "creativeAgent":  {
+                                                                                                  "workflowId":  "wf_durable_workflow_68fe12c5-ea70-478b-befc-1e5f37ef2a43",
+                                                                                                  "status":  "completed",
+                                                                                                  "step":  {
+                                                                                                               "id":  "sheet",
+                                                                                                               "workflowId":  "wf_durable_workflow_68fe12c5-ea70-478b-befc-1e5f37ef2a43",
+                                                                                                               "sequence":  0,
+                                                                                                               "status":  "completed",
+                                                                                                               "backbone":  {
+                                                                                                                                "schemaVersion":  "2026-07-18.1",
+                                                                                                                                "modelKnowledgeVersion":  "2026-07-18.1",
+                                                                                                                                "routingPolicyVersion":  "2026-04-27.1"
+                                                                                                                            },
+                                                                                                               "implementation":  {
+                                                                                                                                      "runtime":  "sogni-api",
+                                                                                                                                      "version":  "adc0b2e07de0-20261229T045516Z"
+                                                                                                                                  },
+                                                                                                               "tool":  {
+                                                                                                                            "name":  "generate_image",
+                                                                                                                            "schemaVersion":  "2026-07-18.1"
+                                                                                                                        },
+                                                                                                               "input":  {
+                                                                                                                             "arguments":  {
+                                                                                                                                               "model":  "gpt-image-2.6-sunburst",
+                                                                                                                                               "width":  1024,
+                                                                                                                                               "gptImageBackground":  "transparent",
+                                                                                                                                               "outputFormat":  "png",
+                                                                                                                                               "height":  1024,
+                                                                                                                                               "prompt":  "Create a 2 by 2 sheet of four small game UI stat icons for a post-apocalyptic card game.\r\n\r\nThe canvas is 1024 by 1024. The background is real transparency. No parchment, no paper square, no card frame, no drop-shadow plate, no colored backdrop, no checkerboard, no chroma green.\r\n\r\nLayout: four equal cells with generous empty gaps. One icon per cell, centered, same optical size. No overlap.\r\n\r\nTop-left: Damage. A compact struck-hit mark: a short heavy impact with a small blade nick, readable as damage for any weapon.\r\nTop-right: Speed / Time. A small worn pocket watch or simple clock, readable as pace between hits.\r\nBottom-left: Ammo. One rifle cartridge or a short magazine, readable as loaded rounds.\r\nBottom-right: Reload. Two thick circular arrows around a small cartridge, readable as filling the gun.\r\n\r\nStyle, matching salvaged military dossier card icons:\r\n- modeled volume and slight bevel, like stamped metal or carved wood\r\n- gray scale and brown scale only: warm taupe, umber, ash gray, worn iron\r\n- not pure black, not bright color, not gold, not neon\r\n- thick readable silhouette at tiny size\r\n- light wear, dust, and a little depth\r\n- one object or one mark per icon\r\n- same lighting on all four, from upper left\r\n\r\nNo text, no numbers, no letters, no labels, no captions, no watermark, no extra objects, no hands, no people, no full guns, no scenery.",
+                                                                                                                                               "gptImageComplexity":  "high",
+                                                                                                                                               "gptImageQuality":  "high"
+                                                                                                                                           },
+                                                                                                                             "normalizedArguments":  {
+                                                                                                                                                         "model":  "gpt-image-2.6-sunburst",
+                                                                                                                                                         "width":  1024,
+                                                                                                                                                         "gptImageBackground":  "transparent",
+                                                                                                                                                         "outputFormat":  "png",
+                                                                                                                                                         "height":  1024,
+                                                                                                                                                         "prompt":  "Create a 2 by 2 sheet of four small game UI stat icons for a post-apocalyptic card game.\r\n\r\nThe canvas is 1024 by 1024. The background is real transparency. No parchment, no paper square, no card frame, no drop-shadow plate, no colored backdrop, no checkerboard, no chroma green.\r\n\r\nLayout: four equal cells with generous empty gaps. One icon per cell, centered, same optical size. No overlap.\r\n\r\nTop-left: Damage. A compact struck-hit mark: a short heavy impact with a small blade nick, readable as damage for any weapon.\r\nTop-right: Speed / Time. A small worn pocket watch or simple clock, readable as pace between hits.\r\nBottom-left: Ammo. One rifle cartridge or a short magazine, readable as loaded rounds.\r\nBottom-right: Reload. Two thick circular arrows around a small cartridge, readable as filling the gun.\r\n\r\nStyle, matching salvaged military dossier card icons:\r\n- modeled volume and slight bevel, like stamped metal or carved wood\r\n- gray scale and brown scale only: warm taupe, umber, ash gray, worn iron\r\n- not pure black, not bright color, not gold, not neon\r\n- thick readable silhouette at tiny size\r\n- light wear, dust, and a little depth\r\n- one object or one mark per icon\r\n- same lighting on all four, from upper left\r\n\r\nNo text, no numbers, no letters, no labels, no captions, no watermark, no extra objects, no hands, no people, no full guns, no scenery.",
+                                                                                                                                                         "gptImageComplexity":  "high",
+                                                                                                                                                         "gptImageQuality":  "high",
+                                                                                                                                                         "numberOfMedia":  1,
+                                                                                                                                                         "tokenType":  "spark"
+                                                                                                                                                     }
+                                                                                                                         },
+                                                                                                               "generation":  {
+                                                                                                                                  "selectedModel":  "gpt-image-2.6-sunburst",
+                                                                                                                                  "params":  {
+                                                                                                                                                 "type":  "image",
+                                                                                                                                                 "modelId":  "gpt-image-2.6-sunburst",
+                                                                                                                                                 "positivePrompt":  "Create a 2 by 2 sheet of four small game UI stat icons for a post-apocalyptic card game.\r\n\r\nThe canvas is 1024 by 1024. The background is real transparency. No parchment, no paper square, no card frame, no drop-shadow plate, no colored backdrop, no checkerboard, no chroma green.\r\n\r\nLayout: four equal cells with generous empty gaps. One icon per cell, centered, same optical size. No overlap.\r\n\r\nTop-left: Damage. A compact struck-hit mark: a short heavy impact with a small blade nick, readable as damage for any weapon.\r\nTop-right: Speed / Time. A small worn pocket watch or simple clock, readable as pace between hits.\r\nBottom-left: Ammo. One rifle cartridge or a short magazine, readable as loaded rounds.\r\nBottom-right: Reload. Two thick circular arrows around a small cartridge, readable as filling the gun.\r\n\r\nStyle, matching salvaged military dossier card icons:\r\n- modeled volume and slight bevel, like stamped metal or carved wood\r\n- gray scale and brown scale only: warm taupe, umber, ash gray, worn iron\r\n- not pure black, not bright color, not gold, not neon\r\n- thick readable silhouette at tiny size\r\n- light wear, dust, and a little depth\r\n- one object or one mark per icon\r\n- same lighting on all four, from upper left\r\n\r\nNo text, no numbers, no letters, no labels, no captions, no watermark, no extra objects, no hands, no people, no full guns, no scenery.",
+                                                                                                                                                 "numberOfMedia":  1,
+                                                                                                                                                 "width":  1024,
+                                                                                                                                                 "height":  1024,
+                                                                                                                                                 "gptImageQuality":  "high",
+                                                                                                                                                 "gptImageBackground":  "transparent",
+                                                                                                                                                 "gptImageComplexity":  "high",
+                                                                                                                                                 "outputFormat":  "png",
+                                                                                                                                                 "steps":  1,
+                                                                                                                                                 "guidance":  1,
+                                                                                                                                                 "numberOfPreviews":  0,
+                                                                                                                                                 "tokenType":  "spark"
+                                                                                                                                             }
+                                                                                                                              },
+                                                                                                               "routing":  {
+                                                                                                                               "selectedBy":  "requested-or-fallback",
+                                                                                                                               "reasons":  [
+                                                                                                                                               "requested model \"gpt-image-2.6-sunburst\" resolved to \"gpt-image-2.6-sunburst\""
+                                                                                                                                           ],
+                                                                                                                               "alternatives":  [
+                                                                                                                                                    {
+                                                                                                                                                        "modelId":  "gpt-image-2.6-sunburst",
+                                                                                                                                                        "available":  true,
+                                                                                                                                                        "reason":  "executed model"
+                                                                                                                                                    }
+                                                                                                                                                ]
+                                                                                                                           },
+                                                                                                               "cost":  {
+                                                                                                                            "estimate":  {
+                                                                                                                                             "costClass":  "image.standard",
+                                                                                                                                             "unit":  "image",
+                                                                                                                                             "quantity":  1
+                                                                                                                                         },
+                                                                                                                            "actual":  {
+                                                                                                                                           "authority":  "sogni-api",
+                                                                                                                                           "status":  "available",
+                                                                                                                                           "projectId":  "C7862F6C-CDBE-4FBF-BF00-91F7D1EE7FB1",
+                                                                                                                                           "project":  {
+                                                                                                                                                           "source":  "sogni-project",
+                                                                                                                                                           "projectId":  "C7862F6C-CDBE-4FBF-BF00-91F7D1EE7FB1",
+                                                                                                                                                           "projectSID":  44375818,
+                                                                                                                                                           "status":  "completed",
+                                                                                                                                                           "reason":  "allJobsCompleted",
+                                                                                                                                                           "network":  "fast",
+                                                                                                                                                           "tokenType":  "spark",
+                                                                                                                                                           "provider":  "etherlink",
+                                                                                                                                                           "txId":  "1798543519320-0",
+                                                                                                                                                           "costEstimate":  {
+                                                                                                                                                                                "rate":  {
+                                                                                                                                                                                             "costPerBaseHQRenderInUSD":  "0.005",
+                                                                                                                                                                                             "marketUSDPriceSogni":  "0.005712",
+                                                                                                                                                                                             "network":  "fast",
+                                                                                                                                                                                             "networkCostMultiplier":  "1"
+                                                                                                                                                                                         },
+                                                                                                                                                                                "quote":  {
+                                                                                                                                                                                              "model":  "@{weight=0.695249130938586326}",
+                                                                                                                                                                                              "job":  "@{costInRenderSec=60; costInUSD=0.07396129999999999; costInToken=14.7922599999999981; costInSpark=14.7922599999999981; costInSogni=12.948406862745096375; calculatedStepCount=1}",
+                                                                                                                                                                                              "project":  "@{costInRenderSec=60; costInUSD=0.07396129999999999; costInToken=14.7922599999999981; costInSpark=14.7922599999999981; costInSogni=12.948406862745096375}"
+                                                                                                                                                                                          }
+                                                                                                                                                                            },
+                                                                                                                                                           "costActual":  {
+                                                                                                                                                                              "costInRenderSec":  "60",
+                                                                                                                                                                              "costInUSD":  "0.07219904999999999",
+                                                                                                                                                                              "costInToken":  "14.439809999999998141",
+                                                                                                                                                                              "costInSpark":  "14.439809999999998141",
+                                                                                                                                                                              "costInSogni":  "12.639889705882351313"
+                                                                                                                                                                          },
+                                                                                                                                                           "completedWorkerJobs":  [
+                                                                                                                                                                                       {
+                                                                                                                                                                                           "id":  "C7862F6C-CDBE-4FBF-BF00-91F7D1EE7FB1-0",
+                                                                                                                                                                                           "SID":  "44375818-1",
+                                                                                                                                                                                           "network":  "fast",
+                                                                                                                                                                                           "costActual":  "@{costInRenderSec=60; costInUSD=0.07219904999999999; costInToken=14.439809999999998141; costInSpark=14.439809999999998141; costInSogni=12.639889705882351313}"
+                                                                                                                                                                                       }
+                                                                                                                                                                                   ]
+                                                                                                                                                       },
+                                                                                                                                           "settlement":  {
+                                                                                                                                                              "status":  "project-cost-actual-available",
+                                                                                                                                                              "source":  "sogni-project",
+                                                                                                                                                              "txId":  "1798543519320-0",
+                                                                                                                                                              "tokenType":  "spark",
+                                                                                                                                                              "provider":  "etherlink"
+                                                                                                                                                          }
+                                                                                                                                       }
+                                                                                                                        },
+                                                                                                               "artifacts":  [
+                                                                                                                                 {
+                                                                                                                                     "id":  "art_wf_durable_workflow_68fe12c5-ea70-478b-befc-1e5f37ef2a43_sheet_1",
+                                                                                                                                     "kind":  "image",
+                                                                                                                                     "url":  "https://media.sogni.ai/vendor/openai/gpt-image-2/2026-12-29/C7862F6C-CDBE-4FBF-BF00-91F7D1EE7FB1-0.png?verify=1798502400-jZGFtmlPUfm9mODZHmYCKaUH6b9yBGAbWBCZjI8MXBk",
+                                                                                                                                     "mimeType":  "image/png",
+                                                                                                                                     "width":  1024,
+                                                                                                                                     "height":  1024,
+                                                                                                                                     "toolName":  "generate_image",
+                                                                                                                                     "stepId":  "sheet",
+                                                                                                                                     "metadata":  {
+                                                                                                                                                      "modelId":  "gpt-image-2.6-sunburst",
+                                                                                                                                                      "projectId":  "C7862F6C-CDBE-4FBF-BF00-91F7D1EE7FB1"
+                                                                                                                                                  }
+                                                                                                                                 }
+                                                                                                                             ],
+                                                                                                               "idempotencyKey":  "wf_durable_workflow_68fe12c5-ea70-478b-befc-1e5f37ef2a43:sheet:v1",
+                                                                                                               "retry":  {
+                                                                                                                             "count":  0,
+                                                                                                                             "classification":  "none"
+                                                                                                                         },
+                                                                                                               "timestamps":  {
+                                                                                                                                  "createdAt":  "2026-12-29T11:26:00.138Z",
+                                                                                                                                  "updatedAt":  "2026-12-29T11:26:00.138Z",
+                                                                                                                                  "completedAt":  "2026-12-29T11:26:00.138Z"
+                                                                                                                              }
+                                                                                                           },
+                                                                                                  "events":  [
+                                                                                                                 {
+                                                                                                                     "id":  "evt_sheet_started",
+                                                                                                                     "workflowId":  "wf_durable_workflow_68fe12c5-ea70-478b-befc-1e5f37ef2a43",
+                                                                                                                     "sequence":  0,
+                                                                                                                     "timestamp":  "2026-12-29T11:26:00.138Z",
+                                                                                                                     "type":  "step_started",
+                                                                                                                     "status":  "running",
+                                                                                                                     "message":  "Executing generate_image",
+                                                                                                                     "data":  {
+                                                                                                                                  "stepId":  "sheet",
+                                                                                                                                  "toolName":  "generate_image"
+                                                                                                                              }
+                                                                                                                 },
+                                                                                                                 {
+                                                                                                                     "id":  "evt_sheet_completed",
+                                                                                                                     "workflowId":  "wf_durable_workflow_68fe12c5-ea70-478b-befc-1e5f37ef2a43",
+                                                                                                                     "sequence":  1,
+                                                                                                                     "timestamp":  "2026-12-29T11:26:00.138Z",
+                                                                                                                     "type":  "step_completed",
+                                                                                                                     "status":  "completed",
+                                                                                                                     "message":  "Completed generate_image",
+                                                                                                                     "data":  {
+                                                                                                                                  "stepId":  "sheet",
+                                                                                                                                  "toolName":  "generate_image",
+                                                                                                                                  "artifactIds":  [
+                                                                                                                                                      "art_wf_durable_workflow_68fe12c5-ea70-478b-befc-1e5f37ef2a43_sheet_1"
+                                                                                                                                                  ],
+                                                                                                                                  "billingPreview":  {
+                                                                                                                                                         "authority":  "sogni-api",
+                                                                                                                                                         "status":  "available",
+                                                                                                                                                         "source":  "sdk-estimate-cost",
+                                                                                                                                                         "requested":  {
+                                                                                                                                                                           "model":  "gpt-image-2.6-sunburst",
+                                                                                                                                                                           "imageCount":  1,
+                                                                                                                                                                           "stepCount":  1,
+                                                                                                                                                                           "previewCount":  0,
+                                                                                                                                                                           "cnEnabled":  false,
+                                                                                                                                                                           "tokenType":  "spark",
+                                                                                                                                                                           "network":  "fast",
+                                                                                                                                                                           "guidance":  1,
+                                                                                                                                                                           "contextImages":  0,
+                                                                                                                                                                           "width":  1024,
+                                                                                                                                                                           "height":  1024,
+                                                                                                                                                                           "gptImageQuality":  "high",
+                                                                                                                                                                           "outputFormat":  "png",
+                                                                                                                                                                           "gptImageComplexity":  "high"
+                                                                                                                                                                       },
+                                                                                                                                                         "quote":  {
+                                                                                                                                                                       "token":  "14.929599999999999",
+                                                                                                                                                                       "usd":  "0.07464799999999999"
+                                                                                                                                                                   }
+                                                                                                                                                     },
+                                                                                                                                  "billingActual":  {
+                                                                                                                                                        "authority":  "sogni-api",
+                                                                                                                                                        "status":  "available",
+                                                                                                                                                        "projectId":  "C7862F6C-CDBE-4FBF-BF00-91F7D1EE7FB1",
+                                                                                                                                                        "project":  {
+                                                                                                                                                                        "source":  "sogni-project",
+                                                                                                                                                                        "projectId":  "C7862F6C-CDBE-4FBF-BF00-91F7D1EE7FB1",
+                                                                                                                                                                        "projectSID":  44375818,
+                                                                                                                                                                        "status":  "completed",
+                                                                                                                                                                        "reason":  "allJobsCompleted",
+                                                                                                                                                                        "network":  "fast",
+                                                                                                                                                                        "tokenType":  "spark",
+                                                                                                                                                                        "provider":  "etherlink",
+                                                                                                                                                                        "txId":  "1798543519320-0",
+                                                                                                                                                                        "costEstimate":  {
+                                                                                                                                                                                             "rate":  "@{costPerBaseHQRenderInUSD=0.005; marketUSDPriceSogni=0.005712; network=fast; networkCostMultiplier=1}",
+                                                                                                                                                                                             "quote":  "@{model=; job=; project=}"
+                                                                                                                                                                                         },
+                                                                                                                                                                        "costActual":  {
+                                                                                                                                                                                           "costInRenderSec":  "60",
+                                                                                                                                                                                           "costInUSD":  "0.07219904999999999",
+                                                                                                                                                                                           "costInToken":  "14.439809999999998141",
+                                                                                                                                                                                           "costInSpark":  "14.439809999999998141",
+                                                                                                                                                                                           "costInSogni":  "12.639889705882351313"
+                                                                                                                                                                                       },
+                                                                                                                                                                        "completedWorkerJobs":  [
+                                                                                                                                                                                                    "@{id=C7862F6C-CDBE-4FBF-BF00-91F7D1EE7FB1-0; SID=44375818-1; network=fast; costActual=}"
+                                                                                                                                                                                                ]
+                                                                                                                                                                    },
+                                                                                                                                                        "settlement":  {
+                                                                                                                                                                           "status":  "project-cost-actual-available",
+                                                                                                                                                                           "source":  "sogni-project",
+                                                                                                                                                                           "txId":  "1798543519320-0",
+                                                                                                                                                                           "tokenType":  "spark",
+                                                                                                                                                                           "provider":  "etherlink"
+                                                                                                                                                                       }
+                                                                                                                                                    }
+                                                                                                                              }
+                                                                                                                 }
+                                                                                                             ],
+                                                                                                  "artifacts":  [
+                                                                                                                    {
+                                                                                                                        "id":  "art_wf_durable_workflow_68fe12c5-ea70-478b-befc-1e5f37ef2a43_sheet_1",
+                                                                                                                        "kind":  "image",
+                                                                                                                        "url":  "https://media.sogni.ai/vendor/openai/gpt-image-2/2026-12-29/C7862F6C-CDBE-4FBF-BF00-91F7D1EE7FB1-0.png?verify=1798502400-jZGFtmlPUfm9mODZHmYCKaUH6b9yBGAbWBCZjI8MXBk",
+                                                                                                                        "mimeType":  "image/png",
+                                                                                                                        "width":  1024,
+                                                                                                                        "height":  1024,
+                                                                                                                        "toolName":  "generate_image",
+                                                                                                                        "stepId":  "sheet",
+                                                                                                                        "metadata":  {
+                                                                                                                                         "modelId":  "gpt-image-2.6-sunburst",
+                                                                                                                                         "projectId":  "C7862F6C-CDBE-4FBF-BF00-91F7D1EE7FB1"
+                                                                                                                                     }
+                                                                                                                    }
+                                                                                                                ],
+                                                                                                  "billingPreview":  {
+                                                                                                                         "authority":  "sogni-api",
+                                                                                                                         "estimate":  {
+                                                                                                                                          "costClass":  "image.standard",
+                                                                                                                                          "unit":  "image",
+                                                                                                                                          "quantity":  1
+                                                                                                                                      },
+                                                                                                                         "preview":  {
+                                                                                                                                         "authority":  "sogni-api",
+                                                                                                                                         "status":  "available",
+                                                                                                                                         "source":  "sdk-estimate-cost",
+                                                                                                                                         "requested":  {
+                                                                                                                                                           "model":  "gpt-image-2.6-sunburst",
+                                                                                                                                                           "imageCount":  1,
+                                                                                                                                                           "stepCount":  1,
+                                                                                                                                                           "previewCount":  0,
+                                                                                                                                                           "cnEnabled":  false,
+                                                                                                                                                           "tokenType":  "spark",
+                                                                                                                                                           "network":  "fast",
+                                                                                                                                                           "guidance":  1,
+                                                                                                                                                           "contextImages":  0,
+                                                                                                                                                           "width":  1024,
+                                                                                                                                                           "height":  1024,
+                                                                                                                                                           "gptImageQuality":  "high",
+                                                                                                                                                           "outputFormat":  "png",
+                                                                                                                                                           "gptImageComplexity":  "high"
+                                                                                                                                                       },
+                                                                                                                                         "quote":  {
+                                                                                                                                                       "token":  "14.929599999999999",
+                                                                                                                                                       "usd":  "0.07464799999999999"
+                                                                                                                                                   }
+                                                                                                                                     },
+                                                                                                                         "actual":  {
+                                                                                                                                        "authority":  "sogni-api",
+                                                                                                                                        "status":  "available",
+                                                                                                                                        "projectId":  "C7862F6C-CDBE-4FBF-BF00-91F7D1EE7FB1",
+                                                                                                                                        "project":  {
+                                                                                                                                                        "source":  "sogni-project",
+                                                                                                                                                        "projectId":  "C7862F6C-CDBE-4FBF-BF00-91F7D1EE7FB1",
+                                                                                                                                                        "projectSID":  44375818,
+                                                                                                                                                        "status":  "completed",
+                                                                                                                                                        "reason":  "allJobsCompleted",
+                                                                                                                                                        "network":  "fast",
+                                                                                                                                                        "tokenType":  "spark",
+                                                                                                                                                        "provider":  "etherlink",
+                                                                                                                                                        "txId":  "1798543519320-0",
+                                                                                                                                                        "costEstimate":  {
+                                                                                                                                                                             "rate":  {
+                                                                                                                                                                                          "costPerBaseHQRenderInUSD":  "0.005",
+                                                                                                                                                                                          "marketUSDPriceSogni":  "0.005712",
+                                                                                                                                                                                          "network":  "fast",
+                                                                                                                                                                                          "networkCostMultiplier":  "1"
+                                                                                                                                                                                      },
+                                                                                                                                                                             "quote":  {
+                                                                                                                                                                                           "model":  {
+                                                                                                                                                                                                         "weight":  "0.695249130938586326"
+                                                                                                                                                                                                     },
+                                                                                                                                                                                           "job":  {
+                                                                                                                                                                                                       "costInRenderSec":  "60",
+                                                                                                                                                                                                       "costInUSD":  "0.07396129999999999",
+                                                                                                                                                                                                       "costInToken":  "14.7922599999999981",
+                                                                                                                                                                                                       "costInSpark":  "14.7922599999999981",
+                                                                                                                                                                                                       "costInSogni":  "12.948406862745096375",
+                                                                                                                                                                                                       "calculatedStepCount":  1
+                                                                                                                                                                                                   },
+                                                                                                                                                                                           "project":  {
+                                                                                                                                                                                                           "costInRenderSec":  "60",
+                                                                                                                                                                                                           "costInUSD":  "0.07396129999999999",
+                                                                                                                                                                                                           "costInToken":  "14.7922599999999981",
+                                                                                                                                                                                                           "costInSpark":  "14.7922599999999981",
+                                                                                                                                                                                                           "costInSogni":  "12.948406862745096375"
+                                                                                                                                                                                                       }
+                                                                                                                                                                                       }
+                                                                                                                                                                         },
+                                                                                                                                                        "costActual":  {
+                                                                                                                                                                           "costInRenderSec":  "60",
+                                                                                                                                                                           "costInUSD":  "0.07219904999999999",
+                                                                                                                                                                           "costInToken":  "14.439809999999998141",
+                                                                                                                                                                           "costInSpark":  "14.439809999999998141",
+                                                                                                                                                                           "costInSogni":  "12.639889705882351313"
+                                                                                                                                                                       },
+                                                                                                                                                        "completedWorkerJobs":  [
+                                                                                                                                                                                    {
+                                                                                                                                                                                        "id":  "C7862F6C-CDBE-4FBF-BF00-91F7D1EE7FB1-0",
+                                                                                                                                                                                        "SID":  "44375818-1",
+                                                                                                                                                                                        "network":  "fast",
+                                                                                                                                                                                        "costActual":  {
+                                                                                                                                                                                                           "costInRenderSec":  "60",
+                                                                                                                                                                                                           "costInUSD":  "0.07219904999999999",
+                                                                                                                                                                                                           "costInToken":  "14.439809999999998141",
+                                                                                                                                                                                                           "costInSpark":  "14.439809999999998141",
+                                                                                                                                                                                                           "costInSogni":  "12.639889705882351313"
+                                                                                                                                                                                                       }
+                                                                                                                                                                                    }
+                                                                                                                                                                                ]
+                                                                                                                                                    },
+                                                                                                                                        "settlement":  {
+                                                                                                                                                           "status":  "project-cost-actual-available",
+                                                                                                                                                           "source":  "sogni-project",
+                                                                                                                                                           "txId":  "1798543519320-0",
+                                                                                                                                                           "tokenType":  "spark",
+                                                                                                                                                           "provider":  "etherlink"
+                                                                                                                                                       }
+                                                                                                                                    }
+                                                                                                                     }
+                                                                                              }
+                                                                        },
+                                                             "checkpointed":  true
+                                                         }
+                                                     ],
+                                  "billingPreview":  {
+                                                         "authority":  "sogni-api",
+                                                         "estimate":  {
+                                                                          "costClass":  "image.standard",
+                                                                          "unit":  "image",
+                                                                          "quantity":  1
+                                                                      },
+                                                         "preview":  {
+                                                                         "authority":  "sogni-api",
+                                                                         "status":  "available",
+                                                                         "source":  "sdk-estimate-cost",
+                                                                         "requested":  {
+                                                                                           "model":  "gpt-image-2.6-sunburst",
+                                                                                           "imageCount":  1,
+                                                                                           "stepCount":  1,
+                                                                                           "previewCount":  0,
+                                                                                           "cnEnabled":  false,
+                                                                                           "tokenType":  "spark",
+                                                                                           "network":  "fast",
+                                                                                           "guidance":  1,
+                                                                                           "contextImages":  0,
+                                                                                           "width":  1024,
+                                                                                           "height":  1024,
+                                                                                           "gptImageQuality":  "high",
+                                                                                           "outputFormat":  "png",
+                                                                                           "gptImageComplexity":  "high"
+                                                                                       },
+                                                                         "quote":  {
+                                                                                       "token":  "14.929599999999999",
+                                                                                       "usd":  "0.07464799999999999"
+                                                                                   }
+                                                                     },
+                                                         "actual":  {
+                                                                        "authority":  "sogni-api",
+                                                                        "status":  "available",
+                                                                        "projectId":  "C7862F6C-CDBE-4FBF-BF00-91F7D1EE7FB1",
+                                                                        "project":  {
+                                                                                        "source":  "sogni-project",
+                                                                                        "projectId":  "C7862F6C-CDBE-4FBF-BF00-91F7D1EE7FB1",
+                                                                                        "projectSID":  44375818,
+                                                                                        "status":  "completed",
+                                                                                        "reason":  "allJobsCompleted",
+                                                                                        "network":  "fast",
+                                                                                        "tokenType":  "spark",
+                                                                                        "provider":  "etherlink",
+                                                                                        "txId":  "1798543519320-0",
+                                                                                        "costEstimate":  {
+                                                                                                             "rate":  {
+                                                                                                                          "costPerBaseHQRenderInUSD":  "0.005",
+                                                                                                                          "marketUSDPriceSogni":  "0.005712",
+                                                                                                                          "network":  "fast",
+                                                                                                                          "networkCostMultiplier":  "1"
+                                                                                                                      },
+                                                                                                             "quote":  {
+                                                                                                                           "model":  {
+                                                                                                                                         "weight":  "0.695249130938586326"
+                                                                                                                                     },
+                                                                                                                           "job":  {
+                                                                                                                                       "costInRenderSec":  "60",
+                                                                                                                                       "costInUSD":  "0.07396129999999999",
+                                                                                                                                       "costInToken":  "14.7922599999999981",
+                                                                                                                                       "costInSpark":  "14.7922599999999981",
+                                                                                                                                       "costInSogni":  "12.948406862745096375",
+                                                                                                                                       "calculatedStepCount":  1
+                                                                                                                                   },
+                                                                                                                           "project":  {
+                                                                                                                                           "costInRenderSec":  "60",
+                                                                                                                                           "costInUSD":  "0.07396129999999999",
+                                                                                                                                           "costInToken":  "14.7922599999999981",
+                                                                                                                                           "costInSpark":  "14.7922599999999981",
+                                                                                                                                           "costInSogni":  "12.948406862745096375"
+                                                                                                                                       }
+                                                                                                                       }
+                                                                                                         },
+                                                                                        "costActual":  {
+                                                                                                           "costInRenderSec":  "60",
+                                                                                                           "costInUSD":  "0.07219904999999999",
+                                                                                                           "costInToken":  "14.439809999999998141",
+                                                                                                           "costInSpark":  "14.439809999999998141",
+                                                                                                           "costInSogni":  "12.639889705882351313"
+                                                                                                       },
+                                                                                        "completedWorkerJobs":  [
+                                                                                                                    {
+                                                                                                                        "id":  "C7862F6C-CDBE-4FBF-BF00-91F7D1EE7FB1-0",
+                                                                                                                        "SID":  "44375818-1",
+                                                                                                                        "network":  "fast",
+                                                                                                                        "costActual":  {
+                                                                                                                                           "costInRenderSec":  "60",
+                                                                                                                                           "costInUSD":  "0.07219904999999999",
+                                                                                                                                           "costInToken":  "14.439809999999998141",
+                                                                                                                                           "costInSpark":  "14.439809999999998141",
+                                                                                                                                           "costInSogni":  "12.639889705882351313"
+                                                                                                                                       }
+                                                                                                                    }
+                                                                                                                ]
+                                                                                    },
+                                                                        "settlement":  {
+                                                                                           "status":  "project-cost-actual-available",
+                                                                                           "source":  "sogni-project",
+                                                                                           "txId":  "1798543519320-0",
+                                                                                           "tokenType":  "spark",
+                                                                                           "provider":  "etherlink"
+                                                                                       }
+                                                                    }
+                                                     },
+                                  "quality":  {
+                                                  "postflightAudits":  [
+                                                                           {
+                                                                               "id":  "audit_wf_durable_workflow_68fe12c5-ea70-478b-befc-1e5f37ef2a43_sheet_0",
+                                                                               "workflowId":  "wf_durable_workflow_68fe12c5-ea70-478b-befc-1e5f37ef2a43",
+                                                                               "stepId":  "sheet",
+                                                                               "timestamp":  "2026-12-29T11:26:00.147Z",
+                                                                               "ok":  true,
+                                                                               "expectedCount":  1,
+                                                                               "producedCount":  1,
+                                                                               "fatalIssues":  [
+
+                                                                                               ],
+                                                                               "minorIssues":  [
+
+                                                                                               ],
+                                                                               "warnings":  [
+                                                                                                "audit_rules_applied:1/1"
+                                                                                            ]
+                                                                           }
+                                                                       ]
+                                              }
+                              }
+             }
+}

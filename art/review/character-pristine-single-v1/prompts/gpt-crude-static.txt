@@ -1,0 +1,16 @@
+Edit picture 1.
+
+Picture 1 is the accepted Crude Character frame. Keep that exact card: same 3:4 silhouette, same thin rails, same worn olive-green rusted Crude metal, same three empty windows, same mid-card split.
+
+Picture 2 is a Plain static plaque frame. Use picture 2 only as the corner-hardware layout: a circular metal plaque with an empty dark well and no groove.
+
+Change only the top-right hardware:
+- replace the cyan XP ring with a Crude static plaque
+- same seat and outer size as picture 1's circle
+- worn olive-and-rust metal matching picture 1
+- empty dark well, no groove, no cyan, no number
+- no rivets, no nails
+- plaque overlaps the name band and stays out of the picture window
+
+Keep windows empty. Keep the background outside the card transparent if possible.
+No text, no numbers, no tape, no extra band.

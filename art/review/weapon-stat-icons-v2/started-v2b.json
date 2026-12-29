@@ -1,0 +1,18 @@
+[
+  {
+    "id": "damage",
+    "workflowId": "wf_durable_workflow_34f6edb7-60b5-44eb-8f1e-66321e1407b6"
+  },
+  {
+    "id": "time",
+    "workflowId": "wf_durable_workflow_2cc17d75-e13b-42e2-9426-66a24671597c"
+  },
+  {
+    "id": "ammo",
+    "workflowId": "wf_durable_workflow_0c3837d1-ced9-48c7-a844-842bfc773f77"
+  },
+  {
+    "id": "reload",
+    "workflowId": "wf_durable_workflow_9b384a5b-eb45-45de-99c5-f94e9f636139"
+  }
+]

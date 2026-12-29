@@ -1,0 +1,9 @@
+Redraw picture 1 as the backside of the same card.
+
+Keep picture 1's outer Crude frame only: thin olive-rust rails, same silhouette, same wear.
+
+The interior is one empty black rectangle inside those rails.
+There is no name bar, no art frame, no rules frame, no middle bar, and no circle.
+
+Do not keep any leftover window outlines.
+No text.

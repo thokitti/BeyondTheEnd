@@ -69,7 +69,7 @@ One verb. It needs people, and it uses the **Engineering** skill.
 |------|-----|----------------|
 | **Engineer** | Finish the plan | Location, colony rule, recipe, enhancement, crafted unlock, story |
 
-Spatial lean: people stand **adjacent** to the work — bench, wreck, unfinished plan, later bench. That work occupies the person for a duration, so the farm can idle.
+Spatial lean: people stand **adjacent** to the work — bench, wreck, unfinished plan, later bench. That work occupies the person for a duration, so the farm can idle. A running engineer job shows the shared radial overlay on the blueprint picture while the plan is on the mat — [clock.md](clock.md#timed-job-overlay).
 
 Exact labor times, costs, and how much Engineering skill shortens the work stay open.
 

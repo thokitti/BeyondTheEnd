@@ -27,6 +27,8 @@ Hub for the game design spec. **This folder is canon for design.**
 |-----|----------------|
 | [overview.md](overview.md) | This hub — pillars, index, cross-cutting status |
 | [gameplay.md](gameplay.md) | Loop, board, combat, production, win/lose |
+| [clock.md](clock.md) | Realtime clock, Space pause, colony day/hour, timed-job overlay |
+| [hunger.md](hunger.md) | Personal hunger, edible items, food value, degradation, Rations, character-face hunger icon |
 | [production.md](production.md) | Goods, resource card inventory, quality, chains, finished Locations, later-parked ideas |
 | [logistics.md](logistics.md) | Stack cap 3→6, 4 worker / 8 resource seats, storage, carts |
 | [technology.md](technology.md) | Scarcity, blueprints, engineering, unlocks |
@@ -74,7 +76,7 @@ Deferred (not MVP systems): deep faction kits, broad named-item catalogs, rarity
 
 ## Cross-cutting rules (pointers)
 
-- **Time:** clock runs; production, fight, explore, hunger, and world pressure all advance together — detail in [gameplay.md](gameplay.md).
+- **Time:** clock runs; production, fight, explore, hunger, and world pressure all advance together — detail in [clock.md](clock.md) and [gameplay.md](gameplay.md#clock).
 - **Goods / stacks / storage / Items:** [production.md](production.md) · [logistics.md](logistics.md) · HUD totals in [gui.md](gui.md).
 - **Seats:** 4 orthogonal worker seats; 8 resource in/out seats — [logistics.md](logistics.md).
 - **People vs goods vs gear:** [gameplay.md](gameplay.md#what-is-a-card).
@@ -88,7 +90,7 @@ Deferred (not MVP systems): deep faction kits, broad named-item catalogs, rarity
 
 ## Open / tune later
 
-Tracked in detail under [gameplay.md](gameplay.md#open--tune): survive duration, food-fail grace, hunger drain, food feed and rot, healing apply time, staffing caps, combat variance, clock / pause / speed, work-skill names, quality formulas, HP/damage from gear.
+Tracked in detail under [gameplay.md](gameplay.md#open--tune) and [clock.md](clock.md#later): survive duration, food-fail grace, hunger drain, food feed and rot, healing apply time, staffing caps, combat variance, day / night later, work-skill names, quality formulas, HP/damage from gear.
 
 ---
 

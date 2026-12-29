@@ -5,7 +5,9 @@ import {
   ammoPackSize,
   ammoRemaining,
   isAmmoItem,
+  isWeaponItem,
   type ItemCard,
+  weaponFaceStats,
 } from "./itemData";
 import {
   HELMET_ARMOR_SHARE,
@@ -77,6 +79,18 @@ export function itemCompareStats(item: ItemCard): ItemCompareStat[] {
       value: `${ammoRemaining(item)}/${ammoPackSize(item)}`,
       score: ammoRemaining(item),
     });
+    return stats;
+  }
+
+  if (isWeaponItem(item)) {
+    for (const stat of weaponFaceStats(item)) {
+      stats.push({
+        key: stat.key,
+        label: stat.label,
+        value: stat.value,
+        score: stat.score,
+      });
+    }
     return stats;
   }
 

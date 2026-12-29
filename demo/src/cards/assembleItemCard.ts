@@ -6,7 +6,17 @@ import {
   seriesStaticWell,
   seriesWellBox,
 } from "../seriesFrame";
-import { itemRulesLines, type ItemCard } from "../itemData";
+import {
+  ammoPackSize,
+  ammoRemaining,
+  isAmmoItem,
+  isWeaponItem,
+  itemRulesLines,
+  weaponCaption,
+  weaponFaceStats,
+  type ItemCard,
+} from "../itemData";
+import { ammoPackRuns, fillAmmoRuns, weaponAmmoRuns } from "./ammoEmptyInk";
 import { CARD_FONTS } from "../locationData";
 import { itemLevelTooltip } from "./cardLevelHover";
 import { bindHotZone } from "./tooltip";
@@ -98,13 +108,44 @@ export function assembleItemCard(item: ItemCard): HTMLElement {
   const tip = itemLevelTooltip(item);
   bindHotZone(levelEl, tip.title, tip.detail);
   root.classList.add("loc-card-has-level", "loc-card-level-well");
-  rulesEl.replaceChildren(
-    ...itemRulesLines(item).map((line) => {
-      const span = document.createElement("span");
-      span.textContent = line;
-      return span;
-    }),
-  );
+  if (isWeaponItem(item)) {
+    rulesEl.classList.add("is-weapon");
+    const caption = document.createElement("span");
+    caption.className = "loc-card-weapon-caption";
+    caption.textContent = weaponCaption(item);
+    const stats = document.createElement("div");
+    stats.className = "loc-card-weapon-stats";
+    for (const stat of weaponFaceStats(item)) {
+      const group = document.createElement("span");
+      group.className = "loc-card-weapon-stat";
+      group.title = `${stat.label} ${stat.value}`;
+      const icon = document.createElement("img");
+      icon.src = stat.iconSrc;
+      icon.alt = "";
+      icon.draggable = false;
+      const value = document.createElement("span");
+      if (stat.key === "ammo" && stat.empty) {
+        fillAmmoRuns(value, weaponAmmoRuns(stat.value, true));
+      } else {
+        value.textContent = stat.value;
+      }
+      group.append(icon, value);
+      stats.append(group);
+    }
+    rulesEl.replaceChildren(caption, stats);
+  } else {
+    rulesEl.replaceChildren(
+      ...itemRulesLines(item).map((line) => {
+        const span = document.createElement("span");
+        if (isAmmoItem(item) && ammoRemaining(item) === 0) {
+          fillAmmoRuns(span, ammoPackRuns(0, ammoPackSize(item)));
+        } else {
+          span.textContent = line;
+        }
+        return span;
+      }),
+    );
+  }
   fitDomCardTitle(nameEl as HTMLElement);
 
   return root;

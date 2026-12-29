@@ -109,11 +109,11 @@ Canon: [`design/cards/character.md`](design/cards/character.md), [`design/produc
 
 ## 6. Clock / combat stance (locked for now)
 
-**Realtime** is the working default. The clock runs; people work, fight, and explore over time. **Pause** is available. Pace stays calm: layout and scarce people. Click speed is not the skill.
+**Realtime** is the working default. The clock runs; people work, fight, and explore over time. **Space** toggles **pause**. Play and pause are the only clock speeds. Raids and alerts leave the clock running. Pace stays calm: layout and scarce people. Click speed is not the skill. Clock detail: [`design/clock.md`](design/clock.md).
 
 Older “real-time but calm” notes match this direction. Earlier turn-based round notes are archived.
 
-Speed controls, auto-pause on raid, and auto-defend vs order-only fight stay **open** — [`design/gameplay.md`](design/gameplay.md#open--tune).
+Auto-defend vs order-only fight stays **open** — [`design/gameplay.md`](design/gameplay.md#open--tune).
 
 ---
 
@@ -236,7 +236,7 @@ Revisited against the locked design. Defaults below are **working decisions** fo
 - **Food-0 lose** grace duration (leaning long enough that one raid isn’t an instant game over).
 - Hunger drain rate, meal source (Rations / colony Food / both), and low / empty hunger effects.
 - Consumable catalogs, healing parameters, and ammunition rules — [`design/cards/item.md`](design/cards/item.md#consumables).
-- Clock speed, auto-pause on raid, strike cooldown, auto-defend vs order-only.
+- Clock later in [`design/clock.md`](design/clock.md#later): Continue, day / night, skills and wounds, cart haul overlay. Strike cooldown, auto-defend vs order-only.
 - Building **worker cap** 2 vs 3 once numbers feel flat or swingy.
 - Whether wounded is strictly **50%** or a discrete “−1 staffing” step.
 - Crit/variance **numbers** for combat (keep light; tune later).

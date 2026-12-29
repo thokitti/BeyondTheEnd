@@ -1,0 +1,32 @@
+[
+  {
+    "id": "heart-a",
+    "workflowId": "wf_durable_workflow_399cb06a-2bff-4a06-b689-9c878fd78b87",
+    "model": "krea-2-turbo"
+  },
+  {
+    "id": "heart-b",
+    "workflowId": "wf_durable_workflow_a6204bd6-613c-43ca-b743-a4d5c3a200be",
+    "model": "krea-2-turbo"
+  },
+  {
+    "id": "heart-c",
+    "workflowId": "wf_durable_workflow_abfe2669-1a1a-4aef-89a7-d0bb6221d26f",
+    "model": "krea-2-turbo"
+  },
+  {
+    "id": "shield-a",
+    "workflowId": "wf_durable_workflow_5c439bcd-a01e-4f92-8960-7e6684318466",
+    "model": "krea-2-turbo"
+  },
+  {
+    "id": "shield-b",
+    "workflowId": "wf_durable_workflow_8f3f4bc4-8ec7-4836-ac65-a7b346fb3f6f",
+    "model": "krea-2-turbo"
+  },
+  {
+    "id": "shield-c",
+    "workflowId": "wf_durable_workflow_38bcc8e1-917e-491f-a180-cb2c773787e7",
+    "model": "krea-2-turbo"
+  }
+]

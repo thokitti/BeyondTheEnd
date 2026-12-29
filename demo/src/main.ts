@@ -41,7 +41,7 @@ function resetGameHost(): void {
   hint.id = "hint";
   const inspectKey = formatBindCode(getBinding("inspectCard"));
   const selectKey = formatBindCode(getBinding("multiSelect"));
-  hint.textContent = `Scroll to zoom · Right-drag empty mat to pan · Mouse at window edge pans · Drag empty mat to select · Hold ${selectKey} and click to add cards · Drag a selection to move the group · Drop snaps to a cell · Drop on a stack to pile · Double-click a stack to cycle cards · Click a card to flip · Hold a card to lift, then drag · Click the kit mark by a character name to open · Drag a kit item out to the mat · Hold ${inspectKey} and hover a card to inspect · Esc / Menu`;
+  hint.textContent = `Scroll to zoom · Right-drag empty mat to pan · Mouse at window edge pans · Drag empty mat to select · Hold ${selectKey} and click to add cards · Drag a selection to move the group · Drop snaps to a cell · Drop on a stack to pile · Double-click a stack to cycle cards · Click a card to flip · Hold a card to lift, then drag · Click the kit mark by a character name to open · Drag a kit item out to the mat · Hold ${inspectKey} and hover a card to inspect · Space pause · Esc / Menu`;
   game.appendChild(hint);
 }
 
@@ -59,6 +59,8 @@ function enterBoard(
   game.classList.add("active");
   game.classList.toggle("opening", Boolean(opts.openingDrop));
   btnMenu.hidden = Boolean(opts.openingDrop);
+  const clockHud = document.querySelector<HTMLElement>("#clock-hud");
+  if (clockHud) clockHud.hidden = Boolean(opts.openingDrop);
   if (location) {
     chosenLocation = location;
   }
@@ -74,6 +76,8 @@ function enterBoard(
 function finishOpening(): void {
   game.classList.remove("opening");
   btnMenu.hidden = false;
+  const clockHud = document.querySelector<HTMLElement>("#clock-hud");
+  if (clockHud) clockHud.hidden = false;
 }
 
 function returnToMenu(): void {
@@ -86,6 +90,8 @@ function returnToMenu(): void {
   game.classList.remove("opening");
   resetGameHost();
   btnMenu.hidden = true;
+  const clockHud = document.querySelector<HTMLElement>("#clock-hud");
+  if (clockHud) clockHud.hidden = true;
   menu.showMenu();
   menu.refreshContinue();
 }
@@ -97,6 +103,8 @@ function openCardGallery(): void {
   hideCardZoom();
   menu.hideAll();
   btnMenu.hidden = true;
+  const clockHud = document.querySelector<HTMLElement>("#clock-hud");
+  if (clockHud) clockHud.hidden = true;
   resetGameHost();
   setUiScreen({ name: "cards" });
   startCardGallery({ onClose: () => returnToMenu() });

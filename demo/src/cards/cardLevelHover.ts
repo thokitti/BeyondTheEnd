@@ -9,9 +9,15 @@ import type { CatalogCard } from "../cardCatalog";
 import { FRAME_FACE, FRAME_LAYOUT, QUALITY_STEPS } from "../cardFrame";
 import {
   CHARACTER_SKILL_GROUPS,
-  FRONT_SKILLS,
   type CharacterCard,
 } from "../characterData";
+import {
+  characterArmorTotal,
+  characterFaceStats,
+  characterMaxHealth,
+  formatCharacterHealth,
+  type CharacterFaceVitals,
+} from "../characterFace";
 import { itemCompareStats } from "../itemCompare";
 import type { ItemCard } from "../itemData";
 import type { StarterLocation } from "../locationData";
@@ -71,6 +77,10 @@ export function itemLevelTooltip(item: ItemCard): CardLevelTip {
   if (item.id.startsWith("item.bulk.")) {
     rows.push(`Goods: ${item.slotLabel}`);
   }
+  if (item.edible) {
+    rows.push("Edible");
+    rows.push(`Food value: ${item.foodValue ?? 0}`);
+  }
   for (const stat of extras) {
     rows.push(`${stat.label}: ${stat.value}`);
   }
@@ -89,19 +99,25 @@ export function locationLevelTooltip(loc: StarterLocation): CardLevelTip {
   };
 }
 
-export function characterLevelTooltip(card: CharacterCard): CardLevelTip {
+export function characterLevelTooltip(
+  card: CharacterCard,
+  kit: readonly (ItemCard | null)[] = [],
+  ammoPacks: readonly ItemCard[] = [],
+  vitals?: CharacterFaceVitals,
+): CardLevelTip {
   const xp = Math.round(Math.max(0, Math.min(1, card.xpProgress)) * 100);
+  const stats = characterFaceStats(card, kit, ammoPacks, vitals);
+  const health = vitals?.health ?? characterMaxHealth(card);
   const rows = [
     `Level: ${card.level}`,
     "Type: Character",
     `Quality: ${qualityName(card.quality)}`,
     `XP: ${xp}%`,
-    `Health: ${card.health}`,
-    `Ammo: ${card.ammo}`,
-    `Rations: ${card.rations}`,
-    ...FRONT_SKILLS.map(
-      (skill) => `${skill.label}: ${card.frontSkills[skill.id]}`,
-    ),
+    `Health: ${formatCharacterHealth(health)}`,
+    `Armor: ${characterArmorTotal(kit)}`,
+    ...stats
+      .filter((stat) => stat.key !== "health" && stat.key !== "armor")
+      .map((stat) => `${stat.label}: ${stat.value}`),
     ...CHARACTER_SKILL_GROUPS.map(
       (group) => `${group.label}: ${card.groups[group.id]}`,
     ),
@@ -109,10 +125,17 @@ export function characterLevelTooltip(card: CharacterCard): CardLevelTip {
   return { title: card.name, detail: formatRows(rows) };
 }
 
-export function catalogLevelTooltip(entry: CatalogCard): CardLevelTip | null {
+export function catalogLevelTooltip(
+  entry: CatalogCard,
+  kit: readonly (ItemCard | null)[] = [],
+  ammoPacks: readonly ItemCard[] = [],
+  vitals?: CharacterFaceVitals,
+): CardLevelTip | null {
   if (entry.kind === "item") return itemLevelTooltip(entry.item);
   if (entry.kind === "location") return locationLevelTooltip(entry.location);
-  if (entry.kind === "character") return characterLevelTooltip(entry.character);
+  if (entry.kind === "character") {
+    return characterLevelTooltip(entry.character, kit, ammoPacks, vitals);
+  }
   return null;
 }
 

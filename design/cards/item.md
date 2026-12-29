@@ -160,7 +160,7 @@ Modifier stays on the card at every level, from **-5 to +5**. Time is fixed. Dam
 | 5.17 | [Makeshift Bow](#makeshift-bow) | Makeshift bow | 1–60 | TBD | Arrows | 1 | 5 | 0 | 1.00 | 10 | 10 | Named |
 | 5.18 | [Nyx Compound Bow](#nyx-compound-bow) | Modern compound bow | 1–60 | TBD | Arrows | 1 | 5 | 0 | 1.00 | 10 | 10 | Named |
 
-**Ammo** is the pack type. **Capacity** is how many of those shots the weapon holds before it needs a reload. **Reload** is seconds to fill the gun from ammo packs, up to Capacity. Capacity and Reload stay the same at every level. Modifier stays on the card at every level, from **-5 to +5**. Time is fixed. Damage and DPS are values at the weapon’s first available level, after the modifier. Combat fractions round up. Level stays on the **1–60** ladder. Working placeholder for every ranged gun: Time `1.00`, modifier `0`, so level 1 Damage **10** and DPS **10** — [4.1 Level curve](#level-curve). Capacity and Reload for **5.10–5.15** stay TBD.
+**Ammo** is the pack type. **Capacity** is how many of those shots the weapon holds before it needs a reload. A new gun starts empty, with **0** loaded shots. The face paints that empty **0** in red. **Reload** is seconds to fill the gun from ammo packs, up to Capacity. Capacity and Reload stay the same at every level. Modifier stays on the card at every level, from **-5 to +5**. Time is fixed. Damage and DPS are values at the weapon’s first available level, after the modifier. Combat fractions round up. Level stays on the **1–60** ladder. Working placeholder for every ranged gun: Time `1.00`, modifier `0`, so level 1 Damage **10** and DPS **10** — [4.1 Level curve](#level-curve). Capacity and Reload for **5.10–5.15** stay TBD.
 
 <a id="inventory-unassigned"></a>
 <a id="tables-unassigned"></a>
@@ -633,7 +633,7 @@ With modifier 0, 31 → 4960 and 41 → 8610. A ±5 level window is already a wi
 
 Farther targets over multiple fields. Exact reach TBD. Capacity and Reload are written for **5.2–5.9** and **5.16–5.18**. Working combat numbers for every ranged gun: Time `1.00`, modifier `0`, level 1 Damage **10** and DPS **10**. Later levels follow the [4.1 Level curve](#level-curve). Capacity and Reload for **5.10–5.15** stay TBD.
 
-Each ranged weapon has an **Ammo** type, a **Capacity**, and a **Reload**. Capacity is the number of shots loaded in the weapon. After those shots, the weapon needs a reload from the character’s ammo supply — [9. Ammunition](#ammunition). Reload is the seconds that fill takes, up to Capacity. Capacity and Reload stay the same at every level.
+Each ranged weapon has an **Ammo** type, a **Capacity**, and a **Reload**. Capacity is how many shots the weapon can hold. A new gun starts empty, with **0** loaded shots. The face paints that empty **0** in red. After the loaded shots are spent, the weapon needs a reload from the character’s ammo supply — [9. Ammunition](#ammunition). Reload is the seconds that fill takes, up to Capacity. Capacity and Reload stay the same at every level.
 
 Weapon numbers follow the [4.1 Level curve](#level-curve), [4.3 Weapon config](#weapon-config), [4.2 Hit resolve](#hit-resolve), [4.7 Quality and condition](#quality-and-condition), [4.8 Rarity](#rarity), and [4.9 Drops](#drops) in [4. Melee](#melee).
 
@@ -1033,7 +1033,7 @@ No named healing cards yet.
 
 Each ammunition card is one **pack**. The pack has a **Count**: how many shots that pack holds. A shot spends one matching round from the pack. How those rounds are used follows the gun the character is using, including that gun’s **Capacity** — [5. Ranged](#ranged).
 
-The character **Ammo** slot stays the loadout pocket. Packs **stack** and store when type, level, and remaining Count match — [logistics.md](../logistics.md#stacks). The ammo locker keeps packs off the open mat — [location.md](location.md#ammo-locker).
+The character **Ammo** slot stays the loadout pocket. That slot stacks up to **3** packs of the same caliber. Packs also **stack** and store on the mat when type, level, and remaining Count match — [logistics.md](../logistics.md#stacks). The ammo locker keeps packs off the open mat — [location.md](location.md#ammo-locker).
 
 Every ammunition card has a **level**. Level can affect:
 
@@ -1046,9 +1046,9 @@ Every ammunition card has a **level**. Level can affect:
 Whether ammunition level is the shared Crude–Pristine quality scale, or its own ammo level, stays open — [production.md](../production.md#progression--quality).
 
 - One card = one pack. **Count** is the full pack size. After shots are spent, Count on the card is the remaining rounds.
-- The ammo face shows **Remaining** `remaining/Count`, a live counter that drops as the pack is spent.
+- The ammo face shows **Remaining** `remaining/Count`, a live counter that drops as the pack is spent. An empty pack paints that **0** in red.
 - The equipped gun decides which pack type it can fire.
-- The gun holds up to its **Capacity** in loaded shots. A shot spends one loaded round, unless a later gun rule spends more.
+- The gun holds up to its **Capacity** in loaded shots. A new gun starts at **0** loaded shots. The face paints that empty **0** in red. A shot spends one loaded round, unless a later gun rule spends more.
 - A reload fills the gun from the character’s ammo packs, up to Capacity.
 - Reload takes the gun’s **Reload** seconds — [3.2 Ranged](#tables-ranged).
 - A pack with Count 0 is spent and gone.

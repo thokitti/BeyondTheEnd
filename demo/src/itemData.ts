@@ -7,12 +7,23 @@ import {
   type CardQuality,
 } from "./cardFrame";
 import {
+  BODY_ARMOR_SHARE,
   HELMET_ARMOR_SHARE,
   armorValue,
+  damageValue,
   formatCombatNumber,
   formatTravelingBackpackSlot,
   formatWorkPackSlot,
+  levelBaseline,
 } from "./itemLevel";
+import {
+  FOOD_DEGRADE_MS,
+  FOOD_USAGE,
+  FOOD_VALUE,
+  formatDegradeLabel,
+  foodDegradeMs,
+  isEdibleItem,
+} from "./hunger";
 
 export type ItemQuality = CardQuality;
 
@@ -31,12 +42,146 @@ export type ItemCard = {
   packSize?: number;
   /** Rounds left in an ammunition pack. Live faces read this. */
   remaining?: number;
+  /** Seconds between hits. Weapons only. */
+  time?: number;
+  /** Ammo pack type the gun spends. Ranged only. */
+  ammoType?: string;
+  /** Shots the gun holds. Null means TBD. Ranged only. */
+  capacity?: number | null;
+  /** Seconds to fill the gun. Null means TBD. Ranged only. */
+  reload?: number | null;
+  /** Loaded shots. Defaults to 0 when unset. */
+  loaded?: number;
+  /** True when the card can be eaten. */
+  edible?: boolean;
+  /** Hunger reduced when this card is eaten. */
+  foodValue?: number;
+  /** Uses left. Edible cards start at 1. */
+  usage?: number;
+  /** Remaining degradation time in colony-clock ms. */
+  degradeMs?: number;
+  /** Full degradation length in colony-clock ms. */
+  degradeMaxMs?: number;
   frameSrc: string;
   plateSrc: string;
 };
 
+export type WeaponStatKey = "damage" | "time" | "ammo" | "reload";
+
+export type WeaponFaceStat = {
+  key: WeaponStatKey;
+  label: string;
+  value: string;
+  score: number | null;
+  iconSrc: string;
+  /** True when a ranged gun has 0 loaded shots. */
+  empty?: boolean;
+};
+
+export const WEAPON_STAT_ICON_SRC: Record<WeaponStatKey, string> = {
+  damage: "/art/icons/weapon-melee.png?v=3",
+  time: "/art/icons/weapon-time.png?v=2",
+  ammo: "/art/icons/weapon-ammo.png?v=2",
+  reload: "/art/icons/weapon-reload.png?v=2",
+};
+
+export const WEAPON_RANGED_DAMAGE_ICON_SRC = "/art/icons/weapon-ranged.png?v=3";
+
 export function isAmmoItem(item: ItemCard): boolean {
   return item.id.startsWith("item.ammo.");
+}
+
+export function isWeaponItem(item: ItemCard): boolean {
+  return item.id.startsWith("item.weapon.");
+}
+
+export function isRangedWeapon(item: ItemCard): boolean {
+  return isWeaponItem(item) && item.slotLabel.startsWith("Ranged");
+}
+
+export function isMeleeWeapon(item: ItemCard): boolean {
+  return isWeaponItem(item) && item.slotLabel.startsWith("Melee");
+}
+
+export function itemSlotName(item: ItemCard): string {
+  return item.slotLabel.split("·")[0]?.trim() || item.slotLabel;
+}
+
+/** Armor granted by a worn item. Helmets and body armor; other items contribute 0. */
+export function itemArmorValue(item: ItemCard): number {
+  const modifier = item.modifier ?? 0;
+  if (item.id.startsWith("item.helmet.")) {
+    return armorValue(item.level, HELMET_ARMOR_SHARE, modifier);
+  }
+  if (itemSlotName(item) === "Armor") {
+    return armorValue(item.level, BODY_ARMOR_SHARE, modifier);
+  }
+  return 0;
+}
+
+export function ammoPackFitsWeapon(pack: ItemCard, weapon: ItemCard | null): boolean {
+  if (!isAmmoItem(pack) || !weapon?.ammoType) return false;
+  return pack.name === weapon.ammoType;
+}
+
+export function weaponDamage(item: ItemCard): number {
+  return damageValue(levelBaseline(item.level, item.modifier ?? 0), item.time ?? 1);
+}
+
+export function weaponLoaded(item: ItemCard): number | null {
+  if (item.capacity == null) return null;
+  return item.loaded ?? 0;
+}
+
+export function formatWeaponSeconds(value: number): string {
+  return `${value.toFixed(2)}s`;
+}
+
+export function weaponCaption(item: ItemCard): string {
+  const slot = item.slotLabel.split("·")[0]?.trim() || item.slotLabel;
+  return item.ammoType ? `${slot} · ${item.ammoType}` : slot;
+}
+
+export function weaponFaceStats(item: ItemCard): WeaponFaceStat[] {
+  const damage = weaponDamage(item);
+  const time = item.time ?? 1;
+  const stats: WeaponFaceStat[] = [
+    {
+      key: "damage",
+      label: "Damage",
+      value: formatCombatNumber(damage),
+      score: damage,
+      iconSrc: isRangedWeapon(item)
+        ? WEAPON_RANGED_DAMAGE_ICON_SRC
+        : WEAPON_STAT_ICON_SRC.damage,
+    },
+    {
+      key: "time",
+      label: "Time",
+      value: formatWeaponSeconds(time),
+      score: -time,
+      iconSrc: WEAPON_STAT_ICON_SRC.time,
+    },
+  ];
+  if (!isRangedWeapon(item)) return stats;
+
+  const loaded = weaponLoaded(item);
+  stats.push({
+    key: "ammo",
+    label: "Ammo",
+    value: item.capacity == null || loaded == null ? "TBD" : `${loaded}/${item.capacity}`,
+    score: loaded,
+    iconSrc: WEAPON_STAT_ICON_SRC.ammo,
+    empty: loaded === 0,
+  });
+  stats.push({
+    key: "reload",
+    label: "Reload",
+    value: item.reload == null ? "TBD" : `${item.reload}s`,
+    score: item.reload == null ? null : -item.reload,
+    iconSrc: WEAPON_STAT_ICON_SRC.reload,
+  });
+  return stats;
 }
 
 export function ammoPackSize(item: ItemCard): number {
@@ -51,9 +196,19 @@ export function ammoRemainingLabel(item: ItemCard): string {
   return `Remaining ${ammoRemaining(item)}/${ammoPackSize(item)}`;
 }
 
+export function edibleRulesLines(item: ItemCard): string[] {
+  if (!isEdibleItem(item)) return [item.slotLabel];
+  return [
+    "Edible",
+    `Food ${item.foodValue ?? 0} · ${formatDegradeLabel(foodDegradeMs(item))}`,
+  ];
+}
+
 /** Rules-band lines for an Item face. Ammo shows the live pack count. */
 export function itemRulesLines(item: ItemCard): string[] {
   if (isAmmoItem(item)) return [ammoRemainingLabel(item)];
+  if (isWeaponItem(item)) return [weaponCaption(item)];
+  if (isEdibleItem(item)) return edibleRulesLines(item);
   return [item.slotLabel];
 }
 
@@ -112,6 +267,12 @@ function weaponCard(
   slotLabel: string,
   plateSrc: string,
   level = 1,
+  stats: {
+    time: number;
+    ammoType?: string;
+    capacity?: number | null;
+    reload?: number | null;
+  } = { time: 1 },
 ): ItemCard {
   return {
     id: `item.weapon.${slug}`,
@@ -120,6 +281,12 @@ function weaponCard(
     ...itemFrameFields(level),
     slotLabel,
     level,
+    modifier: 0,
+    time: stats.time,
+    ammoType: stats.ammoType,
+    capacity: stats.capacity,
+    reload: stats.reload,
+    loaded: stats.capacity == null ? undefined : 0,
     plateSrc,
   };
 }
@@ -134,6 +301,7 @@ const MELEE_WEAPON_DEFS: {
   name: string;
   cardLabel: string;
   level: number;
+  time: number;
   range: ItemLevelRange;
 }[] = [
   {
@@ -141,6 +309,7 @@ const MELEE_WEAPON_DEFS: {
     name: "Broadsword",
     cardLabel: "BROADSWORD",
     level: 1,
+    time: 0.5,
     range: { min: 1, max: 20 },
   },
   {
@@ -148,6 +317,7 @@ const MELEE_WEAPON_DEFS: {
     name: "Hand Axe",
     cardLabel: "HAND AXE",
     level: 1,
+    time: 1,
     range: { min: 1, max: 20 },
   },
   {
@@ -155,6 +325,7 @@ const MELEE_WEAPON_DEFS: {
     name: "Cudgel",
     cardLabel: "CUDGEL",
     level: 1,
+    time: 2,
     range: { min: 1, max: 20 },
   },
   {
@@ -162,6 +333,7 @@ const MELEE_WEAPON_DEFS: {
     name: "Ragnarok Warblade",
     cardLabel: "RAGNAROK WARBLADE",
     level: 20,
+    time: 0.5,
     range: { min: 20, max: 60 },
   },
   {
@@ -169,6 +341,7 @@ const MELEE_WEAPON_DEFS: {
     name: "Juggernaut Gauntlet",
     cardLabel: "JUGGERNAUT GAUNTLET",
     level: 20,
+    time: 0.75,
     range: { min: 20, max: 60 },
   },
   {
@@ -176,6 +349,7 @@ const MELEE_WEAPON_DEFS: {
     name: "Daggerfang Knife",
     cardLabel: "DAGGERFANG KNIFE",
     level: 10,
+    time: 0.25,
     range: { min: 10, max: 60 },
   },
 ];
@@ -196,6 +370,7 @@ export const MELEE_WEAPON_CARDS: ItemCard[] = MELEE_WEAPON_DEFS.map((weapon) =>
     "Melee",
     `/art/plates/plate-${weapon.slug}-v1.png`,
     weapon.level,
+    { time: weapon.time },
   ),
 );
 
@@ -203,31 +378,145 @@ const RANGED_WEAPON_DEFS: {
   slug: string;
   name: string;
   cardLabel: string;
+  ammoType: string;
+  capacity: number | null;
+  reload: number | null;
 }[] = [
-  { slug: "rusty-spinner", name: "Rusty Spinner", cardLabel: "RUSTY SPINNER" },
-  { slug: "six-bang-special", name: "Six-Bang Special", cardLabel: "SIX-BANG SPECIAL" },
-  { slug: "viper-mk-7", name: "Viper Mk-7", cardLabel: "VIPER MK-7" },
-  { slug: "cyclone-smg", name: "Cyclone SMG", cardLabel: "CYCLONE SMG" },
-  { slug: "havoc-12", name: "Havoc-12", cardLabel: "HAVOC-12" },
-  { slug: "thunderstrike-50", name: "Thunderstrike .50", cardLabel: "THUNDERSTRIKE .50" },
-  { slug: "reaper-x9", name: "Reaper X9", cardLabel: "REAPER X9" },
-  { slug: "stormbreaker-lmg", name: "Stormbreaker LMG", cardLabel: "STORMBREAKER LMG" },
-  { slug: "titan-railgun", name: "Titan Railgun", cardLabel: "TITAN RAILGUN" },
-  { slug: "specter-gauss-rifle", name: "Specter Gauss Rifle", cardLabel: "SPECTER GAUSS RIFLE" },
-  { slug: "nova-plasma-rifle", name: "Nova Plasma Rifle", cardLabel: "NOVA PLASMA RIFLE" },
-  { slug: "ion-fang-pistol", name: "Ion Fang Pistol", cardLabel: "ION FANG PISTOL" },
-  { slug: "helix-beam-carbine", name: "Helix Beam Carbine", cardLabel: "HELIX BEAM CARBINE" },
-  { slug: "onyx-emp-launcher", name: "Onyx EMP Launcher", cardLabel: "ONYX EMP LAUNCHER" },
+  {
+    slug: "rusty-spinner",
+    name: "Rusty Spinner",
+    cardLabel: "RUSTY SPINNER",
+    ammoType: ".44 Magnum",
+    capacity: 6,
+    reload: 10,
+  },
+  {
+    slug: "six-bang-special",
+    name: "Six-Bang Special",
+    cardLabel: "SIX-BANG SPECIAL",
+    ammoType: ".44 Magnum",
+    capacity: 6,
+    reload: 5,
+  },
+  {
+    slug: "viper-mk-7",
+    name: "Viper Mk-7",
+    cardLabel: "VIPER MK-7",
+    ammoType: "9mm",
+    capacity: 13,
+    reload: 3,
+  },
+  {
+    slug: "cyclone-smg",
+    name: "Cyclone SMG",
+    cardLabel: "CYCLONE SMG",
+    ammoType: "9mm",
+    capacity: 30,
+    reload: 3,
+  },
+  {
+    slug: "havoc-12",
+    name: "Havoc-12",
+    cardLabel: "HAVOC-12",
+    ammoType: "Shotgun shells",
+    capacity: 8,
+    reload: 15,
+  },
+  {
+    slug: "thunderstrike-50",
+    name: "Thunderstrike .50",
+    cardLabel: "THUNDERSTRIKE .50",
+    ammoType: ".50 BMG",
+    capacity: 1,
+    reload: 5,
+  },
+  {
+    slug: "reaper-x9",
+    name: "Reaper X9",
+    cardLabel: "REAPER X9",
+    ammoType: "5.56",
+    capacity: 20,
+    reload: 3,
+  },
+  {
+    slug: "stormbreaker-lmg",
+    name: "Stormbreaker LMG",
+    cardLabel: "STORMBREAKER LMG",
+    ammoType: "7.62",
+    capacity: 100,
+    reload: 30,
+  },
+  {
+    slug: "titan-railgun",
+    name: "Titan Railgun",
+    cardLabel: "TITAN RAILGUN",
+    ammoType: "Energy cartridges",
+    capacity: null,
+    reload: null,
+  },
+  {
+    slug: "specter-gauss-rifle",
+    name: "Specter Gauss Rifle",
+    cardLabel: "SPECTER GAUSS RIFLE",
+    ammoType: "Energy cartridges",
+    capacity: null,
+    reload: null,
+  },
+  {
+    slug: "nova-plasma-rifle",
+    name: "Nova Plasma Rifle",
+    cardLabel: "NOVA PLASMA RIFLE",
+    ammoType: "Energy cartridges",
+    capacity: null,
+    reload: null,
+  },
+  {
+    slug: "ion-fang-pistol",
+    name: "Ion Fang Pistol",
+    cardLabel: "ION FANG PISTOL",
+    ammoType: "Energy cartridges",
+    capacity: null,
+    reload: null,
+  },
+  {
+    slug: "helix-beam-carbine",
+    name: "Helix Beam Carbine",
+    cardLabel: "HELIX BEAM CARBINE",
+    ammoType: "Energy cartridges",
+    capacity: null,
+    reload: null,
+  },
+  {
+    slug: "onyx-emp-launcher",
+    name: "Onyx EMP Launcher",
+    cardLabel: "ONYX EMP LAUNCHER",
+    ammoType: "Energy cartridges",
+    capacity: null,
+    reload: null,
+  },
   {
     slug: "eclipse-tactical-crossbow",
     name: "Eclipse Tactical Crossbow",
     cardLabel: "ECLIPSE TACTICAL CROSSBOW",
+    ammoType: "Bolts",
+    capacity: 1,
+    reload: 15,
   },
-  { slug: "makeshift-bow", name: "Makeshift Bow", cardLabel: "MAKESHIFT BOW" },
+  {
+    slug: "makeshift-bow",
+    name: "Makeshift Bow",
+    cardLabel: "MAKESHIFT BOW",
+    ammoType: "Arrows",
+    capacity: 1,
+    reload: 5,
+  },
   {
     slug: "nyx-compound-bow",
     name: "Nyx Compound Bow",
     cardLabel: "NYX COMPOUND BOW",
+    ammoType: "Arrows",
+    capacity: 1,
+    reload: 5,
   },
 ];
 
@@ -238,6 +527,13 @@ export const RANGED_WEAPON_CARDS: ItemCard[] = RANGED_WEAPON_DEFS.map((weapon) =
     weapon.cardLabel,
     "Ranged",
     `/art/plates/plate-${weapon.slug}-v1.png`,
+    1,
+    {
+      time: 1,
+      ammoType: weapon.ammoType,
+      capacity: weapon.capacity,
+      reload: weapon.reload,
+    },
   ),
 );
 
@@ -292,11 +588,48 @@ export const IRON_BAR_CARD = bulkItem(
   IRON_BAR_PLATE,
 );
 
+export const FOOD_CARD: ItemCard = {
+  ...bulkItem("item.bulk.food", "Food", "FOOD", "Food", "/art/icons/food.png"),
+  edible: true,
+  foodValue: FOOD_VALUE,
+  usage: FOOD_USAGE,
+  degradeMs: FOOD_DEGRADE_MS,
+  degradeMaxMs: FOOD_DEGRADE_MS,
+};
+
+export const FABRIC_CARD = bulkItem(
+  "item.bulk.fabric",
+  "Fabric",
+  "FABRIC",
+  "Cloth",
+  "/art/icons/fabric.png",
+);
+
+export const MEAT_CARD = bulkItem(
+  "item.bulk.meat",
+  "Meat",
+  "MEAT",
+  "Food",
+  "/art/icons/meat.png",
+);
+
+export const POWER_CELL_CARD = bulkItem(
+  "item.bulk.cells",
+  "Power Cell",
+  "POWER CELL",
+  "Power",
+  "/art/icons/cells.png",
+);
+
 export const BULK_ITEM_CARDS: ItemCard[] = [
   WOOD_CARD,
   PLANK_CARD,
   IRON_ORE_CARD,
   IRON_BAR_CARD,
+  FOOD_CARD,
+  FABRIC_CARD,
+  MEAT_CARD,
+  POWER_CELL_CARD,
 ];
 
 function helmetCard(

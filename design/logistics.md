@@ -49,10 +49,10 @@ Bulk examples: Meat, Wood, Plank, Iron ore, Iron bar, Fabric, coal, fuel, Power 
 A producing Location:
 
 1. Needs workers on the **4** worker seats (staffing cap still applies).
-2. **Consumes** required input cards from the **8** resource seats. A **Pasture** needs **animal food** on one of those seats — [cards/location.md](cards/location.md#pasture).
+2. **Consumes** required input cards from the **8** resource seats at **cycle start**. A **Pasture** needs **animal food** on one of those seats — [cards/location.md](cards/location.md#pasture). Pulling an input mid-cycle does not affect the current cycle.
 3. **Outputs** to **one** chosen resource seat among those 8.
 
-If the output seat already holds a stack at the current cap (start **3**, up to **6**), output **blocks**. Same offtaker idea, now physical.
+If the output seat already holds a stack at the current cap (start **3**, up to **6**), production **locks**. It resumes immediately when an output position is available. Same offtaker idea, now physical.
 
 Consume pick-order among valid input stacks: **not random**. Working lean: player-set input seat, else a stable readable order. Tune later.
 
@@ -111,8 +111,8 @@ Vehicles for visits (Chicago + person + tank) use the same hinge: site — perso
 While the clock runs:
 
 1. Workers on the 4 side seats.
-2. Building eats inputs from the 8 resource seats.
-3. Output lands on the chosen seat, up to the current stack cap, as each work cycle completes. Producing and harvesting Locations start at **1 minute** per cycle — [cards/location.md](cards/location.md#work-time).
+2. Building eats inputs from the 8 resource seats at cycle start.
+3. Output lands on the chosen seat, up to the current stack cap, as each work cycle completes. If no output position is free, production locks and resumes immediately when a seat is available. Producing and harvesting Locations start at **1 minute** per cycle — [cards/location.md](cards/location.md#work-time).
 4. Driven cart moves overflow toward Granary / locker over time.
 5. Open storage to inspect; fridge checks power on its own interval.
 

@@ -1,0 +1,15 @@
+Edit picture 1.
+
+Picture 1 is the accepted Crude Character frame.
+Picture 2 is a Plain static plaque frame. Use picture 2 only as the plaque shape: a circular metal badge with an empty dark well and no groove.
+
+Keep picture 1's Crude look, olive green, rust, rails, and three windows.
+
+Replace picture 1's cyan XP ring with a Crude static plaque:
+- same seat and outer size as picture 1's circle
+- circular worn olive-rust metal, matching picture 1
+- empty dark well in the center, like picture 2
+- no groove, no cyan, no number, no rivets, no nails
+
+Windows stay empty solid black.
+No text.

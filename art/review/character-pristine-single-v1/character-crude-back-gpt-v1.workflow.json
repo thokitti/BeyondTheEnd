@@ -1,0 +1,1347 @@
+{
+  "workflowId": "wf_durable_workflow_b63aa3f6-1b41-4cc9-8c6e-ae3bf4799705",
+  "title": "BTE character crude back GPT v1",
+  "ownerAddressSID": 304839,
+  "ownerWalletAddress": "0x67DaafeDe4d0b92fc01302Ba9B20fe8Aa9BbeA62",
+  "idempotencyKey": "a9fcbd80-b73b-4d5d-9c6a-98f6a650128b",
+  "appSource": "beyond-the-end-art-pipe",
+  "safeContentFilter": true,
+  "billingMode": "tokens",
+  "agentTelemetry": {
+    "appSource": "unknown",
+    "interactionKind": "unknown",
+    "workloadKind": "unknown",
+    "agentFramework": "unknown",
+    "agentSurface": "unknown",
+    "executionMode": "unknown",
+    "operationScope": "top_level",
+    "operationId": "wf_durable_workflow_b63aa3f6-1b41-4cc9-8c6e-ae3bf4799705",
+    "rootOperationId": "wf_durable_workflow_b63aa3f6-1b41-4cc9-8c6e-ae3bf4799705",
+    "costOwnership": "derived"
+  },
+  "llmAttribution": {
+    "authMethod": "api_key",
+    "apiKeyFingerprint": "75a8d0ca29befeac",
+    "apiKeyId": "82cd42be-d31e-4be6-88c2-a270f07e09b2"
+  },
+  "status": "completed",
+  "input": {
+    "title": "BTE character crude back GPT v1",
+    "mediaReferences": [
+      {
+        "kind": "image",
+        "url": "https://media-input.sogni.ai/2026-12-29/bte-gpt-86b98353e9-0/referenceImage.png?verify=1798502400-ZtF2Q1YanVP-q02sTHByK6HUULXJ4V01sloLXkBCH-g"
+      },
+      {
+        "kind": "image",
+        "url": "https://media-input.sogni.ai/2026-12-29/bte-gpt-86b98353e9-1/referenceImage.png?verify=1798502400-yafx6Rx_L3FzVuBWc7Vw7drLawmW1RImbkvCgBNjYKI"
+      }
+    ],
+    "steps": [
+      {
+        "id": "edit",
+        "toolName": "edit_image",
+        "arguments": {
+          "prompt": "Edit picture 1 into the backside of this same Crude Character card.\n\nPicture 1 is the accepted Crude Character front. Keep that outer frame: same silhouette, same thin rails, same worn olive-green rusted Crude metal.\n\nPicture 2 is a Plain backside. Use picture 2 only as the back layout: one open interior, no splits, no corner hardware.\n\nThe back must have:\n- the same outer Crude rails and wear as picture 1\n- one continuous empty interior\n- no name window\n- no art window\n- no rules window\n- no spacer\n- no XP housing\n- no static plaque\n- no leftover circle\n\nKeep the background outside the card transparent if possible.\nNo text, no numbers, no rivets, no tape.\n",
+          "model": "gpt-image-2.6-sunburst",
+          "sourceImageIndex": 0,
+          "width": 2448,
+          "height": 3264,
+          "outputFormat": "png",
+          "gptImageQuality": "high",
+          "gptImageComplexity": "high",
+          "gptImageBackground": "transparent"
+        }
+      }
+    ],
+    "tokenType": "spark",
+    "assetManifest": {
+      "assets": [],
+      "next_index": 1,
+      "updated_at": "2026-12-29T19:01:35.299Z"
+    }
+  },
+  "plan": {
+    "workflowId": "wf_durable_workflow_b63aa3f6-1b41-4cc9-8c6e-ae3bf4799705",
+    "status": "completed",
+    "backbone": {
+      "schemaVersion": "2026-07-18.1",
+      "modelKnowledgeVersion": "2026-07-18.1",
+      "routingPolicyVersion": "2026-04-27.1"
+    },
+    "title": "BTE character crude back GPT v1",
+    "input": {
+      "title": "BTE character crude back GPT v1",
+      "mediaReferences": [
+        {
+          "kind": "image",
+          "url": "https://media-input.sogni.ai/2026-12-29/bte-gpt-86b98353e9-0/referenceImage.png?verify=1798502400-ZtF2Q1YanVP-q02sTHByK6HUULXJ4V01sloLXkBCH-g"
+        },
+        {
+          "kind": "image",
+          "url": "https://media-input.sogni.ai/2026-12-29/bte-gpt-86b98353e9-1/referenceImage.png?verify=1798502400-yafx6Rx_L3FzVuBWc7Vw7drLawmW1RImbkvCgBNjYKI"
+        }
+      ],
+      "steps": [
+        {
+          "id": "edit",
+          "toolName": "edit_image",
+          "arguments": {
+            "prompt": "Edit picture 1 into the backside of this same Crude Character card.\n\nPicture 1 is the accepted Crude Character front. Keep that outer frame: same silhouette, same thin rails, same worn olive-green rusted Crude metal.\n\nPicture 2 is a Plain backside. Use picture 2 only as the back layout: one open interior, no splits, no corner hardware.\n\nThe back must have:\n- the same outer Crude rails and wear as picture 1\n- one continuous empty interior\n- no name window\n- no art window\n- no rules window\n- no spacer\n- no XP housing\n- no static plaque\n- no leftover circle\n\nKeep the background outside the card transparent if possible.\nNo text, no numbers, no rivets, no tape.\n",
+            "model": "gpt-image-2.6-sunburst",
+            "sourceImageIndex": 0,
+            "width": 2448,
+            "height": 3264,
+            "outputFormat": "png",
+            "gptImageQuality": "high",
+            "gptImageComplexity": "high",
+            "gptImageBackground": "transparent"
+          }
+        }
+      ],
+      "tokenType": "spark",
+      "assetManifest": {
+        "assets": [],
+        "next_index": 1,
+        "updated_at": "2026-12-29T19:01:35.299Z"
+      }
+    },
+    "steps": [
+      {
+        "id": "edit",
+        "sequence": 0,
+        "toolName": "edit_image",
+        "arguments": {
+          "prompt": "Edit picture 1 into the backside of this same Crude Character card.\n\nPicture 1 is the accepted Crude Character front. Keep that outer frame: same silhouette, same thin rails, same worn olive-green rusted Crude metal.\n\nPicture 2 is a Plain backside. Use picture 2 only as the back layout: one open interior, no splits, no corner hardware.\n\nThe back must have:\n- the same outer Crude rails and wear as picture 1\n- one continuous empty interior\n- no name window\n- no art window\n- no rules window\n- no spacer\n- no XP housing\n- no static plaque\n- no leftover circle\n\nKeep the background outside the card transparent if possible.\nNo text, no numbers, no rivets, no tape.\n",
+          "model": "gpt-image-2.6-sunburst",
+          "sourceImageIndex": 0,
+          "width": 2448,
+          "height": 3264,
+          "outputFormat": "png",
+          "gptImageQuality": "high",
+          "gptImageComplexity": "high",
+          "gptImageBackground": "transparent"
+        }
+      }
+    ],
+    "events": [
+      {
+        "id": "evt_edit_started",
+        "workflowId": "wf_durable_workflow_b63aa3f6-1b41-4cc9-8c6e-ae3bf4799705",
+        "sequence": 0,
+        "timestamp": "2026-12-29T19:02:14.607Z",
+        "type": "step_started",
+        "status": "running",
+        "message": "Executing edit_image",
+        "data": {
+          "stepId": "edit",
+          "toolName": "edit_image"
+        }
+      },
+      {
+        "id": "evt_edit_completed",
+        "workflowId": "wf_durable_workflow_b63aa3f6-1b41-4cc9-8c6e-ae3bf4799705",
+        "sequence": 1,
+        "timestamp": "2026-12-29T19:02:14.607Z",
+        "type": "step_completed",
+        "status": "completed",
+        "message": "Completed edit_image",
+        "data": {
+          "stepId": "edit",
+          "toolName": "edit_image",
+          "artifactIds": [
+            "art_wf_durable_workflow_b63aa3f6-1b41-4cc9-8c6e-ae3bf4799705_edit_1"
+          ],
+          "billingPreview": {
+            "authority": "sogni-api",
+            "status": "available",
+            "source": "sdk-estimate-cost",
+            "requested": {
+              "model": "gpt-image-2.6-sunburst",
+              "imageCount": 1,
+              "stepCount": 1,
+              "previewCount": 0,
+              "cnEnabled": false,
+              "tokenType": "spark",
+              "network": "fast",
+              "guidance": 1,
+              "contextImages": 1,
+              "width": 2448,
+              "height": 3264,
+              "gptImageQuality": "high",
+              "outputFormat": "png",
+              "gptImageComplexity": "high"
+            },
+            "quote": {
+              "token": "39.87424",
+              "usd": "0.1993712"
+            }
+          },
+          "billingActual": {
+            "authority": "sogni-api",
+            "status": "available",
+            "projectId": "1C9D0395-63F2-4100-A3C7-55288AD03A25",
+            "project": {
+              "source": "sogni-project",
+              "projectId": "1C9D0395-63F2-4100-A3C7-55288AD03A25",
+              "projectSID": 44509959,
+              "status": "completed",
+              "reason": "allJobsCompleted",
+              "network": "fast",
+              "tokenType": "spark",
+              "provider": "etherlink",
+              "txId": "1798570896762-0",
+              "costEstimate": {
+                "rate": {
+                  "costPerBaseHQRenderInUSD": "0.005",
+                  "marketUSDPriceSogni": "0.005706",
+                  "network": "fast",
+                  "networkCostMultiplier": "1"
+                },
+                "quote": {
+                  "model": {
+                    "weight": "0.695249130938586326"
+                  },
+                  "job": {
+                    "costInRenderSec": "60",
+                    "costInUSD": "0.19087894",
+                    "costInToken": "38.175788",
+                    "costInSpark": "38.175788",
+                    "costInSogni": "33.45232036452856642",
+                    "calculatedStepCount": 1
+                  },
+                  "project": {
+                    "costInRenderSec": "60",
+                    "costInUSD": "0.19087894",
+                    "costInToken": "38.175788",
+                    "costInSpark": "38.175788",
+                    "costInSogni": "33.45232036452856642"
+                  }
+                }
+              },
+              "costActual": {
+                "costInRenderSec": "60",
+                "costInUSD": "0.188821429999999999",
+                "costInToken": "37.764285999999999998",
+                "costInSpark": "37.764285999999999998",
+                "costInSogni": "33.091733263231685942"
+              },
+              "completedWorkerJobs": [
+                {
+                  "id": "1C9D0395-63F2-4100-A3C7-55288AD03A25-0",
+                  "SID": "44509959-1",
+                  "network": "fast",
+                  "costActual": {
+                    "costInRenderSec": "60",
+                    "costInUSD": "0.188821429999999999",
+                    "costInToken": "37.764285999999999998",
+                    "costInSpark": "37.764285999999999998",
+                    "costInSogni": "33.091733263231685942"
+                  }
+                }
+              ]
+            },
+            "settlement": {
+              "status": "project-cost-actual-available",
+              "source": "sogni-project",
+              "txId": "1798570896762-0",
+              "tokenType": "spark",
+              "provider": "etherlink"
+            }
+          }
+        }
+      }
+    ],
+    "artifacts": [
+      {
+        "id": "art_wf_durable_workflow_b63aa3f6-1b41-4cc9-8c6e-ae3bf4799705_edit_1",
+        "kind": "image",
+        "url": "https://media.sogni.ai/vendor/openai/gpt-image-2/2026-12-29/1C9D0395-63F2-4100-A3C7-55288AD03A25-0.png?verify=1798502400-9Zl-SFUbYSJY-eNA6HgQwRITdORZyu4whrM5tFZXUv0",
+        "mimeType": "image/png",
+        "width": 2448,
+        "height": 3264,
+        "toolName": "edit_image",
+        "stepId": "edit",
+        "metadata": {
+          "modelId": "gpt-image-2.6-sunburst",
+          "projectId": "1C9D0395-63F2-4100-A3C7-55288AD03A25"
+        }
+      }
+    ],
+    "timestamps": {
+      "createdAt": "2026-12-29T19:01:35.291Z",
+      "updatedAt": "2026-12-29T19:02:14.629Z",
+      "completedAt": "2026-12-29T19:02:14.623Z"
+    },
+    "quality": {
+      "postflightAudits": [
+        {
+          "id": "audit_wf_durable_workflow_b63aa3f6-1b41-4cc9-8c6e-ae3bf4799705_edit_0",
+          "workflowId": "wf_durable_workflow_b63aa3f6-1b41-4cc9-8c6e-ae3bf4799705",
+          "stepId": "edit",
+          "timestamp": "2026-12-29T19:02:14.616Z",
+          "ok": true,
+          "expectedCount": 1,
+          "producedCount": 1,
+          "fatalIssues": [],
+          "minorIssues": [],
+          "warnings": [
+            "audit_rules_applied:1/1"
+          ]
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "edit",
+      "workflowId": "wf_durable_workflow_b63aa3f6-1b41-4cc9-8c6e-ae3bf4799705",
+      "sequence": 0,
+      "status": "completed",
+      "backbone": {
+        "schemaVersion": "2026-07-18.1",
+        "modelKnowledgeVersion": "2026-07-18.1",
+        "routingPolicyVersion": "2026-04-27.1"
+      },
+      "implementation": {
+        "runtime": "sogni-api",
+        "version": "adc0b2e07de0-20261229T045516Z"
+      },
+      "tool": {
+        "name": "edit_image",
+        "schemaVersion": "2026-07-18.1"
+      },
+      "input": {
+        "arguments": {
+          "prompt": "Edit picture 1 into the backside of this same Crude Character card.\n\nPicture 1 is the accepted Crude Character front. Keep that outer frame: same silhouette, same thin rails, same worn olive-green rusted Crude metal.\n\nPicture 2 is a Plain backside. Use picture 2 only as the back layout: one open interior, no splits, no corner hardware.\n\nThe back must have:\n- the same outer Crude rails and wear as picture 1\n- one continuous empty interior\n- no name window\n- no art window\n- no rules window\n- no spacer\n- no XP housing\n- no static plaque\n- no leftover circle\n\nKeep the background outside the card transparent if possible.\nNo text, no numbers, no rivets, no tape.\n",
+          "model": "gpt-image-2.6-sunburst",
+          "sourceImageIndex": 0,
+          "width": 2448,
+          "height": 3264,
+          "outputFormat": "png",
+          "gptImageQuality": "high",
+          "gptImageComplexity": "high",
+          "gptImageBackground": "transparent"
+        },
+        "normalizedArguments": {
+          "prompt": "Edit picture 1 into the backside of this same Crude Character card.\n\nPicture 1 is the accepted Crude Character front. Keep that outer frame: same silhouette, same thin rails, same worn olive-green rusted Crude metal.\n\nPicture 2 is a Plain backside. Use picture 2 only as the back layout: one open interior, no splits, no corner hardware.\n\nThe back must have:\n- the same outer Crude rails and wear as picture 1\n- one continuous empty interior\n- no name window\n- no art window\n- no rules window\n- no spacer\n- no XP housing\n- no static plaque\n- no leftover circle\n\nKeep the background outside the card transparent if possible.\nNo text, no numbers, no rivets, no tape.\n",
+          "model": "gpt-image-2.6-sunburst",
+          "sourceImageIndex": 0,
+          "width": 2448,
+          "height": 3264,
+          "outputFormat": "png",
+          "gptImageQuality": "high",
+          "gptImageComplexity": "high",
+          "gptImageBackground": "transparent",
+          "numberOfMedia": 1,
+          "tokenType": "spark"
+        }
+      },
+      "generation": {
+        "selectedModel": "gpt-image-2.6-sunburst",
+        "params": {
+          "type": "image",
+          "modelId": "gpt-image-2.6-sunburst",
+          "positivePrompt": "Edit picture 1 into the backside of this same Crude Character card.\n\nPicture 1 is the accepted Crude Character front. Keep that outer frame: same silhouette, same thin rails, same worn olive-green rusted Crude metal.\n\nPicture 2 is a Plain backside. Use picture 2 only as the back layout: one open interior, no splits, no corner hardware.\n\nThe back must have:\n- the same outer Crude rails and wear as picture 1\n- one continuous empty interior\n- no name window\n- no art window\n- no rules window\n- no spacer\n- no XP housing\n- no static plaque\n- no leftover circle\n\nKeep the background outside the card transparent if possible.\nNo text, no numbers, no rivets, no tape.\n",
+          "numberOfMedia": 1,
+          "width": 2448,
+          "height": 3264,
+          "contextImages": [
+            "[Blob]"
+          ],
+          "gptImageQuality": "high",
+          "gptImageBackground": "transparent",
+          "gptImageComplexity": "high",
+          "outputFormat": "png",
+          "steps": 1,
+          "guidance": 1,
+          "numberOfPreviews": 0,
+          "tokenType": "spark"
+        }
+      },
+      "routing": {
+        "selectedBy": "requested-or-fallback",
+        "reasons": [
+          "requested model \"gpt-image-2.6-sunburst\" resolved to \"gpt-image-2.6-sunburst\""
+        ],
+        "alternatives": [
+          {
+            "modelId": "gpt-image-2.6-sunburst",
+            "available": true,
+            "reason": "executed model"
+          }
+        ]
+      },
+      "cost": {
+        "estimate": {
+          "costClass": "image.standard",
+          "unit": "image",
+          "quantity": 1
+        },
+        "actual": {
+          "authority": "sogni-api",
+          "status": "available",
+          "projectId": "1C9D0395-63F2-4100-A3C7-55288AD03A25",
+          "project": {
+            "source": "sogni-project",
+            "projectId": "1C9D0395-63F2-4100-A3C7-55288AD03A25",
+            "projectSID": 44509959,
+            "status": "completed",
+            "reason": "allJobsCompleted",
+            "network": "fast",
+            "tokenType": "spark",
+            "provider": "etherlink",
+            "txId": "1798570896762-0",
+            "costEstimate": {
+              "rate": {
+                "costPerBaseHQRenderInUSD": "0.005",
+                "marketUSDPriceSogni": "0.005706",
+                "network": "fast",
+                "networkCostMultiplier": "1"
+              },
+              "quote": {
+                "model": {
+                  "weight": "0.695249130938586326"
+                },
+                "job": {
+                  "costInRenderSec": "60",
+                  "costInUSD": "0.19087894",
+                  "costInToken": "38.175788",
+                  "costInSpark": "38.175788",
+                  "costInSogni": "33.45232036452856642",
+                  "calculatedStepCount": 1
+                },
+                "project": {
+                  "costInRenderSec": "60",
+                  "costInUSD": "0.19087894",
+                  "costInToken": "38.175788",
+                  "costInSpark": "38.175788",
+                  "costInSogni": "33.45232036452856642"
+                }
+              }
+            },
+            "costActual": {
+              "costInRenderSec": "60",
+              "costInUSD": "0.188821429999999999",
+              "costInToken": "37.764285999999999998",
+              "costInSpark": "37.764285999999999998",
+              "costInSogni": "33.091733263231685942"
+            },
+            "completedWorkerJobs": [
+              {
+                "id": "1C9D0395-63F2-4100-A3C7-55288AD03A25-0",
+                "SID": "44509959-1",
+                "network": "fast",
+                "costActual": {
+                  "costInRenderSec": "60",
+                  "costInUSD": "0.188821429999999999",
+                  "costInToken": "37.764285999999999998",
+                  "costInSpark": "37.764285999999999998",
+                  "costInSogni": "33.091733263231685942"
+                }
+              }
+            ]
+          },
+          "settlement": {
+            "status": "project-cost-actual-available",
+            "source": "sogni-project",
+            "txId": "1798570896762-0",
+            "tokenType": "spark",
+            "provider": "etherlink"
+          }
+        }
+      },
+      "artifacts": [
+        {
+          "id": "art_wf_durable_workflow_b63aa3f6-1b41-4cc9-8c6e-ae3bf4799705_edit_1",
+          "kind": "image",
+          "url": "https://media.sogni.ai/vendor/openai/gpt-image-2/2026-12-29/1C9D0395-63F2-4100-A3C7-55288AD03A25-0.png?verify=1798502400-9Zl-SFUbYSJY-eNA6HgQwRITdORZyu4whrM5tFZXUv0",
+          "mimeType": "image/png",
+          "width": 2448,
+          "height": 3264,
+          "toolName": "edit_image",
+          "stepId": "edit",
+          "metadata": {
+            "modelId": "gpt-image-2.6-sunburst",
+            "projectId": "1C9D0395-63F2-4100-A3C7-55288AD03A25"
+          }
+        }
+      ],
+      "idempotencyKey": "wf_durable_workflow_b63aa3f6-1b41-4cc9-8c6e-ae3bf4799705:edit:v1",
+      "retry": {
+        "count": 0,
+        "classification": "none"
+      },
+      "timestamps": {
+        "createdAt": "2026-12-29T19:02:14.607Z",
+        "updatedAt": "2026-12-29T19:02:14.607Z",
+        "completedAt": "2026-12-29T19:02:14.607Z"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt_wf_durable_workflow_b63aa3f6-1b41-4cc9-8c6e-ae3bf4799705_lease_lease_wf_durable_workflow_b63aa3f6-1b41-4cc9-8c6e-ae3bf4799705_d4fd9d89-ecf0-4122-a35e-d1687153bcc8",
+      "workflowId": "wf_durable_workflow_b63aa3f6-1b41-4cc9-8c6e-ae3bf4799705",
+      "sequence": 0,
+      "timestamp": "2026-12-29T19:01:35.301Z",
+      "type": "workflow_progress",
+      "status": "running",
+      "message": "Workflow lease acquired by executor",
+      "data": {
+        "leaseId": "lease_wf_durable_workflow_b63aa3f6-1b41-4cc9-8c6e-ae3bf4799705_d4fd9d89-ecf0-4122-a35e-d1687153bcc8",
+        "ownerId": "sogni-api:local:2432446",
+        "expiresAt": "2026-12-29T19:03:35.301Z",
+        "recovering": false
+      }
+    },
+    {
+      "id": "evt_edit_started",
+      "workflowId": "wf_durable_workflow_b63aa3f6-1b41-4cc9-8c6e-ae3bf4799705",
+      "sequence": 0,
+      "timestamp": "2026-12-29T19:02:14.607Z",
+      "type": "step_started",
+      "status": "running",
+      "message": "Executing edit_image",
+      "data": {
+        "stepId": "edit",
+        "toolName": "edit_image"
+      }
+    },
+    {
+      "id": "evt_edit_completed",
+      "workflowId": "wf_durable_workflow_b63aa3f6-1b41-4cc9-8c6e-ae3bf4799705",
+      "sequence": 1,
+      "timestamp": "2026-12-29T19:02:14.607Z",
+      "type": "step_completed",
+      "status": "completed",
+      "message": "Completed edit_image",
+      "data": {
+        "stepId": "edit",
+        "toolName": "edit_image",
+        "artifactIds": [
+          "art_wf_durable_workflow_b63aa3f6-1b41-4cc9-8c6e-ae3bf4799705_edit_1"
+        ],
+        "billingPreview": {
+          "authority": "sogni-api",
+          "status": "available",
+          "source": "sdk-estimate-cost",
+          "requested": {
+            "model": "gpt-image-2.6-sunburst",
+            "imageCount": 1,
+            "stepCount": 1,
+            "previewCount": 0,
+            "cnEnabled": false,
+            "startingImageStrength": null,
+            "tokenType": "spark",
+            "network": "fast",
+            "guidance": 1,
+            "contextImages": 1,
+            "width": 2448,
+            "height": 3264,
+            "gptImageQuality": "high",
+            "outputFormat": "png",
+            "gptImageComplexity": "high"
+          },
+          "quote": {
+            "token": "39.87424",
+            "usd": "0.1993712"
+          }
+        },
+        "billingActual": {
+          "authority": "sogni-api",
+          "status": "available",
+          "projectId": "1C9D0395-63F2-4100-A3C7-55288AD03A25",
+          "project": {
+            "source": "sogni-project",
+            "projectId": "1C9D0395-63F2-4100-A3C7-55288AD03A25",
+            "projectSID": 44509959,
+            "status": "completed",
+            "reason": "allJobsCompleted",
+            "network": "fast",
+            "tokenType": "spark",
+            "provider": "etherlink",
+            "txId": "1798570896762-0",
+            "costEstimate": {
+              "rate": {
+                "costPerBaseHQRenderInUSD": "0.005",
+                "marketUSDPriceSogni": "0.005706",
+                "network": "fast",
+                "networkCostMultiplier": "1"
+              },
+              "quote": {
+                "model": {
+                  "weight": "0.695249130938586326"
+                },
+                "job": {
+                  "costInRenderSec": "60",
+                  "costInUSD": "0.19087894",
+                  "costInToken": "38.175788",
+                  "costInSpark": "38.175788",
+                  "costInSogni": "33.45232036452856642",
+                  "calculatedStepCount": 1
+                },
+                "project": {
+                  "costInRenderSec": "60",
+                  "costInUSD": "0.19087894",
+                  "costInToken": "38.175788",
+                  "costInSpark": "38.175788",
+                  "costInSogni": "33.45232036452856642"
+                }
+              }
+            },
+            "costActual": {
+              "costInRenderSec": "60",
+              "costInUSD": "0.188821429999999999",
+              "costInToken": "37.764285999999999998",
+              "costInSpark": "37.764285999999999998",
+              "costInSogni": "33.091733263231685942"
+            },
+            "completedWorkerJobs": [
+              {
+                "id": "1C9D0395-63F2-4100-A3C7-55288AD03A25-0",
+                "SID": "44509959-1",
+                "network": "fast",
+                "costActual": {
+                  "costInRenderSec": "60",
+                  "costInUSD": "0.188821429999999999",
+                  "costInToken": "37.764285999999999998",
+                  "costInSpark": "37.764285999999999998",
+                  "costInSogni": "33.091733263231685942"
+                }
+              }
+            ]
+          },
+          "settlement": {
+            "status": "project-cost-actual-available",
+            "source": "sogni-project",
+            "txId": "1798570896762-0",
+            "tokenType": "spark",
+            "provider": "etherlink"
+          }
+        }
+      }
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "art_wf_durable_workflow_b63aa3f6-1b41-4cc9-8c6e-ae3bf4799705_edit_1",
+      "kind": "image",
+      "url": "https://media.sogni.ai/vendor/openai/gpt-image-2/2026-12-29/1C9D0395-63F2-4100-A3C7-55288AD03A25-0.png?verify=1798502400-9Zl-SFUbYSJY-eNA6HgQwRITdORZyu4whrM5tFZXUv0",
+      "mimeType": "image/png",
+      "width": 2448,
+      "height": 3264,
+      "toolName": "edit_image",
+      "stepId": "edit",
+      "metadata": {
+        "modelId": "gpt-image-2.6-sunburst",
+        "projectId": "1C9D0395-63F2-4100-A3C7-55288AD03A25"
+      }
+    }
+  ],
+  "billingPreviews": [
+    {
+      "id": "edit",
+      "authority": "sogni-api",
+      "estimate": {
+        "costClass": "image.standard",
+        "unit": "image",
+        "quantity": 1
+      },
+      "preview": {
+        "authority": "sogni-api",
+        "status": "available",
+        "source": "sdk-estimate-cost",
+        "requested": {
+          "model": "gpt-image-2.6-sunburst",
+          "imageCount": 1,
+          "stepCount": 1,
+          "previewCount": 0,
+          "cnEnabled": false,
+          "startingImageStrength": null,
+          "tokenType": "spark",
+          "network": "fast",
+          "guidance": 1,
+          "contextImages": 1,
+          "width": 2448,
+          "height": 3264,
+          "gptImageQuality": "high",
+          "outputFormat": "png",
+          "gptImageComplexity": "high"
+        },
+        "quote": {
+          "token": "39.87424",
+          "usd": "0.1993712"
+        }
+      },
+      "actual": {
+        "authority": "sogni-api",
+        "status": "available",
+        "projectId": "1C9D0395-63F2-4100-A3C7-55288AD03A25",
+        "project": {
+          "source": "sogni-project",
+          "projectId": "1C9D0395-63F2-4100-A3C7-55288AD03A25",
+          "projectSID": 44509959,
+          "status": "completed",
+          "reason": "allJobsCompleted",
+          "network": "fast",
+          "tokenType": "spark",
+          "provider": "etherlink",
+          "txId": "1798570896762-0",
+          "costEstimate": {
+            "rate": {
+              "costPerBaseHQRenderInUSD": "0.005",
+              "marketUSDPriceSogni": "0.005706",
+              "network": "fast",
+              "networkCostMultiplier": "1"
+            },
+            "quote": {
+              "model": {
+                "weight": "0.695249130938586326"
+              },
+              "job": {
+                "costInRenderSec": "60",
+                "costInUSD": "0.19087894",
+                "costInToken": "38.175788",
+                "costInSpark": "38.175788",
+                "costInSogni": "33.45232036452856642",
+                "calculatedStepCount": 1
+              },
+              "project": {
+                "costInRenderSec": "60",
+                "costInUSD": "0.19087894",
+                "costInToken": "38.175788",
+                "costInSpark": "38.175788",
+                "costInSogni": "33.45232036452856642"
+              }
+            }
+          },
+          "costActual": {
+            "costInRenderSec": "60",
+            "costInUSD": "0.188821429999999999",
+            "costInToken": "37.764285999999999998",
+            "costInSpark": "37.764285999999999998",
+            "costInSogni": "33.091733263231685942"
+          },
+          "completedWorkerJobs": [
+            {
+              "id": "1C9D0395-63F2-4100-A3C7-55288AD03A25-0",
+              "SID": "44509959-1",
+              "network": "fast",
+              "costActual": {
+                "costInRenderSec": "60",
+                "costInUSD": "0.188821429999999999",
+                "costInToken": "37.764285999999999998",
+                "costInSpark": "37.764285999999999998",
+                "costInSogni": "33.091733263231685942"
+              }
+            }
+          ]
+        },
+        "settlement": {
+          "status": "project-cost-actual-available",
+          "source": "sogni-project",
+          "txId": "1798570896762-0",
+          "tokenType": "spark",
+          "provider": "etherlink"
+        }
+      }
+    }
+  ],
+  "dispatchLedgerVersion": 1,
+  "createTime": 1798570895293,
+  "updateTime": 1798570934629,
+  "dispatchLedger": [
+    {
+      "entryId": "edit:1:6366c3b5-f36a-49bf-87fd-1df8b1dcca0e",
+      "toolCallId": "wf_durable_workflow_b63aa3f6-1b41-4cc9-8c6e-ae3bf4799705_edit",
+      "toolName": "edit_image",
+      "stepId": "edit",
+      "attempt": 1,
+      "state": "resolved",
+      "projectIds": [
+        "1C9D0395-63F2-4100-A3C7-55288AD03A25"
+      ],
+      "appSource": "beyond-the-end-art-pipe",
+      "createdAt": 1798570895414,
+      "updatedAt": 1798570934613,
+      "createStartedAt": 1798570895720,
+      "result": {
+        "content": "{\"success\":true,\"message\":\"Successfully generated 1 image using gpt-image-2.6-sunburst. The result is already displayed to the user. Do NOT include any URLs or links in your response.\",\"mediaType\":\"image\",\"resultCount\":1,\"startIndex\":0,\"indices\":[0]}",
+        "mediaUrls": [
+          {
+            "url": "https://media.sogni.ai/vendor/openai/gpt-image-2/2026-12-29/1C9D0395-63F2-4100-A3C7-55288AD03A25-0.png?verify=1798502400-9Zl-SFUbYSJY-eNA6HgQwRITdORZyu4whrM5tFZXUv0",
+            "mediaType": "image",
+            "width": 2448,
+            "height": 3264,
+            "modelKey": "gpt-image-2.6-sunburst",
+            "modelDisplayName": "GPT Image 2.6 Sunburst",
+            "toolName": "edit_image"
+          }
+        ],
+        "creativeAgent": {
+          "workflowId": "wf_durable_workflow_b63aa3f6-1b41-4cc9-8c6e-ae3bf4799705",
+          "status": "completed",
+          "step": {
+            "id": "edit",
+            "workflowId": "wf_durable_workflow_b63aa3f6-1b41-4cc9-8c6e-ae3bf4799705",
+            "sequence": 0,
+            "status": "completed",
+            "backbone": {
+              "schemaVersion": "2026-07-18.1",
+              "modelKnowledgeVersion": "2026-07-18.1",
+              "routingPolicyVersion": "2026-04-27.1"
+            },
+            "implementation": {
+              "runtime": "sogni-api",
+              "version": "adc0b2e07de0-20261229T045516Z"
+            },
+            "tool": {
+              "name": "edit_image",
+              "schemaVersion": "2026-07-18.1"
+            },
+            "input": {
+              "arguments": {
+                "prompt": "Edit picture 1 into the backside of this same Crude Character card.\n\nPicture 1 is the accepted Crude Character front. Keep that outer frame: same silhouette, same thin rails, same worn olive-green rusted Crude metal.\n\nPicture 2 is a Plain backside. Use picture 2 only as the back layout: one open interior, no splits, no corner hardware.\n\nThe back must have:\n- the same outer Crude rails and wear as picture 1\n- one continuous empty interior\n- no name window\n- no art window\n- no rules window\n- no spacer\n- no XP housing\n- no static plaque\n- no leftover circle\n\nKeep the background outside the card transparent if possible.\nNo text, no numbers, no rivets, no tape.\n",
+                "model": "gpt-image-2.6-sunburst",
+                "sourceImageIndex": 0,
+                "width": 2448,
+                "height": 3264,
+                "outputFormat": "png",
+                "gptImageQuality": "high",
+                "gptImageComplexity": "high",
+                "gptImageBackground": "transparent"
+              },
+              "normalizedArguments": {
+                "prompt": "Edit picture 1 into the backside of this same Crude Character card.\n\nPicture 1 is the accepted Crude Character front. Keep that outer frame: same silhouette, same thin rails, same worn olive-green rusted Crude metal.\n\nPicture 2 is a Plain backside. Use picture 2 only as the back layout: one open interior, no splits, no corner hardware.\n\nThe back must have:\n- the same outer Crude rails and wear as picture 1\n- one continuous empty interior\n- no name window\n- no art window\n- no rules window\n- no spacer\n- no XP housing\n- no static plaque\n- no leftover circle\n\nKeep the background outside the card transparent if possible.\nNo text, no numbers, no rivets, no tape.\n",
+                "model": "gpt-image-2.6-sunburst",
+                "sourceImageIndex": 0,
+                "width": 2448,
+                "height": 3264,
+                "outputFormat": "png",
+                "gptImageQuality": "high",
+                "gptImageComplexity": "high",
+                "gptImageBackground": "transparent",
+                "numberOfMedia": 1,
+                "tokenType": "spark"
+              }
+            },
+            "generation": {
+              "selectedModel": "gpt-image-2.6-sunburst",
+              "params": {
+                "type": "image",
+                "modelId": "gpt-image-2.6-sunburst",
+                "positivePrompt": "Edit picture 1 into the backside of this same Crude Character card.\n\nPicture 1 is the accepted Crude Character front. Keep that outer frame: same silhouette, same thin rails, same worn olive-green rusted Crude metal.\n\nPicture 2 is a Plain backside. Use picture 2 only as the back layout: one open interior, no splits, no corner hardware.\n\nThe back must have:\n- the same outer Crude rails and wear as picture 1\n- one continuous empty interior\n- no name window\n- no art window\n- no rules window\n- no spacer\n- no XP housing\n- no static plaque\n- no leftover circle\n\nKeep the background outside the card transparent if possible.\nNo text, no numbers, no rivets, no tape.\n",
+                "numberOfMedia": 1,
+                "width": 2448,
+                "height": 3264,
+                "contextImages": [
+                  "[Blob]"
+                ],
+                "gptImageQuality": "high",
+                "gptImageBackground": "transparent",
+                "gptImageComplexity": "high",
+                "outputFormat": "png",
+                "steps": 1,
+                "guidance": 1,
+                "numberOfPreviews": 0,
+                "tokenType": "spark"
+              }
+            },
+            "routing": {
+              "selectedBy": "requested-or-fallback",
+              "reasons": [
+                "requested model \"gpt-image-2.6-sunburst\" resolved to \"gpt-image-2.6-sunburst\""
+              ],
+              "alternatives": [
+                {
+                  "modelId": "gpt-image-2.6-sunburst",
+                  "available": true,
+                  "reason": "executed model"
+                }
+              ]
+            },
+            "cost": {
+              "estimate": {
+                "costClass": "image.standard",
+                "unit": "image",
+                "quantity": 1
+              },
+              "actual": {
+                "authority": "sogni-api",
+                "status": "available",
+                "projectId": "1C9D0395-63F2-4100-A3C7-55288AD03A25",
+                "project": {
+                  "source": "sogni-project",
+                  "projectId": "1C9D0395-63F2-4100-A3C7-55288AD03A25",
+                  "projectSID": 44509959,
+                  "status": "completed",
+                  "reason": "allJobsCompleted",
+                  "network": "fast",
+                  "tokenType": "spark",
+                  "provider": "etherlink",
+                  "txId": "1798570896762-0",
+                  "costEstimate": {
+                    "rate": {
+                      "costPerBaseHQRenderInUSD": "0.005",
+                      "marketUSDPriceSogni": "0.005706",
+                      "network": "fast",
+                      "networkCostMultiplier": "1"
+                    },
+                    "quote": {
+                      "model": {
+                        "weight": "0.695249130938586326"
+                      },
+                      "job": {
+                        "costInRenderSec": "60",
+                        "costInUSD": "0.19087894",
+                        "costInToken": "38.175788",
+                        "costInSpark": "38.175788",
+                        "costInSogni": "33.45232036452856642",
+                        "calculatedStepCount": 1
+                      },
+                      "project": {
+                        "costInRenderSec": "60",
+                        "costInUSD": "0.19087894",
+                        "costInToken": "38.175788",
+                        "costInSpark": "38.175788",
+                        "costInSogni": "33.45232036452856642"
+                      }
+                    }
+                  },
+                  "costActual": {
+                    "costInRenderSec": "60",
+                    "costInUSD": "0.188821429999999999",
+                    "costInToken": "37.764285999999999998",
+                    "costInSpark": "37.764285999999999998",
+                    "costInSogni": "33.091733263231685942"
+                  },
+                  "completedWorkerJobs": [
+                    {
+                      "id": "1C9D0395-63F2-4100-A3C7-55288AD03A25-0",
+                      "SID": "44509959-1",
+                      "network": "fast",
+                      "costActual": {
+                        "costInRenderSec": "60",
+                        "costInUSD": "0.188821429999999999",
+                        "costInToken": "37.764285999999999998",
+                        "costInSpark": "37.764285999999999998",
+                        "costInSogni": "33.091733263231685942"
+                      }
+                    }
+                  ]
+                },
+                "settlement": {
+                  "status": "project-cost-actual-available",
+                  "source": "sogni-project",
+                  "txId": "1798570896762-0",
+                  "tokenType": "spark",
+                  "provider": "etherlink"
+                }
+              }
+            },
+            "artifacts": [
+              {
+                "id": "art_wf_durable_workflow_b63aa3f6-1b41-4cc9-8c6e-ae3bf4799705_edit_1",
+                "kind": "image",
+                "url": "https://media.sogni.ai/vendor/openai/gpt-image-2/2026-12-29/1C9D0395-63F2-4100-A3C7-55288AD03A25-0.png?verify=1798502400-9Zl-SFUbYSJY-eNA6HgQwRITdORZyu4whrM5tFZXUv0",
+                "mimeType": "image/png",
+                "width": 2448,
+                "height": 3264,
+                "toolName": "edit_image",
+                "stepId": "edit",
+                "metadata": {
+                  "modelId": "gpt-image-2.6-sunburst",
+                  "projectId": "1C9D0395-63F2-4100-A3C7-55288AD03A25"
+                }
+              }
+            ],
+            "idempotencyKey": "wf_durable_workflow_b63aa3f6-1b41-4cc9-8c6e-ae3bf4799705:edit:v1",
+            "retry": {
+              "count": 0,
+              "classification": "none"
+            },
+            "timestamps": {
+              "createdAt": "2026-12-29T19:02:14.607Z",
+              "updatedAt": "2026-12-29T19:02:14.607Z",
+              "completedAt": "2026-12-29T19:02:14.607Z"
+            }
+          },
+          "events": [
+            {
+              "id": "evt_edit_started",
+              "workflowId": "wf_durable_workflow_b63aa3f6-1b41-4cc9-8c6e-ae3bf4799705",
+              "sequence": 0,
+              "timestamp": "2026-12-29T19:02:14.607Z",
+              "type": "step_started",
+              "status": "running",
+              "message": "Executing edit_image",
+              "data": {
+                "stepId": "edit",
+                "toolName": "edit_image"
+              }
+            },
+            {
+              "id": "evt_edit_completed",
+              "workflowId": "wf_durable_workflow_b63aa3f6-1b41-4cc9-8c6e-ae3bf4799705",
+              "sequence": 1,
+              "timestamp": "2026-12-29T19:02:14.607Z",
+              "type": "step_completed",
+              "status": "completed",
+              "message": "Completed edit_image",
+              "data": {
+                "stepId": "edit",
+                "toolName": "edit_image",
+                "artifactIds": [
+                  "art_wf_durable_workflow_b63aa3f6-1b41-4cc9-8c6e-ae3bf4799705_edit_1"
+                ],
+                "billingPreview": {
+                  "authority": "sogni-api",
+                  "status": "available",
+                  "source": "sdk-estimate-cost",
+                  "requested": {
+                    "model": "gpt-image-2.6-sunburst",
+                    "imageCount": 1,
+                    "stepCount": 1,
+                    "previewCount": 0,
+                    "cnEnabled": false,
+                    "tokenType": "spark",
+                    "network": "fast",
+                    "guidance": 1,
+                    "contextImages": 1,
+                    "width": 2448,
+                    "height": 3264,
+                    "gptImageQuality": "high",
+                    "outputFormat": "png",
+                    "gptImageComplexity": "high"
+                  },
+                  "quote": {
+                    "token": "39.87424",
+                    "usd": "0.1993712"
+                  }
+                },
+                "billingActual": {
+                  "authority": "sogni-api",
+                  "status": "available",
+                  "projectId": "1C9D0395-63F2-4100-A3C7-55288AD03A25",
+                  "project": {
+                    "source": "sogni-project",
+                    "projectId": "1C9D0395-63F2-4100-A3C7-55288AD03A25",
+                    "projectSID": 44509959,
+                    "status": "completed",
+                    "reason": "allJobsCompleted",
+                    "network": "fast",
+                    "tokenType": "spark",
+                    "provider": "etherlink",
+                    "txId": "1798570896762-0",
+                    "costEstimate": {
+                      "rate": {
+                        "costPerBaseHQRenderInUSD": "0.005",
+                        "marketUSDPriceSogni": "0.005706",
+                        "network": "fast",
+                        "networkCostMultiplier": "1"
+                      },
+                      "quote": {
+                        "model": {
+                          "weight": "0.695249130938586326"
+                        },
+                        "job": {
+                          "costInRenderSec": "60",
+                          "costInUSD": "0.19087894",
+                          "costInToken": "38.175788",
+                          "costInSpark": "38.175788",
+                          "costInSogni": "33.45232036452856642",
+                          "calculatedStepCount": 1
+                        },
+                        "project": {
+                          "costInRenderSec": "60",
+                          "costInUSD": "0.19087894",
+                          "costInToken": "38.175788",
+                          "costInSpark": "38.175788",
+                          "costInSogni": "33.45232036452856642"
+                        }
+                      }
+                    },
+                    "costActual": {
+                      "costInRenderSec": "60",
+                      "costInUSD": "0.188821429999999999",
+                      "costInToken": "37.764285999999999998",
+                      "costInSpark": "37.764285999999999998",
+                      "costInSogni": "33.091733263231685942"
+                    },
+                    "completedWorkerJobs": [
+                      {
+                        "id": "1C9D0395-63F2-4100-A3C7-55288AD03A25-0",
+                        "SID": "44509959-1",
+                        "network": "fast",
+                        "costActual": {
+                          "costInRenderSec": "60",
+                          "costInUSD": "0.188821429999999999",
+                          "costInToken": "37.764285999999999998",
+                          "costInSpark": "37.764285999999999998",
+                          "costInSogni": "33.091733263231685942"
+                        }
+                      }
+                    ]
+                  },
+                  "settlement": {
+                    "status": "project-cost-actual-available",
+                    "source": "sogni-project",
+                    "txId": "1798570896762-0",
+                    "tokenType": "spark",
+                    "provider": "etherlink"
+                  }
+                }
+              }
+            }
+          ],
+          "artifacts": [
+            {
+              "id": "art_wf_durable_workflow_b63aa3f6-1b41-4cc9-8c6e-ae3bf4799705_edit_1",
+              "kind": "image",
+              "url": "https://media.sogni.ai/vendor/openai/gpt-image-2/2026-12-29/1C9D0395-63F2-4100-A3C7-55288AD03A25-0.png?verify=1798502400-9Zl-SFUbYSJY-eNA6HgQwRITdORZyu4whrM5tFZXUv0",
+              "mimeType": "image/png",
+              "width": 2448,
+              "height": 3264,
+              "toolName": "edit_image",
+              "stepId": "edit",
+              "metadata": {
+                "modelId": "gpt-image-2.6-sunburst",
+                "projectId": "1C9D0395-63F2-4100-A3C7-55288AD03A25"
+              }
+            }
+          ],
+          "billingPreview": {
+            "authority": "sogni-api",
+            "estimate": {
+              "costClass": "image.standard",
+              "unit": "image",
+              "quantity": 1
+            },
+            "preview": {
+              "authority": "sogni-api",
+              "status": "available",
+              "source": "sdk-estimate-cost",
+              "requested": {
+                "model": "gpt-image-2.6-sunburst",
+                "imageCount": 1,
+                "stepCount": 1,
+                "previewCount": 0,
+                "cnEnabled": false,
+                "tokenType": "spark",
+                "network": "fast",
+                "guidance": 1,
+                "contextImages": 1,
+                "width": 2448,
+                "height": 3264,
+                "gptImageQuality": "high",
+                "outputFormat": "png",
+                "gptImageComplexity": "high"
+              },
+              "quote": {
+                "token": "39.87424",
+                "usd": "0.1993712"
+              }
+            },
+            "actual": {
+              "authority": "sogni-api",
+              "status": "available",
+              "projectId": "1C9D0395-63F2-4100-A3C7-55288AD03A25",
+              "project": {
+                "source": "sogni-project",
+                "projectId": "1C9D0395-63F2-4100-A3C7-55288AD03A25",
+                "projectSID": 44509959,
+                "status": "completed",
+                "reason": "allJobsCompleted",
+                "network": "fast",
+                "tokenType": "spark",
+                "provider": "etherlink",
+                "txId": "1798570896762-0",
+                "costEstimate": {
+                  "rate": {
+                    "costPerBaseHQRenderInUSD": "0.005",
+                    "marketUSDPriceSogni": "0.005706",
+                    "network": "fast",
+                    "networkCostMultiplier": "1"
+                  },
+                  "quote": {
+                    "model": {
+                      "weight": "0.695249130938586326"
+                    },
+                    "job": {
+                      "costInRenderSec": "60",
+                      "costInUSD": "0.19087894",
+                      "costInToken": "38.175788",
+                      "costInSpark": "38.175788",
+                      "costInSogni": "33.45232036452856642",
+                      "calculatedStepCount": 1
+                    },
+                    "project": {
+                      "costInRenderSec": "60",
+                      "costInUSD": "0.19087894",
+                      "costInToken": "38.175788",
+                      "costInSpark": "38.175788",
+                      "costInSogni": "33.45232036452856642"
+                    }
+                  }
+                },
+                "costActual": {
+                  "costInRenderSec": "60",
+                  "costInUSD": "0.188821429999999999",
+                  "costInToken": "37.764285999999999998",
+                  "costInSpark": "37.764285999999999998",
+                  "costInSogni": "33.091733263231685942"
+                },
+                "completedWorkerJobs": [
+                  {
+                    "id": "1C9D0395-63F2-4100-A3C7-55288AD03A25-0",
+                    "SID": "44509959-1",
+                    "network": "fast",
+                    "costActual": {
+                      "costInRenderSec": "60",
+                      "costInUSD": "0.188821429999999999",
+                      "costInToken": "37.764285999999999998",
+                      "costInSpark": "37.764285999999999998",
+                      "costInSogni": "33.091733263231685942"
+                    }
+                  }
+                ]
+              },
+              "settlement": {
+                "status": "project-cost-actual-available",
+                "source": "sogni-project",
+                "txId": "1798570896762-0",
+                "tokenType": "spark",
+                "provider": "etherlink"
+              }
+            }
+          }
+        }
+      },
+      "checkpointed": true
+    }
+  ],
+  "billingPreview": {
+    "authority": "sogni-api",
+    "estimate": {
+      "costClass": "image.standard",
+      "unit": "image",
+      "quantity": 1
+    },
+    "preview": {
+      "authority": "sogni-api",
+      "status": "available",
+      "source": "sdk-estimate-cost",
+      "requested": {
+        "model": "gpt-image-2.6-sunburst",
+        "imageCount": 1,
+        "stepCount": 1,
+        "previewCount": 0,
+        "cnEnabled": false,
+        "tokenType": "spark",
+        "network": "fast",
+        "guidance": 1,
+        "contextImages": 1,
+        "width": 2448,
+        "height": 3264,
+        "gptImageQuality": "high",
+        "outputFormat": "png",
+        "gptImageComplexity": "high"
+      },
+      "quote": {
+        "token": "39.87424",
+        "usd": "0.1993712"
+      }
+    },
+    "actual": {
+      "authority": "sogni-api",
+      "status": "available",
+      "projectId": "1C9D0395-63F2-4100-A3C7-55288AD03A25",
+      "project": {
+        "source": "sogni-project",
+        "projectId": "1C9D0395-63F2-4100-A3C7-55288AD03A25",
+        "projectSID": 44509959,
+        "status": "completed",
+        "reason": "allJobsCompleted",
+        "network": "fast",
+        "tokenType": "spark",
+        "provider": "etherlink",
+        "txId": "1798570896762-0",
+        "costEstimate": {
+          "rate": {
+            "costPerBaseHQRenderInUSD": "0.005",
+            "marketUSDPriceSogni": "0.005706",
+            "network": "fast",
+            "networkCostMultiplier": "1"
+          },
+          "quote": {
+            "model": {
+              "weight": "0.695249130938586326"
+            },
+            "job": {
+              "costInRenderSec": "60",
+              "costInUSD": "0.19087894",
+              "costInToken": "38.175788",
+              "costInSpark": "38.175788",
+              "costInSogni": "33.45232036452856642",
+              "calculatedStepCount": 1
+            },
+            "project": {
+              "costInRenderSec": "60",
+              "costInUSD": "0.19087894",
+              "costInToken": "38.175788",
+              "costInSpark": "38.175788",
+              "costInSogni": "33.45232036452856642"
+            }
+          }
+        },
+        "costActual": {
+          "costInRenderSec": "60",
+          "costInUSD": "0.188821429999999999",
+          "costInToken": "37.764285999999999998",
+          "costInSpark": "37.764285999999999998",
+          "costInSogni": "33.091733263231685942"
+        },
+        "completedWorkerJobs": [
+          {
+            "id": "1C9D0395-63F2-4100-A3C7-55288AD03A25-0",
+            "SID": "44509959-1",
+            "network": "fast",
+            "costActual": {
+              "costInRenderSec": "60",
+              "costInUSD": "0.188821429999999999",
+              "costInToken": "37.764285999999999998",
+              "costInSpark": "37.764285999999999998",
+              "costInSogni": "33.091733263231685942"
+            }
+          }
+        ]
+      },
+      "settlement": {
+        "status": "project-cost-actual-available",
+        "source": "sogni-project",
+        "txId": "1798570896762-0",
+        "tokenType": "spark",
+        "provider": "etherlink"
+      }
+    }
+  },
+  "quality": {
+    "postflightAudits": [
+      {
+        "id": "audit_wf_durable_workflow_b63aa3f6-1b41-4cc9-8c6e-ae3bf4799705_edit_0",
+        "workflowId": "wf_durable_workflow_b63aa3f6-1b41-4cc9-8c6e-ae3bf4799705",
+        "stepId": "edit",
+        "timestamp": "2026-12-29T19:02:14.616Z",
+        "ok": true,
+        "expectedCount": 1,
+        "producedCount": 1,
+        "fatalIssues": [],
+        "minorIssues": [],
+        "warnings": [
+          "audit_rules_applied:1/1"
+        ]
+      }
+    ]
+  }
+}

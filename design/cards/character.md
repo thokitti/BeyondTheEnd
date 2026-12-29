@@ -15,11 +15,13 @@ Characters are the **staffing currency** for production: a Location runs when a 
 
 **Same card type for everyone.** “Hero / leader” is a **tag** (or the starting character), not a separate species. Other characters are **sibling cards on the board** — never tucked into the leader as retinue.
 
-**Cards in cards:** open a character to see gear slots. An equipped [Item](item.md) sits in that person’s matching slot. Unequipped Items can stay on the mat, in hand, or in a haul stack — [item.md](item.md). A held Item can also drop onto a closed character and equip into the matching empty slot, the same way it would if that slot were open: the Item flies into the character. Hold a kit Item over a character whose matching slot is already filled to compare the two cards’ stats. The equipped card is marked (equipped). A missing stat compares as 0 and is colored from that. Dropping onto that filled slot swaps the Items: the Item that was inside slides straight out to the held Item’s start position, and once it is clear of the character the held Item drops in. **Field** and **Pasture** also open and hold up to **9** nested production cards — [location.md](location.md#nested). Other people stay flat on the mat.
+**Cards in cards:** open a character to see gear slots. An equipped [Item](item.md) sits in that person’s matching slot. Unequipped Items can stay on the mat, in hand, or in a haul stack — [item.md](item.md). A held Item can also drop onto a closed character and equip into the matching empty slot: the Item flies into the character. Dropping onto the open inventory plane equips the same way, and the Item drops into the matching slot. Hold a kit Item over a character whose matching slot is already filled to compare the two cards’ stats. The equipped card is marked (equipped). A missing stat compares as 0 and is colored from that. Dropping onto that filled slot swaps the Items: the Item that was inside slides straight out to the held Item’s start position, and once it is clear of the character or the open slot the held Item drops in. Same-caliber ammo is the exception: if the Ammo slot already holds 1 or 2 packs of that caliber, the drop stacks instead of swapping, up to **3** packs. **Field** and **Pasture** also open and hold up to **9** nested production cards — [location.md](location.md#nested). Other people stay flat on the mat.
 
 Frame: shared mat master, Character olive body, portrait window, name on top. Status mark (Leader / wanderer / …) can sit on that band later. Quality uses the same five steps as every other play card — [production.md](../production.md#progression--quality), [gui.md](../gui.md#card-chrome-shared). Live character frames follow character level. Working bands on the **1–60** ladder: **1–12** Crude, **13–24** Plain, **25–36** Good, **37–48** Superior, **49–60** Pristine. The Iron Man quality-ladder gallery faces keep a fixed tier so every frame can still be judged.
 
 Each character has a **level**. The face shows the metal level marker in the top-right corner, overlaying the frame and brushing the card edges. The metal housing wraps a cyan XP ring. The ring fills clockwise from the top as XP moves toward the next level. XP curve stays TBD. Demo faces use a working fill so the ring can be read. The four spawnable test characters pick frame quality from their authored levels. The kit-open mark is a larger 3×3 dot grid on the top-right of the portrait window. Each dot is one kit slot in the same order as the open plane: white when that slot is empty, blue halo when it is filled.
+
+The lower parchment is two rows of weapon-style stats: icon above, number below. Top row: **Health** and **Armor**. Bottom row: **Melee damage**, **Ranged damage**, and **Ranged ammo** while a ranged weapon is equipped. Health is `(Brawns + Health) × 12.5`. Armor is the sum of armor on every equipped item. Melee and ranged damage come from the equipped weapon in that slot, or 0 when the slot is empty. Ranged ammo shows the gun’s loaded shots as `loaded/capacity`, then the remaining rounds of packs that gun can fire, in parentheses. Packs of another caliber do not count. An empty loaded count or empty pack reserve paints that **0** in red.
 
 ---
 
@@ -57,6 +59,7 @@ Each character has a **level**. The face shows the metal level marker in the top
 - **Rules:**
   - **Placement = job.** On a Location’s **worker seat** (4 orthogonal) → can staff it. Adjacent to an unknown Event / Location → can explore. Next to a Cart / Pickup → can drive it. Elsewhere → guard, idle, or other board roles.
   - **Order to fight, explore, or use a special**; **stay on a worker seat, free to work**, to produce while the clock runs.
+  - Personal timed jobs such as attack, reload, healing apply time, and rest recovery show the shared radial overlay on the character picture — [clock.md](../clock.md#timed-job-overlay).
   - **One job at a time:** work, fight, explore, or engineer a plan. Moving them is the assignment.
   - **Explore:** stand adjacent until the timer finishes. Leaving the seat **resets** the timer — [gameplay.md](../gameplay.md#board-verbs).
   - **Ranged** can reach over multiple fields; **melee** is adjacent — [gameplay.md](../gameplay.md#board-verbs).
@@ -112,6 +115,7 @@ Outside the named parameters.
 ### 3.1 HP
 
 - Current / max pool. Wounded / downed thresholds drive staffing and lose checks.
+- Max HP is `(Brawns + Health) × 12.5`. The closed face prints that pool as **Health**.
 - Not a “build” param like Melee; it changes in play.
 - Optional later: max HP nudged by traits or gear — not required for MVP.
 - Healing cards restore HP by **heal value** after **apply time** — [item.md](item.md#11-healing). Rest recovery stays the current wounded rule until a later call joins the two.
@@ -136,7 +140,7 @@ Outside the named parameters.
 
 ## 4. Loadout slots
 
-Open the character → nine [Item](item.md) slots, 3×3. Empty slots are normal (scarcity). An Item enters a slot when equipped. Dropping a held Item onto the closed character equips it into the matching empty slot: the Item flies into the character. Hold a kit Item over a character whose matching slot is already filled to compare the two cards’ stats. The equipped card is marked (equipped). A missing stat compares as 0 and is colored from that. Dropping onto that filled slot swaps the Items: the Item that was inside slides straight out to the held Item’s start position, and once it is clear of the character the held Item drops in. The closed-mat cue is the 3×3 kit-open mark on the portrait: white for an empty slot, blue halo for a filled one. Slot rules live here. Matching Item cards live in [item.md](item.md).
+Open the character → nine [Item](item.md) slots, 3×3. Empty slots are normal (scarcity). An Item enters a slot when equipped. Dropping a held Item onto the closed character equips it into the matching empty slot: the Item flies into the character. Dropping a held Item onto the open inventory plane equips it into the matching slot: the Item drops into that slot. Hold a kit Item over a character whose matching slot is already filled to compare the two cards’ stats. The equipped card is marked (equipped). A missing stat compares as 0 and is colored from that. Dropping onto that filled slot swaps the Items: the Item that was inside slides straight out to the held Item’s start position, and once it is clear of the character or the open slot the held Item drops in. Same-caliber ammo stacks in the Ammo slot instead of swapping, up to **3** packs. The closed-mat cue is the 3×3 kit-open mark on the portrait: white for an empty slot, blue halo for a filled one. Slot rules live here. Matching Item cards live in [item.md](item.md).
 
 | | | |
 |--|--|--|
@@ -180,7 +184,7 @@ Farther targets over multiple fields. Named ranged cards fit this slot — [item
 
 ### 4.9 Ammo
 
-Holds ammunition packs for the equipped ranged weapon. A reload fills the gun from those packs over the gun’s Reload time. The gun itself holds up to its Capacity in loaded shots — [item.md](item.md#ranged), [item.md](item.md#tables-ranged), [item.md](item.md#12-ammunition).
+Holds ammunition packs for the equipped ranged weapon. The slot stacks up to **3** packs of the same caliber. Dropping a matching pack onto 1 or 2 of that caliber stacks it instead of swapping. A different caliber still swaps the packs already in the slot. A reload fills the gun from those packs over the gun’s Reload time. The gun itself holds up to its Capacity in loaded shots and starts empty until that reload — [item.md](item.md#ranged), [item.md](item.md#tables-ranged), [item.md](item.md#12-ammunition).
 
 ---
 

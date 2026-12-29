@@ -418,6 +418,10 @@
         cursor: grab;
         padding: 0;
       }
+      .character-open-slot.is-stacked {
+        overflow: visible;
+        z-index: 2;
+      }
       .character-open-slot.is-filled .character-open-slot-label {
         display: none;
       }
@@ -452,12 +456,16 @@
           0 0 0 5px rgba(255, 109, 98, 0.95),
           0 0 18px rgba(255, 90, 80, 0.75);
       }
-      .character-open-held-card {
+      .character-open-held-card,
+      .character-open-kit-fly {
         position: fixed;
         z-index: 62;
         pointer-events: none;
         object-fit: contain;
         filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.42));
+      }
+      .character-open-kit-fly {
+        z-index: 63;
       }
       .item-compare {
         position: fixed;
@@ -539,6 +547,13 @@
         height: 100%;
         object-fit: fill;
       }
+      .character-open-slot-face.is-stack-under {
+        z-index: 0;
+        pointer-events: none;
+      }
+      .character-open-slot.is-stacked .character-open-slot-face:not(.is-stack-under) {
+        z-index: 1;
+      }
       .character-open-slot-type {
         position: absolute;
         left: 0;
@@ -546,55 +561,15 @@
         width: 100%;
         height: 100%;
         pointer-events: none;
-        z-index: 1;
+        z-index: 2;
       }
-      .character-open-slot-type-name,
-      .character-open-slot-type-quality,
-      .character-open-slot-type-slot,
       .character-open-slot-type-level {
         position: absolute;
-        left: 0;
-        width: 100%;
-        text-align: center;
-        white-space: nowrap;
-        overflow: hidden;
-      }
-      .character-open-slot-type-name {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-family: var(--font-card-body);
-        font-weight: 700;
-        letter-spacing: 0.05em;
-        text-transform: uppercase;
-        color: #4a3420;
-        text-shadow: 0 calc(1px * var(--kit-scale)) 0 rgba(255, 248, 230, 0.75);
-      }
-      .character-open-slot-type-quality,
-      .character-open-slot-type-slot {
-        font-family: var(--font-card-body);
-        font-weight: 700;
-        letter-spacing: 0.08em;
-        line-height: 1;
-        color: #4a3420;
-        text-shadow: 0 0.09em 0 rgba(255, 248, 230, 0.75);
-        white-space: normal;
-      }
-      .character-open-slot-type-level {
-        display: flex;
-        align-items: center;
-        justify-content: center;
         box-sizing: border-box;
         overflow: visible;
         pointer-events: auto;
         cursor: help;
-        background: url("/art/ui/level-badge.png") center / contain no-repeat;
-        color: #f4efe4;
-        text-shadow: 0 calc(1px * var(--kit-scale)) 0 rgba(18, 14, 10, 0.55);
-        font-family: var(--font-card-body);
-        font-weight: 700;
-        letter-spacing: 0;
-        text-align: center;
+        background: none;
       }
       #hint {
         position: absolute;
@@ -637,6 +612,36 @@
       #btn-menu[hidden] {
         display: none !important;
       }
+      #clock-hud {
+        position: absolute;
+        top: 12px;
+        right: 88px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        z-index: 2;
+        user-select: none;
+      }
+      #clock-hud[hidden] {
+        display: none !important;
+      }
+      #btn-pause,
+      #colony-clock {
+        appearance: none;
+        border: 1px solid var(--border);
+        background: rgba(30, 36, 32, 0.9);
+        color: var(--text);
+        padding: 0.45rem 0.75rem;
+        font-size: 0.85rem;
+      }
+      #btn-pause {
+        cursor: pointer;
+        min-width: 4.6rem;
+      }
+      #colony-clock {
+        min-width: 7.4rem;
+        text-align: center;
+      }
       #debug-hud {
         position: absolute;
         top: 12px;
@@ -654,6 +659,7 @@
       #debug-spawn,
       #btn-ground-cycle,
       #btn-stack-cap,
+      #btn-clock-speed,
       #btn-debug-stats {
         pointer-events: auto;
       }
@@ -698,6 +704,7 @@
       #btn-spawn-card,
       #btn-ground-cycle,
       #btn-stack-cap,
+      #btn-clock-speed,
       #btn-debug-stats {
         appearance: none;
         border: 1px solid var(--border);
@@ -718,6 +725,8 @@
       #btn-ground-cycle:focus-visible,
       #btn-stack-cap:hover,
       #btn-stack-cap:focus-visible,
+      #btn-clock-speed:hover,
+      #btn-clock-speed:focus-visible,
       #btn-debug-stats:hover,
       #btn-debug-stats:focus-visible,
       #btn-debug-stats.is-on,
@@ -1408,6 +1417,47 @@
       .loc-card-item-rules span {
         display: block;
       }
+      .loc-card-item-rules.is-weapon {
+        gap: 2.4cqw;
+      }
+      .loc-card-weapon-caption {
+        display: block;
+      }
+      .loc-card-weapon-stats {
+        display: flex;
+        flex-direction: row;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 4.8cqw;
+        min-width: 0;
+      }
+      .loc-card-weapon-stat {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5cqw;
+        min-width: 0;
+      }
+      .loc-card-weapon-stat img {
+        width: 11.4cqw;
+        height: 11.4cqw;
+        object-fit: contain;
+        flex: 0 0 auto;
+      }
+      .loc-card-item-rules.is-weapon .loc-card-weapon-stat span {
+        display: block;
+        white-space: nowrap;
+        line-height: 1;
+        font-size: 7cqw;
+      }
+      .loc-card-item-rules span.ammo-empty,
+      .loc-card-item-rules.is-weapon .loc-card-weapon-stat span.ammo-empty {
+        display: inline;
+        color: #b42318;
+      }
+      .loc-card-item-rules.is-weapon:not(:has(.loc-card-weapon-stat:nth-child(3))) .loc-card-weapon-stats {
+        gap: 9.4cqw;
+      }
       .loc-card-name {
         margin: 0;
         font-family: var(--font-card-body);
@@ -2018,6 +2068,10 @@
 
       <div id="game">
         <p id="hint">Scroll to zoom · Right-drag empty mat to pan · Mouse at window edge pans · Drag empty mat to select · Hold Shift and click to add cards · Drag a selection to move the group · Drop snaps to a cell · Drop on a stack to pile · Double-click a stack to cycle cards · Click a card to flip · Hold a card to lift, then drag · Click the kit mark by a character name to open · Drag a kit item out to the mat · Hold Alt and hover a card to inspect · Esc / Menu</p>
+      </div>
+      <div id="clock-hud" hidden>
+        <button type="button" id="btn-pause">Pause</button>
+        <span id="colony-clock">Day 1 Hour 1</span>
       </div>
       <button type="button" id="btn-menu">Menu</button>
     </div>

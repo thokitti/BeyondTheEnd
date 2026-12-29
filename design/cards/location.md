@@ -157,7 +157,7 @@ Promote a row into a category table when the card is real.
 
 Places you **encounter or claim**. Often the first Location after intro. Multiple externals can sit on the mat over a run. Rural, Suburbs, and City are scavenge sites. Forest chops lumber and Mine extracts ore; both also have occasional **Scavenge**.
 
-**Explore** an unknown site: stand adjacent until the timer finishes; leaving resets the timer. **Work** a known site: worker on a 4-seat, free to work — [gameplay.md](../gameplay.md#board-verbs). Outputs land as bulk cards on a chosen resource seat, up to the current stack cap — [logistics.md](../logistics.md). **Scavenge** is a Location verb. A site that lists it can yield scarce cards (Item, later blueprint) — [technology.md](../technology.md). A traveling pack can add extra scavenge cards on those sites — [item.md](item.md#backpack).
+**Explore** an unknown site: stand adjacent until the timer finishes; leaving resets the timer. A running explore shows the shared radial overlay on the Location picture — [clock.md](../clock.md#timed-job-overlay). **Work** a known site: worker on a 4-seat, free to work — [gameplay.md](../gameplay.md#board-verbs). Outputs land as bulk cards on a chosen resource seat, up to the current stack cap — [logistics.md](../logistics.md). **Scavenge** is a Location verb. A site that lists it can yield scarce cards (Item, later blueprint) — [technology.md](../technology.md). A traveling pack can add extra scavenge cards on those sites — [item.md](item.md#backpack).
 
 Shared starter pattern: **Always** every successful work, plus independent chance outputs on the same OUT row. Each % is the likelihood that output spawns **that cycle**. Face: if it is not on OUT, it does not drop here. Runtime face budget: up to **3** icons — [gui.md](../gui.md#card-chrome-shared).
 
@@ -174,7 +174,11 @@ Shared starter pattern: **Always** every successful work, plus independent chanc
 Every producing or harvesting Location starts at **1 minute** per work cycle.
 
 - The cycle runs while a fit character staffs a worker seat and the clock runs.
-- **Pause** stops the cycle.
+- **Pause** stops the cycle. **Space** toggles pause — [clock.md](../clock.md).
+- Inputs are consumed at cycle start. Pulling an input mid-cycle does not affect the current cycle. The next cycle needs the input.
+- A stalled cycle **keeps** remaining time. A fit worker back on a seat continues from that remainder.
+- If no output position is free, production locks. It resumes immediately when an output position is available.
+- A running cycle shows the shared radial overlay on the Location picture. Idle hides the ring. Pause keeps the ring frozen — [clock.md](../clock.md#timed-job-overlay).
 - When the minute completes, Always output lands, then each chance rolls.
 - Skill, extra workers, tools, or later card identity can shorten or lengthen a cycle. The start value stays **1 minute**.
 - Storage holds cards and does not run this cycle. Cart haul time stays open. Explore of an unknown site is a separate timer.

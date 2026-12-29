@@ -10,7 +10,7 @@ Structure: [_structure.md](_structure.md)
 One-shot or timed **in-run** pressures and opportunities. Not persistent colony structure.  
 Long-form lore / intro reel → [story.md](story.md).
 
-**Explore:** stand adjacent to an Event card until the timer finishes. Leaving resets the timer — [gameplay.md](../gameplay.md#board-verbs). Finds (including scarce blueprints) usually go to hand.
+**Explore:** stand adjacent to an Event card until the timer finishes. Leaving resets the timer — [gameplay.md](../gameplay.md#board-verbs). A running explore shows the shared radial overlay on the Event picture — [clock.md](../clock.md#timed-job-overlay). Finds (including scarce blueprints) usually go to hand.
 
 Frame: shared mat master, Event rust-red body, name on top; reads as a temporary beat on the mat — [overview.md](../overview.md#card-types-mvp). Quality uses the same five steps as every other play card — [production.md](../production.md#progression--quality), [gui.md](../gui.md#card-chrome-shared).
 

@@ -1,0 +1,12 @@
+Edit picture 1.
+
+Keep picture 1's Crude frame identical: same shape, rails, olive green, rust, windows, and XP housing lips.
+
+Cut out only the cyan XP ring:
+- replace the glowing cyan groove floor with flat chroma magenta #FF00FF
+- keep the inner lip, outer lip, housing metal, and empty dark well
+- no cyan left
+- no number
+
+Windows stay empty solid black.
+No text, no extra hardware.

@@ -2,7 +2,7 @@
 
 Parent: [overview.md](overview.md) · Finish verb: [technology.md](technology.md) · Loop: [gameplay.md](gameplay.md)
 
-Overview of **blueprint cards** in the game. A blueprint is a scarce plan. A character **engineers** it before it has value.
+Overview of **blueprint cards** in the game. A blueprint is a scarce plan. A character **engineers** it before it has value. A running engineer job shows the shared radial overlay on the blueprint picture while the plan is on the mat — [clock.md](clock.md#timed-job-overlay).
 
 **Research is out.** Engineering is the verb and a character skill. Engineering finishes **every** blueprint; it is not a line of rules text on the card.
 

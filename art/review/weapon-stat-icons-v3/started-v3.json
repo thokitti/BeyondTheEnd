@@ -1,0 +1,18 @@
+[
+  {
+    "id": "melee-a",
+    "workflowId": "wf_durable_workflow_9fbc50b1-1140-4f67-96d7-837b3794f31a"
+  },
+  {
+    "id": "melee-b",
+    "workflowId": "wf_durable_workflow_ad942850-3978-4b61-89da-72cc28182d73"
+  },
+  {
+    "id": "ranged-a",
+    "workflowId": "wf_durable_workflow_98099958-65a6-4c1e-9ecb-f5d60792397c"
+  },
+  {
+    "id": "ranged-b",
+    "workflowId": "wf_durable_workflow_df903dde-d402-42e9-9332-5c47e2abfdd7"
+  }
+]

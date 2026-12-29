@@ -102,9 +102,9 @@ export const ARMOR_LAYOUT = {
 
 /** Measured on the 768×1024 Crude master after the XP groove cut. */
 export const ARMOR_CRUDE_LAYOUT = {
-  name: { left: 61, top: 70, right: 548, bottom: 154 },
-  art: { left: 53, top: 179, right: 714, bottom: 542 },
-  rules: { left: 62, top: 589, right: 704, bottom: 958 },
+  name: { left: 54, top: 67, right: 552, bottom: 155 },
+  art: { left: 46, top: 186, right: 704, bottom: 541 },
+  rules: { left: 48, top: 592, right: 700, bottom: 959 },
 } as const satisfies Record<string, FrameBox>;
 
 /** Measured on the 768×1024 Plain master after the XP groove cut. */
@@ -136,9 +136,9 @@ export const ARMOR_STATIC_LAYOUT = {
 } as const satisfies Record<string, FrameBox>;
 
 export const ARMOR_CRUDE_STATIC_LAYOUT = {
-  name: { left: 63, top: 71, right: 560, bottom: 155 },
-  art: { left: 55, top: 182, right: 712, bottom: 543 },
-  rules: { left: 63, top: 589, right: 703, bottom: 957 },
+  name: { left: 54, top: 66, right: 559, bottom: 155 },
+  art: { left: 46, top: 185, right: 705, bottom: 542 },
+  rules: { left: 48, top: 591, right: 701, bottom: 960 },
 } as const satisfies Record<string, FrameBox>;
 
 export const ARMOR_PLAIN_STATIC_LAYOUT = {
@@ -168,10 +168,10 @@ export const ARMOR_BACK_FIELD = {
 } as const satisfies FrameBox;
 
 export const ARMOR_CRUDE_BACK_FIELD = {
-  left: 62,
-  top: 68,
-  right: 707,
-  bottom: 958,
+  left: 49,
+  top: 65,
+  right: 716,
+  bottom: 963,
 } as const satisfies FrameBox;
 
 export const ARMOR_PLAIN_BACK_FIELD = {
@@ -197,8 +197,8 @@ export const ARMOR_SUPERIOR_BACK_FIELD = {
 
 export const ARMOR_XP_RING = { cx: 668.35, cy: 101.15, outer: 79 };
 export const ARMOR_XP_WELL = { cx: 668.35, cy: 101.15 };
-export const ARMOR_CRUDE_XP_RING = { cx: 668.31, cy: 101.05, outer: 76 };
-export const ARMOR_CRUDE_XP_WELL = { cx: 668.31, cy: 101.05 };
+export const ARMOR_CRUDE_XP_RING = { cx: 660.49, cy: 101.56, outer: 82.1 };
+export const ARMOR_CRUDE_XP_WELL = { cx: 660.49, cy: 101.56 };
 export const ARMOR_PLAIN_XP_RING = { cx: 667.78, cy: 101.8, outer: 77.6 };
 export const ARMOR_PLAIN_XP_WELL = { cx: 667.78, cy: 101.8 };
 export const ARMOR_GOOD_XP_RING = { cx: 665.47, cy: 106.73, outer: 78.2 };
@@ -206,7 +206,7 @@ export const ARMOR_GOOD_XP_WELL = { cx: 665.47, cy: 106.73 };
 export const ARMOR_SUPERIOR_XP_RING = { cx: 668.88, cy: 100.58, outer: 77.4 };
 export const ARMOR_SUPERIOR_XP_WELL = { cx: 668.88, cy: 100.58 };
 export const ARMOR_STATIC_WELL = { cx: 666.62, cy: 105.39 };
-export const ARMOR_CRUDE_STATIC_WELL = { cx: 665.53, cy: 101.55 };
+export const ARMOR_CRUDE_STATIC_WELL = { cx: 657.88, cy: 103.92 };
 export const ARMOR_PLAIN_STATIC_WELL = { cx: 665.42, cy: 105.21 };
 export const ARMOR_GOOD_STATIC_WELL = { cx: 662.86, cy: 110.33 };
 export const ARMOR_SUPERIOR_STATIC_WELL = { cx: 666.64, cy: 103.02 };

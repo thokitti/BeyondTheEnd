@@ -76,7 +76,7 @@ function bindBackSkillTips(
   root.addEventListener("pointerleave", () => hideCardTooltip());
 }
 
-/** Runtime character front: paper, portrait, frame, vitals, six face skills. */
+/** Runtime character front: paper, portrait, frame, health, armor, and combat stats. */
 export function assembleCharacterCard(card: CharacterCard): HTMLElement {
   return makeFaceCard(card, "front");
 }

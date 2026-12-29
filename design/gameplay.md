@@ -61,13 +61,14 @@ Explore stays **on the grid**. The destination is a Location or Event card. A ch
 
 ## Clock
 
-Play is **realtime**. The mat keeps running while you place, open cards, and give orders.
+Play is **realtime**. The mat keeps running while you place, open cards, and give orders. Detail: [clock.md](clock.md).
 
 - **Calm pace.** Strategy is layout and scarce people. Click speed is not the skill.
-- **Pause** stops the clock so you can read the board, open a card, or change assignments. Resume continues from the same state.
-- Speed controls (1× / faster) stay **open**.
+- **Space** toggles **pause**. Pause stops the clock so you can read the board, open a card, or change assignments. Resume continues from the same state. Cards move freely while paused.
+- Play and pause are the only clock speeds. Raids and alerts leave the clock running.
+- The HUD shows play / pause and a colony clock: **Day 1 Hour 1**, on a **24-hour** day. **1 real minute = 1 colony hour** — [clock.md](clock.md#colony-clock). Day / night comes later.
 - Production, recovery, explore, blueprint labor, carts, and world pressure use **durations**. Exact times are tuned in playtest.
-- Producing and harvesting Locations start at a **1 minute** work cycle — [cards/location.md](cards/location.md#work-time).
+- Producing and harvesting Locations start at a **1 minute** work cycle — [cards/location.md](cards/location.md#work-time). Running jobs show the shared radial overlay on the card picture — [clock.md](clock.md#timed-job-overlay). A stalled work cycle keeps remaining time.
 
 Working picture while the clock runs:
 
@@ -154,7 +155,8 @@ People are the scarce staffing resource — not anonymous worker tokens.
 - **Workers on a mine, output seat full** → nowhere for goods to go.
 - **One character between two buildings** → can staff both; fragile if hurt/downed.
 - Staffing cap per building: start at **2** (tune later). Four worker seats exist; cap is not automatically 4.
-- Full output stack (current cap) or full storage: **hard stop**.
+- Full output stack (current cap) or full storage: production **locks**, then resumes immediately when an output position is available.
+- Inputs consume at cycle start. A mid-cycle input pull does not affect the current cycle.
 - Missing / downed character: crawl or zero; **wounded ≈ half staffing**.
 - **Fight / explore** vs **keep working** — same person; raids force hard choices. Pulling someone off a seat stalls that chain for as long as they are gone.
 
@@ -177,7 +179,7 @@ No Local relay hop for MVP. Full goods rules: [production.md](production.md). Se
 
 - **Commit (player):** order a character to attack; choose target on the board. After a strike, that fighter waits a **cooldown** before the next hit. Cooldown length is open.
 - **Resolve (auto):** light randomness on Melee/Ranged/Defence + gear — no aiming minigame.
-- **Weapon used:** from loadout by range — adjacent/close → **melee slot**; farther, over multiple fields → **ranged slot** ([cards/character.md](cards/character.md#47-melee)). Ranged shots spend one matching round from an ammo **pack**. The gun holds up to its **Capacity** in loaded shots, then needs a reload from the ammo slot over the gun’s **Reload** time — [cards/item.md](cards/item.md#ranged), [cards/item.md](cards/item.md#tables-ranged), [cards/item.md](cards/item.md#12-ammunition). Exact ranged reach still open; lean limited fields, not automatically the whole mat.
+- **Weapon used:** from loadout by range — adjacent/close → **melee slot**; farther, over multiple fields → **ranged slot** ([cards/character.md](cards/character.md#47-melee)). Ranged shots spend one matching round from an ammo **pack**. The gun holds up to its **Capacity** in loaded shots and starts empty, then needs a reload from the ammo slot over the gun’s **Reload** time — [cards/item.md](cards/item.md#ranged), [cards/item.md](cards/item.md#tables-ranged), [cards/item.md](cards/item.md#12-ammunition). Exact ranged reach still open; lean limited fields, not automatically the whole mat.
 - Defence passive when hit; wounds/downs apply **as they land** and immediately cut production.
 - Combat numbers are whole numbers. After the formula, any fraction rounds up — [cards/item.md](cards/item.md#combat-rounding).
 - Recovery (MVP): wounded recovers after a **short rest duration** if still on board and not downed. Exact time open.
@@ -207,7 +209,7 @@ First playable stays on this short rule. Later runs can last much longer: engine
 - Wounded = 50% vs −1 staffing step.
 - Combat variance numbers; strike cooldown.
 - Auto-defend vs order-only fight.
-- Clock speed controls; auto-pause on raid or alert.
+- Clock later: Continue, day / night, skills and wounds, cart haul overlay — [clock.md](clock.md#later).
 - Production cycle length starts at **1 minute**; later per-card tune. Explore / labor / recovery durations stay open.
 - Hunger drain rate; whether a meal spends Rations, colony Food, or both; low / empty hunger effects.
 - Consumable catalogs and parameters — [cards/item.md](cards/item.md#open).
@@ -227,6 +229,7 @@ First playable stays on this short rule. Later runs can last much longer: engine
 - Resources & materials: [production.md](production.md)
 - Stacks, seats, storage, carts: [logistics.md](logistics.md)
 - Blueprints, engineering, scarcity: [technology.md](technology.md) · catalog [blueprints.md](blueprints.md)
+- Clock, pause, colony time, timed-job overlay: [clock.md](clock.md)
 - UI for stocks and feedback: [gui.md](gui.md)
 - Card types: [overview.md](overview.md#card-types-mvp)
 - IP, trilogy, peer endings: [ip.md](ip.md)

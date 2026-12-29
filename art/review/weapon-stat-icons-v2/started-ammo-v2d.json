@@ -1,0 +1,18 @@
+[
+  {
+    "id": "qwen-2512",
+    "workflowId": "wf_durable_workflow_cc1e5433-bd1b-4d55-aab7-8f9226fc606b"
+  },
+  {
+    "id": "flux-3-klein",
+    "workflowId": "wf_durable_workflow_d2b6860b-4a73-4c5b-a735-801c094a08bb"
+  },
+  {
+    "id": "krea-2-turbo",
+    "workflowId": "wf_durable_workflow_d30bb8c0-f22c-46c9-8785-40a55a447f14"
+  },
+  {
+    "id": "qwen-2512-lightning",
+    "workflowId": "wf_durable_workflow_d3fbe54b-9ddc-4c9e-8375-8ebcdaa9ddb3"
+  }
+]

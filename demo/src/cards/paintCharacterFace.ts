@@ -25,13 +25,20 @@ import {
 import {
   CHARACTER_GLYPHS,
   CHARACTER_SKILL_GROUPS,
-  FRONT_SKILLS,
   type CharacterCard,
   type CharacterGroupId,
   type CharacterSkillId,
 } from "../characterData";
+import {
+  CHARACTER_FACE_STAT_ROWS,
+  characterFaceStats,
+  type CharacterFaceStat,
+  type CharacterFaceVitals,
+} from "../characterFace";
+import type { ItemCard } from "../itemData";
+import { characterAmmoRuns, paintAmmoRuns } from "./ammoEmptyInk";
 import { CARD_FONTS, CARD_INK } from "../locationData";
-import { paintCardHeading, paintCardTitle } from "./paintCardTitle";
+import { cardContentSize, paintCardHeading, paintCardTitle } from "./paintCardTitle";
 import {
   CRUDE_XP_NAME_BOX,
   loadCrudeXpArt,
@@ -44,7 +51,11 @@ import {
   type CrudeXpArt,
   type LevelArt,
 } from "./paintCardLevel";
-import { cardBoldText, cardContentSizeCqw } from "./cardTextStyle";
+import {
+  cardBoldText,
+  cardContentSizeCqw,
+  itemContentTopInset,
+} from "./cardTextStyle";
 import {
   FACE_PAINT_SCALE,
   bleedTransparentRgb,
@@ -68,6 +79,11 @@ export type CharacterFacePaintOpts = {
   openIconHover?: boolean;
   /** Nine kit slots, row-major, matching the open-character 3×3. */
   kitFilled?: readonly boolean[];
+  /** Equipped kit items in the same slot order. Empty slots are null. */
+  kitItems?: readonly (ItemCard | null)[];
+  /** Ammo packs in the Ammo slot, bottom to top. */
+  kitAmmoPacks?: readonly ItemCard[];
+  vitals?: CharacterFaceVitals;
 };
 
 export function characterOpenIconHit(u: number, v: number): boolean {
@@ -383,102 +399,133 @@ function paintOpenMark(
   ctx.restore();
 }
 
-function paintPips(
+function paintFaceStatValue(
   ctx: CanvasRenderingContext2D,
-  icon: HTMLImageElement,
-  value: number,
-  maximum: number,
+  stat: CharacterFaceStat,
   x: number,
-  y: number,
-  pip: number,
-  gap: number,
-): number {
-  for (let i = 0; i < maximum; i++) {
-    drawFitted(ctx, icon, x + i * (pip + gap), y, pip, i < value ? 1 : 0.26);
+  cy: number,
+  size: number,
+): void {
+  if (stat.key === "ammo" && (stat.emptyLoaded || stat.emptyReserve)) {
+    paintAmmoRuns(
+      ctx,
+      characterAmmoRuns(
+        stat.value,
+        Boolean(stat.emptyLoaded),
+        Boolean(stat.emptyReserve),
+      ),
+      x,
+      cy,
+      size,
+      `${size * 0.04}px`,
+      "middle",
+    );
+    return;
   }
-  return x + maximum * pip + (maximum - 1) * gap;
+  const shadow = Math.max(1, size / 11);
+  ctx.font = `700 ${size}px ${FONT_BODY}`;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.letterSpacing = `${size * 0.04}px`;
+  ctx.fillStyle = "rgba(255, 248, 230, 0.75)";
+  ctx.fillText(stat.value, x, cy + shadow);
+  ctx.fillStyle = stat.hungry ? "#b42318" : "#4a3420";
+  ctx.fillText(stat.value, x, cy);
+  ctx.letterSpacing = "0px";
 }
 
 function paintFrontRules(
   ctx: CanvasRenderingContext2D,
-  card: CharacterCard,
-  glyphs: Record<keyof typeof CHARACTER_GLYPHS, HTMLImageElement>,
+  stats: CharacterFaceStat[],
+  icons: Map<string, HTMLImageElement>,
   rulesBox: { left: number; top: number; right: number; bottom: number } = FRAME_LAYOUT.rules,
 ): void {
-  const left = rulesBox.left;
-  const top = rulesBox.top;
-  const right = rulesBox.right;
-  const vitalFont = cq(3.6);
-  const skillFont = cq(5.2);
-
-  const healthEnd = paintPips(
-    ctx,
-    glyphs.health,
-    card.health,
-    8,
-    left + 8,
-    top + 10,
-    26,
-    5,
+  const byKey = new Map(stats.map((stat) => [stat.key, stat]));
+  const rows = CHARACTER_FACE_STAT_ROWS.map((keys) =>
+    keys.map((key) => byKey.get(key)!).filter(Boolean),
   );
-  ctx.fillStyle = CARD_INK.title;
-  ctx.font = `700 ${vitalFont}px ${FONT_BODY}`;
-  ctx.textAlign = "left";
-  ctx.textBaseline = "middle";
-  ctx.fillText(String(card.health), healthEnd + 14, top + 23);
+  const contentSize = cardContentSize(FACE_W);
+  const rulesCx = (rulesBox.left + rulesBox.right) / 2;
+  const rulesMax = rulesBox.right - rulesBox.left;
+  const rulesH = rulesBox.bottom - rulesBox.top;
+  const pad = itemContentTopInset(FACE_W);
+  const iconGap = cq(0.6);
+  const rowGap = cq(3.2);
+  let iconSize = cq(12.6);
+  let numSize = contentSize * 1.18;
+  let groupGap = cq(7.4);
 
-  const ammoEnd = paintPips(
-    ctx,
-    glyphs.ammo,
-    card.ammo,
-    6,
-    left + 8,
-    top + 46,
-    22,
-    5,
-  );
-  ctx.fillText(String(card.ammo), ammoEnd + 12, top + 57);
+  const measureRow = (row: CharacterFaceStat[]) => {
+    ctx.font = `700 ${numSize}px ${FONT_BODY}`;
+    ctx.letterSpacing = `${numSize * 0.04}px`;
+    const widths = row.map((stat) =>
+      Math.max(iconSize, ctx.measureText(stat.value).width),
+    );
+    ctx.letterSpacing = "0px";
+    return {
+      widths,
+      total: widths.reduce((sum, w) => sum + w, 0) + groupGap * (row.length - 1),
+    };
+  };
 
-  const rationEnd = paintPips(
-    ctx,
-    glyphs.rations,
-    card.rations,
-    5,
-    left + 250,
-    top + 46,
-    22,
-    5,
-  );
-  ctx.fillText(String(card.rations), rationEnd + 12, top + 57);
+  const fits = () => {
+    const rowH = iconSize + iconGap + numSize;
+    const blockH = rowH * rows.length + rowGap * (rows.length - 1);
+    if (blockH > rulesH - pad * 2) return false;
+    return rows.every((row) => measureRow(row).total <= rulesMax);
+  };
 
-  ctx.strokeStyle = INK_SOFT;
-  ctx.lineWidth = 1;
-  ctx.beginPath();
-  ctx.moveTo(left + 16, top + 80);
-  ctx.lineTo(right - 16, top + 80);
-  ctx.stroke();
+  while (!fits()) {
+    if (iconSize > cq(8)) {
+      iconSize -= cq(0.4);
+    } else if (groupGap > cq(3.4)) {
+      groupGap = Math.max(cq(3.4), groupGap - cq(0.2));
+    } else if (numSize > contentSize * 0.72) {
+      numSize = Math.max(contentSize * 0.72, numSize - contentSize * 0.04);
+    } else {
+      break;
+    }
+  }
 
-  const cols = 3;
-  const cellW = (right - left) / cols;
-  const iconSize = 76;
-  const rowH = 100;
-  const row0 = top + 132;
-  ctx.font = `700 ${skillFont}px ${FONT_BODY}`;
-  FRONT_SKILLS.forEach((skill, i) => {
-    const col = i % cols;
-    const row = Math.floor(i / cols);
-    const cx = left + cellW * col + cellW / 2;
-    const cy = row0 + row * rowH;
-    const value = String(card.frontSkills[skill.id]);
-    const numW = ctx.measureText(value).width;
-    const pairW = iconSize + 8 + numW;
-    const ix = cx - pairW / 2;
-    const iy = cy - iconSize / 2;
-    drawFitted(ctx, glyphs[skill.id], ix, iy, iconSize);
-    ctx.fillStyle = CARD_INK.title;
-    ctx.textAlign = "left";
-    ctx.textBaseline = "middle";
-    ctx.fillText(value, ix + iconSize + 8, cy);
+  const measured = rows.map((row) => measureRow(row));
+  const rowH = iconSize + iconGap + numSize;
+  const blockH = rowH * rows.length + rowGap * (rows.length - 1);
+  let y =
+    rulesBox.top +
+    pad +
+    Math.max(0, (rulesH - pad * 2 - blockH) / 2);
+
+  rows.forEach((row, rowIndex) => {
+    const layout = measured[rowIndex]!;
+    let x = rulesCx - layout.total / 2;
+    row.forEach((stat, i) => {
+      const colW = layout.widths[i]!;
+      const icon = icons.get(stat.iconSrc);
+      if (icon) {
+        const scale = Math.min(
+          iconSize / icon.naturalWidth,
+          iconSize / icon.naturalHeight,
+        );
+        const w = icon.naturalWidth * scale;
+        const h = icon.naturalHeight * scale;
+        ctx.drawImage(
+          icon,
+          x + (colW - w) / 2,
+          y + (iconSize - h) / 2,
+          w,
+          h,
+        );
+      }
+      paintFaceStatValue(
+        ctx,
+        stat,
+        x + colW / 2,
+        y + iconSize + iconGap + numSize / 2,
+        numSize,
+      );
+      x += colW + groupGap;
+    });
+    y += rowH + rowGap;
   });
 }
 
@@ -710,11 +757,15 @@ async function loadArmorStaticArt(quality: CardQuality): Promise<ArmorStaticArt>
   return { frame, paper, quality };
 }
 
-async function loadCharacterArt(card: CharacterCard): Promise<{
+async function loadCharacterArt(
+  card: CharacterCard,
+  stats: CharacterFaceStat[],
+): Promise<{
   frame: HTMLImageElement;
   paper: HTMLImageElement;
   portrait: HTMLImageElement;
-  glyphs: Record<keyof typeof CHARACTER_GLYPHS, HTMLImageElement>;
+  person: HTMLImageElement;
+  icons: Map<string, HTMLImageElement>;
   levelArt: LevelArt | null;
   crudeXp: CrudeXpArt | null;
   armorXp: ArmorXpArt | null;
@@ -724,29 +775,31 @@ async function loadCharacterArt(card: CharacterCard): Promise<{
   const useArmorStatic = useArmor && isArmorStatic(card.armorHardware);
   const useArmorXp = useArmor && !useArmorStatic;
   const useCrudeXp = !useArmor && card.quality === "crude";
-  const glyphKeys = Object.keys(CHARACTER_GLYPHS) as (keyof typeof CHARACTER_GLYPHS)[];
-  const [frame, paper, portrait, levelArt, crudeXp, armorXp, armorStatic, ...glyphImgs] =
+  const iconSrcs = [...new Set(stats.map((stat) => stat.iconSrc))];
+  const [frame, paper, portrait, person, levelArt, crudeXp, armorXp, armorStatic, ...iconImgs] =
     await Promise.all([
       useCrudeXp || useArmor
         ? Promise.resolve(null)
         : loadImage(frameSrc("character", card.quality)),
       useArmor ? Promise.resolve(null) : loadImage(paperSrc(card.quality)),
       loadImage(card.portraitSrc),
+      loadImage(CHARACTER_GLYPHS.character),
       useCrudeXp || useArmor ? Promise.resolve(null) : loadLevelArt(),
       useCrudeXp ? loadCrudeXpArt() : Promise.resolve(null),
       useArmorXp ? loadArmorXpArt(card.quality) : Promise.resolve(null),
       useArmorStatic ? loadArmorStaticArt(card.quality) : Promise.resolve(null),
-      ...glyphKeys.map((key) => loadImage(CHARACTER_GLYPHS[key])),
+      ...iconSrcs.map((src) => loadImage(src)),
     ]);
-  const glyphs = {} as Record<keyof typeof CHARACTER_GLYPHS, HTMLImageElement>;
-  glyphKeys.forEach((key, i) => {
-    glyphs[key] = glyphImgs[i];
+  const icons = new Map<string, HTMLImageElement>();
+  iconSrcs.forEach((src, i) => {
+    icons.set(src, iconImgs[i]!);
   });
   return {
     frame: armorStatic?.frame ?? armorXp?.frame ?? crudeXp?.frame ?? frame!,
     paper: armorStatic?.paper ?? armorXp?.paper ?? paper!,
     portrait,
-    glyphs,
+    person,
+    icons,
     levelArt,
     crudeXp,
     armorXp,
@@ -760,8 +813,14 @@ export async function paintCharacterFace(
   opts?: CharacterFacePaintOpts,
 ): Promise<HTMLCanvasElement> {
   const { canvas: c, ctx } = await prepareFace(canvas);
-  const { frame, paper, portrait, glyphs, levelArt, crudeXp, armorXp, armorStatic } =
-    await loadCharacterArt(card);
+  const stats = characterFaceStats(
+    card,
+    opts?.kitItems,
+    opts?.kitAmmoPacks,
+    opts?.vitals,
+  );
+  const { frame, paper, portrait, person, icons, levelArt, crudeXp, armorXp, armorStatic } =
+    await loadCharacterArt(card, stats);
   const armorLayout = armorStatic
     ? armorStaticLayout(armorStatic.quality)
     : armorXp
@@ -787,9 +846,13 @@ export async function paintCharacterFace(
     paintArmorXpFill(ctx, card.xpProgress, armorXp.overlay, armorXp.quality);
   }
   ctx.drawImage(frame, 0, 0, FACE_W, FACE_H);
-  if (!crudeXp && !armorXp && !armorStatic) paintTypeMark(ctx, glyphs.character);
+  if (!crudeXp && !armorXp && !armorStatic) paintTypeMark(ctx, person);
   paintName(ctx, card.cardLabel, nameBox);
-  paintOpenMark(ctx, Boolean(opts?.openIconHover), opts?.kitFilled);
+  paintOpenMark(
+    ctx,
+    Boolean(opts?.openIconHover),
+    opts?.kitFilled ?? opts?.kitItems?.map((item) => item !== null),
+  );
   if (crudeXp) {
     paintCrudeXpLevel(ctx, card.level);
   } else if (armorXp) {
@@ -805,7 +868,7 @@ export async function paintCharacterFace(
       levelArt,
     );
   }
-  paintFrontRules(ctx, card, glyphs, rulesBox);
+  paintFrontRules(ctx, stats, icons, rulesBox);
 
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   bleedTransparentRgb(ctx, c.width, c.height, 4);

@@ -10,6 +10,7 @@ export type DebugHudHandles = {
   setSample: (sharp: boolean) => void;
   setGroundKind: (kind: string) => void;
   setStackCap: (cap: number) => void;
+  setClockSpeed: (speed: number) => void;
   tick: (now: number) => void;
   isOpen: () => boolean;
   close: () => void;
@@ -21,10 +22,12 @@ export function mountDebugHud(options: {
   onDropSpawn?: (cardId: string, clientX: number, clientY: number) => void;
   onCycleGround: () => void;
   onCycleStackCap: () => void;
+  onCycleClockSpeed: () => void;
   getStats: () => DebugStatsSnapshot;
   camHeight: number;
   defaultHeight: number;
   stackCap: number;
+  clockSpeed: number;
 }): DebugHudHandles {
   const root = document.createElement("div");
   root.id = "debug-hud";
@@ -53,6 +56,19 @@ export function mountDebugHud(options: {
   const stackCapEl = stackBtn.querySelector<HTMLElement>("#debug-stack-cap");
   if (!stackCapEl) {
     throw new Error("debug stack markup incomplete");
+  }
+
+  const speedBtn = document.createElement("button");
+  speedBtn.type = "button";
+  speedBtn.id = "btn-clock-speed";
+  speedBtn.title = "Debug: cycle clock speed 1x, 2x, 4x";
+  speedBtn.innerHTML = `
+    Speed: <span id="debug-clock-speed">${options.clockSpeed}x</span>
+    <span class="debug-spawn-tag">Debug</span>
+  `;
+  const clockSpeedEl = speedBtn.querySelector<HTMLElement>("#debug-clock-speed");
+  if (!clockSpeedEl) {
+    throw new Error("debug clock speed markup incomplete");
   }
 
   const statsBtn = document.createElement("button");
@@ -102,6 +118,10 @@ export function mountDebugHud(options: {
     stackCapEl.textContent = String(cap);
   };
 
+  const setClockSpeed = (speed: number) => {
+    clockSpeedEl.textContent = `${speed}x`;
+  };
+
   groundBtn.addEventListener("click", (event) => {
     event.preventDefault();
     options.onCycleGround();
@@ -112,6 +132,11 @@ export function mountDebugHud(options: {
     options.onCycleStackCap();
   });
 
+  speedBtn.addEventListener("click", (event) => {
+    event.preventDefault();
+    options.onCycleClockSpeed();
+  });
+
   options.host.appendChild(root);
   const spawn: DebugSpawnHandles = mountDebugSpawn({
     host: root,
@@ -120,6 +145,7 @@ export function mountDebugHud(options: {
   });
   root.appendChild(groundBtn);
   root.appendChild(stackBtn);
+  root.appendChild(speedBtn);
   root.appendChild(statsBtn);
   root.appendChild(zoom);
   const stats = mountDebugStats({ host: options.host });
@@ -146,6 +172,7 @@ export function mountDebugHud(options: {
     setSample,
     setGroundKind,
     setStackCap,
+    setClockSpeed,
     tick: (now) => {
       stats.tick(now, options.getStats);
     },
