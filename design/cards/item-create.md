@@ -39,13 +39,13 @@ Do not generate frames. Runtime assembly only.
 - Face **768×1024** (3:4). Item body **yellow**.
 - Layers: `paper-{quality}-keyed.png` → plate → `type-item-{quality}-keyed.png` → name + rules.
 - Catalog: `demo/src/cardFrame.ts`. Quality: Crude, Plain, Good, Superior, Pristine.
-- Rules band: `Plain quality · <slot or group>`. Helmet / armor also show the resolved armor for that level. Combat numbers are whole numbers; fractions round up — [item.md](item.md#combat-rounding).
-- Level: every Item. Metal level marker in the top-right corner, overlaying the frame and brushing the card edges. Demo cards use level 1 unless the request gives another level.
+- Rules band: quality from the level band, then `<slot or group>`. Helmet / armor also show the resolved armor for that level. Combat numbers are whole numbers; fractions round up — [item.md](item.md#combat-rounding).
+- Level: every Item. Metal level marker in the top-right corner, overlaying the frame and brushing the card edges. Demo cards use level 1 unless the request gives another level. Frame quality follows that level.
 
 ## 4. Demo card
 
 1. Add the plate (and icon if needed) to `demo/src/itemData.ts`.
-2. Bulk: one **Plain** card, id `item.bulk.<slug>`. Weapon: five quality cards, id `item.weapon.<slug>.<quality>`, unless asked otherwise. Helmet: one **Plain** card, id `item.helmet.<slug>`. Every demo Item has `level`. Helmet armor comes from the armor curve, share `0.15`, modifier `0` unless given.
+2. Bulk: one card, id `item.bulk.<slug>`. Weapon: five quality cards, id `item.weapon.<slug>.<quality>`, unless asked otherwise. Helmet: one card, id `item.helmet.<slug>`. Every demo Item has `level`. Frame quality follows that level. Weapon quality cards use the first level of their band. Helmet armor comes from the armor curve, share `0.15`, modifier `0` unless given.
 3. Gallery, catalog, and spawn already read `BULK_ITEM_CARDS` / `ALL_ITEM_CARDS`. Add a new tree branch only if the category is new.
 4. Build with `demo/build.ps1`. Open Cards gallery and check the new card face.
 

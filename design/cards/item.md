@@ -13,7 +13,7 @@ An **Item** is a play card. This document defines Item cards and lists the curre
 
 Item cards cover named gear, Food-group cards, healing, ammunition, and bulk goods. **Food** is the resource group for edible cards such as Meat. Named cards sit in the tables below.
 
-Each Item has one **quality**: Crude, Plain, Good, Superior, or Pristine — [production.md](../production.md#progression--quality). Each Item also has a **level**. Working range: **1–60**. Level 1 is the authored card. The face shows the metal level marker in the top-right corner, overlaying the frame and brushing the card edges. That same marker is the level read for every non-character card. Weapon numbers sit on the card when they exist; otherwise TBD.
+Each Item has one **quality**: Crude, Plain, Good, Superior, or Pristine — [production.md](../production.md#progression--quality). Each Item also has a **level**. Working range: **1–60**. Level 1 is the authored card. Live item frames follow item level on the same working bands as characters and locations: **1–12** Crude, **13–24** Plain, **25–36** Good, **37–48** Superior, **49–60** Pristine. Demo weapon quality cards sit at the first level of their band so the five frames stay readable. The Iron Man quality-ladder gallery faces keep a fixed tier so every frame can still be judged. The face shows the metal level marker in the top-right corner, overlaying the frame and brushing the card edges. That same marker is the level read for every non-character card. Weapon numbers sit on the card when they exist; otherwise TBD.
 
 A worn or wielded Item can occupy the matching character slot. Slot rules live on the character — [character.md](character.md#4-loadout-slots).
 
@@ -95,6 +95,7 @@ Create flow: [item-create.md](item-create.md).
 11. [Helmet](#helmet)
   11.1 [Armor curve](#armor-curve)
   11.2 [Tactical Helmet](#tactical-helmet)
+  11.3 [Field Helmet](#field-helmet)
 12. [Backpack](#backpack)
   12.1 [Traveling scale](#traveling-scale)
   12.2 [Work Pack tools](#work-pack-tools)
@@ -225,6 +226,7 @@ Head kit. Fits the character **Helmet** slot — [character.md](character.md#42-
 | # | Card | Slot | Level | Armor | Availability | Frequency | Status |
 |---|------|------|------:|------:|--------------|-----------|--------|
 | 11.2 | [Tactical Helmet](#tactical-helmet) | Helmet | 1–60 | 2 | TBD | TBD | Working |
+| 11.3 | [Field Helmet](#field-helmet) | Helmet | 1–60 | 2 | TBD | TBD | Working |
 
 Armor is the level 1 value from the [armor curve](#armor-curve), rounded up to a whole number.
 
@@ -329,7 +331,7 @@ A config holds the fixed identity:
 | Name | Cudgel, Hand Axe, Broadsword, Remington shotgun |
 | Slot | Melee or Ranged |
 | Level range | Working: 1–60, or a narrower band if the weapon should appear only later |
-| Modifier | Coolness tint, from -5 to +5. Stays the same at every level |
+| Modifier | Tiny authoring tint, from -5 to +5. Stays the same at every level. The face and compare show the resulting combat numbers, not the modifier |
 | Time | Seconds between hits. Stays the same at every level |
 | Damage | Per-hit damage at level 1, after the modifier |
 | DPS | Harm per second at level 1, after the modifier |
@@ -362,7 +364,7 @@ Hand Axe
 
 The face needs the level visible. “Hand Axe” alone is not enough once many levels exist. Level, quality, and condition are the three reads: how strong, how well made, how worn. Every Item face shows that level.
 
-Quality tiers still show on the card. They can also read as visual bands across level ranges. The frame says the band. The level says the exact place.
+Quality tiers still show on the card. Live item frames follow level as visual bands. The frame says the band. The level says the exact place.
 
 Modifier runs from -5 to +5. Time is seconds between hits. Damage and DPS are the level 1 values.
 
@@ -1119,7 +1121,7 @@ armor(level, modifier, share) = ceil(raw)
 | Helmet | 0.15 | 1.5 | 2 |
 | Body armor | 0.30 | 3 | 3 |
 
-Modifier runs from **-5 to +5**, same as weapons, and stays on the card at every level. A plain card uses `0`.
+Modifier runs from **-5 to +5**, same as weapons, and stays on the card at every level. A plain card uses `0`. The card face and the kit compare show Armor, not the modifier.
 
 Helmet plus body armor is the clothed benchmark: **45%** of the level DPS baseline. On an average `Time 1.00` hit, that is 45% of the hit. Fast light hits lose more to flat armor. Slow heavy hits keep more of the blow — [4.2 Hit resolve](#hit-resolve).
 
@@ -1132,6 +1134,17 @@ Helmet plus body armor is the clothed benchmark: **45%** of the level DPS baseli
 - **Level:** 1–60. Modifier 0. Level 1 armor **2** — [11.1 Armor curve](#armor-curve).
 - **Availability / Frequency / Source:** TBD
 - **Demo:** `plate-tactical-helmet-v1.png`
+- **Status:** Working.
+
+<a id="field-helmet"></a>
+
+### 11.3 Field Helmet
+
+- **Slot:** Helmet
+- **Role:** Old WWII Stahlhelm. Head protection.
+- **Level:** 1–60. Modifier -2. Level 1 armor **2** — [11.1 Armor curve](#armor-curve).
+- **Availability / Frequency / Source:** TBD
+- **Demo:** `plate-field-helmet-v1.png`
 - **Status:** Working.
 
 ---

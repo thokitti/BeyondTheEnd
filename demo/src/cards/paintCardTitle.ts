@@ -5,6 +5,11 @@ const TITLE_INK = "#4a3420";
 const TITLE_LIP = "rgba(255, 248, 230, 0.75)";
 const LIGHT_TITLE_LIP = "rgba(12, 28, 36, 0.55)";
 
+/** Content-band size: 10px on the default mat card (~168px wide). */
+export function cardContentSize(faceWidth: number): number {
+  return (10 * faceWidth) / 168;
+}
+
 export function measureCardTitleWidth(
   ctx: CanvasRenderingContext2D,
   label: string,
@@ -86,10 +91,11 @@ export function paintCardContent(
   x: number,
   y: number,
   size: number,
+  align: CanvasTextAlign = "left",
 ): void {
   const shadow = Math.max(1, size / 11);
   ctx.font = `700 ${size}px ${FONT_BODY}`;
-  ctx.textAlign = "left";
+  ctx.textAlign = align;
   ctx.textBaseline = "top";
   ctx.letterSpacing = `${size * 0.08}px`;
   ctx.fillStyle = TITLE_LIP;
@@ -97,4 +103,29 @@ export function paintCardContent(
   ctx.fillStyle = TITLE_INK;
   ctx.fillText(text, x, y);
   ctx.letterSpacing = "0px";
+}
+
+export function wrapCardContent(
+  ctx: CanvasRenderingContext2D,
+  text: string,
+  maxWidth: number,
+  size: number,
+): string[] {
+  ctx.font = `700 ${size}px ${FONT_BODY}`;
+  ctx.letterSpacing = `${size * 0.08}px`;
+  const words = text.split(/\s+/);
+  const lines: string[] = [];
+  let line = "";
+  for (const word of words) {
+    const next = line ? `${line} ${word}` : word;
+    if (ctx.measureText(next).width > maxWidth && line) {
+      lines.push(line);
+      line = word;
+    } else {
+      line = next;
+    }
+  }
+  if (line) lines.push(line);
+  ctx.letterSpacing = "0px";
+  return lines.length ? lines : [text];
 }

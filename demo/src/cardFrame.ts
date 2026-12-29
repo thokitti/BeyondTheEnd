@@ -92,6 +92,25 @@ export function qualityLabel(quality: CardQuality): string {
   return `${step?.label ?? quality} quality`;
 }
 
+/** Working: frame quality follows level in 12-step bands on 1–60. */
+export function qualityForLevel(level: number): CardQuality {
+  const safe = Number.isFinite(level) ? level : 1;
+  const band = Math.min(
+    QUALITY_STEPS.length - 1,
+    Math.max(0, Math.floor((Math.max(1, safe) - 1) / 12)),
+  );
+  return QUALITY_STEPS[band]!.id;
+}
+
+/** First level of a quality band, used by authored weapon quality cards. */
+export function levelForQualityBand(quality: CardQuality): number {
+  const band = Math.max(
+    0,
+    QUALITY_STEPS.findIndex((step) => step.id === quality),
+  );
+  return band * 12 + 1;
+}
+
 export function frameSrc(typeId: CardTypeId, quality: CardQuality): string {
   return `${FRAME_SET.assetRoot}/type-${typeId}-${quality}-keyed.png`;
 }

@@ -1,5 +1,4 @@
 import { FRAME_FACE } from "../cardFrame";
-import { CARD_FONTS, CARD_INK } from "../locationData";
 import { type ItemCard } from "../itemData";
 import {
   seriesStaticFrameSrc,
@@ -7,7 +6,13 @@ import {
   seriesStaticPaperSrc,
   seriesStaticWell,
 } from "../seriesFrame";
-import { fitCardTitleSize, paintCardTitle } from "./paintCardTitle";
+import {
+  cardContentSize,
+  fitCardTitleSize,
+  paintCardContent,
+  paintCardTitle,
+  wrapCardContent,
+} from "./paintCardTitle";
 import { paintXpWellLevel } from "./paintCardLevel";
 import {
   FACE_PAINT_SCALE,
@@ -18,7 +23,6 @@ import {
 const FACE_W = FRAME_FACE.width;
 const FACE_H = FRAME_FACE.height;
 const cq = (n: number) => (FACE_W * n) / 100;
-const FONT_BODY = `"${CARD_FONTS.body}", sans-serif`;
 
 const imageCache = new Map<string, HTMLImageElement>();
 
@@ -96,16 +100,21 @@ export async function paintItemFace(
       nameMax,
       nameSize,
     );
-    paintXpWellLevel(ctx, item.level, seriesStaticWell("item", item.quality), 42);
+    paintXpWellLevel(ctx, item.level, seriesStaticWell("item", item.quality));
 
+    const contentSize = cardContentSize(FACE_W);
     const rulesCx = (layout.rules.left + layout.rules.right) / 2;
-    ctx.fillStyle = CARD_INK.theme;
-    ctx.font = `700 ${cq(4.4)}px ${FONT_BODY}`;
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.fillText(item.qualityLabel, rulesCx, layout.rules.top + 36);
-    ctx.font = `600 ${cq(3.8)}px ${FONT_BODY}`;
-    ctx.fillText(item.slotLabel, rulesCx, layout.rules.top + 78);
+    const rulesMax = layout.rules.right - layout.rules.left;
+    const lines = [
+      ...wrapCardContent(ctx, item.qualityLabel, rulesMax, contentSize),
+      ...wrapCardContent(ctx, item.slotLabel, rulesMax, contentSize),
+    ];
+    let y = layout.rules.top;
+    for (const line of lines) {
+      if (y + contentSize > layout.rules.bottom) break;
+      paintCardContent(ctx, line, rulesCx, y, contentSize, "center");
+      y += contentSize;
+    }
   }
 
   ctx.setTransform(1, 0, 0, 1, 0, 0);

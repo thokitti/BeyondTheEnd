@@ -793,9 +793,9 @@ export async function paintCharacterFace(
   if (crudeXp) {
     paintCrudeXpLevel(ctx, card.level);
   } else if (armorXp) {
-    paintXpWellLevel(ctx, card.level, armorXpWell(armorXp.quality), 42);
+    paintXpWellLevel(ctx, card.level, armorXpWell(armorXp.quality));
   } else if (armorStatic) {
-    paintXpWellLevel(ctx, card.level, armorStaticWell(armorStatic.quality), 42);
+    paintXpWellLevel(ctx, card.level, armorStaticWell(armorStatic.quality));
   } else if (levelArt) {
     paintCharacterLevel(
       ctx,

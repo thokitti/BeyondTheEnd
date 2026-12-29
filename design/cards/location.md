@@ -13,7 +13,7 @@ A **Location** is a play card. This document defines Location cards and lists th
 
 A Location occupies a cell on the mat and takes part in adjacency recipes. It can be claimed, encountered, or engineered from a blueprint. Named cards sit in the tables below.
 
-Each Location has **4** worker seats and **8** resource seats. Each Location has one **quality**: Crude, Plain, Good, Superior, or Pristine — [production.md](../production.md#progression--quality). Producing and harvesting Locations start at a **1 minute** work cycle — [4.1 Work time](#work-time).
+Each Location has **4** worker seats and **8** resource seats. Each Location has one **quality**: Crude, Plain, Good, Superior, or Pristine — [production.md](../production.md#progression--quality). Each Location also has a **level**. Starter sites sit at **level 1**. Live location frames follow location level on the same working bands as characters: **1–12** Crude, **13–24** Plain, **25–36** Good, **37–48** Superior, **49–60** Pristine. The Iron Man quality-ladder gallery faces keep a fixed tier so every frame can still be judged. The face shows the metal level marker in the top-right well. Producing and harvesting Locations start at a **1 minute** work cycle — [4.1 Work time](#work-time).
 
 **Field** and **Pasture** hold nested production cards, up to **9** inside. Nested crop and animal cards live under [Nested farm cards](#nested).
 
@@ -205,7 +205,7 @@ Post-intro, pick 1 of 3:
 ### 4.3 Rural
 
 - **Id:** `location.external.rural`
-- **Theme:** Orchards, game, timber. Eat well, poor tech.
+- **Theme:** Visit the countryside to see what you find.
 - **Prefer:** Farming, Labor.
 - **Always:** **+2 Food**
 - **Chances (independent):**
@@ -227,7 +227,7 @@ Hunt can also turn up **Meat**. That chance stays TBD beside the table above.
 ### 4.4 Suburbs
 
 - **Id:** `location.external.suburbs`
-- **Theme:** Houses, sheds, garage. Flexible start.
+- **Theme:** Visit the suburbs to see what you find.
 - **Prefer:** Labor, light Crafting.
 - **Always:** **+1 Food** and **+1 Fabric**
 - **Chances (independent):**
@@ -248,7 +248,7 @@ Hunt can also turn up **Meat**. That chance stays TBD beside the table above.
 ### 4.5 City
 
 - **Id:** `location.external.city`
-- **Theme:** Wrecks and shops. Metal rich, hungry.
+- **Theme:** Visit the city to see what you find.
 - **Prefer:** Labor, Crafting.
 - **Always:** **+2 Iron bar**
 - **Chances (independent):**

@@ -1,13 +1,43 @@
 import { BLUEPRINT_CARDS, type BlueprintCard } from "./blueprintData";
-import type { CardQuality } from "./cardFrame";
-import { CHARACTER_CARDS, type CharacterCard } from "./characterData";
-import { ALL_ITEM_CARDS, type ItemCard } from "./itemData";
+import {
+  frameSrc,
+  qualityForLevel,
+  qualityLabel,
+  type CardQuality,
+} from "./cardFrame";
+import {
+  CHARACTER_CARDS,
+  withCharacterLevel,
+  type CharacterCard,
+} from "./characterData";
+import {
+  ALL_ITEM_CARDS,
+  TRAVELING_BACKPACK_CARD,
+  WORK_PACK_CARD,
+  type ItemCard,
+} from "./itemData";
+import {
+  HELMET_ARMOR_SHARE,
+  armorValue,
+  formatCombatNumber,
+  formatTravelingBackpackSlot,
+  formatWorkPackSlot,
+} from "./itemLevel";
 import {
   EXTERNAL_LOCATIONS,
   PRODUCTION_LOCATIONS,
+  withLocationLevel,
   type StarterLocation,
 } from "./locationData";
 import { TEMPLATE_CARDS, type TemplateCard } from "./templateData";
+
+export type CardLevelRange = {
+  min: number;
+  max: number;
+};
+
+const DEFAULT_LEVEL_RANGE: CardLevelRange = { min: 1, max: 60 };
+const WORK_PACK_LEVEL_RANGE: CardLevelRange = { min: 20, max: 60 };
 
 /** Cards that exist in the demo today — gallery + board faces. */
 export type CatalogCard =
@@ -138,4 +168,86 @@ export function catalogBackLabel(entry: CatalogCard): string {
   if (entry.kind === "blueprint") return "BLUEPRINT";
   if (entry.kind === "character") return entry.character.cardLabel;
   return entry.template.cardLabel;
+}
+
+export function cloneCatalogCard(entry: CatalogCard): CatalogCard {
+  if (entry.kind === "location") {
+    return {
+      ...entry,
+      location: withLocationLevel({ ...entry.location }, entry.location.level),
+    };
+  }
+  if (entry.kind === "item") {
+    return { ...entry, item: itemAtLevel({ ...entry.item }, entry.item.level) };
+  }
+  if (entry.kind === "blueprint") {
+    return { ...entry, blueprint: { ...entry.blueprint } };
+  }
+  if (entry.kind === "character") {
+    return {
+      ...entry,
+      character: withCharacterLevel(
+        {
+          ...entry.character,
+          frontSkills: { ...entry.character.frontSkills },
+          groups: { ...entry.character.groups },
+          skills: { ...entry.character.skills },
+        },
+        entry.character.level,
+      ),
+    };
+  }
+  return { ...entry, template: { ...entry.template } };
+}
+
+export function catalogLevel(entry: CatalogCard): number | null {
+  if (entry.kind === "location") return entry.location.level;
+  if (entry.kind === "item") return entry.item.level;
+  if (entry.kind === "character") return entry.character.level;
+  return null;
+}
+
+export function catalogLevelRange(entry: CatalogCard): CardLevelRange | null {
+  if (catalogLevel(entry) == null) return null;
+  if (entry.kind === "item" && entry.item.id === WORK_PACK_CARD.id) {
+    return WORK_PACK_LEVEL_RANGE;
+  }
+  return DEFAULT_LEVEL_RANGE;
+}
+
+function itemAtLevel(item: ItemCard, level: number): ItemCard {
+  const quality = qualityForLevel(level);
+  const next = {
+    ...item,
+    level,
+    quality,
+    qualityLabel: qualityLabel(quality),
+    frameSrc: frameSrc("item", quality),
+  };
+  if (item.id.startsWith("item.helmet.")) {
+    next.slotLabel = `Helmet · Armor ${formatCombatNumber(
+      armorValue(level, HELMET_ARMOR_SHARE, item.modifier ?? 0),
+    )}`;
+  } else if (item.id === TRAVELING_BACKPACK_CARD.id) {
+    next.slotLabel = formatTravelingBackpackSlot(level);
+  } else if (item.id === WORK_PACK_CARD.id) {
+    next.slotLabel = formatWorkPackSlot(level);
+  }
+  return next;
+}
+
+export function withCatalogLevel(
+  entry: CatalogCard,
+  level: number,
+): CatalogCard {
+  if (entry.kind === "location") {
+    return { ...entry, location: withLocationLevel(entry.location, level) };
+  }
+  if (entry.kind === "item") {
+    return { ...entry, item: itemAtLevel(entry.item, level) };
+  }
+  if (entry.kind === "character") {
+    return { ...entry, character: withCharacterLevel(entry.character, level) };
+  }
+  return entry;
 }

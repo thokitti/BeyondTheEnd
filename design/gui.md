@@ -177,7 +177,7 @@ Location demo faces now use the shared Location color frame: name on the top ban
 | Region | Content |
 |--------|---------|
 | Art window | Plate only (`FRAME_LAYOUT.art`) |
-| Name rail | Card title on the **top** band (`FRAME_LAYOUT.name`) — no tooltip. Item faces show the metal level marker in the top-right corner, overlaying the frame. Other non-character cards use that same marker when they carry a level. Character faces show that marker with a wrapped cyan XP ring that fills radially. The character kit-open mark is a 3×3 dot grid on the top-right of the portrait: white for an empty kit slot, blue halo when that slot is filled |
+| Name rail | Card title on the **top** band (`FRAME_LAYOUT.name`) — no tooltip. Item and Location faces show the metal level marker in the top-right well. Other non-character cards use that same marker when they carry a level. Character faces show that marker with a wrapped cyan XP ring that fills radially. The character kit-open mark is a 3×3 dot grid on the top-right of the portrait: white for an empty kit slot, blue halo when that slot is filled |
 | Theme band | Location flavour text (`FRAME_LAYOUT.theme`) — upper parchment |
 | Icon band | Recipe chips + arrow (`FRAME_LAYOUT.io`) — fixed Y on every Location card |
 | Rules band | Item / template readout (`FRAME_LAYOUT.rules`) |
@@ -194,7 +194,7 @@ Per-type notes in [cards/](cards/).
 
 ## Interaction cues (prototype → game)
 
-- Lift / drag / drop on mat ([`demo/`](../demo/)). Illegal stack drops shoot the card back to a dashed origin marker. Double-click a stack to cycle the top card to the bottom. Click a card to flip it. Hold a card to lift it for a move.
+- Lift / drag / drop on mat ([`demo/`](../demo/)). Illegal stack drops shoot the card back to a dashed origin marker. Double-click a stack to cycle the top card to the bottom. Click a card to flip it. Hold a card to lift it for a move. Drop a held Item onto a character to equip it in the matching empty kit slot: the Item flies into the character. Hold a kit Item over a character whose matching slot is already filled to compare the two cards’ stats. Dropping onto that filled slot swaps the Items: the held Item flies into the character, and the Item that was inside slides out to the held Item’s start position.
 - Flip / reveal FX as juice — not required for rules.
 - Hold-up glow/sparkle = juice only unless we later tie to “activated” or “powered.”
 

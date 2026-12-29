@@ -459,6 +459,63 @@
         object-fit: contain;
         filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.42));
       }
+      .item-compare {
+        position: fixed;
+        z-index: 100;
+        min-width: 16.5rem;
+        max-width: 22rem;
+        padding: 0.65rem 0.75rem 0.7rem;
+        border-radius: 8px;
+        background: #141814;
+        border: 1px solid var(--border);
+        color: var(--text);
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+        pointer-events: none;
+        font-size: 0.78rem;
+        line-height: 1.3;
+      }
+      .item-compare-title {
+        display: block;
+        color: var(--accent);
+        margin-bottom: 0.4rem;
+        font-size: 0.8rem;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+      .item-compare table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      .item-compare th,
+      .item-compare td {
+        padding: 0.18rem 0.35rem;
+        text-align: left;
+        vertical-align: baseline;
+      }
+      .item-compare thead th {
+        color: var(--accent);
+        font-weight: 600;
+        font-size: 0.72rem;
+        padding-bottom: 0.35rem;
+      }
+      .item-compare tbody th {
+        color: var(--muted);
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .item-compare td {
+        color: var(--text);
+        font-variant-numeric: tabular-nums;
+      }
+      .item-compare-held.is-better {
+        color: #9dca7a;
+      }
+      .item-compare-held.is-worse {
+        color: #e08a78;
+      }
+      .item-compare-held.is-same {
+        color: var(--text);
+      }
       .character-open-slot-label {
         position: absolute;
         left: calc(10px * var(--kit-scale));
@@ -515,15 +572,13 @@
       }
       .character-open-slot-type-quality,
       .character-open-slot-type-slot {
-        transform: translateY(-50%);
         font-family: var(--font-card-body);
-        color: #16110c;
-      }
-      .character-open-slot-type-quality {
         font-weight: 700;
-      }
-      .character-open-slot-type-slot {
-        font-weight: 600;
+        letter-spacing: 0.08em;
+        line-height: 1;
+        color: #4a3420;
+        text-shadow: 0 0.09em 0 rgba(255, 248, 230, 0.75);
+        white-space: normal;
       }
       .character-open-slot-type-level {
         display: flex;
@@ -868,6 +923,100 @@
       }
       #debug-stats-fps {
         color: var(--accent);
+      }
+      #debug-card-level {
+        position: fixed;
+        z-index: 20;
+        width: 196px;
+        padding: 0.55rem 0.6rem 0.65rem;
+        border: 1px solid var(--border);
+        background: rgba(20, 24, 22, 0.96);
+        color: var(--text);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+        pointer-events: auto;
+        user-select: none;
+      }
+      #debug-card-level[hidden] {
+        display: none !important;
+      }
+      .debug-card-level-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.45rem;
+        margin-bottom: 0.35rem;
+        font-size: 0.72rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .debug-card-level-name {
+        margin: 0 0 0.2rem;
+        font-size: 0.82rem;
+      }
+      .debug-card-level-available {
+        margin: 0 0 0.45rem;
+        color: var(--accent);
+        font-size: 0.75rem;
+      }
+      .debug-card-level-row {
+        display: flex;
+        align-items: center;
+        gap: 0.35rem;
+        margin-bottom: 0.4rem;
+      }
+      .debug-card-level-step,
+      .debug-card-level-ok {
+        appearance: none;
+        border: 1px solid var(--border);
+        background: rgba(30, 36, 32, 0.92);
+        color: var(--text);
+        cursor: pointer;
+      }
+      .debug-card-level-step {
+        width: 1.7rem;
+        height: 1.7rem;
+        font-size: 1rem;
+        line-height: 1;
+      }
+      .debug-card-level-input {
+        flex: 1;
+        min-width: 0;
+        border: 1px solid var(--border);
+        background: #141814;
+        color: var(--text);
+        padding: 0.28rem 0.35rem;
+        font-size: 0.9rem;
+        font-variant-numeric: tabular-nums;
+        text-align: center;
+      }
+      .debug-card-level-slider {
+        width: 100%;
+        margin: 0 0 0.4rem;
+        accent-color: var(--accent);
+      }
+      .debug-card-level-note {
+        margin: 0 0 0.4rem;
+        color: #e0a070;
+        font-size: 0.72rem;
+      }
+      .debug-card-level-note[hidden] {
+        display: none !important;
+      }
+      .debug-card-level-ok {
+        width: 100%;
+        padding: 0.32rem 0.5rem;
+        font-size: 0.8rem;
+      }
+      .debug-card-level-ok:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      .debug-card-level-step:hover,
+      .debug-card-level-step:focus-visible,
+      .debug-card-level-ok:hover,
+      .debug-card-level-ok:focus-visible {
+        border-color: var(--accent-dim);
       }
 
       /* Intro story — massive A3-ish portrait card */
@@ -1248,7 +1397,13 @@
         text-align: center;
       }
       .loc-card-item-rules {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
         text-align: center;
+      }
+      .loc-card-item-rules span {
+        display: block;
       }
       .loc-card-name {
         margin: 0;
@@ -1294,7 +1449,10 @@
       .loc-card-level-well .loc-card-level {
         background: none;
         padding: 0;
-        font-size: 7.4cqw;
+        font-size: 10.42cqw;
+      }
+      .loc-card-level-well .loc-card-level.loc-card-level-wide {
+        font-size: 8.85cqw;
       }
       /* Flavour — fixed upper band (FRAME_THEME_BOX) */
       .loc-card-theme {

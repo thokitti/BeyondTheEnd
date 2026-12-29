@@ -1,6 +1,11 @@
 /** Demo character cards — review mocks promoted to spawnable faces. */
 
-import type { CardQuality } from "./cardFrame";
+import { qualityForLevel, type CardQuality } from "./cardFrame";
+
+/** Working: character frame quality follows level in 12-step bands on 1–60. */
+export function characterQualityForLevel(level: number): CardQuality {
+  return qualityForLevel(level);
+}
 
 /** Back-of-card buckets. Left column then right; three groups each. */
 export const CHARACTER_SKILL_GROUPS = [
@@ -99,7 +104,7 @@ export type CharacterCard = {
   /** XP housing is the default armor hardware. Static uses the plaque. */
   armorHardware?: "xp" | "static";
   portraitSrc: string;
-  /** Character level. Demo faces use 1 until a later card says otherwise. */
+  /** Character level. Live faces pick frame quality from this level. */
   level: number;
   /** Fill of the XP ring toward the next level, 0–1. Curve TBD. */
   xpProgress: number;
@@ -147,7 +152,7 @@ export const CHARACTER_CARDS: CharacterCard[] = [
     id: "character.maya",
     name: "Maya",
     cardLabel: "MAYA",
-    quality: "crude",
+    quality: characterQualityForLevel(48),
     frameSeries: "character.armor",
     armorHardware: "xp",
     portraitSrc: "/art/characters/portraits/maya.png",
@@ -197,7 +202,7 @@ export const CHARACTER_CARDS: CharacterCard[] = [
     id: "character.jonah",
     name: "Jonah",
     cardLabel: "JONAH",
-    quality: "plain",
+    quality: characterQualityForLevel(1),
     frameSeries: "character.armor",
     armorHardware: "xp",
     portraitSrc: "/art/characters/portraits/jonah.png",
@@ -247,7 +252,7 @@ export const CHARACTER_CARDS: CharacterCard[] = [
     id: "character.rhee",
     name: "Rhee",
     cardLabel: "RHEE",
-    quality: "crude",
+    quality: characterQualityForLevel(1),
     frameSeries: "character.armor",
     armorHardware: "xp",
     portraitSrc: "/art/characters/portraits/rhee.png",
@@ -297,7 +302,7 @@ export const CHARACTER_CARDS: CharacterCard[] = [
     id: "character.calder",
     name: "Calder",
     cardLabel: "CALDER",
-    quality: "superior",
+    quality: characterQualityForLevel(1),
     frameSeries: "character.armor",
     armorHardware: "xp",
     portraitSrc: "/art/characters/portraits/calder.png",
@@ -344,6 +349,18 @@ export const CHARACTER_CARDS: CharacterCard[] = [
     },
   },
 ];
+
+/** Apply a level and the matching live character frame quality. */
+export function withCharacterLevel(
+  card: CharacterCard,
+  level: number,
+): CharacterCard {
+  return {
+    ...card,
+    level,
+    quality: characterQualityForLevel(level),
+  };
+}
 
 /** Complete Iron Man XP test faces for every quality. */
 export const ARMOR_CHARACTER_CARDS: CharacterCard[] = [

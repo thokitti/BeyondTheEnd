@@ -1,6 +1,11 @@
 /** Open-character kit view: 9 slots over the mat, with the board still reachable. */
 
 import {
+  armorBackField,
+  armorBackFrameSrc,
+  armorBackPaperSrc,
+} from "./armorFrame";
+import {
   FRAME_FACE,
   frameBoxCss,
   frameSrc,
@@ -57,6 +62,24 @@ const FRAME_RAIL = {
 const KIT_DESIGN_W = 560;
 const KIT_VIEW_MARGIN = 36;
 
+type KitRail = {
+  left: number;
+  right: number;
+  top: number;
+  bottom: number;
+};
+
+type KitChrome = {
+  frameSrc: string;
+  paperSrc: string;
+  corner: number;
+  rail: KitRail;
+  innerPad: KitRail;
+  maskCorners: "green" | "interior";
+  fallbackStroke: string;
+  fit: "nine-slice" | "face";
+};
+
 let root: HTMLElement | null = null;
 let panelEl: HTMLElement | null = null;
 let titleEl: HTMLElement | null = null;
@@ -65,6 +88,7 @@ let frameCanvas: HTMLCanvasElement | null = null;
 let handles: CharacterOpenHandles | null = null;
 let openCharacterId: number | null = null;
 let openQuality: CardQuality = "good";
+let openFrameSeries: "character.armor" | undefined;
 let panelLeft: number | null = null;
 let panelTop: number | null = null;
 let drag:
@@ -94,6 +118,69 @@ function loadImage(src: string): Promise<HTMLImageElement> {
   });
 }
 
+function kitChrome(): KitChrome {
+  if (openFrameSeries === "character.armor") {
+    const field = armorBackField(openQuality);
+    const rail = {
+      left: field.left,
+      right: FRAME_FACE.width - field.right,
+      top: field.top,
+      bottom: FRAME_FACE.height - field.bottom,
+    };
+    return {
+      frameSrc: armorBackFrameSrc(openQuality),
+      paperSrc: armorBackPaperSrc(openQuality),
+      corner: Math.max(
+        FRAME_CORNER,
+        rail.left,
+        rail.right,
+        rail.top,
+        rail.bottom,
+      ),
+      rail,
+      innerPad: rail,
+      maskCorners: "interior",
+      fallbackStroke: "#6a4a32",
+      fit: "face",
+    };
+  }
+  return {
+    frameSrc: frameSrc("character", openQuality),
+    paperSrc: paperSrc(openQuality),
+    corner: FRAME_CORNER,
+    rail: FRAME_RAIL,
+    innerPad: { left: 60, right: 60, top: 62, bottom: 58 },
+    maskCorners: "green",
+    fallbackStroke: "#3f6a2c",
+    fit: "nine-slice",
+  };
+}
+
+function facePad(panel: HTMLElement): KitRail {
+  const { innerPad } = kitChrome();
+  const width = Math.max(1, panel.clientWidth || panel.offsetWidth);
+  const height = Math.max(1, panel.clientHeight || panel.offsetHeight);
+  return {
+    left: innerPad.left * (width / FRAME_FACE.width),
+    right: innerPad.right * (width / FRAME_FACE.width),
+    top: innerPad.top * (height / FRAME_FACE.height),
+    bottom: innerPad.bottom * (height / FRAME_FACE.height),
+  };
+}
+
+function applyKitPadding(scale: number): void {
+  const panel = panelEl;
+  if (!panel) return;
+  const chrome = kitChrome();
+  const pad = chrome.fit === "face" ? facePad(panel) : {
+    left: chrome.rail.left * scale,
+    right: chrome.rail.right * scale,
+    top: chrome.rail.top * scale,
+    bottom: chrome.rail.bottom * scale,
+  };
+  panel.style.padding = `${pad.top}px ${pad.right}px ${pad.bottom}px ${pad.left}px`;
+}
+
 function kitScale(): number {
   const raw = panelEl
     ? getComputedStyle(panelEl).getPropertyValue("--kit-scale").trim()
@@ -108,6 +195,7 @@ function layoutKitPanel(): void {
   panel.style.setProperty("--kit-scale", "1");
   panel.style.width = `${KIT_DESIGN_W}px`;
   panel.style.height = "auto";
+  applyKitPadding(1);
   const designH = Math.max(1, panel.offsetHeight);
   const availW = Math.max(1, window.innerWidth - KIT_VIEW_MARGIN * 2);
   const availH = Math.max(1, window.innerHeight - KIT_VIEW_MARGIN * 2);
@@ -115,6 +203,12 @@ function layoutKitPanel(): void {
   panel.style.setProperty("--kit-scale", String(scale));
   panel.style.width = `${KIT_DESIGN_W * scale}px`;
   panel.style.height = `${designH * scale}px`;
+  applyKitPadding(scale);
+  if (kitChrome().fit === "face") {
+    const fittedH = Math.max(1, panel.offsetHeight);
+    panel.style.height = `${fittedH}px`;
+    applyKitPadding(scale);
+  }
 }
 
 function clampPanel(left: number, top: number): { left: number; top: number } {
@@ -165,6 +259,8 @@ function drawMaskedCorner(
   size: number,
   outer: { left?: boolean; right?: boolean; top?: boolean; bottom?: boolean },
   sourceSize = size,
+  mask: KitChrome["maskCorners"] = "green",
+  railPx = 68,
 ): void {
   const off = document.createElement("canvas");
   off.width = size;
@@ -174,7 +270,7 @@ function drawMaskedCorner(
   octx.drawImage(frame, sx, sy, sourceSize, sourceSize, 0, 0, size, size);
   const img = octx.getImageData(0, 0, size, size);
   const data = img.data;
-  const rail = Math.max(1, Math.round(68 * (size / sourceSize)));
+  const rail = Math.max(1, Math.round(railPx * (size / sourceSize)));
   for (let y = 0; y < size; y++) {
     for (let x = 0; x < size; x++) {
       const i = (y * size + x) * 4;
@@ -182,6 +278,10 @@ function drawMaskedCorner(
       const insideX = outer.left ? x > rail : x < size - rail;
       const insideY = outer.top ? y > rail : y < size - rail;
       if (!insideX || !insideY) continue;
+      if (mask === "interior") {
+        data[i + 3] = 0;
+        continue;
+      }
       const r = data[i] ?? 0;
       const g = data[i + 1] ?? 0;
       const b = data[i + 2] ?? 0;
@@ -199,25 +299,26 @@ function drawNineSlice(
   dw: number,
   dh: number,
   scale: number,
+  chrome: KitChrome,
 ): void {
   const sw = FRAME_FACE.width;
   const sh = FRAME_FACE.height;
-  const srcC = FRAME_CORNER;
-  const c = Math.max(1, Math.round(FRAME_CORNER * scale));
-  const topRail = Math.max(1, Math.round(FRAME_RAIL.top * scale));
-  const botRail = Math.max(1, Math.round(FRAME_RAIL.bottom * scale));
-  const leftRail = Math.max(1, Math.round(FRAME_RAIL.left * scale));
-  const rightRail = Math.max(1, Math.round(FRAME_RAIL.right * scale));
+  const srcC = chrome.corner;
+  const c = Math.max(1, Math.round(chrome.corner * scale));
+  const topRail = Math.max(1, Math.round(chrome.rail.top * scale));
+  const botRail = Math.max(1, Math.round(chrome.rail.bottom * scale));
+  const leftRail = Math.max(1, Math.round(chrome.rail.left * scale));
+  const rightRail = Math.max(1, Math.round(chrome.rail.right * scale));
 
   // Rails and corners share the same source origin, so the copper caps
   // meet the green bands instead of sitting on a shifted slice.
-  ctx.drawImage(frame, srcC, 0, sw - srcC * 2, FRAME_RAIL.top, c, 0, dw - c * 2, topRail);
+  ctx.drawImage(frame, srcC, 0, sw - srcC * 2, chrome.rail.top, c, 0, dw - c * 2, topRail);
   ctx.drawImage(
     frame,
     srcC,
-    sh - FRAME_RAIL.bottom,
+    sh - chrome.rail.bottom,
     sw - srcC * 2,
-    FRAME_RAIL.bottom,
+    chrome.rail.bottom,
     c,
     dh - botRail,
     dw - c * 2,
@@ -227,7 +328,7 @@ function drawNineSlice(
     frame,
     0,
     srcC,
-    FRAME_RAIL.left,
+    chrome.rail.left,
     sh - srcC * 2,
     0,
     c,
@@ -236,9 +337,9 @@ function drawNineSlice(
   );
   ctx.drawImage(
     frame,
-    sw - FRAME_RAIL.right,
+    sw - chrome.rail.right,
     srcC,
-    FRAME_RAIL.right,
+    chrome.rail.right,
     sh - srcC * 2,
     dw - rightRail,
     c,
@@ -246,13 +347,14 @@ function drawNineSlice(
     dh - c * 2,
   );
 
-  drawMaskedCorner(ctx, frame, 0, 0, 0, 0, c, { left: true, top: true }, srcC);
-  drawMaskedCorner(ctx, frame, sw - srcC, 0, dw - c, 0, c, { right: true, top: true }, srcC);
-  drawMaskedCorner(ctx, frame, 0, sh - srcC, 0, dh - c, c, { left: true, bottom: true }, srcC);
+  const maskRail = Math.max(chrome.rail.left, chrome.rail.right, chrome.rail.top, chrome.rail.bottom);
+  drawMaskedCorner(ctx, frame, 0, 0, 0, 0, c, { left: true, top: true }, srcC, chrome.maskCorners, maskRail);
+  drawMaskedCorner(ctx, frame, sw - srcC, 0, dw - c, 0, c, { right: true, top: true }, srcC, chrome.maskCorners, maskRail);
+  drawMaskedCorner(ctx, frame, 0, sh - srcC, 0, dh - c, c, { left: true, bottom: true }, srcC, chrome.maskCorners, maskRail);
   drawMaskedCorner(ctx, frame, sw - srcC, sh - srcC, dw - c, dh - c, c, {
     right: true,
     bottom: true,
-  }, srcC);
+  }, srcC, chrome.maskCorners, maskRail);
 }
 
 function paintSlotWells(
@@ -346,11 +448,18 @@ async function paintKitChrome(): Promise<void> {
   ctx.clearRect(0, 0, width, height);
 
   const scale = kitScale();
+  const chrome = kitChrome();
+  const pad = chrome.fit === "face" ? facePad(panel) : {
+    left: chrome.innerPad.left * scale,
+    right: chrome.innerPad.right * scale,
+    top: chrome.innerPad.top * scale,
+    bottom: chrome.innerPad.bottom * scale,
+  };
   const inner = {
-    left: 60 * scale,
-    top: 62 * scale,
-    right: width - 60 * scale,
-    bottom: height - 58 * scale,
+    left: pad.left,
+    top: pad.top,
+    right: width - pad.right,
+    bottom: height - pad.bottom,
   };
 
   const paintPaper = (paper: HTMLImageElement | null, rounded = false) => {
@@ -396,22 +505,35 @@ async function paintKitChrome(): Promise<void> {
     ctx.restore();
   };
 
+  const paintFaceChrome = (
+    frame: HTMLImageElement,
+    paper: HTMLImageElement,
+  ) => {
+    // Same stack as the mat card back: full paper, then the matching frame.
+    ctx.drawImage(paper, 0, 0, FRAME_FACE.width, FRAME_FACE.height, 0, 0, width, height);
+    ctx.drawImage(frame, 0, 0, FRAME_FACE.width, FRAME_FACE.height, 0, 0, width, height);
+  };
+
   try {
     const [frame, paper] = await Promise.all([
-      loadImage(frameSrc("character", openQuality)),
-      loadImage(paperSrc(openQuality)),
+      loadImage(chrome.frameSrc),
+      loadImage(chrome.paperSrc),
     ]);
     if (token !== paintToken) return;
-    // Paper sits under the frame so masked corner interiors stay parchment.
-    paintPaper(paper);
-    drawNineSlice(ctx, frame, width, height, scale);
-    // Rounded parchment covers leftover inner-corner art and follows the rail curve.
-    paintPaper(paper, true);
+    if (chrome.fit === "face") {
+      paintFaceChrome(frame, paper);
+    } else {
+      // Paper sits under the frame so masked corner interiors stay parchment.
+      paintPaper(paper);
+      drawNineSlice(ctx, frame, width, height, scale, chrome);
+      // Rounded parchment covers leftover inner-corner art and follows the rail curve.
+      paintPaper(paper, true);
+    }
     paintSlotWells(ctx, paper, panel);
   } catch {
     if (token !== paintToken) return;
     paintPaper(null);
-    ctx.strokeStyle = "#3f6a2c";
+    ctx.strokeStyle = chrome.fallbackStroke;
     ctx.lineWidth = 18 * scale;
     ctx.strokeRect(10 * scale, 10 * scale, width - 20 * scale, height - 20 * scale);
   }
@@ -545,9 +667,12 @@ function fitFilledSlotFaces(): void {
         name.style.fontSize = `${size}px`;
       }
     }
-    if (quality) quality.style.fontSize = `${width * 0.044}px`;
-    if (slotLine) slotLine.style.fontSize = `${width * 0.038}px`;
-    if (level) level.style.fontSize = `${width * 0.086}px`;
+    if (quality) quality.style.fontSize = `${width * (10 / 168)}px`;
+    if (slotLine) slotLine.style.fontSize = `${width * (10 / 168)}px`;
+    if (level) {
+      const wide = (level.textContent || "").length > 1;
+      level.style.fontSize = `${width * (wide ? 0.0885 : 0.1042)}px`;
+    }
   }
 }
 
@@ -620,11 +745,13 @@ export function showCharacterOpen(
   name: string,
   slots: CharacterOpenSlotView[],
   quality: CardQuality = "good",
+  frameSeries?: "character.armor",
 ): void {
   const overlay = ensureRoot();
   const switched = openCharacterId !== characterInstanceId;
   openCharacterId = characterInstanceId;
   openQuality = quality;
+  openFrameSeries = frameSeries;
   if (switched) {
     panelLeft = null;
     panelTop = null;
@@ -666,11 +793,12 @@ export function showCharacterOpen(
           const quality = document.createElement("span");
           quality.className = "character-open-slot-type-quality";
           quality.textContent = slot.faceText.quality;
-          quality.style.top = `${(((itemLayout.rules.top + 36) / FRAME_FACE.height) * 100).toFixed(3)}%`;
+          quality.style.top = `${((itemLayout.rules.top / FRAME_FACE.height) * 100).toFixed(3)}%`;
           const slotLine = document.createElement("span");
           slotLine.className = "character-open-slot-type-slot";
           slotLine.textContent = slot.faceText.slot;
-          slotLine.style.top = `${(((itemLayout.rules.top + 78) / FRAME_FACE.height) * 100).toFixed(3)}%`;
+          const contentLine = (10 * FRAME_FACE.width) / 168;
+          slotLine.style.top = `${(((itemLayout.rules.top + contentLine) / FRAME_FACE.height) * 100).toFixed(3)}%`;
           type.append(name, quality, slotLine);
           const levelBox = frameBoxCss(seriesWellBox(seriesStaticWell("item", itemQuality)));
           const level = document.createElement("span");

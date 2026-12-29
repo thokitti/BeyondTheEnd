@@ -3,6 +3,8 @@ import {
   seriesStaticFrameSrc,
   seriesStaticLayout,
   seriesStaticPaperSrc,
+  seriesStaticWell,
+  seriesWellBox,
 } from "../seriesFrame";
 import {
   ICON_META,
@@ -28,8 +30,10 @@ export function assembleLocationCard(loc: StarterLocation): HTMLElement {
   root.style.setProperty("--loc-fg", loc.faceFg);
 
   const layout = seriesStaticLayout("location", loc.quality);
+  const well = seriesStaticWell("location", loc.quality);
   const artCss = frameBoxCss(layout.art);
   const nameCss = frameBoxCss(layout.name);
+  const levelCss = frameBoxCss(seriesWellBox(well));
   const themeCss = frameBoxCss(layout.theme);
   const ioCss = frameBoxCss(layout.io);
 
@@ -44,6 +48,7 @@ export function assembleLocationCard(loc: StarterLocation): HTMLElement {
     <div class="loc-card-nameplate loc-card-nameplate-center">
       <h2 class="loc-card-name loc-card-name-center"></h2>
     </div>
+    <span class="loc-card-level" hidden></span>
     <p class="loc-card-theme"></p>
     <div class="loc-card-io">
       <div class="loc-card-col loc-card-in">
@@ -61,6 +66,7 @@ export function assembleLocationCard(loc: StarterLocation): HTMLElement {
   const paper = root.querySelector<HTMLImageElement>(".loc-card-paper");
   const frame = root.querySelector<HTMLImageElement>(".loc-card-frame");
   const nameplate = root.querySelector<HTMLElement>(".loc-card-nameplate");
+  const levelEl = root.querySelector<HTMLElement>(".loc-card-level");
   const themeEl = root.querySelector<HTMLElement>(".loc-card-theme");
   const ioEl = root.querySelector<HTMLElement>(".loc-card-io");
   const nameEl = root.querySelector(".loc-card-name");
@@ -73,6 +79,7 @@ export function assembleLocationCard(loc: StarterLocation): HTMLElement {
     !paper ||
     !frame ||
     !nameplate ||
+    !levelEl ||
     !themeEl ||
     !ioEl ||
     !nameEl ||
@@ -94,6 +101,12 @@ export function assembleLocationCard(loc: StarterLocation): HTMLElement {
     width: nameCss.width,
     height: nameCss.height,
   });
+  Object.assign(levelEl.style, {
+    left: levelCss.left,
+    top: levelCss.top,
+    width: levelCss.width,
+    height: levelCss.height,
+  });
   Object.assign(themeEl.style, {
     left: themeCss.left,
     top: themeCss.top,
@@ -111,6 +124,10 @@ export function assembleLocationCard(loc: StarterLocation): HTMLElement {
   plate.src = plateSrc(loc);
   frame.src = seriesStaticFrameSrc("location", loc.quality);
   nameEl.textContent = loc.cardLabel;
+  levelEl.hidden = false;
+  levelEl.textContent = String(loc.level);
+  levelEl.classList.toggle("loc-card-level-wide", String(loc.level).length > 1);
+  root.classList.add("loc-card-has-level", "loc-card-level-well");
   themeEl.textContent = loc.theme;
 
   const { inputs, emptyIn, outs } = faceRecipeSlots(loc);

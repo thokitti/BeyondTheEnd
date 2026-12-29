@@ -90,8 +90,13 @@ export function assembleItemCard(item: ItemCard): HTMLElement {
   nameEl.textContent = item.cardLabel;
   levelEl.hidden = false;
   levelEl.textContent = String(item.level);
+  levelEl.classList.toggle("loc-card-level-wide", String(item.level).length > 1);
   root.classList.add("loc-card-has-level", "loc-card-level-well");
-  rulesEl.textContent = `${item.qualityLabel} · ${item.slotLabel}`;
+  const qualityLine = document.createElement("span");
+  qualityLine.textContent = item.qualityLabel;
+  const slotLine = document.createElement("span");
+  slotLine.textContent = item.slotLabel;
+  rulesEl.replaceChildren(qualityLine, slotLine);
   fitDomCardTitle(nameEl as HTMLElement);
 
   return root;

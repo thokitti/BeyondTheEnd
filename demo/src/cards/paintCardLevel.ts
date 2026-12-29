@@ -200,12 +200,22 @@ export function paintCrudeXpFill(
   ctx.restore();
 }
 
+/** 768-wide face sizes for Iron Man well numerals. Two digits step down so they stay in the ring. */
+export const IRON_MAN_WELL_LEVEL_PX = 80;
+export const IRON_MAN_WELL_LEVEL_WIDE_PX = 68;
+
+export function ironManWellLevelFontSize(level: number): number {
+  return String(Math.abs(level)).length > 1
+    ? IRON_MAN_WELL_LEVEL_WIDE_PX
+    : IRON_MAN_WELL_LEVEL_PX;
+}
+
 /** Runtime level numeral in a punched XP well. */
 export function paintXpWellLevel(
   ctx: CanvasRenderingContext2D,
   level: number,
   well: { cx: number; cy: number },
-  fontSize = 48,
+  fontSize = ironManWellLevelFontSize(level),
 ): void {
   const text = String(level);
   const { cx, cy } = well;

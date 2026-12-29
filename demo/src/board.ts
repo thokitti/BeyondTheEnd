@@ -3,12 +3,17 @@ import {
   catalogBackLabel,
   catalogCardById,
   catalogCardLabel,
+  catalogLevel,
+  catalogLevelRange,
   catalogQuality,
+  cloneCatalogCard,
+  withCatalogLevel,
   type CatalogCard,
 } from "./cardCatalog";
 import { FRAME_FACE, FRAME_VISUAL_INSET } from "./cardFrame";
 import { hideCardZoom, showCardZoomCanvas } from "./cardZoom";
 import { hideCardTooltip, showCardTooltipAt } from "./cards/tooltip";
+import { hideItemCompare, showItemCompare } from "./itemComparePopup";
 import { characterSkillBreakdown } from "./characterData";
 import { resetCardTextStyle } from "./cards/cardTextStyle";
 import { paintBlueprintFace } from "./cards/paintBlueprintFace";
@@ -35,6 +40,10 @@ import {
 import { paintItemFace } from "./cards/paintItemFace";
 import { paintLocationFace } from "./cards/paintLocationFace";
 import { paintTemplateFace } from "./cards/paintTemplateFace";
+import {
+  mountDebugCardLevel,
+  type DebugCardLevelHandles,
+} from "./debugCardLevel";
 import { mountDebugHud, type DebugHudHandles } from "./debugHud";
 import { isActionHeld, subscribeKeybinds } from "./keybinds";
 import type { StarterLocation } from "./locationData";
@@ -57,6 +66,14 @@ const FLIP_DURATION_MS = 520;
 /** Mat card face = portrait 3:4 (same as frame / DOM / paint). See design/gui.md. */
 const cardWidth = 1.5;
 const cardHeight = 2.0; // 1.5 / 2.0 === 0.75
+const CONTACT_SHADE_TEX_W = 384;
+const CONTACT_SHADE_TEX_H = 512;
+/** Shade plane is a little larger than the card so the silhouette blur can fall off. */
+const CONTACT_SHADE_SCALE_X = 1.16;
+const CONTACT_SHADE_SCALE_Y = 1.12;
+const CONTACT_SHADE_BLUR_PX = 6;
+/** Match card alphaTest so the shade follows the visible keyed edge. */
+const CONTACT_SHADE_ALPHA_CUT = 102;
 const CARD_FLIP_CLEARANCE = 0.08;
 /** Sideways tumble: half-width must clear the mat. */
 const CARD_FLIP_Y_SIDE = TABLE_Y + cardWidth / 2 + CARD_FLIP_CLEARANCE;
@@ -89,6 +106,9 @@ const CARD_LIFT_CLEARANCE = CARD_LIFT_Y - CARD_REST_Y;
 /** Illegal drop: card shoots home, then settles onto the origin. */
 const SNAP_BACK_MS = 190;
 const SNAP_BACK_ARC = 0.52;
+/** Equip / swap: card flies into the character, swapped card slides out. */
+const KIT_MOVE_MS = 560;
+const KIT_MOVE_ARC = 0.42;
 const STACK_CAP_START = 3;
 const STACK_CAP_MAX = 6;
 const DOUBLE_CLICK_MS = 420;
@@ -135,6 +155,8 @@ type TableCard = {
   aimRingMat: THREE.MeshBasicMaterial;
   contactShade: THREE.Mesh;
   contactShadeMat: THREE.MeshBasicMaterial;
+  contactShadeCanvas: HTMLCanvasElement;
+  contactShadeShowsBack: boolean;
   holdLight: THREE.PointLight;
   restY: number;
   stackId: number;
@@ -151,6 +173,7 @@ type TableCard = {
   flipAxis: THREE.Vector3;
   flipFromQuat: THREE.Quaternion;
   catalogId: string | null;
+  catalog: CatalogCard | null;
   paintSerial: number;
   faceSerial: number;
   frontCanvas: HTMLCanvasElement | null;
@@ -175,7 +198,10 @@ type BoardHandles = {
   onKeyDown: (e: KeyboardEvent) => void;
   unsubKeybinds: () => void;
   debugHud: DebugHudHandles;
+  debugCardLevel: DebugCardLevelHandles;
+  onDebugLevelPointerDown: (e: PointerEvent) => void;
   cancelPendingStackFlip: () => void;
+  settleKitMove: () => void;
   cancelPressHold: () => void;
 };
 
@@ -374,14 +400,14 @@ export function startBoard(
     cardHeight + AIM_RING_PAD * 2,
   );
   const aimRingTex = makeAimRingTexture();
-  const contactShadeTex = makeContactShadeTexture();
   const contactShadeGeo = new THREE.PlaneGeometry(
-    cardWidth * 1.2,
-    cardHeight * 1.16,
+    cardWidth * CONTACT_SHADE_SCALE_X,
+    cardHeight * CONTACT_SHADE_SCALE_Y,
   );
+  const contactShadeMask = document.createElement("canvas");
   /** Sit just above the apron so the rest shade reads under a grounded card. */
-  const CONTACT_SHADE_Y = 0.015;
-  const CONTACT_SHADE_OPACITY = 0.58;
+  const CONTACT_SHADE_Y = 0.016;
+  const CONTACT_SHADE_OPACITY = 0.74;
   let aimRingBottomFade = 0;
   const cards: TableCard[] = [];
   let nextInstanceId = 1;
@@ -482,6 +508,16 @@ export function startBoard(
     startMs: number;
   };
   let snapBack: SnapBackState | null = null;
+  type KitMoveCard = SnapBackCard & { shrink: boolean };
+  type KitMoveState = {
+    character: TableCard;
+    incoming: TableCard;
+    outgoing: TableCard | null;
+    slotIndex: number;
+    cards: KitMoveCard[];
+    startMs: number;
+  };
+  let kitMove: KitMoveState | null = null;
   let stackCap = STACK_CAP_START;
 
   type CycleJobPhase = "slide" | "waitTuck" | "tuck";
@@ -959,6 +995,7 @@ export function startBoard(
       mark.mesh.visible = false;
     }
     setCharacterOpenDropTarget(null, null);
+    hideItemCompare();
   }
 
   function hidePickupMarker(): void {
@@ -1030,6 +1067,10 @@ export function startBoard(
 
   function isSnapping(card: TableCard): boolean {
     return snapBack !== null && snapBack.slice.includes(card);
+  }
+
+  function isKitMoving(card: TableCard): boolean {
+    return Boolean(kitMove?.cards.some((entry) => entry.card === card));
   }
 
   function placePickupMark(index: number, lead: TableCard): void {
@@ -1283,7 +1324,19 @@ export function startBoard(
   }
 
   function catalogEntry(card: TableCard): CatalogCard | undefined {
+    if (card.catalog) return card.catalog;
     return card.catalogId ? catalogCardById(card.catalogId) : undefined;
+  }
+
+  function bindCatalogCard(
+    card: TableCard,
+    catalogId: string,
+  ): CatalogCard | undefined {
+    const source = catalogCardById(catalogId);
+    if (!source) return undefined;
+    card.catalogId = catalogId;
+    card.catalog = cloneCatalogCard(source);
+    return card.catalog;
   }
 
   function kitSlotsFor(character: TableCard): (TableCard | null)[] {
@@ -1309,6 +1362,7 @@ export function startBoard(
     if (card.frontMat.map) card.frontMat.map.needsUpdate = true;
     else applyCanvasTexture(card.frontMat, canvas);
     card.faceSerial += 1;
+    if (!cardShowsBack(card)) refreshContactShade(card);
   }
 
   function paintCharacterFront(card: TableCard): void {
@@ -1366,6 +1420,7 @@ export function startBoard(
       })(),
       })),
       quality,
+      entry?.kind === "character" ? entry.character.frameSeries : undefined,
     );
   }
 
@@ -1400,6 +1455,7 @@ export function startBoard(
       entry?.kind === "character" ? entry.character.cardLabel : "CHARACTER",
       [],
       entry?.kind === "character" ? entry.character.quality : "good",
+      entry?.kind === "character" ? entry.character.frameSeries : undefined,
     );
     refreshCharacterOpen();
   }
@@ -1442,6 +1498,184 @@ export function startBoard(
     renderer.domElement.style.cursor = card ? "pointer" : "grab";
   }
 
+  function kitSlotIndex(slotId: CharacterKitSlotId): number {
+    return CHARACTER_KIT_SLOTS.findIndex((slot) => slot.id === slotId);
+  }
+
+  function kitSlotIdForItem(item: TableCard): CharacterKitSlotId | null {
+    for (const slot of CHARACTER_KIT_SLOTS) {
+      if (itemFitsKitSlot(item, slot.id)) return slot.id;
+    }
+    return null;
+  }
+
+  function characterAcceptsItem(character: TableCard, item: TableCard): boolean {
+    const slotId = kitSlotIdForItem(item);
+    if (!slotId) return false;
+    return kitSlotIndex(slotId) >= 0 && Boolean(character);
+  }
+
+  function heldItemOrigin(item: TableCard): { x: number; z: number } {
+    const origin = originForCard(item);
+    if (origin) return { x: origin.stackX, z: origin.stackZ };
+    if (pickupOrigin) return { x: pickupOrigin.x, z: pickupOrigin.z };
+    return { x: item.stackX, z: item.stackZ };
+  }
+
+  function placeCardOnMat(
+    card: TableCard,
+    x: number,
+    z: number,
+    ignoreStackId: number | null = null,
+  ): void {
+    const pos = nearestEmptyCell({ x, z }, ignoreStackId);
+    card.stackId = nextStackId++;
+    card.stackIndex = 0;
+    card.stackX = pos.x;
+    card.stackZ = pos.z;
+    card.group.position.set(pos.x, card.restY, pos.z);
+    cards.push(card);
+    scene.add(card.group);
+    scene.add(card.contactShade);
+    layoutStack(card.stackId);
+  }
+
+  function settleKitMove(): void {
+    finishKitMove();
+  }
+
+  function finishKitMove(): void {
+    if (!kitMove) return;
+    const move = kitMove;
+    kitMove = null;
+    stashCardFromBoard(move.incoming);
+    move.incoming.group.scale.set(1, 1, 1);
+    const slots = kitSlotsFor(move.character);
+    slots[move.slotIndex] = move.incoming;
+    if (move.outgoing) {
+      const dest = move.cards.find((entry) => entry.card === move.outgoing);
+      if (dest) {
+        move.outgoing.group.position.set(dest.toX, dest.toY, dest.toZ);
+        move.outgoing.yaw = dest.toRotY;
+        applyCardRestPose(move.outgoing);
+      }
+      layoutStack(move.outgoing.stackId);
+    }
+    refreshCharacterOpen();
+    paintCharacterFront(move.character);
+  }
+
+  function updateKitMove(now: number): void {
+    if (!kitMove) return;
+    const t = Math.min(1, (now - kitMove.startMs) / KIT_MOVE_MS);
+    const fly = easeInOutCubic(t);
+    const landStart = 0.78;
+    const land = t < landStart ? 0 : easeInCubic((t - landStart) / (1 - landStart));
+    const arc =
+      Math.sin(Math.min(1, t / landStart) * Math.PI) * KIT_MOVE_ARC * (1 - land);
+
+    for (const item of kitMove.cards) {
+      const card = item.card;
+      card.group.position.x = THREE.MathUtils.lerp(item.fromX, item.toX, fly);
+      card.group.position.z = THREE.MathUtils.lerp(item.fromZ, item.toZ, fly);
+      const airY =
+        THREE.MathUtils.lerp(item.fromY, CARD_LIFT_Y + 0.12, Math.min(1, fly * 1.5)) +
+        arc;
+      card.group.position.y = THREE.MathUtils.lerp(airY, item.toY, land);
+      card.yaw = THREE.MathUtils.lerp(item.fromRotY, item.toRotY, fly);
+      applyCardRestPose(card);
+      if (item.shrink) {
+        const scale = THREE.MathUtils.lerp(1, 0.72, fly);
+        card.group.scale.set(scale, scale, scale);
+      }
+    }
+
+    if (t >= 1) finishKitMove();
+  }
+
+  function startKitMove(
+    character: TableCard,
+    incoming: TableCard,
+    outgoing: TableCard | null,
+    slotIndex: number,
+    origin: { x: number; z: number },
+  ): void {
+    hideHeldCardOverlay();
+    hideItemCompare();
+    const moving: TableCard[] = [incoming];
+    const cardsToMove: KitMoveCard[] = [
+      {
+        card: incoming,
+        fromX: incoming.group.position.x,
+        fromZ: incoming.group.position.z,
+        fromY: incoming.group.position.y,
+        fromRotY: incoming.yaw,
+        toX: character.stackX,
+        toZ: character.stackZ,
+        toY: CARD_REST_Y,
+        toRotY: character.yaw,
+        shrink: true,
+      },
+    ];
+
+    if (outgoing) {
+      // Incoming still occupies its start cell until the fly-in finishes.
+      placeCardOnMat(outgoing, origin.x, origin.z, incoming.stackId);
+      const destX = outgoing.stackX;
+      const destZ = outgoing.stackZ;
+      outgoing.group.position.set(
+        character.stackX,
+        CARD_LIFT_Y,
+        character.stackZ,
+      );
+      outgoing.yaw = character.yaw;
+      applyCardRestPose(outgoing);
+      moving.push(outgoing);
+      cardsToMove.push({
+        card: outgoing,
+        fromX: character.stackX,
+        fromZ: character.stackZ,
+        fromY: CARD_LIFT_Y,
+        fromRotY: character.yaw,
+        toX: destX,
+        toZ: destZ,
+        toY: outgoing.restY,
+        toRotY: 0,
+        shrink: false,
+      });
+    }
+
+    bringToTop(moving);
+    kitMove = {
+      character,
+      incoming,
+      outgoing,
+      slotIndex,
+      cards: cardsToMove,
+      startMs: performance.now(),
+    };
+  }
+
+  function equipItemOnCharacter(character: TableCard, item: TableCard): boolean {
+    const slotId = kitSlotIdForItem(item);
+    if (!slotId || !characterAcceptsItem(character, item)) return false;
+    if (kitMove) return false;
+    const index = kitSlotIndex(slotId);
+    if (index < 0) return false;
+    const slots = kitSlotsFor(character);
+    const previous = slots[index];
+    const origin = heldItemOrigin(item);
+    kitDragFrom = null;
+    startKitMove(
+      character,
+      item,
+      previous && previous !== item ? previous : null,
+      index,
+      origin,
+    );
+    return true;
+  }
+
   function tryPlaceHeldInKit(slice: TableCard[]): boolean {
     if (!isCharacterOpen() || slice.length !== 1) return false;
     const slotId = characterOpenSlotAt(lastClientX, lastClientY);
@@ -1449,18 +1683,78 @@ export function startBoard(
     const characterId = openCharacterIdValue();
     const character = cards.find((card) => card.instanceId === characterId);
     const item = slice[0];
+    if (!character || !item || !itemFitsKitSlot(item, slotId)) return false;
+    if (kitSlotIdForItem(item) !== slotId) return false;
+    return equipItemOnCharacter(character, item);
+  }
+
+  function characterUnderHeldDrop(slice: TableCard[]): TableCard | null {
+    if (slice.length !== 1) return null;
+    const lead = slice[0];
+    if (!lead || catalogEntry(lead)?.kind !== "item") return null;
+    const hit = hitCard(true, slice);
+    if (hit && catalogEntry(hit)?.kind === "character") return hit;
+    const cell = gridCellAt(lead.group.position.x, lead.group.position.z);
+    const occupied = stackIdOnCell(cell.x, cell.z, lead.stackId);
+    if (occupied === null) return null;
+    const occupant = cardsInStack(occupied)[0];
+    if (occupant && catalogEntry(occupant)?.kind === "character") {
+      return occupant;
+    }
+    return null;
+  }
+
+  function tryEquipHeldOnCharacter(slice: TableCard[]): boolean {
+    const character = characterUnderHeldDrop(slice);
+    const item = slice[0];
     if (!character || !item) return false;
-    if (!itemFitsKitSlot(item, slotId)) return false;
-    const slots = kitSlotsFor(character);
-    const index = CHARACTER_KIT_SLOTS.findIndex((slot) => slot.id === slotId);
-    if (index < 0 || slots[index]) return false;
-    stashCardFromBoard(item);
-    slots[index] = item;
-    kitDragFrom = null;
-    hideHeldCardOverlay();
-    refreshCharacterOpen();
-    paintCharacterFront(character);
-    return true;
+    return equipItemOnCharacter(character, item);
+  }
+
+  function occupiedKitCompare(
+    slice: TableCard[],
+  ): { equipped: TableCard; held: TableCard } | null {
+    if (slice.length !== 1) return null;
+    const held = slice[0];
+    if (!held || catalogEntry(held)?.kind !== "item") return null;
+
+    if (isCharacterOpen() && pointerOverCharacterOpen(lastClientX, lastClientY)) {
+      const slotId = characterOpenSlotAt(lastClientX, lastClientY);
+      if (!slotId || !itemFitsKitSlot(held, slotId)) return null;
+      const characterId = openCharacterIdValue();
+      const character = cards.find((card) => card.instanceId === characterId);
+      if (!character) return null;
+      const equipped = kitSlotsFor(character)[kitSlotIndex(slotId)];
+      return equipped ? { equipped, held } : null;
+    }
+
+    const character = characterUnderHeldDrop(slice);
+    if (!character) return null;
+    const slotId = kitSlotIdForItem(held);
+    if (!slotId) return null;
+    const equipped = kitSlotsFor(character)[kitSlotIndex(slotId)];
+    return equipped ? { equipped, held } : null;
+  }
+
+  function syncItemCompare(slice: TableCard[]): void {
+    const pair = occupiedKitCompare(slice);
+    if (!pair) {
+      hideItemCompare();
+      return;
+    }
+    const equipped = catalogEntry(pair.equipped);
+    const held = catalogEntry(pair.held);
+    if (!equipped || equipped.kind !== "item" || !held || held.kind !== "item") {
+      hideItemCompare();
+      return;
+    }
+    showItemCompare(
+      lastClientX,
+      lastClientY,
+      equipped.item,
+      held.item,
+      cardScreenAabb(pair.held),
+    );
   }
 
   function ejectKitSlot(slotId: CharacterKitSlotId): void {
@@ -1603,7 +1897,7 @@ export function startBoard(
     slotId: CharacterKitSlotId,
     event: PointerEvent,
   ): void {
-    if (snapBack || openingDropActive) return;
+    if (snapBack || kitMove || openingDropActive) return;
     kitPress = {
       slotId,
       pointerId: event.pointerId,
@@ -1684,14 +1978,12 @@ export function startBoard(
     card.aimRing.scale.set(visW / cardWidth, visH / cardHeight, 1);
   }
 
-  function cardVisualFit(card: TableCard): { x: number; y: number } {
-    const entry = catalogEntry(card);
-    if (!entry) return { x: 1, y: 1 };
-    const inset = FRAME_VISUAL_INSET[catalogQuality(entry)];
-    return {
-      x: 1 - (inset.left + inset.right) / FRAME_FACE.width,
-      y: 1 - (inset.top + inset.bottom) / FRAME_FACE.height,
-    };
+  function refreshContactShade(card: TableCard): void {
+    const face = visibleFaceCanvas(card);
+    if (!face) return;
+    paintContactShadeFromFace(card.contactShadeCanvas, face, contactShadeMask);
+    if (card.contactShadeMat.map) card.contactShadeMat.map.needsUpdate = true;
+    card.contactShadeShowsBack = cardShowsBack(card);
   }
 
   function showCellMark(
@@ -1713,9 +2005,7 @@ export function startBoard(
     const character = cards.find((card) => card.instanceId === characterId);
     const item = slice[0];
     if (!character || !item || !itemFitsKitSlot(item, slotId)) return false;
-    const slots = kitSlotsFor(character);
-    const index = CHARACTER_KIT_SLOTS.findIndex((slot) => slot.id === slotId);
-    return index >= 0 && !slots[index];
+    return kitSlotIndex(slotId) >= 0;
   }
 
   function updateDropTarget(slice: TableCard[]): void {
@@ -1724,6 +2014,7 @@ export function startBoard(
       hideDropTarget();
       return;
     }
+    syncItemCompare(slice);
     if (isCharacterOpen() && pointerOverCharacterOpen(lastClientX, lastClientY)) {
       snapJoinByStack.clear();
       for (const mark of cellMarks) {
@@ -1741,6 +2032,22 @@ export function startBoard(
       return;
     }
     setCharacterOpenDropTarget(null, null);
+    const dropCharacter = characterUnderHeldDrop(slice);
+    if (dropCharacter && slice[0]) {
+      snapJoinByStack.clear();
+      showCellMark(
+        0,
+        dropCharacter.stackX,
+        dropCharacter.stackZ,
+        characterAcceptsItem(dropCharacter, slice[0])
+          ? DROP_STACK_OK
+          : DROP_STACK_BLOCKED,
+      );
+      for (let i = 1; i < cellMarks.length; i++) {
+        cellMarks[i].mesh.visible = false;
+      }
+      return;
+    }
     if (groupMove) {
       const moves = planGroupDrop(slice, lead);
       snapJoinByStack.clear();
@@ -1876,6 +2183,7 @@ export function startBoard(
       dragging ||
       panning ||
       snapBack ||
+      kitMove ||
       !hoveredCard ||
       !cardShowsBack(hoveredCard)
     ) {
@@ -2006,6 +2314,12 @@ export function startBoard(
     backMesh.renderOrder = 10;
     group.add(backMesh);
 
+    const contactShadeCanvas = document.createElement("canvas");
+    const contactShadeTex = new THREE.CanvasTexture(contactShadeCanvas);
+    contactShadeTex.colorSpace = THREE.SRGBColorSpace;
+    contactShadeTex.generateMipmaps = false;
+    contactShadeTex.minFilter = THREE.LinearFilter;
+    contactShadeTex.magFilter = THREE.LinearFilter;
     const contactShadeMat = new THREE.MeshBasicMaterial({
       map: contactShadeTex,
       transparent: true,
@@ -2049,6 +2363,8 @@ export function startBoard(
       aimRingMat,
       contactShade,
       contactShadeMat,
+      contactShadeCanvas,
+      contactShadeShowsBack: false,
       holdLight,
       restY,
       stackId: nextStackId++,
@@ -2064,6 +2380,7 @@ export function startBoard(
       flipAxis: new THREE.Vector3(0, 0, 1),
       flipFromQuat: new THREE.Quaternion(),
       catalogId: null,
+      catalog: null,
       paintSerial: 0,
       faceSerial: 0,
       frontCanvas: null,
@@ -2073,17 +2390,19 @@ export function startBoard(
     frontMesh.userData.tableCard = card;
     backMesh.userData.tableCard = card;
     cards.push(card);
+    refreshContactShade(card);
     layoutStack(card.stackId);
     return card;
   }
 
   function paintCatalogOntoCard(
     card: TableCard,
-    catalogId: string,
+    catalogId?: string,
   ): Promise<void> {
-    const entry = catalogCardById(catalogId);
+    const entry = catalogId
+      ? bindCatalogCard(card, catalogId)
+      : catalogEntry(card);
     if (!entry) return Promise.resolve();
-    card.catalogId = catalogId;
     applyAimRingFit(card);
     const serial = ++card.paintSerial;
     const paint =
@@ -2116,6 +2435,7 @@ export function startBoard(
         applyCanvasTexture(card.frontMat, canvas);
         applyCanvasTexture(card.backMat, backCanvas);
         card.faceSerial += 1;
+        refreshContactShade(card);
         if (isCharacterOpen()) refreshCharacterOpen();
       })
       .catch((error: unknown) => {
@@ -2290,6 +2610,7 @@ export function startBoard(
     renderer.domElement.style.cursor = "grabbing";
   }
   let panMoved = false;
+  let inspectCard: TableCard | null = null;
   let downX = 0;
   let downY = 0;
   const panLastHit = new THREE.Vector3();
@@ -2485,7 +2806,7 @@ export function startBoard(
       followHeldCards();
       return;
     }
-    if (heldCards.length > 0 || panning || snapBack) {
+    if (heldCards.length > 0 || panning || snapBack || kitMove) {
       if (dragging) syncHeldCardOverlay();
       return;
     }
@@ -2500,12 +2821,18 @@ export function startBoard(
     return raycaster.ray.intersectPlane(tablePlane, hitPoint) !== null;
   }
 
-  function hitCard(skipFlipping = false): TableCard | null {
+  function hitCard(
+    skipFlipping = false,
+    ignore: TableCard[] = [],
+  ): TableCard | null {
     camera.updateMatrixWorld();
     scene.updateMatrixWorld(true);
     raycaster.setFromCamera(pointer, camera);
+    const skip = new Set(ignore);
     const meshes = cards
-      .filter((c) => !skipFlipping || !c.flipActive)
+      .filter(
+        (c) => (!skipFlipping || !c.flipActive) && !skip.has(c),
+      )
       .flatMap((c) => [c.frontMesh, c.backMesh]);
     const hits = raycaster.intersectObjects(meshes, false);
     if (hits.length === 0) return null;
@@ -2540,6 +2867,10 @@ export function startBoard(
 
   function easeInCubic(t: number): number {
     return t * t * t;
+  }
+
+  function easeInOutCubic(t: number): number {
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
   }
 
   function startFlip(card: TableCard): void {
@@ -2599,6 +2930,7 @@ export function startBoard(
         card.group.quaternion.copy(card.flipFromQuat).multiply(CARD_FLIP_DELTA);
         captureCardFlipQuat(card);
         applyCardRestPose(card);
+        refreshContactShade(card);
       }
     }
   }
@@ -2610,6 +2942,7 @@ export function startBoard(
     hoveredCard = null;
     hideCardZoom();
     hideMarquee();
+    inspectCard = null;
     panning = true;
     panMoved = false;
     panLastHit.copy(hitPoint);
@@ -2619,7 +2952,7 @@ export function startBoard(
   function onPointerDown(event: PointerEvent): void {
     const panButton = event.button === 1 || event.button === 2;
     if (event.button !== 0 && !panButton) return;
-    if (snapBack || openingDropActive) return;
+    if (snapBack || kitMove || openingDropActive) return;
     setPointerFromEvent(event);
     if (!projectOntoTable()) return;
 
@@ -2634,6 +2967,15 @@ export function startBoard(
     }
 
     if (panButton) {
+      const hit = event.button === 2 ? hitCard(true) : null;
+      const entry = hit ? catalogEntry(hit) : undefined;
+      if (hit && entry && catalogLevel(entry) != null) {
+        inspectCard = hit;
+        hoveredCard = null;
+        hideCardZoom();
+        hideCardTooltip(0);
+        return;
+      }
       beginPan();
       return;
     }
@@ -2725,6 +3067,7 @@ export function startBoard(
       (heldCards.length > 0 ||
         pressedCards.length > 0 ||
         panning ||
+        inspectCard ||
         marqueePending ||
         marqueeBoxing) &&
       event.buttons === 0
@@ -2742,6 +3085,14 @@ export function startBoard(
       applyMarqueeSelection(event.clientX, event.clientY);
       renderer.domElement.style.cursor = "crosshair";
       return;
+    }
+
+    if (inspectCard) {
+      const dx = event.clientX - downX;
+      const dy = event.clientY - downY;
+      if (Math.hypot(dx, dy) < DRAG_THRESHOLD_PX) return;
+      inspectCard = null;
+      beginPan();
     }
 
     if (panning) {
@@ -2823,6 +3174,14 @@ export function startBoard(
       return;
     }
 
+    if (inspectCard) {
+      const card = inspectCard;
+      inspectCard = null;
+      renderer.domElement.style.cursor = "grab";
+      openDebugCardLevel(card, event.clientX, event.clientY);
+      return;
+    }
+
     if (panning) {
       panning = false;
       panMoved = false;
@@ -2882,6 +3241,11 @@ export function startBoard(
           hideHeldCardOverlay();
           startSnapBack(slice);
         }
+        hidePickupMarker();
+        renderer.domElement.style.cursor = "grab";
+        return;
+      }
+      if (tryEquipHeldOnCharacter(slice)) {
         hidePickupMarker();
         renderer.domElement.style.cursor = "grab";
         return;
@@ -2972,6 +3336,7 @@ export function startBoard(
       if (
         card.flipActive ||
         isSnapping(card) ||
+        isKitMoving(card) ||
         openingDropActive ||
         cardIsCycling(card)
       ) {
@@ -3000,6 +3365,7 @@ export function startBoard(
         isHeld(card) ||
         card.flipActive ||
         isSnapping(card) ||
+        isKitMoving(card) ||
         openingDropActive ||
         cardIsCycling(card);
       card.frontMesh.castShadow = lift;
@@ -3012,6 +3378,7 @@ export function startBoard(
       const airborne =
         card.flipActive ||
         isSnapping(card) ||
+        isKitMoving(card) ||
         openingDropActive ||
         cardIsCycling(card) ||
         card.group.position.y > card.restY + 0.04;
@@ -3027,17 +3394,19 @@ export function startBoard(
         1,
       );
       shade.visible = true;
+      if (card.contactShadeShowsBack !== cardShowsBack(card)) {
+        refreshContactShade(card);
+      }
       shade.position.set(
-        card.group.position.x - 0.03,
+        card.group.position.x,
         CONTACT_SHADE_Y,
-        card.group.position.z - 0.022,
+        card.group.position.z,
       );
       shade.rotation.x = -Math.PI / 2;
       shade.rotation.y = card.yaw;
       shade.rotation.z = 0;
-      const fit = cardVisualFit(card);
       const spread = 1 + liftT * 0.18;
-      shade.scale.set(fit.x * spread, fit.y * spread, 1);
+      shade.scale.set(spread, spread, 1);
       card.contactShadeMat.opacity =
         CONTACT_SHADE_OPACITY * (1 - liftT * 0.72) * (card.flipActive ? 0.35 : 1);
     }
@@ -3184,6 +3553,41 @@ export function startBoard(
     });
   }
 
+  const debugCardLevel = mountDebugCardLevel(container);
+
+  function openDebugCardLevel(
+    card: TableCard,
+    clientX: number,
+    clientY: number,
+  ): void {
+    const entry = catalogEntry(card);
+    if (!entry) return;
+    const level = catalogLevel(entry);
+    const range = catalogLevelRange(entry);
+    if (level == null || !range) return;
+    hideCardZoom();
+    hideCardTooltip(0);
+    debugCardLevel.open({
+      clientX,
+      clientY,
+      name: catalogCardLabel(entry),
+      level,
+      range,
+      onApply: (nextLevel) => {
+        const live = catalogEntry(card);
+        if (!live) return;
+        card.catalog = withCatalogLevel(live, nextLevel);
+        void paintCatalogOntoCard(card);
+      },
+    });
+  }
+
+  function onDebugLevelPointerDown(event: PointerEvent): void {
+    if (!debugCardLevel.isOpen()) return;
+    if (debugCardLevel.contains(event.target)) return;
+    debugCardLevel.close();
+  }
+
   const debugHud = mountDebugHud({
     host: container,
     onSpawn: (cardId) => {
@@ -3235,6 +3639,10 @@ export function startBoard(
 
   function onKeyDown(event: KeyboardEvent): void {
     if (event.key === "Escape") {
+      if (debugCardLevel.isOpen()) {
+        debugCardLevel.close();
+        return;
+      }
       if (debugHud.isOpen()) {
         debugHud.close();
         return;
@@ -3292,9 +3700,11 @@ export function startBoard(
   renderer.domElement.addEventListener("wheel", onWheel, { passive: false });
   function onPointerCancel(event: PointerEvent): void {
     if (kitDragFrom || (kitPress && kitPress.moved)) return;
+    inspectCard = null;
     onPointerUp(event);
   }
 
+  window.addEventListener("pointerdown", onDebugLevelPointerDown, true);
   window.addEventListener("pointermove", onPointerMove);
   window.addEventListener("pointerup", onPointerUp);
   window.addEventListener("pointercancel", onPointerCancel);
@@ -3312,6 +3722,7 @@ export function startBoard(
       }
       updateFlip(now);
       updateSnapBack(now);
+      updateKitMove(now);
       updateStackCycles(now);
       updateCardLift();
       syncHeldCardOverlay();
@@ -3348,8 +3759,11 @@ export function startBoard(
     onKeyDown,
     unsubKeybinds,
     debugHud,
+    debugCardLevel,
+    onDebugLevelPointerDown,
     cancelPendingStackFlip,
     cancelPressHold,
+    settleKitMove,
   };
 }
 
@@ -3361,8 +3775,10 @@ export function stopBoard(): void {
   openingHooks = null;
   active.cancelPendingStackFlip();
   active.cancelPressHold();
+  active.settleKitMove();
   cancelAnimationFrame(active.animationId);
   active.debugHud.unmount();
+  active.debugCardLevel.unmount();
   active.renderer.domElement.removeEventListener(
     "pointerdown",
     active.onPointerDown,
@@ -3381,6 +3797,7 @@ export function stopBoard(): void {
   );
   active.renderer.domElement.removeEventListener("wheel", active.onWheel);
   document.getElementById("board-marquee")?.remove();
+  window.removeEventListener("pointerdown", active.onDebugLevelPointerDown, true);
   window.removeEventListener("pointermove", active.onPointerMove);
   window.removeEventListener("pointerup", active.onPointerUp);
   window.removeEventListener("pointercancel", active.onPointerCancel);
@@ -3391,6 +3808,7 @@ export function stopBoard(): void {
   active.unsubKeybinds();
   hideCardZoom();
   hideCharacterOpen();
+  hideItemCompare();
 
   active.renderer.dispose();
   active.renderer.domElement.remove();
@@ -3513,35 +3931,45 @@ function makePickupMarkerTexture(): THREE.CanvasTexture {
   return texture;
 }
 
-function makeContactShadeTexture(): THREE.CanvasTexture {
-  const canvas = document.createElement("canvas");
-  canvas.width = 384;
-  canvas.height = 512;
-  const ctx = canvas.getContext("2d");
+function paintContactShadeFromFace(
+  dest: HTMLCanvasElement,
+  face: HTMLCanvasElement,
+  mask: HTMLCanvasElement,
+): void {
+  dest.width = CONTACT_SHADE_TEX_W;
+  dest.height = CONTACT_SHADE_TEX_H;
+  const ctx = dest.getContext("2d");
   if (!ctx) {
     throw new Error("2D canvas context unavailable");
   }
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  const inset = 46;
-  const radius = 36;
-  const x = inset;
-  const y = inset;
-  const w = canvas.width - inset * 2;
-  const h = canvas.height - inset * 2;
-  ctx.filter = "blur(16px)";
-  ctx.beginPath();
-  ctx.moveTo(x + radius, y);
-  ctx.arcTo(x + w, y, x + w, y + h, radius);
-  ctx.arcTo(x + w, y + h, x, y + h, radius);
-  ctx.arcTo(x, y + h, x, y, radius);
-  ctx.arcTo(x, y, x + w, y, radius);
-  ctx.closePath();
-  ctx.fillStyle = "rgba(10, 8, 6, 0.78)";
-  ctx.fill();
+
+  const cardW = dest.width / CONTACT_SHADE_SCALE_X;
+  const cardH = dest.height / CONTACT_SHADE_SCALE_Y;
+  const cardX = (dest.width - cardW) / 2;
+  const cardY = (dest.height - cardH) / 2;
+  mask.width = Math.max(1, Math.round(cardW));
+  mask.height = Math.max(1, Math.round(cardH));
+  const maskCtx = mask.getContext("2d");
+  if (!maskCtx) {
+    throw new Error("2D canvas context unavailable");
+  }
+  maskCtx.clearRect(0, 0, mask.width, mask.height);
+  maskCtx.drawImage(face, 0, 0, mask.width, mask.height);
+  const pixels = maskCtx.getImageData(0, 0, mask.width, mask.height);
+  const data = pixels.data;
+  for (let i = 0; i < data.length; i += 4) {
+    const on = data[i + 3] >= CONTACT_SHADE_ALPHA_CUT;
+    data[i] = 10;
+    data[i + 1] = 8;
+    data[i + 2] = 6;
+    data[i + 3] = on ? 232 : 0;
+  }
+  maskCtx.putImageData(pixels, 0, 0);
+
+  ctx.clearRect(0, 0, dest.width, dest.height);
+  ctx.filter = `blur(${CONTACT_SHADE_BLUR_PX}px)`;
+  ctx.drawImage(mask, cardX, cardY, cardW, cardH);
   ctx.filter = "none";
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.colorSpace = THREE.SRGBColorSpace;
-  return texture;
 }
 
 function makeAimRingTexture(): THREE.CanvasTexture {

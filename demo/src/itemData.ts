@@ -3,6 +3,8 @@
 import {
   QUALITY_STEPS,
   frameSrc,
+  levelForQualityBand,
+  qualityForLevel,
   qualityLabel,
   type CardQuality,
 } from "./cardFrame";
@@ -23,8 +25,10 @@ export type ItemCard = {
   quality: ItemQuality;
   qualityLabel: string;
   slotLabel: string;
-  /** Every Item card has a level. Demo faces use 1 unless a later card says otherwise. */
+  /** Every Item card has a level. Live faces pick frame quality from this level. */
   level: number;
+  /** Combat modifier on helmets and other leveled gear. Plain cards use 0. */
+  modifier?: number;
   frameSrc: string;
   plateSrc: string;
 };
@@ -34,6 +38,7 @@ export const IRON_BAR_PLATE = "/art/plates/plate-iron-bar-v1.png";
 export const WOOD_PLATE = "/art/plates/plate-wood-v1.png";
 export const PLANK_PLATE = "/art/plates/plate-plank-v1.png";
 export const TACTICAL_HELMET_PLATE = "/art/plates/plate-tactical-helmet-v1.png";
+export const FIELD_HELMET_PLATE = "/art/plates/plate-field-helmet-v1.png";
 export const TRAVELING_BACKPACK_PLATE = "/art/plates/plate-traveling-backpack-v1.png";
 export const WORK_PACK_PLATE = "/art/plates/plate-work-pack-v1.png";
 
@@ -43,6 +48,27 @@ export {
   FRAME_RULES_BOX as QUALITY_RULES_BOX,
 } from "./cardFrame";
 
+function itemFrameFields(level: number): Pick<
+  ItemCard,
+  "quality" | "qualityLabel" | "frameSrc"
+> {
+  const quality = qualityForLevel(level);
+  return {
+    quality,
+    qualityLabel: qualityLabel(quality),
+    frameSrc: frameSrc("item", quality),
+  };
+}
+
+/** Apply a level and the matching live item frame quality. */
+export function withItemLevel(item: ItemCard, level: number): ItemCard {
+  return {
+    ...item,
+    level,
+    ...itemFrameFields(level),
+  };
+}
+
 function weaponQualityCards(
   slug: string,
   name: string,
@@ -50,17 +76,18 @@ function weaponQualityCards(
   slotLabel: string,
   plateSrc: string,
 ): ItemCard[] {
-  return QUALITY_STEPS.map((step) => ({
-    id: `item.weapon.${slug}.${step.id}`,
-    name: `${name} — ${step.label}`,
-    cardLabel,
-    quality: step.id,
-    qualityLabel: qualityLabel(step.id),
-    slotLabel,
-    level: 1,
-    frameSrc: frameSrc("item", step.id),
-    plateSrc,
-  }));
+  return QUALITY_STEPS.map((step) => {
+    const level = levelForQualityBand(step.id);
+    return {
+      id: `item.weapon.${slug}.${step.id}`,
+      name: `${name} — ${step.label}`,
+      cardLabel,
+      ...itemFrameFields(level),
+      slotLabel,
+      level,
+      plateSrc,
+    };
+  });
 }
 
 export type WeaponFamily = {
@@ -147,15 +174,14 @@ function bulkItem(
   slotLabel: string,
   plateSrc: string,
 ): ItemCard {
+  const level = 1;
   return {
     id,
     name,
     cardLabel,
-    quality: "plain",
-    qualityLabel: qualityLabel("plain"),
+    ...itemFrameFields(level),
     slotLabel,
-    level: 1,
-    frameSrc: frameSrc("item", "plain"),
+    level,
     plateSrc,
   };
 }
@@ -199,29 +225,53 @@ export const BULK_ITEM_CARDS: ItemCard[] = [
   IRON_BAR_CARD,
 ];
 
-export const TACTICAL_HELMET_CARD: ItemCard = {
-  id: "item.helmet.tactical-helmet",
-  name: "Tactical Helmet",
-  cardLabel: "TACTICAL HELMET",
-  quality: "plain",
-  qualityLabel: qualityLabel("plain"),
-  slotLabel: `Helmet · Armor ${formatCombatNumber(armorValue(1, HELMET_ARMOR_SHARE))}`,
-  level: 1,
-  frameSrc: frameSrc("item", "plain"),
-  plateSrc: TACTICAL_HELMET_PLATE,
-};
+function helmetCard(
+  id: string,
+  name: string,
+  cardLabel: string,
+  plateSrc: string,
+  modifier = 0,
+): ItemCard {
+  const level = 1;
+  return {
+    id,
+    name,
+    cardLabel,
+    ...itemFrameFields(level),
+    slotLabel: `Helmet · Armor ${formatCombatNumber(armorValue(level, HELMET_ARMOR_SHARE, modifier))}`,
+    level,
+    modifier,
+    plateSrc,
+  };
+}
 
-export const HELMET_CARDS: ItemCard[] = [TACTICAL_HELMET_CARD];
+export const TACTICAL_HELMET_CARD: ItemCard = helmetCard(
+  "item.helmet.tactical-helmet",
+  "Tactical Helmet",
+  "TACTICAL HELMET",
+  TACTICAL_HELMET_PLATE,
+);
+
+export const FIELD_HELMET_CARD: ItemCard = helmetCard(
+  "item.helmet.field-helmet",
+  "Field Helmet",
+  "FIELD HELMET",
+  FIELD_HELMET_PLATE,
+  -2,
+);
+
+export const HELMET_CARDS: ItemCard[] = [
+  TACTICAL_HELMET_CARD,
+  FIELD_HELMET_CARD,
+];
 
 export const TRAVELING_BACKPACK_CARD: ItemCard = {
   id: "item.backpack.traveling-backpack",
   name: "Traveling Backpack",
   cardLabel: "TRAVELING BACKPACK",
-  quality: "plain",
-  qualityLabel: qualityLabel("plain"),
+  ...itemFrameFields(1),
   slotLabel: formatTravelingBackpackSlot(1),
   level: 1,
-  frameSrc: frameSrc("item", "plain"),
   plateSrc: TRAVELING_BACKPACK_PLATE,
 };
 
@@ -229,11 +279,9 @@ export const WORK_PACK_CARD: ItemCard = {
   id: "item.backpack.work-pack",
   name: "Work Pack",
   cardLabel: "WORK PACK",
-  quality: "plain",
-  qualityLabel: qualityLabel("plain"),
+  ...itemFrameFields(20),
   slotLabel: formatWorkPackSlot(20),
   level: 20,
-  frameSrc: frameSrc("item", "plain"),
   plateSrc: WORK_PACK_PLATE,
 };
 

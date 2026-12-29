@@ -1,6 +1,6 @@
 /** Location cards — mirrors design/cards/location.md */
 
-import type { CardQuality } from "./cardFrame";
+import { qualityForLevel, type CardQuality } from "./cardFrame";
 
 export {
   FRAME_ART_BOX,
@@ -80,9 +80,23 @@ export type StarterLocation = {
   chances: ChanceOutput[];
   faceBg: string;
   faceFg: string;
-  /** Play-card quality. Frame art is resolved from type + this step. */
+  /** Play-card quality. Live faces pick this from level. */
   quality: CardQuality;
+  /** Every Location card has a level. Demo faces use 1 unless a later card says otherwise. */
+  level: number;
 };
+
+/** Apply a level and the matching live location frame quality. */
+export function withLocationLevel(
+  loc: StarterLocation,
+  level: number,
+): StarterLocation {
+  return {
+    ...loc,
+    level,
+    quality: qualityForLevel(level),
+  };
+}
 
 export const ICON_META: Record<
   ResourceIconId,
@@ -130,7 +144,7 @@ export const STARTER_LOCATIONS: StarterLocation[] = [
     id: "location.external.rural",
     name: "Rural",
     cardLabel: "RURAL",
-    theme: "Orchards, game, timber. Eat well, poor tech.",
+    theme: "Visit the countryside to see what you find.",
     pickLine: "Calories first",
     prefer: "Farming, Labor",
     plate: "plate-rural-krea-style-v1.png",
@@ -161,13 +175,14 @@ export const STARTER_LOCATIONS: StarterLocation[] = [
     ],
     faceBg: "#2a3d2e",
     faceFg: "#c8e0c4",
-    quality: "plain",
+    quality: qualityForLevel(1),
+    level: 1,
   },
   {
     id: "location.external.suburbs",
     name: "Suburbs",
     cardLabel: "SUBURBS",
-    theme: "Houses, sheds, garage. Flexible start.",
+    theme: "Visit the suburbs to see what you find.",
     pickLine: "Balanced + gear spice",
     prefer: "Labor, light Crafting",
     plate: "plate-suburbs-krea-style-v1.png",
@@ -211,13 +226,14 @@ export const STARTER_LOCATIONS: StarterLocation[] = [
     ],
     faceBg: "#3d3428",
     faceFg: "#e8d4b0",
-    quality: "plain",
+    quality: qualityForLevel(1),
+    level: 1,
   },
   {
     id: "location.external.city",
     name: "City",
     cardLabel: "CITY",
-    theme: "Wrecks and shops. Metal rich, hungry.",
+    theme: "Visit the city to see what you find.",
     pickLine: "Iron bar / kit. Stay hungry",
     prefer: "Labor, Crafting",
     plate: "plate-city-krea-style-v1.png",
@@ -262,7 +278,8 @@ export const STARTER_LOCATIONS: StarterLocation[] = [
     ],
     faceBg: "#2a3038",
     faceFg: "#b8c4d0",
-    quality: "plain",
+    quality: qualityForLevel(1),
+    level: 1,
   },
 ];
 
@@ -302,7 +319,8 @@ export const FOREST_LOCATION: StarterLocation = {
   ],
   faceBg: "#243428",
   faceFg: "#c4d8bc",
-  quality: "plain",
+  quality: qualityForLevel(1),
+  level: 1,
 };
 
 /** External harvest site — claimed or encountered, not a starter pick. */
@@ -334,7 +352,8 @@ export const MINE_LOCATION: StarterLocation = {
   ],
   faceBg: "#2c2824",
   faceFg: "#d0c4b4",
-  quality: "plain",
+  quality: qualityForLevel(1),
+  level: 1,
 };
 
 /** All external Location faces. Starter pick stays Rural / Suburbs / City. */
@@ -373,7 +392,8 @@ export const PRODUCTION_LOCATIONS: StarterLocation[] = [
     chances: [],
     faceBg: "#3a2820",
     faceFg: "#e8c4a0",
-    quality: "plain",
+    quality: qualityForLevel(1),
+    level: 1,
   },
   {
     id: "location.building.sawmill",
@@ -402,7 +422,8 @@ export const PRODUCTION_LOCATIONS: StarterLocation[] = [
     chances: [],
     faceBg: "#3a3224",
     faceFg: "#e4d2b0",
-    quality: "plain",
+    quality: qualityForLevel(1),
+    level: 1,
   },
 ];
 

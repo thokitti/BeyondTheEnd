@@ -49,6 +49,7 @@ Same painterly post-collapse look; full-bleed (no frame/text). Suburbs = T2I `kr
 | `plate-wood-v1.png` | Wood |
 | `plate-plank-v1.png` | Plank |
 | `plate-tactical-helmet-v1.png` | Tactical Helmet |
+| `plate-field-helmet-v1.png` | Field Helmet |
 | `plate-traveling-backpack-v1.png` | Traveling Backpack |
 | `plate-work-pack-v1.png` | Work Pack |
 | `plate-broadsword-v1.png` | Broadsword |

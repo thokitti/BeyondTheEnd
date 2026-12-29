@@ -8,6 +8,7 @@ import {
   seriesStaticFrameSrc,
   seriesStaticLayout,
   seriesStaticPaperSrc,
+  seriesStaticWell,
 } from "../seriesFrame";
 import {
   CARD_FONTS,
@@ -19,7 +20,8 @@ import {
   type ResourceIconId,
   type StarterLocation,
 } from "../locationData";
-import { paintCardContent, paintCardTitle } from "./paintCardTitle";
+import { paintXpWellLevel } from "./paintCardLevel";
+import { cardContentSize, paintCardContent, paintCardTitle } from "./paintCardTitle";
 
 const FACE_W = FRAME_FACE.width;
 const FACE_H = FRAME_FACE.height;
@@ -183,6 +185,7 @@ export async function paintLocationFace(
     layout.name.right - layout.name.left,
     nameSize,
   );
+  paintXpWellLevel(ctx, loc.level, seriesStaticWell("location", loc.quality));
 
   paintRules(ctx, loc, icons, layout);
 
@@ -247,8 +250,7 @@ function paintRules(
 ): void {
   const chip = cq(20);
   const chipGap = cq(1.5);
-  // 10px on the default mat card (~168px wide at the starting camera).
-  const themeSize = (10 * FACE_W) / 168;
+  const themeSize = cardContentSize(FACE_W);
   const arrowSize = cq(6.5);
   const arrowGap = cq(2.8);
 
