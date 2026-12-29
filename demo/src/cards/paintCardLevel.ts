@@ -12,7 +12,7 @@ export const CRUDE_XP_OVERLAY_SRC = "/art/frame/character-crude-xp-overlay.png";
 
 /** Baked XP groove on the crude character frame. */
 export const CRUDE_XP_RING = { cx: 666, cy: 108, outer: 70.5 };
-const CRUDE_XP_WELL = { cx: 666.5, cy: 109 };
+export const CRUDE_XP_WELL = { cx: 666.5, cy: 109 };
 export const CRUDE_XP_NAME_BOX = {
   left: 65,
   top: 73,

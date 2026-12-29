@@ -1,5 +1,7 @@
 /** One floating tooltip shared by Location card hot zones. */
 
+import { isActionHeld } from "../keybinds";
+
 let tipEl: HTMLElement | null = null;
 let hideTimer: number | null = null;
 
@@ -26,7 +28,11 @@ function placeTip(tip: HTMLElement, left: number, top: number): void {
   tip.style.top = `${y}px`;
 }
 
-function revealTip(title: string, detail: string): HTMLElement {
+function revealTip(title: string, detail: string): HTMLElement | null {
+  if (isActionHeld("inspectCard")) {
+    hideCardTooltip(0);
+    return null;
+  }
   if (hideTimer != null) {
     window.clearTimeout(hideTimer);
     hideTimer = null;
@@ -43,6 +49,7 @@ export function showCardTooltip(
   detail: string,
 ): void {
   const tip = revealTip(title, detail);
+  if (!tip) return;
   const rect = anchor.getBoundingClientRect();
   const tipRect = tip.getBoundingClientRect();
   let top = rect.top - tipRect.height - 10;
@@ -58,6 +65,7 @@ export function showCardTooltipAt(
   detail: string,
 ): void {
   const tip = revealTip(title, detail);
+  if (!tip) return;
   const tipRect = tip.getBoundingClientRect();
   let top = clientY - tipRect.height - 14;
   if (top < 8) top = clientY + 18;

@@ -1,0 +1,216 @@
+/** Level-badge hover: hit the painted well and list the card’s face stats. */
+
+import {
+  armorStaticWell,
+  armorXpWell,
+  isArmorStatic,
+} from "../armorFrame";
+import type { CatalogCard } from "../cardCatalog";
+import { FRAME_FACE, FRAME_LAYOUT, QUALITY_STEPS } from "../cardFrame";
+import {
+  CHARACTER_SKILL_GROUPS,
+  FRONT_SKILLS,
+  type CharacterCard,
+} from "../characterData";
+import { itemCompareStats } from "../itemCompare";
+import type { ItemCard } from "../itemData";
+import type { StarterLocation } from "../locationData";
+import { seriesStaticWell } from "../seriesFrame";
+import { CRUDE_XP_WELL } from "./paintCardLevel";
+
+export type CardLevelTip = {
+  title: string;
+  detail: string;
+};
+
+const WELL_HIT_R = 52;
+const CHAR_XP_HIT_R = 76;
+const CHAR_BADGE_HIT_R = 78;
+
+function qualityName(
+  quality: ItemCard["quality"] | StarterLocation["quality"] | CharacterCard["quality"],
+): string {
+  return QUALITY_STEPS.find((step) => step.id === quality)?.label ?? quality;
+}
+
+function itemTypeLabel(item: ItemCard): string {
+  if (item.id.startsWith("item.helmet.")) return "Helmet";
+  if (item.id.startsWith("item.backpack.")) return "Backpack";
+  if (item.id.startsWith("item.ammo.")) return "Ammo";
+  if (item.id.startsWith("item.bulk.")) return "Bulk";
+  if (item.slotLabel === "Ranged") return "Ranged";
+  if (item.slotLabel === "Melee") return "Melee";
+  return item.slotLabel.split("·")[0]?.trim() || "Item";
+}
+
+function hitCircle(
+  x: number,
+  y: number,
+  cx: number,
+  cy: number,
+  r: number,
+): boolean {
+  const dx = x - cx;
+  const dy = y - cy;
+  return dx * dx + dy * dy <= r * r;
+}
+
+function formatRows(rows: string[]): string {
+  return rows.join("\n");
+}
+
+export function itemLevelTooltip(item: ItemCard): CardLevelTip {
+  const extras = itemCompareStats(item).filter(
+    (stat) => stat.key !== "quality" && stat.key !== "level",
+  );
+  const rows = [
+    `Level: ${item.level}`,
+    `Type: ${itemTypeLabel(item)}`,
+    `Quality: ${qualityName(item.quality)}`,
+  ];
+  if (item.id.startsWith("item.bulk.")) {
+    rows.push(`Goods: ${item.slotLabel}`);
+  }
+  for (const stat of extras) {
+    rows.push(`${stat.label}: ${stat.value}`);
+  }
+  return { title: item.name, detail: formatRows(rows) };
+}
+
+export function locationLevelTooltip(loc: StarterLocation): CardLevelTip {
+  return {
+    title: loc.name,
+    detail: formatRows([
+      `Level: ${loc.level}`,
+      "Type: Location",
+      `Quality: ${qualityName(loc.quality)}`,
+      `Theme: ${loc.theme}`,
+    ]),
+  };
+}
+
+export function characterLevelTooltip(card: CharacterCard): CardLevelTip {
+  const xp = Math.round(Math.max(0, Math.min(1, card.xpProgress)) * 100);
+  const rows = [
+    `Level: ${card.level}`,
+    "Type: Character",
+    `Quality: ${qualityName(card.quality)}`,
+    `XP: ${xp}%`,
+    `Health: ${card.health}`,
+    `Ammo: ${card.ammo}`,
+    `Rations: ${card.rations}`,
+    ...FRONT_SKILLS.map(
+      (skill) => `${skill.label}: ${card.frontSkills[skill.id]}`,
+    ),
+    ...CHARACTER_SKILL_GROUPS.map(
+      (group) => `${group.label}: ${card.groups[group.id]}`,
+    ),
+  ];
+  return { title: card.name, detail: formatRows(rows) };
+}
+
+export function catalogLevelTooltip(entry: CatalogCard): CardLevelTip | null {
+  if (entry.kind === "item") return itemLevelTooltip(entry.item);
+  if (entry.kind === "location") return locationLevelTooltip(entry.location);
+  if (entry.kind === "character") return characterLevelTooltip(entry.character);
+  return null;
+}
+
+export function itemLevelHitFace(x: number, y: number, item: ItemCard): boolean {
+  const well = seriesStaticWell("item", item.quality);
+  return hitCircle(x, y, well.cx, well.cy, WELL_HIT_R);
+}
+
+export function locationLevelHitFace(
+  x: number,
+  y: number,
+  loc: StarterLocation,
+): boolean {
+  const well = seriesStaticWell("location", loc.quality);
+  return hitCircle(x, y, well.cx, well.cy, WELL_HIT_R);
+}
+
+function characterLevelWell(card: CharacterCard): {
+  cx: number;
+  cy: number;
+  r: number;
+} {
+  if (card.frameSeries === "character.armor") {
+    if (isArmorStatic(card.armorHardware)) {
+      const well = armorStaticWell(card.quality);
+      return { cx: well.cx, cy: well.cy, r: WELL_HIT_R };
+    }
+    const well = armorXpWell(card.quality);
+    return { cx: well.cx, cy: well.cy, r: CHAR_XP_HIT_R };
+  }
+  if (card.quality === "crude") {
+    return { cx: CRUDE_XP_WELL.cx, cy: CRUDE_XP_WELL.cy, r: CHAR_XP_HIT_R };
+  }
+  const box = FRAME_LAYOUT.characterLevel;
+  return {
+    cx: (box.left + box.right) / 2,
+    cy: (box.top + box.bottom) / 2,
+    r: CHAR_BADGE_HIT_R,
+  };
+}
+
+export function characterLevelHitFace(
+  x: number,
+  y: number,
+  card: CharacterCard,
+): boolean {
+  const well = characterLevelWell(card);
+  return hitCircle(x, y, well.cx, well.cy, well.r);
+}
+
+export function catalogLevelHitFace(
+  entry: CatalogCard,
+  x: number,
+  y: number,
+): boolean {
+  if (entry.kind === "item") return itemLevelHitFace(x, y, entry.item);
+  if (entry.kind === "location") {
+    return locationLevelHitFace(x, y, entry.location);
+  }
+  if (entry.kind === "character") {
+    return characterLevelHitFace(x, y, entry.character);
+  }
+  return false;
+}
+
+export function catalogLevelHitUv(
+  entry: CatalogCard,
+  u: number,
+  v: number,
+): boolean {
+  return catalogLevelHitFace(
+    entry,
+    u * FRAME_FACE.width,
+    (1 - v) * FRAME_FACE.height,
+  );
+}
+
+export function canvasFacePoint(
+  canvas: HTMLCanvasElement,
+  clientX: number,
+  clientY: number,
+): { x: number; y: number } | null {
+  const rect = canvas.getBoundingClientRect();
+  if (rect.width <= 0 || rect.height <= 0) return null;
+  return {
+    x: ((clientX - rect.left) / rect.width) * FRAME_FACE.width,
+    y: ((clientY - rect.top) / rect.height) * FRAME_FACE.height,
+  };
+}
+
+export function pointerOverLevelHotZone(
+  clientX: number,
+  clientY: number,
+): boolean {
+  const el = document.elementFromPoint(clientX, clientY);
+  return Boolean(
+    el?.closest(
+      ".loc-card-level, .character-open-slot-type-level, .loc-icon-chip.hotzone",
+    ),
+  );
+}

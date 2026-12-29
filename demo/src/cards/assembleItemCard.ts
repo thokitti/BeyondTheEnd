@@ -6,10 +6,12 @@ import {
   seriesStaticWell,
   seriesWellBox,
 } from "../seriesFrame";
-import { type ItemCard } from "../itemData";
+import { itemRulesLines, type ItemCard } from "../itemData";
 import { CARD_FONTS } from "../locationData";
+import { itemLevelTooltip } from "./cardLevelHover";
+import { bindHotZone } from "./tooltip";
 
-/** Runtime DOM Item card: quality paper, punched frame, plate, name, quality readout. */
+/** Runtime DOM Item card: quality paper, punched frame, plate, name, rules readout. */
 export function assembleItemCard(item: ItemCard): HTMLElement {
   const root = document.createElement("article");
   root.className = "loc-card";
@@ -91,12 +93,18 @@ export function assembleItemCard(item: ItemCard): HTMLElement {
   levelEl.hidden = false;
   levelEl.textContent = String(item.level);
   levelEl.classList.toggle("loc-card-level-wide", String(item.level).length > 1);
+  levelEl.classList.add("hotzone");
+  levelEl.tabIndex = 0;
+  const tip = itemLevelTooltip(item);
+  bindHotZone(levelEl, tip.title, tip.detail);
   root.classList.add("loc-card-has-level", "loc-card-level-well");
-  const qualityLine = document.createElement("span");
-  qualityLine.textContent = item.qualityLabel;
-  const slotLine = document.createElement("span");
-  slotLine.textContent = item.slotLabel;
-  rulesEl.replaceChildren(qualityLine, slotLine);
+  rulesEl.replaceChildren(
+    ...itemRulesLines(item).map((line) => {
+      const span = document.createElement("span");
+      span.textContent = line;
+      return span;
+    }),
+  );
   fitDomCardTitle(nameEl as HTMLElement);
 
   return root;

@@ -166,7 +166,7 @@ Cards are **data + layers**, not baked per-variant art:
 | Frame | Shared catalog: type + quality → punched keyed PNG |
 | Plate | Per card art, when the face has a picture |
 | Icons | Shared Food / Wood / Plank / Iron ore / Iron bar / Fabric / Cells / `?` on Location recipes |
-| Rules | Recipe data, quality readout, or type-specific text |
+| Rules | Recipe data or type-specific text. Item faces print slot, group, or remaining count. Template faces print quality. |
 
 Location demo faces now use the shared Location color frame: name on the top band, art in the middle window, theme and recipe icons on the lower parchment.
 
@@ -186,7 +186,7 @@ Pixel boxes live in `demo/src/cardFrame.ts` and drive both DOM % layout and canv
 
 **Type on Location faces:** **Bebas Neue** (name rail) + **Titillium Web** (theme / labels / badges), self-hosted OFL under `demo/public/fonts/` (source zip also in repo `fonts/`). Ink tokens: `CARD_INK` / `--card-ink-*` — near-black on parchment for mat contrast.
 
-**Tooltips / hot zones:** productive only — IN empty, Always/chance icons. Not on the name. Board paints the same face to a canvas texture (no 3D hot zones yet).
+**Tooltips / hot zones:** Location recipe chips (IN empty, Always/chance icons). Hovering the level number on a card shows that card’s stats: level, type, quality, and the other numbers printed on the face. Name rail stays without a tooltip. Board canvas faces use the same level hit as the gallery.
 
 Per-type notes in [cards/](cards/).
 

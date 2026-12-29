@@ -15,6 +15,7 @@ import {
   type RecipeOutput,
   type StarterLocation,
 } from "../locationData";
+import { locationLevelTooltip } from "./cardLevelHover";
 import { bindHotZone } from "./tooltip";
 
 /**
@@ -127,6 +128,10 @@ export function assembleLocationCard(loc: StarterLocation): HTMLElement {
   levelEl.hidden = false;
   levelEl.textContent = String(loc.level);
   levelEl.classList.toggle("loc-card-level-wide", String(loc.level).length > 1);
+  levelEl.classList.add("hotzone");
+  levelEl.tabIndex = 0;
+  const levelTip = locationLevelTooltip(loc);
+  bindHotZone(levelEl, levelTip.title, levelTip.detail);
   root.classList.add("loc-card-has-level", "loc-card-level-well");
   themeEl.textContent = loc.theme;
 

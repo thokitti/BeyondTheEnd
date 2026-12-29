@@ -27,9 +27,47 @@ export type ItemCard = {
   level: number;
   /** Combat modifier on helmets and other leveled gear. Plain cards use 0. */
   modifier?: number;
+  /** Full pack size for ammunition. */
+  packSize?: number;
+  /** Rounds left in an ammunition pack. Live faces read this. */
+  remaining?: number;
   frameSrc: string;
   plateSrc: string;
 };
+
+export function isAmmoItem(item: ItemCard): boolean {
+  return item.id.startsWith("item.ammo.");
+}
+
+export function ammoPackSize(item: ItemCard): number {
+  return item.packSize ?? item.remaining ?? 0;
+}
+
+export function ammoRemaining(item: ItemCard): number {
+  return item.remaining ?? ammoPackSize(item);
+}
+
+export function ammoRemainingLabel(item: ItemCard): string {
+  return `Remaining ${ammoRemaining(item)}/${ammoPackSize(item)}`;
+}
+
+/** Rules-band lines for an Item face. Ammo shows the live pack count. */
+export function itemRulesLines(item: ItemCard): string[] {
+  if (isAmmoItem(item)) return [ammoRemainingLabel(item)];
+  return [item.slotLabel];
+}
+
+/** Spend rounds from an ammo pack. Remaining never drops below 0. */
+export function spendAmmoRounds(item: ItemCard, rounds: number): ItemCard {
+  if (!isAmmoItem(item)) return item;
+  const packSize = ammoPackSize(item);
+  const spent = Math.max(0, Math.floor(rounds));
+  return {
+    ...item,
+    packSize,
+    remaining: Math.max(0, ammoRemaining(item) - spent),
+  };
+}
 
 export const IRON_ORE_PLATE = "/art/plates/plate-iron-ore-v1.png";
 export const IRON_BAR_PLATE = "/art/plates/plate-iron-bar-v1.png";
@@ -73,8 +111,8 @@ function weaponCard(
   cardLabel: string,
   slotLabel: string,
   plateSrc: string,
+  level = 1,
 ): ItemCard {
-  const level = 1;
   return {
     id: `item.weapon.${slug}`,
     name,
@@ -86,18 +124,69 @@ function weaponCard(
   };
 }
 
+export type ItemLevelRange = {
+  min: number;
+  max: number;
+};
+
 const MELEE_WEAPON_DEFS: {
   slug: string;
   name: string;
   cardLabel: string;
+  level: number;
+  range: ItemLevelRange;
 }[] = [
-  { slug: "broadsword", name: "Broadsword", cardLabel: "BROADSWORD" },
-  { slug: "hand-axe", name: "Hand Axe", cardLabel: "HAND AXE" },
-  { slug: "cudgel", name: "Cudgel", cardLabel: "CUDGEL" },
-  { slug: "ragnarok-warblade", name: "Ragnarok Warblade", cardLabel: "RAGNAROK WARBLADE" },
-  { slug: "juggernaut-gauntlet", name: "Juggernaut Gauntlet", cardLabel: "JUGGERNAUT GAUNTLET" },
-  { slug: "daggerfang-knife", name: "Daggerfang Knife", cardLabel: "DAGGERFANG KNIFE" },
+  {
+    slug: "broadsword",
+    name: "Broadsword",
+    cardLabel: "BROADSWORD",
+    level: 1,
+    range: { min: 1, max: 20 },
+  },
+  {
+    slug: "hand-axe",
+    name: "Hand Axe",
+    cardLabel: "HAND AXE",
+    level: 1,
+    range: { min: 1, max: 20 },
+  },
+  {
+    slug: "cudgel",
+    name: "Cudgel",
+    cardLabel: "CUDGEL",
+    level: 1,
+    range: { min: 1, max: 20 },
+  },
+  {
+    slug: "ragnarok-warblade",
+    name: "Ragnarok Warblade",
+    cardLabel: "RAGNAROK WARBLADE",
+    level: 20,
+    range: { min: 20, max: 60 },
+  },
+  {
+    slug: "juggernaut-gauntlet",
+    name: "Juggernaut Gauntlet",
+    cardLabel: "JUGGERNAUT GAUNTLET",
+    level: 20,
+    range: { min: 20, max: 60 },
+  },
+  {
+    slug: "daggerfang-knife",
+    name: "Daggerfang Knife",
+    cardLabel: "DAGGERFANG KNIFE",
+    level: 10,
+    range: { min: 10, max: 60 },
+  },
 ];
+
+export const MELEE_WEAPON_LEVEL_RANGES: Record<string, ItemLevelRange> =
+  Object.fromEntries(
+    MELEE_WEAPON_DEFS.map((weapon) => [
+      `item.weapon.${weapon.slug}`,
+      weapon.range,
+    ]),
+  );
 
 export const MELEE_WEAPON_CARDS: ItemCard[] = MELEE_WEAPON_DEFS.map((weapon) =>
   weaponCard(
@@ -106,6 +195,7 @@ export const MELEE_WEAPON_CARDS: ItemCard[] = MELEE_WEAPON_DEFS.map((weapon) =>
     weapon.cardLabel,
     "Melee",
     `/art/plates/plate-${weapon.slug}-v1.png`,
+    weapon.level,
   ),
 );
 
@@ -132,6 +222,12 @@ const RANGED_WEAPON_DEFS: {
     slug: "eclipse-tactical-crossbow",
     name: "Eclipse Tactical Crossbow",
     cardLabel: "ECLIPSE TACTICAL CROSSBOW",
+  },
+  { slug: "makeshift-bow", name: "Makeshift Bow", cardLabel: "MAKESHIFT BOW" },
+  {
+    slug: "nyx-compound-bow",
+    name: "Nyx Compound Bow",
+    cardLabel: "NYX COMPOUND BOW",
   },
 ];
 
@@ -268,10 +364,67 @@ export const BACKPACK_CARDS: ItemCard[] = [
   WORK_PACK_CARD,
 ];
 
+const AMMO_DEFS: {
+  slug: string;
+  name: string;
+  cardLabel: string;
+  count: number;
+}[] = [
+  { slug: "arrows", name: "Arrows", cardLabel: "ARROWS", count: 10 },
+  { slug: "bolts", name: "Bolts", cardLabel: "BOLTS", count: 10 },
+  {
+    slug: "shotgun-shells",
+    name: "Shotgun shells",
+    cardLabel: "SHOTGUN SHELLS",
+    count: 20,
+  },
+  { slug: "9mm", name: "9mm", cardLabel: "9MM", count: 50 },
+  { slug: "556", name: "5.56", cardLabel: "5.56", count: 50 },
+  { slug: "762", name: "7.62", cardLabel: "7.62", count: 50 },
+  { slug: "50-bmg", name: ".50 BMG", cardLabel: ".50 BMG", count: 20 },
+  {
+    slug: "energy-cartridges",
+    name: "Energy cartridges",
+    cardLabel: "ENERGY CARTRIDGES",
+    count: 20,
+  },
+  {
+    slug: "44-magnum",
+    name: ".44 Magnum",
+    cardLabel: ".44 MAGNUM",
+    count: 50,
+  },
+];
+
+function ammoCard(
+  slug: string,
+  name: string,
+  cardLabel: string,
+  count: number,
+): ItemCard {
+  const level = 1;
+  return {
+    id: `item.ammo.${slug}`,
+    name,
+    cardLabel,
+    ...itemFrameFields(level),
+    slotLabel: "Ammo",
+    level,
+    packSize: count,
+    remaining: count,
+    plateSrc: `/art/plates/plate-${slug}-v1.png`,
+  };
+}
+
+export const AMMO_CARDS: ItemCard[] = AMMO_DEFS.map((ammo) =>
+  ammoCard(ammo.slug, ammo.name, ammo.cardLabel, ammo.count),
+);
+
 export const ALL_ITEM_CARDS: ItemCard[] = [
   ...MELEE_WEAPON_CARDS,
   ...RANGED_WEAPON_CARDS,
   ...BULK_ITEM_CARDS,
   ...HELMET_CARDS,
   ...BACKPACK_CARDS,
+  ...AMMO_CARDS,
 ];

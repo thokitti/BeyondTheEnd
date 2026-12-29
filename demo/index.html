@@ -586,6 +586,8 @@
         justify-content: center;
         box-sizing: border-box;
         overflow: visible;
+        pointer-events: auto;
+        cursor: help;
         background: url("/art/ui/level-badge.png") center / contain no-repeat;
         color: #f4efe4;
         text-shadow: 0 calc(1px * var(--kit-scale)) 0 rgba(18, 14, 10, 0.55);
@@ -1400,6 +1402,7 @@
         display: flex;
         flex-direction: column;
         align-items: stretch;
+        justify-content: center;
         text-align: center;
       }
       .loc-card-item-rules span {
@@ -1433,7 +1436,8 @@
         margin: 0;
         padding: 0 0 0.35cqw;
         box-sizing: border-box;
-        pointer-events: none;
+        pointer-events: auto;
+        cursor: help;
         background: url("/art/ui/level-badge.png") center / contain no-repeat;
         font-family: var(--font-card-body);
         font-size: 8.6cqw;
@@ -1612,7 +1616,7 @@
       .card-tooltip {
         position: fixed;
         z-index: 100;
-        max-width: 16rem;
+        max-width: 18rem;
         padding: 0.55rem 0.7rem;
         border-radius: 6px;
         background: #141814;

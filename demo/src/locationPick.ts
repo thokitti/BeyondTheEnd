@@ -1,3 +1,4 @@
+import { hideCardTooltip } from "./cards/tooltip";
 import { hideCardZoom, bindDomCardInspect } from "./cardZoom";
 import { assembleLocationCard } from "./cards/assembleLocationCard";
 import { preloadLocationArt } from "./cards/paintLocationFace";
@@ -74,6 +75,7 @@ export function stopLocationPick(): void {
   unbindInspect?.();
   unbindInspect = null;
   hideCardZoom();
+  hideCardTooltip(0);
   root?.remove();
   root = null;
   callbacks = null;

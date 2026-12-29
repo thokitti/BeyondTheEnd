@@ -28,6 +28,7 @@ import {
 } from "./characterData";
 import { QUALITY_STEPS } from "./cardFrame";
 import {
+  AMMO_CARDS,
   BACKPACK_CARDS,
   BULK_ITEM_CARDS,
   HELMET_CARDS,
@@ -42,6 +43,7 @@ import {
   type StarterLocation,
 } from "./locationData";
 import { templatesForSeries, type TemplateCard } from "./templateData";
+import { hideCardTooltip } from "./cards/tooltip";
 import { bindDomCardInspect } from "./cardZoom";
 import { formatBindCode, getBinding } from "./keybinds";
 import { loadCardsUi, saveCardsUi, type CardsUiState } from "./session";
@@ -183,6 +185,14 @@ const TREE: TreeNode[] = [
             label: "Backpack",
             children: BACKPACK_CARDS.map((item) => ({
               id: `cards.items.backpack.${item.id}`,
+              label: item.name,
+            })),
+          },
+          {
+            id: "cards.items.ammo",
+            label: "Ammo",
+            children: AMMO_CARDS.map((item) => ({
+              id: `cards.items.ammo.${item.id}`,
               label: item.name,
             })),
           },
@@ -608,6 +618,24 @@ function populateStage(stage: HTMLElement, selected: string): void {
       );
     }
 
+    const ammoItems = AMMO_CARDS.filter(
+      (item) =>
+        selected === "library" ||
+        selected === "cards" ||
+        selected === "cards.items" ||
+        selected === "cards.items.ammo" ||
+        selected === `cards.items.ammo.${item.id}`,
+    );
+    if (ammoItems.length) {
+      stage.appendChild(
+        makeLane("Items — Ammo", (row) => {
+          for (const item of ammoItems) {
+            row.appendChild(makeSlot(assembleItemCard(item), item.id));
+          }
+        }),
+      );
+    }
+
     const blueprints = BLUEPRINT_CARDS.filter(
       (card) =>
         selected === "library" ||
@@ -990,6 +1018,7 @@ export function stopCardGallery(): void {
   }
   unbindInspect?.();
   unbindInspect = null;
+  hideCardTooltip(0);
   rootEl?.remove();
   rootEl = null;
 }

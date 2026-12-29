@@ -73,6 +73,17 @@ Same painterly post-collapse look; full-bleed (no frame/text). Suburbs = T2I `kr
 | `plate-helix-beam-carbine-v1.png` | Helix Beam Carbine |
 | `plate-onyx-emp-launcher-v1.png` | Onyx EMP Launcher |
 | `plate-eclipse-tactical-crossbow-v1.png` | Eclipse Tactical Crossbow |
+| `plate-makeshift-bow-v1.png` | Makeshift Bow |
+| `plate-nyx-compound-bow-v1.png` | Nyx Compound Bow |
+| `plate-arrows-v1.png` | Arrows |
+| `plate-bolts-v1.png` | Bolts |
+| `plate-shotgun-shells-v1.png` | Shotgun shells |
+| `plate-9mm-v1.png` | 9mm |
+| `plate-556-v1.png` | 5.56 |
+| `plate-762-v1.png` | 7.62 |
+| `plate-50-bmg-v1.png` | .50 BMG |
+| `plate-energy-cartridges-v1.png` | Energy cartridges |
+| `plate-44-magnum-v1.png` | .44 Magnum |
 
 Runtime copies (+ keyed frame / cut icons) live under `demo/public/art/` and are assembled in the demo — not baked per card.
 

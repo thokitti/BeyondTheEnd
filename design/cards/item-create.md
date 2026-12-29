@@ -39,14 +39,14 @@ Do not generate frames. Runtime assembly only.
 - Face **768×1024** (3:4). Item body **yellow**.
 - Layers: `paper-{quality}-keyed.png` → plate → `type-item-{quality}-keyed.png` → name + rules.
 - Catalog: `demo/src/cardFrame.ts`. Quality: Crude, Plain, Good, Superior, Pristine.
-- Rules band: quality from the level band, then `<slot or group>`. Helmet / armor also show the resolved armor for that level. Combat numbers are whole numbers; fractions round up — [item.md](item.md#combat-rounding).
-- Level: every Item. Metal level marker in the top-right corner, overlaying the frame and brushing the card edges. Demo cards use level 1 unless the request gives another level. Frame quality follows that level.
+- Rules band: `<slot or group>`. Helmet / armor also show the resolved armor for that level. Ammo faces show **Remaining** `remaining/Count`. Quality stays on the frame, paper, and level tooltip. Combat numbers are whole numbers; fractions round up — [item.md](item.md#combat-rounding).
+- Level: every Item. Metal level marker in the top-right corner, overlaying the frame and brushing the card edges. Demo cards use the first available level, or level 1 when the card runs from 1. Frame quality follows that level.
 
 ## 4. Demo card
 
 1. Add the plate (and icon if needed) to `demo/src/itemData.ts`.
-2. Bulk: one card, id `item.bulk.<slug>`. Weapon: one card, id `item.weapon.<slug>`. Helmet: one card, id `item.helmet.<slug>`. Every demo Item has `level`. Frame quality follows that level. Demo cards use level 1 unless the request gives another level. Helmet armor comes from the armor curve, share `0.15`, modifier `0` unless given.
-3. Gallery, catalog, and spawn already read `BULK_ITEM_CARDS` / `ALL_ITEM_CARDS`. Add a new tree branch only if the category is new.
+2. Bulk: one card, id `item.bulk.<slug>`. Weapon: one card, id `item.weapon.<slug>`. Helmet: one card, id `item.helmet.<slug>`. Ammo: one card, id `item.ammo.<slug>`. Every demo Item has `level`. Frame quality follows that level. Demo cards use the first available level, or level 1 when the card runs from 1. Helmet armor comes from the armor curve, share `0.15`, modifier `0` unless given. Ammo faces show **Remaining** `remaining/Count`.
+3. Gallery, catalog, and spawn already read `BULK_ITEM_CARDS` / `AMMO_CARDS` / `ALL_ITEM_CARDS`. Add a new tree branch only if the category is new.
 4. Build with `demo/build.ps1`. Open Cards gallery and check the new card face.
 
 ## Done when

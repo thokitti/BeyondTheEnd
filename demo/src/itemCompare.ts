@@ -1,7 +1,12 @@
 /** Side-by-side kit-item stats for the occupied-slot compare popup. */
 
 import { QUALITY_STEPS } from "./cardFrame";
-import type { ItemCard } from "./itemData";
+import {
+  ammoPackSize,
+  ammoRemaining,
+  isAmmoItem,
+  type ItemCard,
+} from "./itemData";
 import {
   HELMET_ARMOR_SHARE,
   armorValue,
@@ -64,6 +69,16 @@ export function itemCompareStats(item: ItemCard): ItemCompareStat[] {
       score: item.level,
     },
   ];
+
+  if (isAmmoItem(item)) {
+    stats.push({
+      key: "remaining",
+      label: "Remaining",
+      value: `${ammoRemaining(item)}/${ammoPackSize(item)}`,
+      score: ammoRemaining(item),
+    });
+    return stats;
+  }
 
   if (item.id.startsWith("item.helmet.")) {
     const modifier = item.modifier ?? 0;

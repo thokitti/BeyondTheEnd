@@ -180,7 +180,7 @@ Farther targets over multiple fields. Named ranged cards fit this slot — [item
 
 ### 4.9 Ammo
 
-Holds ammunition for the equipped ranged weapon. Each cartridge card is spent by the gun in use — [item.md](item.md#12-ammunition).
+Holds ammunition packs for the equipped ranged weapon. A reload fills the gun from those packs over the gun’s Reload time. The gun itself holds up to its Capacity in loaded shots — [item.md](item.md#ranged), [item.md](item.md#tables-ranged), [item.md](item.md#12-ammunition).
 
 ---
 

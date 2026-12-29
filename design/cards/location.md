@@ -120,7 +120,7 @@ Crop and animal cards live inside Field or Pasture. They set production. Named c
 | # | Card | Id | Availability | Frequency | Job | In | Hold | Nested | Status |
 |---|------|----|--------------|-----------|-----|----|------|--------|--------|
 | 7.1 | [Granary](#granary) | `location.building.granary` | Blueprint | TBD | Store Food | Food cards | Hold, cap **20** | Open storage | Working |
-| 7.2 | [Ammo locker](#ammo-locker) | `location.building.ammo-locker` | Blueprint | TBD | Store ammo | Cartridge cards | Hold cartridges | Open storage | Working |
+| 7.2 | [Ammo locker](#ammo-locker) | `location.building.ammo-locker` | Blueprint | TBD | Store ammo | Ammo packs | Hold packs | Open storage | Working |
 | 7.3 | [Fridge](#fridge) | `location.building.fridge` | Blueprint | TBD | Cold store | Food; Power Cell over time | Hold, cap **20** | Open storage | Working |
 | 7.4 | [Cart / Pickup](#cart-pickup) | `location.vehicle.cart` | Find / place | TBD | Haul | Driver on a worker seat | Move stacks | — | Working |
 
@@ -466,7 +466,7 @@ Open like a character: closed = fill cue; open = cards inside. Detail: [logistic
 ### 7.2 Ammo locker
 
 - **Id:** `location.building.ammo-locker`
-- **Role:** Hold ammunition cartridge cards off the open mat — [item.md](item.md#12-ammunition).
+- **Role:** Hold ammunition packs off the open mat — [item.md](item.md#12-ammunition).
 - **Cap:** TBD.
 - **Status:** Working — catalog later.
 

@@ -86,13 +86,15 @@ export async function paintTemplateFace(
   );
 
   const rulesCx = (layout.rules.left + layout.rules.right) / 2;
+  const rulesMid = (layout.rules.top + layout.rules.bottom) / 2;
+  const rulesGap = cq(5.4);
   ctx.fillStyle = lightInk ? "#d5e6ee" : CARD_INK.theme;
   ctx.font = `700 ${cq(4.4)}px ${FONT_BODY}`;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ctx.fillText(card.qualityLabel, rulesCx, layout.rules.top + 36);
+  ctx.fillText(card.qualityLabel, rulesCx, rulesMid - rulesGap / 2);
   ctx.font = `600 ${cq(3.8)}px ${FONT_BODY}`;
-  ctx.fillText(card.seriesName, rulesCx, layout.rules.top + 78);
+  ctx.fillText(card.seriesName, rulesCx, rulesMid + rulesGap / 2);
 
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   bleedTransparentRgb(ctx, c.width, c.height, 4);

@@ -12,6 +12,12 @@ import {
 } from "./cardCatalog";
 import { FRAME_FACE, FRAME_VISUAL_INSET } from "./cardFrame";
 import { hideCardZoom, showCardZoomCanvas } from "./cardZoom";
+import {
+  catalogLevelHitUv,
+  catalogLevelTooltip,
+  itemLevelTooltip,
+  pointerOverLevelHotZone,
+} from "./cards/cardLevelHover";
 import { hideCardTooltip, showCardTooltipAt } from "./cards/tooltip";
 import { hideItemCompare, showItemCompare } from "./itemComparePopup";
 import { characterSkillBreakdown } from "./characterData";
@@ -38,6 +44,7 @@ import {
   type CharacterKitSlotId,
 } from "./characterOpen";
 import { paintItemFace } from "./cards/paintItemFace";
+import { itemRulesLines } from "./itemData";
 import { paintLocationFace } from "./cards/paintLocationFace";
 import { paintTemplateFace } from "./cards/paintTemplateFace";
 import {
@@ -124,6 +131,8 @@ const CYCLE_SLIDE_CLEARANCE = 0.34;
 const CYCLE_SLIDE_LIFT = 0.06;
 const CYCLE_LIFT_MS = 130;
 const CYCLE_SLIDE_MS = 260;
+/** Drop beside the pile before sliding under, so the card never crosses above it. */
+const CYCLE_DROP_MS = 160;
 const CYCLE_TUCK_MS = 240;
 const CYCLE_LOWER_MS = 140;
 const CYCLE_SETTLE_LERP = 0.34;
@@ -527,7 +536,7 @@ export function startBoard(
   let kitMove: KitMoveState | null = null;
   let stackCap = STACK_CAP_START;
 
-  type CycleJobPhase = "slide" | "waitTuck" | "tuck";
+  type CycleJobPhase = "slide" | "drop" | "waitTuck" | "tuck";
   type CycleJob = {
     card: TableCard;
     phase: CycleJobPhase;
@@ -663,8 +672,9 @@ export function startBoard(
       if (!card.flipActive && !openingDropActive && !cycling) {
         card.group.position.y = card.restY;
       }
-      card.frontMesh.renderOrder = 10 + index;
-      card.backMesh.renderOrder = 10 + index;
+      setCardRenderOrder(card, 10 + index);
+      setCardDepthWrite(card, true);
+      setCardTransparent(card, true);
     });
   }
 
@@ -767,9 +777,53 @@ export function startBoard(
     return {
       x: base.stackX,
       z: base.stackZ,
-      y: CARD_REST_Y + cycleLiftY(state),
+      y: CARD_REST_Y + cycleLiftY(state) - CARD_THICKNESS - 0.02,
       yaw: job.fromYaw,
     };
+  }
+
+  /** Same X/Z as the slide-off, lowered to the pile’s bottom before tucking in. */
+  function cycleDropPose(
+    state: StackCycleState,
+    job: CycleJob,
+  ): { x: number; z: number; y: number; yaw: number } {
+    const slide = cycleSlidePose(state, job);
+    const tuck = cycleTuckPose(state, job);
+    return {
+      x: slide.x,
+      z: slide.z,
+      y: tuck.y,
+      yaw: slide.yaw,
+    };
+  }
+
+  function setCardDepthWrite(card: TableCard, depthWrite: boolean): void {
+    if (card.frontMat.depthWrite !== depthWrite) {
+      card.frontMat.depthWrite = depthWrite;
+      card.frontMat.needsUpdate = true;
+    }
+    if (card.backMat.depthWrite !== depthWrite) {
+      card.backMat.depthWrite = depthWrite;
+      card.backMat.needsUpdate = true;
+    }
+  }
+
+  /** Three.js sorts grouped meshes by the parent Group renderOrder first. */
+  function setCardRenderOrder(card: TableCard, renderOrder: number): void {
+    card.group.renderOrder = renderOrder;
+    card.frontMesh.renderOrder = renderOrder;
+    card.backMesh.renderOrder = renderOrder;
+  }
+
+  function setCardTransparent(card: TableCard, transparent: boolean): void {
+    if (card.frontMat.transparent !== transparent) {
+      card.frontMat.transparent = transparent;
+      card.frontMat.needsUpdate = true;
+    }
+    if (card.backMat.transparent !== transparent) {
+      card.backMat.transparent = transparent;
+      card.backMat.needsUpdate = true;
+    }
   }
 
   function applyCycleCardPose(
@@ -779,14 +833,17 @@ export function startBoard(
     y: number,
     yaw: number,
     renderOrder: number,
+    depthWrite = true,
+    transparent = true,
   ): void {
     card.group.position.x = x;
     card.group.position.z = z;
     card.group.position.y = y;
     card.yaw = yaw;
     applyCardRestPose(card);
-    card.frontMesh.renderOrder = renderOrder;
-    card.backMesh.renderOrder = renderOrder;
+    setCardRenderOrder(card, renderOrder);
+    setCardDepthWrite(card, depthWrite);
+    setCardTransparent(card, transparent);
   }
 
   function updateStackCycles(now: number): void {
@@ -810,21 +867,25 @@ export function startBoard(
       }
 
       const lastJob = state.jobs[state.jobs.length - 1];
-      const lastSlideDone =
+      const lastClearForNextSlide =
         !lastJob ||
-        lastJob.phase !== "slide" ||
-        now - lastJob.startMs >= CYCLE_SLIDE_MS;
+        lastJob.phase === "waitTuck" ||
+        lastJob.phase === "tuck" ||
+        (lastJob.phase === "drop" && now - lastJob.startMs >= CYCLE_DROP_MS);
       if (
         state.queued > 0 &&
         state.liftT >= 0.92 &&
         settledCycleCards(state).length >= 2 &&
-        lastSlideDone
+        lastClearForNextSlide
       ) {
         startCycleJob(state, now);
       }
 
       for (const job of state.jobs) {
         if (job.phase === "slide" && now - job.startMs >= CYCLE_SLIDE_MS) {
+          job.phase = "drop";
+          job.startMs = now;
+        } else if (job.phase === "drop" && now - job.startMs >= CYCLE_DROP_MS) {
           job.phase = job === state.jobs[0] ? "tuck" : "waitTuck";
           job.startMs = now;
         } else if (job.phase === "waitTuck" && job === state.jobs[0]) {
@@ -871,12 +932,14 @@ export function startBoard(
           CYCLE_SETTLE_LERP,
         );
         applyCardRestPose(card);
-        card.frontMesh.renderOrder = 10 + index;
-        card.backMesh.renderOrder = 10 + index;
+        setCardRenderOrder(card, 20 + index);
+        setCardDepthWrite(card, true);
+        setCardTransparent(card, false);
       });
 
       for (const job of state.jobs) {
         const slide = cycleSlidePose(state, job);
+        const drop = cycleDropPose(state, job);
         if (job.phase === "slide") {
           const t = easeOutCubic(
             THREE.MathUtils.clamp((now - job.startMs) / CYCLE_SLIDE_MS, 0, 1),
@@ -889,18 +952,39 @@ export function startBoard(
             THREE.MathUtils.lerp(job.fromYaw, slide.yaw, t),
             1200,
           );
+        } else if (job.phase === "drop") {
+          const t = easeInOut(now, job.startMs, CYCLE_DROP_MS);
+          applyCycleCardPose(
+            job.card,
+            drop.x,
+            drop.z,
+            THREE.MathUtils.lerp(slide.y, drop.y, t),
+            drop.yaw,
+            1190,
+          );
         } else if (job.phase === "waitTuck") {
-          applyCycleCardPose(job.card, slide.x, slide.z, slide.y, slide.yaw, 1190);
+          applyCycleCardPose(
+            job.card,
+            drop.x,
+            drop.z,
+            drop.y,
+            drop.yaw,
+            4,
+            true,
+            false,
+          );
         } else {
           const tuck = cycleTuckPose(state, job);
           const t = easeInOut(now, job.startMs, CYCLE_TUCK_MS);
           applyCycleCardPose(
             job.card,
-            THREE.MathUtils.lerp(slide.x, tuck.x, t),
-            THREE.MathUtils.lerp(slide.z, tuck.z, t),
-            THREE.MathUtils.lerp(slide.y, tuck.y, t),
-            THREE.MathUtils.lerp(slide.yaw, tuck.yaw, t),
-            8,
+            THREE.MathUtils.lerp(drop.x, tuck.x, t),
+            THREE.MathUtils.lerp(drop.z, tuck.z, t),
+            THREE.MathUtils.lerp(drop.y, tuck.y, t),
+            THREE.MathUtils.lerp(drop.yaw, tuck.yaw, t),
+            4,
+            true,
+            false,
           );
         }
       }
@@ -1417,12 +1501,14 @@ export function startBoard(
         if (!item?.kitCanvas) return null;
         const entry = catalogEntry(item);
         if (!entry || entry.kind !== "item") return null;
+        const rules = itemRulesLines(entry.item);
         return {
           name: entry.item.cardLabel,
-          quality: entry.item.qualityLabel,
+          lines: rules,
           qualityId: entry.item.quality,
-          slot: entry.item.slotLabel,
           level: entry.item.level,
+          tipTitle: itemLevelTooltip(entry.item).title,
+          tipDetail: itemLevelTooltip(entry.item).detail,
         };
       })(),
       })),
@@ -2191,8 +2277,7 @@ export function startBoard(
 
   function bringToTop(slice: TableCard[]): void {
     slice.forEach((card, index) => {
-      card.frontMesh.renderOrder = 1000 + index;
-      card.backMesh.renderOrder = 1000 + index;
+      setCardRenderOrder(card, 1000 + index);
     });
   }
 
@@ -2252,27 +2337,68 @@ export function startBoard(
     return { card, u: hit.uv.x, v: hit.uv.y };
   }
 
-  function syncCharacterSkillTooltip(): void {
+  function hitFrontFace(): { card: TableCard; u: number; v: number } | null {
+    camera.updateMatrixWorld();
+    scene.updateMatrixWorld(true);
+    raycaster.setFromCamera(pointer, camera);
+    const meshes = cards
+      .filter((card) => !card.flipActive && !cardShowsBack(card))
+      .map((card) => card.frontMesh);
+    const hit = raycaster.intersectObjects(meshes, false)[0];
+    if (!hit?.uv) return null;
+    const card = hit.object.userData.tableCard as TableCard | undefined;
+    if (!card) return null;
+    return { card, u: hit.uv.x, v: hit.uv.y };
+  }
+
+  function syncBoardCardTooltip(): void {
     if (
       heldCards.length > 0 ||
       dragging ||
       panning ||
       snapBack ||
-      kitMove ||
-      !hoveredCard ||
-      !cardShowsBack(hoveredCard)
+      kitMove
     ) {
       hideCardTooltip();
       return;
     }
-    const face = hitBackFace();
-    const entry = face ? catalogEntry(face.card) : undefined;
-    if (!face || face.card !== hoveredCard || entry?.kind !== "character") {
+    if (pointerOverLevelHotZone(lastClientX, lastClientY)) {
+      return;
+    }
+    if (hoveredCard && cardShowsBack(hoveredCard)) {
+      const face = hitBackFace();
+      const entry = face ? catalogEntry(face.card) : undefined;
+      if (!face || face.card !== hoveredCard || entry?.kind !== "character") {
+        hideCardTooltip();
+        return;
+      }
+      const hit = characterBackSkillAtUv(face.u, face.v, entry.character);
+      const tip = hit
+        ? characterSkillBreakdown(entry.character, hit.skillId)
+        : null;
+      if (!tip) {
+        hideCardTooltip();
+        return;
+      }
+      showCardTooltipAt(lastClientX, lastClientY, tip.title, tip.detail);
+      return;
+    }
+    if (!hoveredCard || cardShowsBack(hoveredCard)) {
       hideCardTooltip();
       return;
     }
-    const hit = characterBackSkillAtUv(face.u, face.v, entry.character);
-    const tip = hit ? characterSkillBreakdown(entry.character, hit.skillId) : null;
+    const face = hitFrontFace();
+    const entry = face ? catalogEntry(face.card) : undefined;
+    if (
+      !face ||
+      face.card !== hoveredCard ||
+      !entry ||
+      !catalogLevelHitUv(entry, face.u, face.v)
+    ) {
+      hideCardTooltip();
+      return;
+    }
+    const tip = catalogLevelTooltip(entry);
     if (!tip) {
       hideCardTooltip();
       return;
@@ -2378,6 +2504,7 @@ export function startBoard(
     frontMesh.rotation.x = -Math.PI / 2;
     frontMesh.castShadow = false;
     frontMesh.receiveShadow = false;
+    group.renderOrder = 10;
     frontMesh.renderOrder = 10;
     group.add(frontMesh);
 
@@ -2888,7 +3015,7 @@ export function startBoard(
     hoveredCard = hitCard(true);
     setOpenIconHover(hitOpenIconCard());
     syncCardZoom();
-    syncCharacterSkillTooltip();
+    syncBoardCardTooltip();
   }
 
   function projectOntoTable(): boolean {
@@ -3206,7 +3333,7 @@ export function startBoard(
       hoveredCard = pointerOverCanvas(event) ? hitCard(true) : null;
       setOpenIconHover(pointerOverCanvas(event) ? hitOpenIconCard() : null);
       syncCardZoom();
-      syncCharacterSkillTooltip();
+      syncBoardCardTooltip();
       return;
     }
 

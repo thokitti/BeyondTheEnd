@@ -24,7 +24,7 @@ Archive: `Old/production-chain-design/`, `Old/production-chain-breakdown/` — r
 
 | Term | Meaning |
 |------|---------|
-| **Bulk goods** | Stackable cards — Meat, Wood, Plank, Iron ore, Iron bar, Fabric, Power Cells, later coal / fuel. **Food** is the resource group for edible cards such as Meat. Those cards carry feed and rot parameters. Ammunition is a consumable cartridge card |
+| **Bulk goods** | Stackable cards — Meat, Wood, Plank, Iron ore, Iron bar, Fabric, Power Cells, later coal / fuel. **Food** is the resource group for edible cards such as Meat. Those cards carry feed and rot parameters. Ammunition is a consumable pack card |
 | **Local** | Flows only between adjacent cards — e.g. Raw Power (not a HUD counter) |
 | **Items** | Named gear and consumable cards. They can sit on the mat, in hand, or in a stack. Equipped kit nests in a character slot — [item.md](cards/item.md). Consumables are the spent-by-use branch — [item.md](cards/item.md#consumables) |
 | **Nested farm cards** | Crop and animal cards inside Field or Pasture. They set production. Cap **9** per building — [location.md](cards/location.md#nested) |
@@ -82,7 +82,7 @@ One row is one bulk **card**. Click the card name to jump to that segment.
 | 6 | [Power Cells](cards/item.md#power-cells) | Power | 1–60 | TBD | TBD | Packed portable power | Pack from Raw Power | Working |
 | 7 | [Plank](cards/item.md#plank) | Timber | 1–60 | TBD | TBD | Sawmill output | [Sawmill](cards/location.md#sawmill) from Wood | Working |
 
-Later bulk, not locked: coal, fuel, Parts, Chemicals. Ammunition is a consumable Item cartridge — [cards/item.md](cards/item.md#12-ammunition). Rare unique salvage stays an Item / blueprint card.
+Later bulk, not locked: coal, fuel, Parts, Chemicals. Ammunition is a consumable Item pack — [cards/item.md](cards/item.md#12-ammunition). Rare unique salvage stays an Item / blueprint card.
 
 **Dual-use:** eat a Food-group card such as Meat now, or feed a Cook step that can change feed value, rot time, and quality; spend Wood / Iron bar / Fabric on buildings vs Items. Iron ore waits for the Smelter. Wood waits for the Sawmill.
 
@@ -290,7 +290,7 @@ Canon path: [technology.md](technology.md).
 
 ### Other parked
 
-- Ammunition recipes e.g. Iron bar (+ Chem) via Workshop / Armory — cartridge cards live in [cards/item.md](cards/item.md#12-ammunition)  
+- Ammunition recipes e.g. Iron bar (+ Chem) via Workshop / Armory — pack cards live in [cards/item.md](cards/item.md#12-ammunition)  
 - **Parts**, Chemicals, richer roster unlocked by buildings  
 - **Vehicles** + expedition Locations as adjacency hubs; cart / pickup as transporter — [logistics.md](logistics.md)
 - Endgame tribe **~20–40** people, expedition spares, multi-ending landmarks — [ip.md](ip.md)  

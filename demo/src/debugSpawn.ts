@@ -2,6 +2,7 @@ import { CATALOG_CARDS, type CatalogCard } from "./cardCatalog";
 import { TEMPLATE_SERIES } from "./cardLibrary";
 import { CHARACTER_CARDS } from "./characterData";
 import {
+  AMMO_CARDS,
   BACKPACK_CARDS,
   BULK_ITEM_CARDS,
   HELMET_CARDS,
@@ -118,6 +119,11 @@ const SPAWN_TREE: SpawnNode[] = [
         "cards.items.backpack",
         "Backpack",
         BACKPACK_CARDS.map((item) => leaf(cardById(item.id))),
+      ),
+      branch(
+        "cards.items.ammo",
+        "Ammo",
+        AMMO_CARDS.map((item) => leaf(cardById(item.id))),
       ),
     ]),
     branch(

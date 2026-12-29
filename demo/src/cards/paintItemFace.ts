@@ -1,11 +1,12 @@
 import { FRAME_FACE } from "../cardFrame";
-import { type ItemCard } from "../itemData";
+import { itemRulesLines, type ItemCard } from "../itemData";
 import {
   seriesStaticFrameSrc,
   seriesStaticLayout,
   seriesStaticPaperSrc,
   seriesStaticWell,
 } from "../seriesFrame";
+import { cardContentBlockTop, itemContentTopInset } from "./cardTextStyle";
 import {
   cardContentSize,
   fitCardTitleSize,
@@ -42,7 +43,7 @@ function loadImage(src: string): Promise<HTMLImageElement> {
   });
 }
 
-/** Paint an Item face: paper, plate in the window, quality frame, name, quality readout. */
+/** Paint an Item face: paper, plate in the window, quality frame, name, rules readout. */
 export async function paintItemFace(
   item: ItemCard,
   canvas?: HTMLCanvasElement,
@@ -105,11 +106,15 @@ export async function paintItemFace(
     const contentSize = cardContentSize(FACE_W);
     const rulesCx = (layout.rules.left + layout.rules.right) / 2;
     const rulesMax = layout.rules.right - layout.rules.left;
-    const lines = [
-      ...wrapCardContent(ctx, item.qualityLabel, rulesMax, contentSize),
-      ...wrapCardContent(ctx, item.slotLabel, rulesMax, contentSize),
-    ];
-    let y = layout.rules.top;
+    const lines = itemRulesLines(item).flatMap((line) =>
+      wrapCardContent(ctx, line, rulesMax, contentSize),
+    );
+    let y = cardContentBlockTop(
+      layout.rules,
+      lines.length,
+      contentSize,
+      itemContentTopInset(FACE_W),
+    );
     for (const line of lines) {
       if (y + contentSize > layout.rules.bottom) break;
       paintCardContent(ctx, line, rulesCx, y, contentSize, "center");

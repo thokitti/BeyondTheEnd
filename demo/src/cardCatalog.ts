@@ -12,6 +12,7 @@ import {
 } from "./characterData";
 import {
   ALL_ITEM_CARDS,
+  MELEE_WEAPON_LEVEL_RANGES,
   TRAVELING_BACKPACK_CARD,
   WORK_PACK_CARD,
   type ItemCard,
@@ -133,9 +134,11 @@ export const CATALOG_CARDS: CatalogCard[] = [
           ? "Items — Helmet"
           : item.id.startsWith("item.backpack.")
             ? "Items — Backpack"
-            : item.slotLabel === "Ranged"
-              ? "Items — Ranged"
-              : "Items — Melee",
+            : item.id.startsWith("item.ammo.")
+              ? "Items — Ammo"
+              : item.slotLabel === "Ranged"
+                ? "Items — Ranged"
+                : "Items — Melee",
       kind: "item",
       item,
     }),
@@ -211,6 +214,10 @@ export function catalogLevelRange(entry: CatalogCard): CardLevelRange | null {
   if (catalogLevel(entry) == null) return null;
   if (entry.kind === "item" && entry.item.id === WORK_PACK_CARD.id) {
     return WORK_PACK_LEVEL_RANGE;
+  }
+  if (entry.kind === "item") {
+    const meleeRange = MELEE_WEAPON_LEVEL_RANGES[entry.item.id];
+    if (meleeRange) return meleeRange;
   }
   return DEFAULT_LEVEL_RANGE;
 }

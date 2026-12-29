@@ -13,7 +13,7 @@ An **Item** is a play card. This document defines Item cards and lists the curre
 
 Item cards cover named gear, Food-group cards, healing, ammunition, and bulk goods. **Food** is the resource group for edible cards such as Meat. Named cards sit in the tables below.
 
-Each Item has one **quality**: Crude, Plain, Good, Superior, or Pristine — [production.md](../production.md#progression--quality). Each Item also has a **level**. Working range: **1–60**. Level 1 is the authored card. Live item frames follow item level on the same working bands as characters and locations: **1–12** Crude, **13–24** Plain, **25–36** Good, **37–48** Superior, **49–60** Pristine. Demo weapons are one card at level 1; quality follows that level. The Iron Man quality-ladder gallery faces keep a fixed tier so every frame can still be judged. The face shows the metal level marker in the top-right corner, overlaying the frame and brushing the card edges. That same marker is the level read for every non-character card. Weapon numbers sit on the card when they exist; otherwise TBD.
+Each Item has one **quality**: Crude, Plain, Good, Superior, or Pristine — [production.md](../production.md#progression--quality). Each Item also has a **level**. Working range: **1–60**. Level 1 is the authored card. Live item frames follow item level on the same working bands as characters and locations: **1–12** Crude, **13–24** Plain, **25–36** Good, **37–48** Superior, **49–60** Pristine. Demo melee weapons are one card at the weapon’s first available level; quality follows that level. Other demo weapons and ammo packs stay at level 1. The Iron Man quality-ladder gallery faces keep a fixed tier so every frame can still be judged. The face shows the metal level marker in the top-right corner, overlaying the frame and brushing the card edges. That same marker is the level read for every non-character card. Weapon numbers sit on the card when they exist; otherwise TBD.
 
 A worn or wielded Item can occupy the matching character slot. Slot rules live on the character — [character.md](character.md#4-loadout-slots).
 
@@ -72,6 +72,8 @@ Create flow: [item-create.md](item-create.md).
   5.14 [Helix Beam Carbine](#helix-beam-carbine)
   5.15 [Onyx EMP Launcher](#onyx-emp-launcher)
   5.16 [Eclipse Tactical Crossbow](#eclipse-tactical-crossbow)
+  5.17 [Makeshift Bow](#makeshift-bow)
+  5.18 [Nyx Compound Bow](#nyx-compound-bow)
 6. [Explosives](#explosives)
   6.1 [Scorcher Pyrocharge](#scorcher-pyrocharge)
 7. [Food](#food)
@@ -83,7 +85,9 @@ Create flow: [item-create.md](item-create.md).
   9.4 [9mm](#9mm)
   9.5 [5.56](#556)
   9.6 [7.62](#762)
-  9.7 [Sniper ammo](#sniper-ammo)
+  9.7 [.50 BMG](#50-bmg)
+  9.8 [Energy cartridges](#energy-cartridges)
+  9.9 [.44 Magnum](#44-magnum)
 10. [Bulk](#bulk)
   10.1 [Meat](#meat)
   10.2 [Wood](#wood)
@@ -120,39 +124,43 @@ One row is one **card**. Click the card name to jump to that segment. Each categ
 
 ### 3.1 Melee
 
-| # | Card | Kind | Level | Frequency | Time | Damage | DPS | Status |
-|---|------|------|-------|-----------|-----:|-------:|----:|--------|
-| 4.10 | [Broadsword](#broadsword) | Quick, lighter cuts | 1–60 | TBD | 0.50 | 5 | 10 | Working |
-| 4.11 | [Hand Axe](#hand-axe) | Average pace, solid hit | 1–60 | TBD | 1.00 | 10 | 10 | Working |
-| 4.12 | [Cudgel](#cudgel) | Slow, heavy, blunt | 1–60 | TBD | 2.00 | 20 | 10 | Working |
-| 4.13 | [Ragnarok Warblade](#ragnarok-warblade) | Vibroblade for close combat | 1–60 | TBD | TBD | TBD | TBD | Named |
-| 4.14 | [Juggernaut Gauntlet](#juggernaut-gauntlet) | Kinetic energy melee weapon | 1–60 | TBD | TBD | TBD | TBD | Named |
-| 4.15 | [Daggerfang Knife](#daggerfang-knife) | Monofilament blade | 1–60 | TBD | TBD | TBD | TBD | Named |
+| # | Card | Kind | Level | Frequency | Modifier | Time | Damage | DPS | Status |
+|---|------|------|-------|-----------|---------:|-----:|-------:|----:|--------|
+| 4.10 | [Broadsword](#broadsword) | Quick, lighter cuts | 1–20 | TBD | 0 | 0.50 | 5 | 10 | Working |
+| 4.11 | [Hand Axe](#hand-axe) | Average pace, solid hit | 1–20 | TBD | 0 | 1.00 | 10 | 10 | Working |
+| 4.12 | [Cudgel](#cudgel) | Slow, heavy, blunt | 1–20 | TBD | 0 | 2.00 | 20 | 10 | Working |
+| 4.13 | [Ragnarok Warblade](#ragnarok-warblade) | Vibroblade for close combat | 20–60 | TBD | 0 | 0.50 | 1050 | 2100 | Working |
+| 4.14 | [Juggernaut Gauntlet](#juggernaut-gauntlet) | Kinetic energy melee weapon | 20–60 | TBD | 0 | 0.75 | 1575 | 2100 | Working |
+| 4.15 | [Daggerfang Knife](#daggerfang-knife) | Monofilament blade | 10–60 | TBD | 0 | 0.25 | 138 | 550 | Working |
 
-Time, Damage, and DPS are level 1 values when they exist.
+Modifier stays on the card at every level, from **-5 to +5**. Time is fixed. Damage and DPS are values at the weapon’s first available level, after the modifier. Combat fractions round up. Level stays on the **1–60** ladder.
 
 <a id="inventory-ranged"></a>
 <a id="tables-ranged"></a>
 
 ### 3.2 Ranged
 
-| # | Card | Kind | Level | Frequency | Ammo | Time | Damage | DPS | Status |
-|---|------|------|-------|-----------|------|-----:|-------:|----:|--------|
-| 5.2 | [Rusty Spinner](#rusty-spinner) | Handgun | 1–60 | TBD | TBD | TBD | TBD | TBD | Named |
-| 5.3 | [Six-Bang Special](#six-bang-special) | Revolver or multi-shot pistol | 1–60 | TBD | TBD | TBD | TBD | TBD | Named |
-| 5.4 | [Viper Mk-7](#viper-mk-7) | Compact handgun | 1–60 | TBD | TBD | TBD | TBD | TBD | Named |
-| 5.5 | [Cyclone SMG](#cyclone-smg) | High-RPM submachine gun | 1–60 | TBD | TBD | TBD | TBD | TBD | Named |
-| 5.6 | [Havoc-12](#havoc-12) | Heavy shotgun | 1–60 | TBD | TBD | TBD | TBD | TBD | Named |
-| 5.7 | [Thunderstrike .50](#thunderstrike-50) | Sniper rifle | 1–60 | TBD | TBD | TBD | TBD | TBD | Named |
-| 5.8 | [Reaper X9](#reaper-x9) | Assault rifle | 1–60 | TBD | TBD | TBD | TBD | TBD | Named |
-| 5.9 | [Stormbreaker LMG](#stormbreaker-lmg) | Light machine gun | 1–60 | TBD | TBD | TBD | TBD | TBD | Named |
-| 5.10 | [Titan Railgun](#titan-railgun) | Electromagnetic long-range weapon | 1–60 | TBD | TBD | TBD | TBD | TBD | Named |
-| 5.11 | [Specter Gauss Rifle](#specter-gauss-rifle) | Silent precision gauss rifle | 1–60 | TBD | TBD | TBD | TBD | TBD | Named |
-| 5.12 | [Nova Plasma Rifle](#nova-plasma-rifle) | High-energy directed weapon | 1–60 | TBD | TBD | TBD | TBD | TBD | Named |
-| 5.13 | [Ion Fang Pistol](#ion-fang-pistol) | Energy sidearm | 1–60 | TBD | TBD | TBD | TBD | TBD | Named |
-| 5.14 | [Helix Beam Carbine](#helix-beam-carbine) | Focused laser weapon | 1–60 | TBD | TBD | TBD | TBD | TBD | Named |
-| 5.15 | [Onyx EMP Launcher](#onyx-emp-launcher) | Electromagnetic pulse launcher | 1–60 | TBD | TBD | TBD | TBD | TBD | Named |
-| 5.16 | [Eclipse Tactical Crossbow](#eclipse-tactical-crossbow) | Smart bolts and tracking | 1–60 | TBD | TBD | TBD | TBD | TBD | Named |
+| # | Card | Kind | Level | Frequency | Ammo | Capacity | Reload | Modifier | Time | Damage | DPS | Status |
+|---|------|------|-------|-----------|------|---------:|-------:|---------:|-----:|-------:|----:|--------|
+| 5.2 | [Rusty Spinner](#rusty-spinner) | Handgun | 1–60 | TBD | .44 Magnum | 6 | 10 | 0 | 1.00 | 10 | 10 | Named |
+| 5.3 | [Six-Bang Special](#six-bang-special) | Revolver or multi-shot pistol | 1–60 | TBD | .44 Magnum | 6 | 5 | 0 | 1.00 | 10 | 10 | Named |
+| 5.4 | [Viper Mk-7](#viper-mk-7) | Compact handgun | 1–60 | TBD | 9mm | 13 | 3 | 0 | 1.00 | 10 | 10 | Named |
+| 5.5 | [Cyclone SMG](#cyclone-smg) | High-RPM submachine gun | 1–60 | TBD | 9mm | 30 | 3 | 0 | 1.00 | 10 | 10 | Named |
+| 5.6 | [Havoc-12](#havoc-12) | Heavy shotgun | 1–60 | TBD | Shotgun shells | 8 | 15 | 0 | 1.00 | 10 | 10 | Named |
+| 5.7 | [Thunderstrike .50](#thunderstrike-50) | Sniper rifle | 1–60 | TBD | .50 BMG | 1 | 5 | 0 | 1.00 | 10 | 10 | Named |
+| 5.8 | [Reaper X9](#reaper-x9) | Assault rifle | 1–60 | TBD | 5.56 | 20 | 3 | 0 | 1.00 | 10 | 10 | Named |
+| 5.9 | [Stormbreaker LMG](#stormbreaker-lmg) | Light machine gun | 1–60 | TBD | 7.62 | 100 | 30 | 0 | 1.00 | 10 | 10 | Named |
+| 5.10 | [Titan Railgun](#titan-railgun) | Electromagnetic long-range weapon | 1–60 | TBD | Energy cartridges | TBD | TBD | 0 | 1.00 | 10 | 10 | Named |
+| 5.11 | [Specter Gauss Rifle](#specter-gauss-rifle) | Silent precision gauss rifle | 1–60 | TBD | Energy cartridges | TBD | TBD | 0 | 1.00 | 10 | 10 | Named |
+| 5.12 | [Nova Plasma Rifle](#nova-plasma-rifle) | High-energy directed weapon | 1–60 | TBD | Energy cartridges | TBD | TBD | 0 | 1.00 | 10 | 10 | Named |
+| 5.13 | [Ion Fang Pistol](#ion-fang-pistol) | Energy sidearm | 1–60 | TBD | Energy cartridges | TBD | TBD | 0 | 1.00 | 10 | 10 | Named |
+| 5.14 | [Helix Beam Carbine](#helix-beam-carbine) | Focused laser weapon | 1–60 | TBD | Energy cartridges | TBD | TBD | 0 | 1.00 | 10 | 10 | Named |
+| 5.15 | [Onyx EMP Launcher](#onyx-emp-launcher) | Electromagnetic pulse launcher | 1–60 | TBD | Energy cartridges | TBD | TBD | 0 | 1.00 | 10 | 10 | Named |
+| 5.16 | [Eclipse Tactical Crossbow](#eclipse-tactical-crossbow) | Advanced crossbow | 1–60 | TBD | Bolts | 1 | 15 | 0 | 1.00 | 10 | 10 | Named |
+| 5.17 | [Makeshift Bow](#makeshift-bow) | Makeshift bow | 1–60 | TBD | Arrows | 1 | 5 | 0 | 1.00 | 10 | 10 | Named |
+| 5.18 | [Nyx Compound Bow](#nyx-compound-bow) | Modern compound bow | 1–60 | TBD | Arrows | 1 | 5 | 0 | 1.00 | 10 | 10 | Named |
+
+**Ammo** is the pack type. **Capacity** is how many of those shots the weapon holds before it needs a reload. **Reload** is seconds to fill the gun from ammo packs, up to Capacity. Capacity and Reload stay the same at every level. Modifier stays on the card at every level, from **-5 to +5**. Time is fixed. Damage and DPS are values at the weapon’s first available level, after the modifier. Combat fractions round up. Level stays on the **1–60** ladder. Working placeholder for every ranged gun: Time `1.00`, modifier `0`, so level 1 Damage **10** and DPS **10** — [4.1 Level curve](#level-curve). Capacity and Reload for **5.10–5.15** stay TBD.
 
 <a id="inventory-unassigned"></a>
 <a id="tables-unassigned"></a>
@@ -189,15 +197,19 @@ Time, Damage, and DPS are level 1 values when they exist.
 
 ### 3.6 Ammunition
 
-| # | Card | Gun | Card rule | Level | Frequency | Status |
-|---|------|-----|-----------|-------|-----------|--------|
-| 9.1 | [Arrows](#arrows) | Bow | One card = one arrow | 1–60 | TBD | Working |
-| 9.2 | [Bolts](#bolts) | Crossbow | One card = one bolt | 1–60 | TBD | Working |
-| 9.3 | [Shotgun shells](#shotgun-shells) | Shotgun | One card = one shell | 1–60 | TBD | Working |
-| 9.4 | [9mm](#9mm) | Pistol / SMG-class | One card = one round | 1–60 | TBD | Working |
-| 9.5 | [5.56](#556) | Rifle | One card = one round | 1–60 | TBD | Working |
-| 9.6 | [7.62](#762) | Rifle | One card = one round | 1–60 | TBD | Working |
-| 9.7 | [Sniper ammo](#sniper-ammo) | Sniper rifle | One card = one cartridge | 1–60 | TBD | Caliber open |
+| # | Card | Gun | Count | Level | Frequency | Status |
+|---|------|-----|------:|-------|-----------|--------|
+| 9.1 | [Arrows](#arrows) | Bow | 10 | 1–60 | TBD | Working |
+| 9.2 | [Bolts](#bolts) | Crossbow | 10 | 1–60 | TBD | Working |
+| 9.3 | [Shotgun shells](#shotgun-shells) | Shotgun | 20 | 1–60 | TBD | Working |
+| 9.4 | [9mm](#9mm) | Pistol / SMG-class | 50 | 1–60 | TBD | Working |
+| 9.5 | [5.56](#556) | Rifle | 50 | 1–60 | TBD | Working |
+| 9.6 | [7.62](#762) | Rifle | 50 | 1–60 | TBD | Working |
+| 9.7 | [.50 BMG](#50-bmg) | Sniper rifle | 20 | 1–60 | TBD | Working |
+| 9.8 | [Energy cartridges](#energy-cartridges) | Energy and special ranged | 20 | 1–60 | TBD | Working |
+| 9.9 | [.44 Magnum](#44-magnum) | Handgun / revolver | 50 | 1–60 | TBD | Working |
+
+**Count** is how many shots a full pack holds. One ammunition card is one pack.
 
 <a id="inventory-bulk"></a>
 <a id="tables-bulk"></a>
@@ -257,7 +269,7 @@ Adjacent / close fight. Level is the balance anchor. One weapon config covers a 
 
 Same level means the weapons belong in the same fight. It does not mean they play the same.
 
-Working melee times: Broadsword `0.50` s, Hand Axe `1.00` s, Cudgel `2.00` s. All three use modifier `0`, so they share DPS. The slower weapon lands the heavier hit. Further named melee cards stay TBD until those fields are written.
+Working melee times: Broadsword `0.50` s, Hand Axe `1.00` s, Cudgel `2.00` s, Ragnarok Warblade `0.50` s, Juggernaut Gauntlet `0.75` s, Daggerfang Knife `0.25` s. All six use modifier `0`, so they share DPS at the same level. The slower weapon lands the heavier hit. Broadsword, Hand Axe, and Cudgel run **1–20**. Daggerfang Knife runs **10–60**. Ragnarok Warblade and Juggernaut Gauntlet run **20–60**.
 
 Shared weapon rules below also apply to [5. Ranged](#ranged).
 
@@ -333,6 +345,9 @@ A config holds the fixed identity:
 | Level range | Working: 1–60, or a narrower band if the weapon should appear only later |
 | Modifier | Tiny authoring tint, from -5 to +5. Stays the same at every level. The face and compare show the resulting combat numbers, not the modifier |
 | Time | Seconds between hits. Stays the same at every level |
+| Ammo | Ranged only. Ammo pack type the gun spends |
+| Capacity | Ranged only. Shots the weapon holds before a reload. Stays the same at every level |
+| Reload | Ranged only. Seconds to fill the gun from ammo packs, up to Capacity. Stays the same at every level |
 | Damage | Per-hit damage at level 1, after the modifier |
 | DPS | Harm per second at level 1, after the modifier |
 | Flavor hooks | Armor bite, recovery, capacity, reload, reach, skill demand |
@@ -354,7 +369,7 @@ Example shape:
 ```
 Hand Axe
   slot: Melee
-  levels: 1-60
+  levels: 1-20
   modifier: 0
   time: 1.00 s
   damage: 10
@@ -392,70 +407,70 @@ Only the modifier changes. Damage then follows each weapon’s Time.
 
 ### 4.5 Melee by level
 
-Generated from the level 1 cards. Modifier stays 0. Time stays fixed. DPS follows the curve. Damage is `DPS * Time`.
+Generated from the authored cards. Modifier stays 0. Time stays fixed. DPS follows the curve. Damage is `ceil(DPS * Time)`. A dash means that weapon does not exist at that level.
 
-| Level | DPS | Broadsword damage | Hand Axe damage | Cudgel damage |
-|------:|----:|-------------:|-----------:|------------:|
-| 1 | 10 | 5 | 10 | 20 |
-| 2 | 30 | 15 | 30 | 60 |
-| 3 | 60 | 30 | 60 | 120 |
-| 4 | 100 | 50 | 100 | 200 |
-| 5 | 150 | 75 | 150 | 300 |
-| 6 | 210 | 105 | 210 | 420 |
-| 7 | 280 | 140 | 280 | 560 |
-| 8 | 360 | 180 | 360 | 720 |
-| 9 | 450 | 225 | 450 | 900 |
-| 10 | 550 | 275 | 550 | 1100 |
-| 11 | 660 | 330 | 660 | 1320 |
-| 12 | 780 | 390 | 780 | 1560 |
-| 13 | 910 | 455 | 910 | 1820 |
-| 14 | 1050 | 525 | 1050 | 2100 |
-| 15 | 1200 | 600 | 1200 | 2400 |
-| 16 | 1360 | 680 | 1360 | 2720 |
-| 17 | 1530 | 765 | 1530 | 3060 |
-| 18 | 1710 | 855 | 1710 | 3420 |
-| 19 | 1900 | 950 | 1900 | 3800 |
-| 20 | 2100 | 1050 | 2100 | 4200 |
-| 21 | 2310 | 1155 | 2310 | 4620 |
-| 22 | 2530 | 1265 | 2530 | 5060 |
-| 23 | 2760 | 1380 | 2760 | 5520 |
-| 24 | 3000 | 1500 | 3000 | 6000 |
-| 25 | 3250 | 1625 | 3250 | 6500 |
-| 26 | 3510 | 1755 | 3510 | 7020 |
-| 27 | 3780 | 1890 | 3780 | 7560 |
-| 28 | 4060 | 2030 | 4060 | 8120 |
-| 29 | 4350 | 2175 | 4350 | 8700 |
-| 30 | 4650 | 2325 | 4650 | 9300 |
-| 31 | 4960 | 2480 | 4960 | 9920 |
-| 32 | 5280 | 2640 | 5280 | 10560 |
-| 33 | 5610 | 2805 | 5610 | 11220 |
-| 34 | 5950 | 2975 | 5950 | 11900 |
-| 35 | 6300 | 3150 | 6300 | 12600 |
-| 36 | 6660 | 3330 | 6660 | 13320 |
-| 37 | 7030 | 3515 | 7030 | 14060 |
-| 38 | 7410 | 3705 | 7410 | 14820 |
-| 39 | 7800 | 3900 | 7800 | 15600 |
-| 40 | 8200 | 4100 | 8200 | 16400 |
-| 41 | 8610 | 4305 | 8610 | 17220 |
-| 42 | 9030 | 4515 | 9030 | 18060 |
-| 43 | 9460 | 4730 | 9460 | 18920 |
-| 44 | 9900 | 4950 | 9900 | 19800 |
-| 45 | 10350 | 5175 | 10350 | 20700 |
-| 46 | 10810 | 5405 | 10810 | 21620 |
-| 47 | 11280 | 5640 | 11280 | 22560 |
-| 48 | 11760 | 5880 | 11760 | 23520 |
-| 49 | 12250 | 6125 | 12250 | 24500 |
-| 50 | 12750 | 6375 | 12750 | 25500 |
-| 51 | 13260 | 6630 | 13260 | 26520 |
-| 52 | 13780 | 6890 | 13780 | 27560 |
-| 53 | 14310 | 7155 | 14310 | 28620 |
-| 54 | 14850 | 7425 | 14850 | 29700 |
-| 55 | 15400 | 7700 | 15400 | 30800 |
-| 56 | 15960 | 7980 | 15960 | 31920 |
-| 57 | 16530 | 8265 | 16530 | 33060 |
-| 58 | 17110 | 8555 | 17110 | 34220 |
-| 59 | 17700 | 8850 | 17700 | 35400 |
-| 60 | 18300 | 9150 | 18300 | 36600 |
+| Level | DPS | Broadsword damage | Hand Axe damage | Cudgel damage | Daggerfang damage | Ragnarok damage | Juggernaut damage |
+|------:|----:|------------------:|----------------:|--------------:|------------------:|----------------:|------------------:|
+| 1 | 10 | 5 | 10 | 20 | — | — | — |
+| 2 | 30 | 15 | 30 | 60 | — | — | — |
+| 3 | 60 | 30 | 60 | 120 | — | — | — |
+| 4 | 100 | 50 | 100 | 200 | — | — | — |
+| 5 | 150 | 75 | 150 | 300 | — | — | — |
+| 6 | 210 | 105 | 210 | 420 | — | — | — |
+| 7 | 280 | 140 | 280 | 560 | — | — | — |
+| 8 | 360 | 180 | 360 | 720 | — | — | — |
+| 9 | 450 | 225 | 450 | 900 | — | — | — |
+| 10 | 550 | 275 | 550 | 1100 | 138 | — | — |
+| 11 | 660 | 330 | 660 | 1320 | 165 | — | — |
+| 12 | 780 | 390 | 780 | 1560 | 195 | — | — |
+| 13 | 910 | 455 | 910 | 1820 | 228 | — | — |
+| 14 | 1050 | 525 | 1050 | 2100 | 263 | — | — |
+| 15 | 1200 | 600 | 1200 | 2400 | 300 | — | — |
+| 16 | 1360 | 680 | 1360 | 2720 | 340 | — | — |
+| 17 | 1530 | 765 | 1530 | 3060 | 383 | — | — |
+| 18 | 1710 | 855 | 1710 | 3420 | 428 | — | — |
+| 19 | 1900 | 950 | 1900 | 3800 | 475 | — | — |
+| 20 | 2100 | 1050 | 2100 | 4200 | 525 | 1050 | 1575 |
+| 21 | 2310 | — | — | — | 578 | 1155 | 1733 |
+| 22 | 2530 | — | — | — | 633 | 1265 | 1898 |
+| 23 | 2760 | — | — | — | 690 | 1380 | 2070 |
+| 24 | 3000 | — | — | — | 750 | 1500 | 2250 |
+| 25 | 3250 | — | — | — | 813 | 1625 | 2438 |
+| 26 | 3510 | — | — | — | 878 | 1755 | 2633 |
+| 27 | 3780 | — | — | — | 945 | 1890 | 2835 |
+| 28 | 4060 | — | — | — | 1015 | 2030 | 3045 |
+| 29 | 4350 | — | — | — | 1088 | 2175 | 3263 |
+| 30 | 4650 | — | — | — | 1163 | 2325 | 3488 |
+| 31 | 4960 | — | — | — | 1240 | 2480 | 3720 |
+| 32 | 5280 | — | — | — | 1320 | 2640 | 3960 |
+| 33 | 5610 | — | — | — | 1403 | 2805 | 4208 |
+| 34 | 5950 | — | — | — | 1488 | 2975 | 4463 |
+| 35 | 6300 | — | — | — | 1575 | 3150 | 4725 |
+| 36 | 6660 | — | — | — | 1665 | 3330 | 4995 |
+| 37 | 7030 | — | — | — | 1758 | 3515 | 5273 |
+| 38 | 7410 | — | — | — | 1853 | 3705 | 5558 |
+| 39 | 7800 | — | — | — | 1950 | 3900 | 5850 |
+| 40 | 8200 | — | — | — | 2050 | 4100 | 6150 |
+| 41 | 8610 | — | — | — | 2153 | 4305 | 6458 |
+| 42 | 9030 | — | — | — | 2258 | 4515 | 6773 |
+| 43 | 9460 | — | — | — | 2365 | 4730 | 7095 |
+| 44 | 9900 | — | — | — | 2475 | 4950 | 7425 |
+| 45 | 10350 | — | — | — | 2588 | 5175 | 7763 |
+| 46 | 10810 | — | — | — | 2703 | 5405 | 8108 |
+| 47 | 11280 | — | — | — | 2820 | 5640 | 8460 |
+| 48 | 11760 | — | — | — | 2940 | 5880 | 8820 |
+| 49 | 12250 | — | — | — | 3063 | 6125 | 9188 |
+| 50 | 12750 | — | — | — | 3188 | 6375 | 9563 |
+| 51 | 13260 | — | — | — | 3315 | 6630 | 9945 |
+| 52 | 13780 | — | — | — | 3445 | 6890 | 10335 |
+| 53 | 14310 | — | — | — | 3578 | 7155 | 10733 |
+| 54 | 14850 | — | — | — | 3713 | 7425 | 11138 |
+| 55 | 15400 | — | — | — | 3850 | 7700 | 11550 |
+| 56 | 15960 | — | — | — | 3990 | 7980 | 11970 |
+| 57 | 16530 | — | — | — | 4133 | 8265 | 12398 |
+| 58 | 17110 | — | — | — | 4278 | 8555 | 12833 |
+| 59 | 17700 | — | — | — | 4425 | 8850 | 13275 |
+| 60 | 18300 | — | — | — | 4575 | 9150 | 13725 |
 
 <a id="flavor"></a>
 <a id="melee-flavor"></a>
@@ -473,13 +488,16 @@ Melee has no ammo. Recovery after the swing does the job reload does for a gun.
 | [Broadsword](#broadsword) | 0.50 | lighter cuts | quick |
 | [Hand Axe](#hand-axe) | 1.00 | solid | average pace |
 | [Cudgel](#cudgel) | 2.00 | heavy, blunt | slow |
-| [Ragnarok Warblade](#ragnarok-warblade) | TBD | TBD | Vibroblade for close combat |
-| [Juggernaut Gauntlet](#juggernaut-gauntlet) | TBD | TBD | Kinetic energy melee weapon |
-| [Daggerfang Knife](#daggerfang-knife) | TBD | TBD | Monofilament blade |
+| [Ragnarok Warblade](#ragnarok-warblade) | 0.50 | lighter cuts | Vibroblade for close combat |
+| [Juggernaut Gauntlet](#juggernaut-gauntlet) | 0.75 | firm hit | Kinetic energy melee weapon |
+| [Daggerfang Knife](#daggerfang-knife) | 0.25 | lightest cuts | Monofilament blade |
 
 - **Broadsword** — spends the gap between hits. Smaller cuts, more swings.
 - **Hand Axe** — the average melee pace. Solid hit, solid recovery.
 - **Cudgel** — spends time. Larger hit, longer opening after the swing.
+- **Ragnarok Warblade** — same pace as Broadsword, from level 20. Vibroblade for close combat.
+- **Juggernaut Gauntlet** — between Broadsword and Hand Axe. Kinetic punch, from level 20.
+- **Daggerfang Knife** — fastest melee swing. Lightest cuts, from level 10.
 
 One clear hook per weapon. Extra hooks stacked on the same card stop it being a choice.
 
@@ -535,7 +553,7 @@ With modifier 0, 31 → 4960 and 41 → 8610. A ±5 level window is already a wi
 - **Slot:** Melee
 - **Role:** Quick melee weapon. Lighter cuts, more swings.
 - **Time:** `0.50` s between hits.
-- **Level:** 1–60. Level 1: Damage 5, DPS 10, modifier 0 — [4.5 Melee by level](#melee-by-level).
+- **Level:** 1–20. Level 1: Damage 5, DPS 10, modifier 0 — [4.5 Melee by level](#melee-by-level).
 - **Frequency:** TBD
 - **Demo:** `plate-broadsword-v1.png`
 - **Status:** Working.
@@ -549,7 +567,7 @@ With modifier 0, 31 → 4960 and 41 → 8610. A ±5 level window is already a wi
 - **Slot:** Melee
 - **Role:** Average melee pace. Solid hit, solid recovery.
 - **Time:** `1.00` s between hits.
-- **Level:** 1–60. Level 1: Damage 10, DPS 10, modifier 0 — [4.5 Melee by level](#melee-by-level).
+- **Level:** 1–20. Level 1: Damage 10, DPS 10, modifier 0 — [4.5 Melee by level](#melee-by-level).
 - **Frequency:** TBD
 - **Demo:** `plate-hand-axe-v1.png`
 - **Status:** Working.
@@ -563,7 +581,7 @@ With modifier 0, 31 → 4960 and 41 → 8610. A ±5 level window is already a wi
 - **Slot:** Melee
 - **Role:** Slow melee weapon. Larger hit, longer opening after the swing.
 - **Time:** `2.00` s between hits.
-- **Level:** 1–60. Level 1: Damage 20, DPS 10, modifier 0 — [4.5 Melee by level](#melee-by-level).
+- **Level:** 1–20. Level 1: Damage 20, DPS 10, modifier 0 — [4.5 Melee by level](#melee-by-level).
 - **Frequency:** TBD
 - **Demo:** `plate-cudgel-v1.png`
 - **Status:** Working.
@@ -575,10 +593,11 @@ With modifier 0, 31 → 4960 and 41 → 8610. A ±5 level window is already a wi
 
 - **Slot:** Melee
 - **Kind:** Vibroblade for close combat
-- **Level:** 1–60
-- **Frequency / Time / Damage / DPS:** TBD
+- **Time:** `0.50` s between hits.
+- **Level:** 20–60. Level 20: Damage 1050, DPS 2100, modifier 0 — [4.5 Melee by level](#melee-by-level).
+- **Frequency:** TBD
 - **Demo:** `plate-ragnarok-warblade-v1.png`
-- **Status:** Named card.
+- **Status:** Working.
 
 <a id="juggernaut-gauntlet"></a>
 <a id="75-juggernaut-gauntlet"></a>
@@ -587,10 +606,11 @@ With modifier 0, 31 → 4960 and 41 → 8610. A ±5 level window is already a wi
 
 - **Slot:** Melee
 - **Kind:** Kinetic energy melee weapon
-- **Level:** 1–60
-- **Frequency / Time / Damage / DPS:** TBD
+- **Time:** `0.75` s between hits.
+- **Level:** 20–60. Level 20: Damage 1575, DPS 2100, modifier 0 — [4.5 Melee by level](#melee-by-level).
+- **Frequency:** TBD
 - **Demo:** `plate-juggernaut-gauntlet-v1.png`
-- **Status:** Named card.
+- **Status:** Working.
 
 <a id="daggerfang-knife"></a>
 <a id="76-daggerfang-knife"></a>
@@ -599,10 +619,11 @@ With modifier 0, 31 → 4960 and 41 → 8610. A ±5 level window is already a wi
 
 - **Slot:** Melee
 - **Kind:** Monofilament blade
-- **Level:** 1–60
-- **Frequency / Time / Damage / DPS:** TBD
+- **Time:** `0.25` s between hits.
+- **Level:** 10–60. Level 10: Damage 138, DPS 550, modifier 0 — [4.5 Melee by level](#melee-by-level).
+- **Frequency:** TBD
 - **Demo:** `plate-daggerfang-knife-v1.png`
-- **Status:** Named card.
+- **Status:** Working.
 
 ---
 
@@ -610,7 +631,9 @@ With modifier 0, 31 → 4960 and 41 → 8610. A ±5 level window is already a wi
 
 ## 5. Ranged
 
-Farther targets over multiple fields. Exact reach TBD. Named ranged cards stay TBD until those fields are written.
+Farther targets over multiple fields. Exact reach TBD. Capacity and Reload are written for **5.2–5.9** and **5.16–5.18**. Working combat numbers for every ranged gun: Time `1.00`, modifier `0`, level 1 Damage **10** and DPS **10**. Later levels follow the [4.1 Level curve](#level-curve). Capacity and Reload for **5.10–5.15** stay TBD.
+
+Each ranged weapon has an **Ammo** type, a **Capacity**, and a **Reload**. Capacity is the number of shots loaded in the weapon. After those shots, the weapon needs a reload from the character’s ammo supply — [9. Ammunition](#ammunition). Reload is the seconds that fill takes, up to Capacity. Capacity and Reload stay the same at every level.
 
 Weapon numbers follow the [4.1 Level curve](#level-curve), [4.3 Weapon config](#weapon-config), [4.2 Hit resolve](#hit-resolve), [4.7 Quality and condition](#quality-and-condition), [4.8 Rarity](#rarity), and [4.9 Drops](#drops) in [4. Melee](#melee).
 
@@ -626,7 +649,7 @@ Ammo, capacity, and reload make ranged flavor easier to read.
 
 A Remington shotgun and a Franchi over/under can sit near the same level and still differ: shell count, reload break, first-shot weight, spread, and close-range behavior. One can fire longer. The other can hit hard twice, then pause.
 
-Ranged shots still spend the ammo slot when that rule is on — [character.md](character.md#49-ammo). Which named gun spends which cartridge stays TBD.
+Ranged shots still spend the ammo slot when that rule is on — [character.md](character.md#49-ammo). Energy and special ranged guns spend [Energy cartridges](#energy-cartridges). Rusty Spinner and Six-Bang Special spend [.44 Magnum](#44-magnum). Viper Mk-7 and Cyclone SMG spend [9mm](#9mm). Havoc-12 spends [Shotgun shells](#shotgun-shells). Reaper X9 spends [5.56](#556). Stormbreaker LMG spends [7.62](#762). Thunderstrike .50 spends [.50 BMG](#50-bmg). Eclipse Tactical Crossbow spends [Bolts](#bolts). Bows spend [Arrows](#arrows). Bows and the Eclipse crossbow hold Capacity **1**. Crossbow Reload is **15** s. Makeshift Bow and Nyx Compound Bow Reload is **5** s. Capacity and Reload for **5.2–5.9** and **5.16–5.18** sit on those cards. Energy guns **5.10–5.15** stay TBD.
 
 <a id="rusty-spinner"></a>
 <a id="81-rusty-spinner"></a>
@@ -635,8 +658,13 @@ Ranged shots still spend the ammo slot when that rule is on — [character.md](c
 
 - **Slot:** Ranged
 - **Kind:** Handgun
-- **Level:** 1–60
-- **Ammo / Frequency / numbers:** TBD
+- **Modifier:** 0
+- **Time:** `1.00` s between hits.
+- **Level:** 1–60. Level 1: Damage 10, DPS 10, modifier 0 — [4.1 Level curve](#level-curve).
+- **Ammo:** [.44 Magnum](#44-magnum)
+- **Capacity:** 6
+- **Reload:** 10 s
+- **Frequency:** TBD
 - **Demo:** `plate-rusty-spinner-v1.png`
 - **Status:** Named card.
 
@@ -647,8 +675,13 @@ Ranged shots still spend the ammo slot when that rule is on — [character.md](c
 
 - **Slot:** Ranged
 - **Kind:** Revolver or multi-shot pistol
-- **Level:** 1–60
-- **Ammo / Frequency / numbers:** TBD
+- **Modifier:** 0
+- **Time:** `1.00` s between hits.
+- **Level:** 1–60. Level 1: Damage 10, DPS 10, modifier 0 — [4.1 Level curve](#level-curve).
+- **Ammo:** [.44 Magnum](#44-magnum)
+- **Capacity:** 6
+- **Reload:** 5 s
+- **Frequency:** TBD
 - **Demo:** `plate-six-bang-special-v1.png`
 - **Status:** Named card.
 
@@ -659,8 +692,13 @@ Ranged shots still spend the ammo slot when that rule is on — [character.md](c
 
 - **Slot:** Ranged
 - **Kind:** Compact handgun
-- **Level:** 1–60
-- **Ammo / Frequency / numbers:** TBD
+- **Modifier:** 0
+- **Time:** `1.00` s between hits.
+- **Level:** 1–60. Level 1: Damage 10, DPS 10, modifier 0 — [4.1 Level curve](#level-curve).
+- **Ammo:** [9mm](#9mm)
+- **Capacity:** 13
+- **Reload:** 3 s
+- **Frequency:** TBD
 - **Demo:** `plate-viper-mk-7-v1.png`
 - **Status:** Named card.
 
@@ -671,8 +709,13 @@ Ranged shots still spend the ammo slot when that rule is on — [character.md](c
 
 - **Slot:** Ranged
 - **Kind:** High-RPM submachine gun
-- **Level:** 1–60
-- **Ammo / Frequency / numbers:** TBD
+- **Modifier:** 0
+- **Time:** `1.00` s between hits.
+- **Level:** 1–60. Level 1: Damage 10, DPS 10, modifier 0 — [4.1 Level curve](#level-curve).
+- **Ammo:** [9mm](#9mm)
+- **Capacity:** 30
+- **Reload:** 3 s
+- **Frequency:** TBD
 - **Demo:** `plate-cyclone-smg-v1.png`
 - **Status:** Named card.
 
@@ -683,8 +726,13 @@ Ranged shots still spend the ammo slot when that rule is on — [character.md](c
 
 - **Slot:** Ranged
 - **Kind:** Heavy shotgun
-- **Level:** 1–60
-- **Ammo / Frequency / numbers:** TBD
+- **Modifier:** 0
+- **Time:** `1.00` s between hits.
+- **Level:** 1–60. Level 1: Damage 10, DPS 10, modifier 0 — [4.1 Level curve](#level-curve).
+- **Ammo:** [Shotgun shells](#shotgun-shells)
+- **Capacity:** 8
+- **Reload:** 15 s
+- **Frequency:** TBD
 - **Demo:** `plate-havoc-12-v1.png`
 - **Status:** Named card.
 
@@ -695,8 +743,13 @@ Ranged shots still spend the ammo slot when that rule is on — [character.md](c
 
 - **Slot:** Ranged
 - **Kind:** Sniper rifle
-- **Level:** 1–60
-- **Ammo / Frequency / numbers:** TBD
+- **Modifier:** 0
+- **Time:** `1.00` s between hits.
+- **Level:** 1–60. Level 1: Damage 10, DPS 10, modifier 0 — [4.1 Level curve](#level-curve).
+- **Ammo:** [.50 BMG](#50-bmg)
+- **Capacity:** 1
+- **Reload:** 5 s
+- **Frequency:** TBD
 - **Demo:** `plate-thunderstrike-50-v1.png`
 - **Status:** Named card.
 
@@ -707,8 +760,13 @@ Ranged shots still spend the ammo slot when that rule is on — [character.md](c
 
 - **Slot:** Ranged
 - **Kind:** Assault rifle
-- **Level:** 1–60
-- **Ammo / Frequency / numbers:** TBD
+- **Modifier:** 0
+- **Time:** `1.00` s between hits.
+- **Level:** 1–60. Level 1: Damage 10, DPS 10, modifier 0 — [4.1 Level curve](#level-curve).
+- **Ammo:** [5.56](#556)
+- **Capacity:** 20
+- **Reload:** 3 s
+- **Frequency:** TBD
 - **Demo:** `plate-reaper-x9-v1.png`
 - **Status:** Named card.
 
@@ -719,8 +777,13 @@ Ranged shots still spend the ammo slot when that rule is on — [character.md](c
 
 - **Slot:** Ranged
 - **Kind:** Light machine gun
-- **Level:** 1–60
-- **Ammo / Frequency / numbers:** TBD
+- **Modifier:** 0
+- **Time:** `1.00` s between hits.
+- **Level:** 1–60. Level 1: Damage 10, DPS 10, modifier 0 — [4.1 Level curve](#level-curve).
+- **Ammo:** [7.62](#762)
+- **Capacity:** 100
+- **Reload:** 30 s
+- **Frequency:** TBD
 - **Demo:** `plate-stormbreaker-lmg-v1.png`
 - **Status:** Named card.
 
@@ -731,8 +794,13 @@ Ranged shots still spend the ammo slot when that rule is on — [character.md](c
 
 - **Slot:** Ranged
 - **Kind:** Electromagnetic long-range weapon
-- **Level:** 1–60
-- **Ammo / Frequency / numbers:** TBD
+- **Modifier:** 0
+- **Time:** `1.00` s between hits.
+- **Level:** 1–60. Level 1: Damage 10, DPS 10, modifier 0 — [4.1 Level curve](#level-curve).
+- **Ammo:** [Energy cartridges](#energy-cartridges)
+- **Capacity:** TBD
+- **Reload:** TBD
+- **Frequency:** TBD
 - **Demo:** `plate-titan-railgun-v1.png`
 - **Status:** Named card.
 
@@ -743,8 +811,13 @@ Ranged shots still spend the ammo slot when that rule is on — [character.md](c
 
 - **Slot:** Ranged
 - **Kind:** Silent precision gauss rifle
-- **Level:** 1–60
-- **Ammo / Frequency / numbers:** TBD
+- **Modifier:** 0
+- **Time:** `1.00` s between hits.
+- **Level:** 1–60. Level 1: Damage 10, DPS 10, modifier 0 — [4.1 Level curve](#level-curve).
+- **Ammo:** [Energy cartridges](#energy-cartridges)
+- **Capacity:** TBD
+- **Reload:** TBD
+- **Frequency:** TBD
 - **Demo:** `plate-specter-gauss-rifle-v1.png`
 - **Status:** Named card.
 
@@ -755,8 +828,13 @@ Ranged shots still spend the ammo slot when that rule is on — [character.md](c
 
 - **Slot:** Ranged
 - **Kind:** High-energy directed weapon
-- **Level:** 1–60
-- **Ammo / Frequency / numbers:** TBD
+- **Modifier:** 0
+- **Time:** `1.00` s between hits.
+- **Level:** 1–60. Level 1: Damage 10, DPS 10, modifier 0 — [4.1 Level curve](#level-curve).
+- **Ammo:** [Energy cartridges](#energy-cartridges)
+- **Capacity:** TBD
+- **Reload:** TBD
+- **Frequency:** TBD
 - **Demo:** `plate-nova-plasma-rifle-v1.png`
 - **Status:** Named card.
 
@@ -767,8 +845,13 @@ Ranged shots still spend the ammo slot when that rule is on — [character.md](c
 
 - **Slot:** Ranged
 - **Kind:** Energy sidearm
-- **Level:** 1–60
-- **Ammo / Frequency / numbers:** TBD
+- **Modifier:** 0
+- **Time:** `1.00` s between hits.
+- **Level:** 1–60. Level 1: Damage 10, DPS 10, modifier 0 — [4.1 Level curve](#level-curve).
+- **Ammo:** [Energy cartridges](#energy-cartridges)
+- **Capacity:** TBD
+- **Reload:** TBD
+- **Frequency:** TBD
 - **Demo:** `plate-ion-fang-pistol-v1.png`
 - **Status:** Named card.
 
@@ -779,8 +862,13 @@ Ranged shots still spend the ammo slot when that rule is on — [character.md](c
 
 - **Slot:** Ranged
 - **Kind:** Focused laser weapon
-- **Level:** 1–60
-- **Ammo / Frequency / numbers:** TBD
+- **Modifier:** 0
+- **Time:** `1.00` s between hits.
+- **Level:** 1–60. Level 1: Damage 10, DPS 10, modifier 0 — [4.1 Level curve](#level-curve).
+- **Ammo:** [Energy cartridges](#energy-cartridges)
+- **Capacity:** TBD
+- **Reload:** TBD
+- **Frequency:** TBD
 - **Demo:** `plate-helix-beam-carbine-v1.png`
 - **Status:** Named card.
 
@@ -791,8 +879,13 @@ Ranged shots still spend the ammo slot when that rule is on — [character.md](c
 
 - **Slot:** Ranged
 - **Kind:** Electromagnetic pulse launcher
-- **Level:** 1–60
-- **Ammo / Frequency / numbers:** TBD
+- **Modifier:** 0
+- **Time:** `1.00` s between hits.
+- **Level:** 1–60. Level 1: Damage 10, DPS 10, modifier 0 — [4.1 Level curve](#level-curve).
+- **Ammo:** [Energy cartridges](#energy-cartridges)
+- **Capacity:** TBD
+- **Reload:** TBD
+- **Frequency:** TBD
 - **Demo:** `plate-onyx-emp-launcher-v1.png`
 - **Status:** Named card.
 
@@ -802,10 +895,49 @@ Ranged shots still spend the ammo slot when that rule is on — [character.md](c
 ### 5.16 Eclipse Tactical Crossbow
 
 - **Slot:** Ranged
-- **Kind:** Smart bolts and tracking
-- **Level:** 1–60
-- **Ammo / Frequency / numbers:** TBD
+- **Kind:** Advanced crossbow
+- **Modifier:** 0
+- **Time:** `1.00` s between hits.
+- **Level:** 1–60. Level 1: Damage 10, DPS 10, modifier 0 — [4.1 Level curve](#level-curve).
+- **Ammo:** [Bolts](#bolts)
+- **Capacity:** 1
+- **Reload:** 15 s
+- **Frequency:** TBD
 - **Demo:** `plate-eclipse-tactical-crossbow-v1.png`
+- **Status:** Named card.
+
+<a id="makeshift-bow"></a>
+<a id="517-makeshift-bow"></a>
+
+### 5.17 Makeshift Bow
+
+- **Slot:** Ranged
+- **Kind:** Makeshift bow
+- **Modifier:** 0
+- **Time:** `1.00` s between hits.
+- **Level:** 1–60. Level 1: Damage 10, DPS 10, modifier 0 — [4.1 Level curve](#level-curve).
+- **Ammo:** [Arrows](#arrows)
+- **Capacity:** 1
+- **Reload:** 5 s
+- **Frequency:** TBD
+- **Demo:** `plate-makeshift-bow-v1.png`
+- **Status:** Named card.
+
+<a id="nyx-compound-bow"></a>
+<a id="518-nyx-compound-bow"></a>
+
+### 5.18 Nyx Compound Bow
+
+- **Slot:** Ranged
+- **Kind:** Modern compound bow
+- **Modifier:** 0
+- **Time:** `1.00` s between hits.
+- **Level:** 1–60. Level 1: Damage 10, DPS 10, modifier 0 — [4.1 Level curve](#level-curve).
+- **Ammo:** [Arrows](#arrows)
+- **Capacity:** 1
+- **Reload:** 5 s
+- **Frequency:** TBD
+- **Demo:** `plate-nyx-compound-bow-v1.png`
 - **Status:** Named card.
 
 ---
@@ -899,9 +1031,9 @@ No named healing cards yet.
 
 ## 9. Ammunition
 
-Each ammunition card represents **one cartridge**. A shot spends a matching cartridge. How that cartridge is used follows the gun the character is using.
+Each ammunition card is one **pack**. The pack has a **Count**: how many shots that pack holds. A shot spends one matching round from the pack. How those rounds are used follows the gun the character is using, including that gun’s **Capacity** — [5. Ranged](#ranged).
 
-The character **Ammo** slot stays the loadout pocket. Identical cartridge cards **stack** and store — [logistics.md](../logistics.md#stacks). The ammo locker keeps rounds off the open mat — [location.md](location.md#ammo-locker).
+The character **Ammo** slot stays the loadout pocket. Packs **stack** and store when type, level, and remaining Count match — [logistics.md](../logistics.md#stacks). The ammo locker keeps packs off the open mat — [location.md](location.md#ammo-locker).
 
 Every ammunition card has a **level**. Level can affect:
 
@@ -913,13 +1045,17 @@ Every ammunition card has a **level**. Level can affect:
 
 Whether ammunition level is the shared Crude–Pristine quality scale, or its own ammo level, stays open — [production.md](../production.md#progression--quality).
 
-- One card = one cartridge.
-- The equipped gun decides which cartridge type it can fire.
-- A ranged shot spends one matching cartridge from the character’s ammo, unless a later gun rule spends more.
-- Wrong type, or an empty ammo supply, means that gun cannot fire that shot. Exact fail text stays open.
+- One card = one pack. **Count** is the full pack size. After shots are spent, Count on the card is the remaining rounds.
+- The ammo face shows **Remaining** `remaining/Count`, a live counter that drops as the pack is spent.
+- The equipped gun decides which pack type it can fire.
+- The gun holds up to its **Capacity** in loaded shots. A shot spends one loaded round, unless a later gun rule spends more.
+- A reload fills the gun from the character’s ammo packs, up to Capacity.
+- Reload takes the gun’s **Reload** seconds — [3.2 Ranged](#tables-ranged).
+- A pack with Count 0 is spent and gone.
+- Wrong type, an empty weapon, or an empty ammo supply means that gun cannot fire that shot. Exact fail text stays open.
 - Level bonuses apply on top of the gun’s own damage and the character’s **Ranged** — [character.md](character.md#48-ranged).
 
-Which named gun spends which cartridge stays TBD.
+Rusty Spinner and Six-Bang Special spend [.44 Magnum](#44-magnum). Viper Mk-7 and Cyclone SMG spend [9mm](#9mm). Havoc-12 spends [Shotgun shells](#shotgun-shells). Reaper X9 spends [5.56](#556). Stormbreaker LMG spends [7.62](#762). Thunderstrike .50 spends [.50 BMG](#50-bmg). Eclipse Tactical Crossbow spends [Bolts](#bolts). Energy and special ranged guns spend [Energy cartridges](#energy-cartridges). Bows spend [Arrows](#arrows).
 
 <a id="arrows"></a>
 <a id="121-arrows"></a>
@@ -927,10 +1063,11 @@ Which named gun spends which cartridge stays TBD.
 
 ### 9.1 Arrows
 
-- **Gun:** Bow
-- **Card rule:** One card = one arrow
+- **Gun:** Bow — Makeshift Bow, Nyx Compound Bow
+- **Count:** 10
 - **Level:** 1–60
 - **Frequency:** TBD
+- **Demo:** `plate-arrows-v1.png`
 - **Status:** Working.
 
 <a id="bolts"></a>
@@ -939,10 +1076,11 @@ Which named gun spends which cartridge stays TBD.
 
 ### 9.2 Bolts
 
-- **Gun:** Crossbow
-- **Card rule:** One card = one bolt
+- **Gun:** Crossbow — Eclipse Tactical Crossbow
+- **Count:** 10
 - **Level:** 1–60
 - **Frequency:** TBD
+- **Demo:** `plate-bolts-v1.png`
 - **Status:** Working.
 
 <a id="shotgun-shells"></a>
@@ -951,10 +1089,11 @@ Which named gun spends which cartridge stays TBD.
 
 ### 9.3 Shotgun shells
 
-- **Gun:** Shotgun
-- **Card rule:** One card = one shell
+- **Gun:** Shotgun — Havoc-12
+- **Count:** 20
 - **Level:** 1–60
 - **Frequency:** TBD
+- **Demo:** `plate-shotgun-shells-v1.png`
 - **Status:** Working.
 
 <a id="9mm"></a>
@@ -963,10 +1102,11 @@ Which named gun spends which cartridge stays TBD.
 
 ### 9.4 9mm
 
-- **Gun:** Pistol / SMG-class
-- **Card rule:** One card = one 9mm round
+- **Gun:** Pistol / SMG-class — Viper Mk-7, Cyclone SMG
+- **Count:** 50
 - **Level:** 1–60
 - **Frequency:** TBD
+- **Demo:** `plate-9mm-v1.png`
 - **Status:** Working.
 
 <a id="556"></a>
@@ -975,10 +1115,11 @@ Which named gun spends which cartridge stays TBD.
 
 ### 9.5 5.56
 
-- **Gun:** Rifle
-- **Card rule:** One card = one 5.56 round
+- **Gun:** Rifle — Reaper X9
+- **Count:** 50
 - **Level:** 1–60
 - **Frequency:** TBD
+- **Demo:** `plate-556-v1.png`
 - **Status:** Working.
 
 <a id="762"></a>
@@ -987,23 +1128,51 @@ Which named gun spends which cartridge stays TBD.
 
 ### 9.6 7.62
 
-- **Gun:** Rifle
-- **Card rule:** One card = one 7.62 round
+- **Gun:** Rifle — Stormbreaker LMG
+- **Count:** 50
 - **Level:** 1–60
 - **Frequency:** TBD
+- **Demo:** `plate-762-v1.png`
 - **Status:** Working.
 
+<a id="50-bmg"></a>
 <a id="sniper-ammo"></a>
 <a id="127-sniper-ammo"></a>
 <a id="7-sniper-ammo"></a>
 
-### 9.7 Sniper ammo
+### 9.7 .50 BMG
 
 - **Gun:** Sniper rifle
-- **Card rule:** One card = one cartridge
-- **Caliber:** 12-something; exact name TBD
+- **Count:** 20
 - **Level:** 1–60
 - **Frequency:** TBD
+- **Demo:** `plate-50-bmg-v1.png`
+- **Status:** Working.
+
+<a id="energy-cartridges"></a>
+<a id="128-energy-cartridges"></a>
+<a id="8-energy-cartridges"></a>
+
+### 9.8 Energy cartridges
+
+- **Gun:** Energy and special ranged — Titan Railgun, Specter Gauss Rifle, Nova Plasma Rifle, Ion Fang Pistol, Helix Beam Carbine, Onyx EMP Launcher
+- **Count:** 20
+- **Level:** 1–60
+- **Frequency:** TBD
+- **Demo:** `plate-energy-cartridges-v1.png`
+- **Status:** Working.
+
+<a id="44-magnum"></a>
+<a id="129-44-magnum"></a>
+<a id="9-44-magnum"></a>
+
+### 9.9 .44 Magnum
+
+- **Gun:** Handgun / revolver — Rusty Spinner, Six-Bang Special
+- **Count:** 50
+- **Level:** 1–60
+- **Frequency:** TBD
+- **Demo:** `plate-44-magnum-v1.png`
 - **Status:** Working.
 
 ---
@@ -1247,20 +1416,20 @@ Whether extra tools are spare swaps, extra live tools, or a crew bag stays open.
 - Crowbar dual-tag (tool vs melee).
 - Medkit heal job; Helmet vs Armor Defence split.
 - Rations slot: which Food-group cards it can hold; meal spends slot, colony Food, or both.
-- Ammo slot: how personal cartridge stacks meet the ammo locker.
+- Ammo slot: how personal ammo packs meet the ammo locker.
 - Backpack quality steps; extra-tool swap vs live tools; whether +Scavenge adds cards or raises chance; Work Pack extra tools at 40–49.
-- Playtest tune for melee times: Broadsword 0.50 s, Hand Axe 1.00 s, Cudgel 2.00 s.
+- Playtest tune for melee times: Broadsword 0.50 s, Hand Axe 1.00 s, Cudgel 2.00 s, Ragnarok Warblade 0.50 s, Juggernaut Gauntlet 0.75 s, Daggerfang Knife 0.25 s.
 - Which modifier each weapon gets, inside -5 to +5. Current set uses 0.
 - Minimum HP loss on a connected hit.
 - Whether armor is per hit or per second.
 - Skill-check formula, and whether a failed check misses or glances.
 - Quality wear rate, repair cost, and how wear changes a fight.
 - Rarity tiers, find weights, and the size of the rare bonus.
-- Level range per weapon, if some weapons should not exist at level 1.
+- Level range per ranged weapon, if some guns should not exist at level 1.
 - Drop tables beyond the level 36 ± 5 example.
 - How weapon level sits next to character skill level, without both feeding the same curve.
-- Numbers for named weapons beyond Broadsword, Hand Axe, and Cudgel.
-- Ammo type per ranged weapon.
+- Distinct Time and Damage per ranged weapon. Current set uses Time `1.00`, modifier `0`, and the shared level curve.
+- Capacity and Reload for **5.10–5.15**.
 - Scorcher Pyrocharge slot.
 - Six-Bang Special: revolver or multi-shot pistol.
 - Named Food-group cards beyond Meat; feed values; rot lengths; fully rotten outcome.
@@ -1268,13 +1437,12 @@ Whether extra tools are spare swaps, extra live tools, or a crew bag stays open.
 - First healing cards; heal values; apply times; who applies a healing card.
 - Whether a meal spends Rations, colony stock, or both.
 - Healing beside rest recovery; whether apply occupies the person.
-- Exact sniper caliber name.
-- Further ammo types beyond the starter list.
+- Further ammo types beyond the starter list, Energy cartridges, .50 BMG, and .44 Magnum.
 - Whether ammo level is shared quality or a separate ammo level.
 - Exact damage, penetration, and skill-check numbers per ammo level.
 - Whether the skill-check bonus is in the first playable.
-- Whether any gun spends more than one cartridge per shot.
-- Whether spent cartridges leave a recoverable card, or vanish.
+- Whether any gun spends more than one round per shot.
+- Whether a spent pack leaves a recoverable card, or vanishes.
 - Whether colony Food stacks stay bulk cards or fold fully into Item consumables — [overview.md](../overview.md#card-types-mvp).
 
 ### 13.2 Related

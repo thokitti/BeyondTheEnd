@@ -13,6 +13,11 @@ import {
   type CardQuality,
 } from "./cardFrame";
 import {
+  cardContentBlockTop,
+  itemContentTopInset,
+} from "./cards/cardTextStyle";
+import { bindHotZone } from "./cards/tooltip";
+import {
   seriesStaticLayout,
   seriesStaticWell,
   seriesWellBox,
@@ -34,10 +39,11 @@ export type CharacterKitSlotId = (typeof CHARACTER_KIT_SLOTS)[number]["id"];
 
 export type CharacterOpenFaceText = {
   name: string;
-  quality: string;
+  lines: string[];
   qualityId?: import("./cardFrame").CardQuality;
-  slot: string;
   level: number;
+  tipTitle?: string;
+  tipDetail?: string;
 };
 
 export type CharacterOpenSlotView = {
@@ -790,16 +796,25 @@ export function showCharacterOpen(
           name.style.top = nameBox.top;
           name.style.width = nameBox.width;
           name.style.height = nameBox.height;
-          const quality = document.createElement("span");
-          quality.className = "character-open-slot-type-quality";
-          quality.textContent = slot.faceText.quality;
-          quality.style.top = `${((itemLayout.rules.top / FRAME_FACE.height) * 100).toFixed(3)}%`;
-          const slotLine = document.createElement("span");
-          slotLine.className = "character-open-slot-type-slot";
-          slotLine.textContent = slot.faceText.slot;
+          const contentLines = slot.faceText.lines.filter((line) => line.length > 0);
           const contentLine = (10 * FRAME_FACE.width) / 168;
-          slotLine.style.top = `${(((itemLayout.rules.top + contentLine) / FRAME_FACE.height) * 100).toFixed(3)}%`;
-          type.append(name, quality, slotLine);
+          const lineCount = Math.max(1, contentLines.length);
+          const rulesTop = cardContentBlockTop(
+            itemLayout.rules,
+            lineCount,
+            contentLine,
+            itemContentTopInset(FRAME_FACE.width),
+          );
+          const firstLine = document.createElement("span");
+          firstLine.className = "character-open-slot-type-quality";
+          firstLine.textContent = contentLines[0] ?? "";
+          firstLine.style.top = `${((rulesTop / FRAME_FACE.height) * 100).toFixed(3)}%`;
+          const secondLine = document.createElement("span");
+          secondLine.className = "character-open-slot-type-slot";
+          secondLine.textContent = contentLines[1] ?? "";
+          secondLine.hidden = !contentLines[1];
+          secondLine.style.top = `${(((rulesTop + contentLine) / FRAME_FACE.height) * 100).toFixed(3)}%`;
+          type.append(name, firstLine, secondLine);
           const levelBox = frameBoxCss(seriesWellBox(seriesStaticWell("item", itemQuality)));
           const level = document.createElement("span");
           level.className = "character-open-slot-type-level";
@@ -808,6 +823,11 @@ export function showCharacterOpen(
           level.style.top = levelBox.top;
           level.style.width = levelBox.width;
           level.style.height = levelBox.height;
+          if (slot.faceText.tipTitle && slot.faceText.tipDetail) {
+            level.classList.add("hotzone");
+            level.tabIndex = 0;
+            bindHotZone(level, slot.faceText.tipTitle, slot.faceText.tipDetail);
+          }
           type.append(level);
           cell.appendChild(type);
         }
