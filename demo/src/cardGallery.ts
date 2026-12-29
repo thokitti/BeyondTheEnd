@@ -31,8 +31,8 @@ import {
   BACKPACK_CARDS,
   BULK_ITEM_CARDS,
   HELMET_CARDS,
-  MELEE_WEAPONS,
-  RANGED_WEAPONS,
+  MELEE_WEAPON_CARDS,
+  RANGED_WEAPON_CARDS,
 } from "./itemData";
 import { preloadLocationArt } from "./cards/paintLocationFace";
 import {
@@ -147,25 +147,17 @@ const TREE: TreeNode[] = [
               {
                 id: "cards.items.weapons.melee",
                 label: "Melee",
-                children: MELEE_WEAPONS.map((weapon) => ({
-                  id: `cards.items.weapons.melee.${weapon.slug}`,
-                  label: weapon.label,
-                  children: weapon.cards.map((item) => ({
-                    id: `cards.items.weapons.melee.${weapon.slug}.${item.quality}`,
-                    label: item.name,
-                  })),
+                children: MELEE_WEAPON_CARDS.map((item) => ({
+                  id: `cards.items.weapons.melee.${item.id}`,
+                  label: item.name,
                 })),
               },
               {
                 id: "cards.items.weapons.ranged",
                 label: "Ranged",
-                children: RANGED_WEAPONS.map((weapon) => ({
-                  id: `cards.items.weapons.ranged.${weapon.slug}`,
-                  label: weapon.label,
-                  children: weapon.cards.map((item) => ({
-                    id: `cards.items.weapons.ranged.${weapon.slug}.${item.quality}`,
-                    label: item.name,
-                  })),
+                children: RANGED_WEAPON_CARDS.map((item) => ({
+                  id: `cards.items.weapons.ranged.${item.id}`,
+                  label: item.name,
                 })),
               },
             ],
@@ -524,48 +516,42 @@ function populateStage(stage: HTMLElement, selected: string): void {
       addLocationLane(stage, "Locations — production", locProduction);
     }
 
-    for (const weapon of MELEE_WEAPONS) {
-      const meleeItems = weapon.cards.filter(
-        (item) =>
-          selected === "library" ||
-          selected === "cards" ||
-          selected === "cards.items" ||
-          selected === "cards.items.weapons" ||
-          selected === "cards.items.weapons.melee" ||
-          selected === `cards.items.weapons.melee.${weapon.slug}` ||
-          selected === `cards.items.weapons.melee.${weapon.slug}.${item.quality}`,
+    const meleeItems = MELEE_WEAPON_CARDS.filter(
+      (item) =>
+        selected === "library" ||
+        selected === "cards" ||
+        selected === "cards.items" ||
+        selected === "cards.items.weapons" ||
+        selected === "cards.items.weapons.melee" ||
+        selected === `cards.items.weapons.melee.${item.id}`,
+    );
+    if (meleeItems.length) {
+      stage.appendChild(
+        makeLane("Items — Melee", (row) => {
+          for (const item of meleeItems) {
+            row.appendChild(makeSlot(assembleItemCard(item), item.id));
+          }
+        }),
       );
-      if (meleeItems.length) {
-        stage.appendChild(
-          makeLane(`Items — ${weapon.label}`, (row) => {
-            for (const item of meleeItems) {
-              row.appendChild(makeSlot(assembleItemCard(item), item.id));
-            }
-          }),
-        );
-      }
     }
 
-    for (const weapon of RANGED_WEAPONS) {
-      const rangedItems = weapon.cards.filter(
-        (item) =>
-          selected === "library" ||
-          selected === "cards" ||
-          selected === "cards.items" ||
-          selected === "cards.items.weapons" ||
-          selected === "cards.items.weapons.ranged" ||
-          selected === `cards.items.weapons.ranged.${weapon.slug}` ||
-          selected === `cards.items.weapons.ranged.${weapon.slug}.${item.quality}`,
+    const rangedItems = RANGED_WEAPON_CARDS.filter(
+      (item) =>
+        selected === "library" ||
+        selected === "cards" ||
+        selected === "cards.items" ||
+        selected === "cards.items.weapons" ||
+        selected === "cards.items.weapons.ranged" ||
+        selected === `cards.items.weapons.ranged.${item.id}`,
+    );
+    if (rangedItems.length) {
+      stage.appendChild(
+        makeLane("Items — Ranged", (row) => {
+          for (const item of rangedItems) {
+            row.appendChild(makeSlot(assembleItemCard(item), item.id));
+          }
+        }),
       );
-      if (rangedItems.length) {
-        stage.appendChild(
-          makeLane(`Items — ${weapon.label}`, (row) => {
-            for (const item of rangedItems) {
-              row.appendChild(makeSlot(assembleItemCard(item), item.id));
-            }
-          }),
-        );
-      }
     }
 
     const bulkItems = BULK_ITEM_CARDS.filter(

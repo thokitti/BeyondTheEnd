@@ -159,19 +159,23 @@ export function buildItemCompare(
   };
 }
 
+/** Missing stats ("—" / none) compare as 0. Non-numeric values stay uncolored. */
+function compareScore(stat: ItemCompareStat | null): number | null {
+  if (!stat) return 0;
+  if (stat.score == null || !Number.isFinite(stat.score)) return null;
+  return stat.score;
+}
+
 export function compareTone(
   equipped: ItemCompareStat | null,
   held: ItemCompareStat | null,
 ): "better" | "worse" | "same" | "none" {
-  if (
-    equipped?.score == null ||
-    held?.score == null ||
-    !Number.isFinite(equipped.score) ||
-    !Number.isFinite(held.score)
-  ) {
+  const equippedScore = compareScore(equipped);
+  const heldScore = compareScore(held);
+  if (equippedScore == null || heldScore == null) {
     return "none";
   }
-  if (held.score > equipped.score) return "better";
-  if (held.score < equipped.score) return "worse";
+  if (heldScore > equippedScore) return "better";
+  if (heldScore < equippedScore) return "worse";
   return "same";
 }

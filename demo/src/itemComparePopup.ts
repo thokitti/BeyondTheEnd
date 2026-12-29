@@ -79,7 +79,7 @@ function renderPopup(popup: HTMLElement, model: ItemCompareModel): void {
   blank.scope = "col";
   const equippedHead = document.createElement("th");
   equippedHead.scope = "col";
-  equippedHead.textContent = model.equipped.name;
+  equippedHead.textContent = `${model.equipped.name} (equipped)`;
   const heldHead = document.createElement("th");
   heldHead.scope = "col";
   heldHead.textContent = model.held.name;

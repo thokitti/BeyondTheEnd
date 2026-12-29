@@ -102,15 +102,6 @@ export function qualityForLevel(level: number): CardQuality {
   return QUALITY_STEPS[band]!.id;
 }
 
-/** First level of a quality band, used by authored weapon quality cards. */
-export function levelForQualityBand(quality: CardQuality): number {
-  const band = Math.max(
-    0,
-    QUALITY_STEPS.findIndex((step) => step.id === quality),
-  );
-  return band * 12 + 1;
-}
-
 export function frameSrc(typeId: CardTypeId, quality: CardQuality): string {
   return `${FRAME_SET.assetRoot}/type-${typeId}-${quality}-keyed.png`;
 }

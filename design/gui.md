@@ -194,7 +194,7 @@ Per-type notes in [cards/](cards/).
 
 ## Interaction cues (prototype → game)
 
-- Lift / drag / drop on mat ([`demo/`](../demo/)). Illegal stack drops shoot the card back to a dashed origin marker. Double-click a stack to cycle the top card to the bottom. Click a card to flip it. Hold a card to lift it for a move. Drop a held Item onto a character to equip it in the matching empty kit slot: the Item flies into the character. Hold a kit Item over a character whose matching slot is already filled to compare the two cards’ stats. Dropping onto that filled slot swaps the Items: the held Item flies into the character, and the Item that was inside slides out to the held Item’s start position.
+- Lift / drag / drop on mat ([`demo/`](../demo/)). Illegal stack drops shoot the card back to a dashed origin marker. Double-click a stack to cycle the top card to the bottom. Click a card to flip it. Hold a card to lift it for a move. Drop a held Item onto a character to equip it in the matching empty kit slot: the Item flies into the character. Hold a kit Item over a character whose matching slot is already filled to compare the two cards’ stats. The equipped card is marked (equipped). A missing stat compares as 0 and is colored from that. Dropping onto that filled slot swaps the Items: the Item that was inside slides straight out to the held Item’s start position, and once it is clear of the character the held Item drops in.
 - Flip / reveal FX as juice — not required for rules.
 - Hold-up glow/sparkle = juice only unless we later tie to “activated” or “powered.”
 

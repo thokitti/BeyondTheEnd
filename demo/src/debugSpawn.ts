@@ -5,8 +5,8 @@ import {
   BACKPACK_CARDS,
   BULK_ITEM_CARDS,
   HELMET_CARDS,
-  MELEE_WEAPONS,
-  RANGED_WEAPONS,
+  MELEE_WEAPON_CARDS,
+  RANGED_WEAPON_CARDS,
 } from "./itemData";
 import { EXTERNAL_LOCATIONS, PRODUCTION_LOCATIONS } from "./locationData";
 import { BLUEPRINT_CARDS } from "./blueprintData";
@@ -96,28 +96,12 @@ const SPAWN_TREE: SpawnNode[] = [
         branch(
           "cards.items.weapons.melee",
           "Melee",
-          MELEE_WEAPONS.map((weapon) =>
-            branch(
-              `cards.items.weapons.melee.${weapon.slug}`,
-              weapon.label,
-              weapon.cards.map((item) =>
-                leaf(cardById(item.id), item.qualityLabel.replace(" quality", "")),
-              ),
-            ),
-          ),
+          MELEE_WEAPON_CARDS.map((item) => leaf(cardById(item.id))),
         ),
         branch(
           "cards.items.weapons.ranged",
           "Ranged",
-          RANGED_WEAPONS.map((weapon) =>
-            branch(
-              `cards.items.weapons.ranged.${weapon.slug}`,
-              weapon.label,
-              weapon.cards.map((item) =>
-                leaf(cardById(item.id), item.qualityLabel.replace(" quality", "")),
-              ),
-            ),
-          ),
+          RANGED_WEAPON_CARDS.map((item) => leaf(cardById(item.id))),
         ),
       ]),
       branch(

@@ -107,8 +107,10 @@ const CARD_LIFT_CLEARANCE = CARD_LIFT_Y - CARD_REST_Y;
 const SNAP_BACK_MS = 190;
 const SNAP_BACK_ARC = 0.52;
 /** Equip / swap: card flies into the character, swapped card slides out. */
-const KIT_MOVE_MS = 560;
+const KIT_MOVE_MS = 480;
+const KIT_MOVE_OUT_MS = 340;
 const KIT_MOVE_ARC = 0.42;
+const KIT_CLEAR_GAP = 0.06;
 const STACK_CAP_START = 3;
 const STACK_CAP_MAX = 6;
 const DOUBLE_CLICK_MS = 420;
@@ -508,7 +510,12 @@ export function startBoard(
     startMs: number;
   };
   let snapBack: SnapBackState | null = null;
-  type KitMoveCard = SnapBackCard & { shrink: boolean };
+  type KitMoveCard = SnapBackCard & {
+    shrink: boolean;
+    direct: boolean;
+    delayMs: number;
+    durationMs: number;
+  };
   type KitMoveState = {
     character: TableCard;
     incoming: TableCard;
@@ -1565,32 +1572,93 @@ export function startBoard(
     paintCharacterFront(move.character);
   }
 
-  function updateKitMove(now: number): void {
-    if (!kitMove) return;
-    const t = Math.min(1, (now - kitMove.startMs) / KIT_MOVE_MS);
-    const fly = easeInOutCubic(t);
-    const landStart = 0.78;
-    const land = t < landStart ? 0 : easeInCubic((t - landStart) / (1 - landStart));
-    const arc =
-      Math.sin(Math.min(1, t / landStart) * Math.PI) * KIT_MOVE_ARC * (1 - land);
+  function kitCardsClear(
+    ax: number,
+    az: number,
+    bx: number,
+    bz: number,
+  ): boolean {
+    return (
+      Math.abs(ax - bx) >= cardWidth + KIT_CLEAR_GAP ||
+      Math.abs(az - bz) >= cardHeight + KIT_CLEAR_GAP
+    );
+  }
 
-    for (const item of kitMove.cards) {
-      const card = item.card;
-      card.group.position.x = THREE.MathUtils.lerp(item.fromX, item.toX, fly);
-      card.group.position.z = THREE.MathUtils.lerp(item.fromZ, item.toZ, fly);
-      const airY =
-        THREE.MathUtils.lerp(item.fromY, CARD_LIFT_Y + 0.12, Math.min(1, fly * 1.5)) +
-        arc;
-      card.group.position.y = THREE.MathUtils.lerp(airY, item.toY, land);
-      card.yaw = THREE.MathUtils.lerp(item.fromRotY, item.toRotY, fly);
-      applyCardRestPose(card);
-      if (item.shrink) {
-        const scale = THREE.MathUtils.lerp(1, 0.72, fly);
-        card.group.scale.set(scale, scale, scale);
+  function outgoingClearDelayMs(
+    outgoing: KitMoveCard,
+    character: TableCard,
+  ): number {
+    const steps = 30;
+    for (let i = 0; i <= steps; i++) {
+      const t = i / steps;
+      const fly = easeInOutCubic(t);
+      const x = THREE.MathUtils.lerp(outgoing.fromX, outgoing.toX, fly);
+      const z = THREE.MathUtils.lerp(outgoing.fromZ, outgoing.toZ, fly);
+      if (kitCardsClear(x, z, character.stackX, character.stackZ)) {
+        return t * outgoing.durationMs;
       }
     }
+    return outgoing.durationMs;
+  }
 
-    if (t >= 1) finishKitMove();
+  function applyKitMoveCard(item: KitMoveCard, now: number, startMs: number): void {
+    const card = item.card;
+    const elapsed = now - startMs - item.delayMs;
+    if (elapsed <= 0) {
+      card.group.position.set(item.fromX, item.fromY, item.fromZ);
+      card.yaw = item.fromRotY;
+      applyCardRestPose(card);
+      card.group.scale.set(1, 1, 1);
+      return;
+    }
+
+    const t = Math.min(1, elapsed / item.durationMs);
+    const fly = easeInOutCubic(t);
+    card.group.position.x = THREE.MathUtils.lerp(item.fromX, item.toX, fly);
+    card.group.position.z = THREE.MathUtils.lerp(item.fromZ, item.toZ, fly);
+    card.yaw = THREE.MathUtils.lerp(item.fromRotY, item.toRotY, fly);
+    applyCardRestPose(card);
+
+    if (item.direct) {
+      const landStart = 0.82;
+      const land =
+        t < landStart ? 0 : easeInCubic((t - landStart) / (1 - landStart));
+      const hoverY = Math.max(item.fromY, CARD_LIFT_Y * 0.55 + CARD_REST_Y * 0.45);
+      card.group.position.y = THREE.MathUtils.lerp(hoverY, item.toY, land);
+    } else {
+      const landStart = 0.78;
+      const land =
+        t < landStart ? 0 : easeInCubic((t - landStart) / (1 - landStart));
+      const arc =
+        Math.sin(Math.min(1, t / landStart) * Math.PI) * KIT_MOVE_ARC * (1 - land);
+      const airY =
+        THREE.MathUtils.lerp(
+          item.fromY,
+          CARD_LIFT_Y + 0.12,
+          Math.min(1, fly * 1.5),
+        ) + arc;
+      card.group.position.y = THREE.MathUtils.lerp(airY, item.toY, land);
+    }
+
+    if (item.shrink) {
+      const scale = THREE.MathUtils.lerp(1, 0.72, fly);
+      card.group.scale.set(scale, scale, scale);
+    }
+  }
+
+  function kitMoveCardDone(item: KitMoveCard, now: number, startMs: number): boolean {
+    return now - startMs - item.delayMs >= item.durationMs;
+  }
+
+  function updateKitMove(now: number): void {
+    if (!kitMove) return;
+    const move = kitMove;
+    for (const item of move.cards) {
+      applyKitMoveCard(item, now, move.startMs);
+    }
+    if (move.cards.every((item) => kitMoveCardDone(item, now, move.startMs))) {
+      finishKitMove();
+    }
   }
 
   function startKitMove(
@@ -1602,21 +1670,23 @@ export function startBoard(
   ): void {
     hideHeldCardOverlay();
     hideItemCompare();
+    const incomingMove: KitMoveCard = {
+      card: incoming,
+      fromX: incoming.group.position.x,
+      fromZ: incoming.group.position.z,
+      fromY: incoming.group.position.y,
+      fromRotY: incoming.yaw,
+      toX: character.stackX,
+      toZ: character.stackZ,
+      toY: CARD_REST_Y,
+      toRotY: character.yaw,
+      shrink: true,
+      direct: false,
+      delayMs: 0,
+      durationMs: KIT_MOVE_MS,
+    };
+    const cardsToMove: KitMoveCard[] = [incomingMove];
     const moving: TableCard[] = [incoming];
-    const cardsToMove: KitMoveCard[] = [
-      {
-        card: incoming,
-        fromX: incoming.group.position.x,
-        fromZ: incoming.group.position.z,
-        fromY: incoming.group.position.y,
-        fromRotY: incoming.yaw,
-        toX: character.stackX,
-        toZ: character.stackZ,
-        toY: CARD_REST_Y,
-        toRotY: character.yaw,
-        shrink: true,
-      },
-    ];
 
     if (outgoing) {
       // Incoming still occupies its start cell until the fly-in finishes.
@@ -1630,8 +1700,7 @@ export function startBoard(
       );
       outgoing.yaw = character.yaw;
       applyCardRestPose(outgoing);
-      moving.push(outgoing);
-      cardsToMove.push({
+      const outgoingMove: KitMoveCard = {
         card: outgoing,
         fromX: character.stackX,
         fromZ: character.stackZ,
@@ -1642,7 +1711,13 @@ export function startBoard(
         toY: outgoing.restY,
         toRotY: 0,
         shrink: false,
-      });
+        direct: true,
+        delayMs: 0,
+        durationMs: KIT_MOVE_OUT_MS,
+      };
+      incomingMove.delayMs = outgoingClearDelayMs(outgoingMove, character);
+      cardsToMove.push(outgoingMove);
+      moving.push(outgoing);
     }
 
     bringToTop(moving);

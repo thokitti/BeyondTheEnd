@@ -45,7 +45,7 @@ Do not generate frames. Runtime assembly only.
 ## 4. Demo card
 
 1. Add the plate (and icon if needed) to `demo/src/itemData.ts`.
-2. Bulk: one card, id `item.bulk.<slug>`. Weapon: five quality cards, id `item.weapon.<slug>.<quality>`, unless asked otherwise. Helmet: one card, id `item.helmet.<slug>`. Every demo Item has `level`. Frame quality follows that level. Weapon quality cards use the first level of their band. Helmet armor comes from the armor curve, share `0.15`, modifier `0` unless given.
+2. Bulk: one card, id `item.bulk.<slug>`. Weapon: one card, id `item.weapon.<slug>`. Helmet: one card, id `item.helmet.<slug>`. Every demo Item has `level`. Frame quality follows that level. Demo cards use level 1 unless the request gives another level. Helmet armor comes from the armor curve, share `0.15`, modifier `0` unless given.
 3. Gallery, catalog, and spawn already read `BULK_ITEM_CARDS` / `ALL_ITEM_CARDS`. Add a new tree branch only if the category is new.
 4. Build with `demo/build.ps1`. Open Cards gallery and check the new card face.
 

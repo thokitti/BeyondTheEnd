@@ -1,9 +1,7 @@
 /** Item cards — working demo catalog. Frames inherit from the shared set. */
 
 import {
-  QUALITY_STEPS,
   frameSrc,
-  levelForQualityBand,
   qualityForLevel,
   qualityLabel,
   type CardQuality,
@@ -69,32 +67,24 @@ export function withItemLevel(item: ItemCard, level: number): ItemCard {
   };
 }
 
-function weaponQualityCards(
+function weaponCard(
   slug: string,
   name: string,
   cardLabel: string,
   slotLabel: string,
   plateSrc: string,
-): ItemCard[] {
-  return QUALITY_STEPS.map((step) => {
-    const level = levelForQualityBand(step.id);
-    return {
-      id: `item.weapon.${slug}.${step.id}`,
-      name: `${name} — ${step.label}`,
-      cardLabel,
-      ...itemFrameFields(level),
-      slotLabel,
-      level,
-      plateSrc,
-    };
-  });
+): ItemCard {
+  const level = 1;
+  return {
+    id: `item.weapon.${slug}`,
+    name,
+    cardLabel,
+    ...itemFrameFields(level),
+    slotLabel,
+    level,
+    plateSrc,
+  };
 }
-
-export type WeaponFamily = {
-  slug: string;
-  label: string;
-  cards: ItemCard[];
-};
 
 const MELEE_WEAPON_DEFS: {
   slug: string;
@@ -109,20 +99,14 @@ const MELEE_WEAPON_DEFS: {
   { slug: "daggerfang-knife", name: "Daggerfang Knife", cardLabel: "DAGGERFANG KNIFE" },
 ];
 
-export const MELEE_WEAPONS: WeaponFamily[] = MELEE_WEAPON_DEFS.map((weapon) => ({
-  slug: weapon.slug,
-  label: weapon.name,
-  cards: weaponQualityCards(
+export const MELEE_WEAPON_CARDS: ItemCard[] = MELEE_WEAPON_DEFS.map((weapon) =>
+  weaponCard(
     weapon.slug,
     weapon.name,
     weapon.cardLabel,
     "Melee",
     `/art/plates/plate-${weapon.slug}-v1.png`,
   ),
-}));
-
-export const MELEE_WEAPON_CARDS: ItemCard[] = MELEE_WEAPONS.flatMap(
-  (weapon) => weapon.cards,
 );
 
 const RANGED_WEAPON_DEFS: {
@@ -151,20 +135,14 @@ const RANGED_WEAPON_DEFS: {
   },
 ];
 
-export const RANGED_WEAPONS: WeaponFamily[] = RANGED_WEAPON_DEFS.map((weapon) => ({
-  slug: weapon.slug,
-  label: weapon.name,
-  cards: weaponQualityCards(
+export const RANGED_WEAPON_CARDS: ItemCard[] = RANGED_WEAPON_DEFS.map((weapon) =>
+  weaponCard(
     weapon.slug,
     weapon.name,
     weapon.cardLabel,
     "Ranged",
     `/art/plates/plate-${weapon.slug}-v1.png`,
   ),
-}));
-
-export const RANGED_WEAPON_CARDS: ItemCard[] = RANGED_WEAPONS.flatMap(
-  (weapon) => weapon.cards,
 );
 
 function bulkItem(
