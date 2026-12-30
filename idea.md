@@ -24,7 +24,7 @@ Current canon already covers a lot of the *shape*:
 
 | Topic in this dump | Current canon |
 |--------------------|---------------|
-| Blueprints, people finishing plans, no build menu | [design/technology.md](design/technology.md) |
+| Blueprints, people finishing plans, no build menu | [design/blueprints.md](design/blueprints.md) |
 | Goods, quality (Crude–Pristine), early chains | [design/production.md](design/production.md) |
 | Storage as openable Location cards | [design/logistics.md](design/logistics.md) |
 | Gear nested in characters; some Locations later | [design/cards/character.md](design/cards/character.md), [design/cards/item.md](design/cards/item.md) |

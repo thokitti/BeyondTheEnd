@@ -1,0 +1,100 @@
+{
+  "status": "success",
+  "data": {
+    "workflow": {
+      "workflowId": "wf_durable_workflow_6f59351a-e9ec-489c-aed0-d0df1e2557b2",
+      "title": "BTE seat badge ideas v1 t2i",
+      "ownerAddressSID": 304839,
+      "ownerWalletAddress": "0x67DaafeDe4d0b92fc01302Ba9B20fe8Aa9BbeA62",
+      "idempotencyKey": "bte-seat-badge-ideas-v1-t2i-1",
+      "appSource": "beyond-the-end-art-pipe",
+      "safeContentFilter": true,
+      "billingMode": "subscription",
+      "agentTelemetry": {
+        "appSource": "unknown",
+        "interactionKind": "unknown",
+        "workloadKind": "unknown",
+        "agentFramework": "unknown",
+        "agentSurface": "unknown",
+        "executionMode": "unknown",
+        "operationScope": "top_level",
+        "operationId": "wf_durable_workflow_6f59351a-e9ec-489c-aed0-d0df1e2557b2",
+        "rootOperationId": "wf_durable_workflow_6f59351a-e9ec-489c-aed0-d0df1e2557b2",
+        "costOwnership": "derived"
+      },
+      "llmAttribution": {
+        "authMethod": "api_key",
+        "apiKeyFingerprint": "75a8d0ca29befeac",
+        "apiKeyId": "82cd42be-d31e-4be6-88c2-a270f07e09b2"
+      },
+      "status": "running",
+      "input": {
+        "title": "BTE seat badge ideas v1 t2i",
+        "steps": [
+          {
+            "id": "seat-badge-sheet",
+            "toolName": "generate_image",
+            "arguments": {
+              "model": "krea-2-turbo",
+              "width": 1536,
+              "height": 1024,
+              "prompt": "A flat icon suggestion sheet on a perfectly even chroma green background #00FF00. Four separate white game icons in one row, each large, with wide empty green gaps between them. Every mark is pure flat white #FFFFFF. No gray, no shading, no gradient, no colored outline, no drop shadow, no texture. Left: a simple wooden crate seen from the front, white silhouette, readable when tiny. Second: a simple person bust, round head and shoulders, white silhouette. Third: a thick white arrow pointing right. A white circle sits in the middle of the arrow. A small white crate sits inside that circle. Right: the same white arrow and white circle, with a small white person bust inside the circle. No text, no labels, no numbers, no frames, no cards, no scenery, no extra objects."
+            }
+          }
+        ]
+      },
+      "plan": {
+        "workflowId": "wf_durable_workflow_6f59351a-e9ec-489c-aed0-d0df1e2557b2",
+        "status": "running",
+        "backbone": {
+          "schemaVersion": "2026-07-18.1",
+          "modelKnowledgeVersion": "2026-07-18.1",
+          "routingPolicyVersion": "2026-04-27.1"
+        },
+        "title": "BTE seat badge ideas v1 t2i",
+        "input": {
+          "title": "BTE seat badge ideas v1 t2i",
+          "steps": [
+            {
+              "id": "seat-badge-sheet",
+              "toolName": "generate_image",
+              "arguments": {
+                "model": "krea-2-turbo",
+                "width": 1536,
+                "height": 1024,
+                "prompt": "A flat icon suggestion sheet on a perfectly even chroma green background #00FF00. Four separate white game icons in one row, each large, with wide empty green gaps between them. Every mark is pure flat white #FFFFFF. No gray, no shading, no gradient, no colored outline, no drop shadow, no texture. Left: a simple wooden crate seen from the front, white silhouette, readable when tiny. Second: a simple person bust, round head and shoulders, white silhouette. Third: a thick white arrow pointing right. A white circle sits in the middle of the arrow. A small white crate sits inside that circle. Right: the same white arrow and white circle, with a small white person bust inside the circle. No text, no labels, no numbers, no frames, no cards, no scenery, no extra objects."
+              }
+            }
+          ]
+        },
+        "steps": [
+          {
+            "id": "seat-badge-sheet",
+            "sequence": 0,
+            "toolName": "generate_image",
+            "arguments": {
+              "model": "krea-2-turbo",
+              "width": 1536,
+              "height": 1024,
+              "prompt": "A flat icon suggestion sheet on a perfectly even chroma green background #00FF00. Four separate white game icons in one row, each large, with wide empty green gaps between them. Every mark is pure flat white #FFFFFF. No gray, no shading, no gradient, no colored outline, no drop shadow, no texture. Left: a simple wooden crate seen from the front, white silhouette, readable when tiny. Second: a simple person bust, round head and shoulders, white silhouette. Third: a thick white arrow pointing right. A white circle sits in the middle of the arrow. A small white crate sits inside that circle. Right: the same white arrow and white circle, with a small white person bust inside the circle. No text, no labels, no numbers, no frames, no cards, no scenery, no extra objects."
+            }
+          }
+        ],
+        "events": [],
+        "artifacts": [],
+        "timestamps": {
+          "createdAt": "2026-12-30T12:23:58.577Z",
+          "updatedAt": "2026-12-30T12:23:58.577Z"
+        }
+      },
+      "steps": [],
+      "events": [],
+      "artifacts": [],
+      "billingPreviews": [],
+      "dispatchLedgerVersion": 1,
+      "createTime": 1798633438578,
+      "updateTime": 1798633438578,
+      "_id": "6b34f7de0825380e5dc95436"
+    }
+  }
+}

@@ -64,6 +64,18 @@ export const CARD_TYPE_COLOR: Record<CardTypeId, string> = {
   blueprint: "blue",
 };
 
+/** Sampled from the good keyed frame rail, used when a contribution glow takes the source card color. */
+export const CARD_TYPE_TINT: Record<
+  CardTypeId,
+  { r: number; g: number; b: number }
+> = {
+  character: { r: 104, g: 142, b: 65 },
+  location: { r: 111, g: 83, b: 68 },
+  item: { r: 142, g: 108, b: 42 },
+  event: { r: 142, g: 46, b: 37 },
+  blueprint: { r: 53, g: 116, b: 142 },
+};
+
 /**
  * Layout on the current 768×1024 master.
  * Location faces split the lower parchment into theme + recipe bands.

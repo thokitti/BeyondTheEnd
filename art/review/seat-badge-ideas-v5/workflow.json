@@ -1,0 +1,528 @@
+{
+  "workflowId": "wf_durable_workflow_b3ce2ff7-e09d-46ec-8f4f-1c0bb4f18697",
+  "title": "BTE seat badge ideas v5 disconnect edit",
+  "ownerAddressSID": 304839,
+  "ownerWalletAddress": "0x67DaafeDe4d0b92fc01302Ba9B20fe8Aa9BbeA62",
+  "idempotencyKey": "bte-seat-badge-ideas-v5-edit-1",
+  "appSource": "beyond-the-end-art-pipe",
+  "safeContentFilter": true,
+  "billingMode": "subscription",
+  "agentTelemetry": {
+    "appSource": "unknown",
+    "interactionKind": "unknown",
+    "workloadKind": "unknown",
+    "agentFramework": "unknown",
+    "agentSurface": "unknown",
+    "executionMode": "unknown",
+    "operationScope": "top_level",
+    "operationId": "wf_durable_workflow_b3ce2ff7-e09d-46ec-8f4f-1c0bb4f18697",
+    "rootOperationId": "wf_durable_workflow_b3ce2ff7-e09d-46ec-8f4f-1c0bb4f18697",
+    "costOwnership": "derived"
+  },
+  "llmAttribution": {
+    "authMethod": "api_key",
+    "apiKeyFingerprint": "75a8d0ca29befeac",
+    "apiKeyId": "82cd42be-d31e-4be6-88c2-a270f07e09b2"
+  },
+  "status": "completed",
+  "input": {
+    "title": "BTE seat badge ideas v5 disconnect edit",
+    "mediaReferences": [
+      {
+        "kind": "image",
+        "url": "https://media-input.sogni.ai/2026-12-30/bte-seat-badge-v5-afba6176-0/referenceImage.png?verify=1798588800-0P5rEyMW0HmbLy_fFuec9FnsmoysDPSvNYFag4wzD7E"
+      }
+    ],
+    "steps": [
+      {
+        "id": "seat-badge-sheet-v5",
+        "toolName": "edit_image",
+        "arguments": {
+          "prompt": "Edit this exact sheet. Keep the same flat white icon style, same even chroma green background, same circle thickness, same sharp triangular arrowheads, and the same crate and person drawings. Do not invent C-shaped arrows, open clips, or a different badge style. The outer circle-and-arrowhead must be disconnected from the inner icon. They are two separate pieces that can rotate independently. Output four separate white marks in one row, with wide empty green gaps: 1. Only the outer white ring and right-pointing triangular arrowhead from the leftmost crate badge. The inside of the circle is empty green. No crate inside. 2. Only the crate drawing from the leftmost badge, same size and shape, with no circle around it. 3. Only a matching white ring with the same sharp triangular arrowhead pointing left. The inside of the circle is empty green. No crate inside. 4. Only the person bust from the second badge, same size and shape, with no circle around it. Keep every mark pure flat white. No gray, no shading, no text, no labels, no extra objects.",
+          "model": "qwen_image_edit_2511_fp8_lightning",
+          "sourceImageIndex": -1,
+          "width": 1536,
+          "height": 1024,
+          "outputFormat": "png"
+        }
+      }
+    ],
+    "assetManifest": {
+      "assets": [],
+      "next_index": 1,
+      "updated_at": "2026-12-30T12:36:08.387Z"
+    }
+  },
+  "plan": {
+    "workflowId": "wf_durable_workflow_b3ce2ff7-e09d-46ec-8f4f-1c0bb4f18697",
+    "status": "completed",
+    "backbone": {
+      "schemaVersion": "2026-07-18.1",
+      "modelKnowledgeVersion": "2026-07-18.1",
+      "routingPolicyVersion": "2026-04-27.1"
+    },
+    "title": "BTE seat badge ideas v5 disconnect edit",
+    "input": {
+      "title": "BTE seat badge ideas v5 disconnect edit",
+      "mediaReferences": [
+        {
+          "kind": "image",
+          "url": "https://media-input.sogni.ai/2026-12-30/bte-seat-badge-v5-afba6176-0/referenceImage.png?verify=1798588800-0P5rEyMW0HmbLy_fFuec9FnsmoysDPSvNYFag4wzD7E"
+        }
+      ],
+      "steps": [
+        {
+          "id": "seat-badge-sheet-v5",
+          "toolName": "edit_image",
+          "arguments": {
+            "prompt": "Edit this exact sheet. Keep the same flat white icon style, same even chroma green background, same circle thickness, same sharp triangular arrowheads, and the same crate and person drawings. Do not invent C-shaped arrows, open clips, or a different badge style. The outer circle-and-arrowhead must be disconnected from the inner icon. They are two separate pieces that can rotate independently. Output four separate white marks in one row, with wide empty green gaps: 1. Only the outer white ring and right-pointing triangular arrowhead from the leftmost crate badge. The inside of the circle is empty green. No crate inside. 2. Only the crate drawing from the leftmost badge, same size and shape, with no circle around it. 3. Only a matching white ring with the same sharp triangular arrowhead pointing left. The inside of the circle is empty green. No crate inside. 4. Only the person bust from the second badge, same size and shape, with no circle around it. Keep every mark pure flat white. No gray, no shading, no text, no labels, no extra objects.",
+            "model": "qwen_image_edit_2511_fp8_lightning",
+            "sourceImageIndex": -1,
+            "width": 1536,
+            "height": 1024,
+            "outputFormat": "png"
+          }
+        }
+      ],
+      "assetManifest": {
+        "assets": [],
+        "next_index": 1,
+        "updated_at": "2026-12-30T12:36:08.387Z"
+      }
+    },
+    "steps": [
+      {
+        "id": "seat-badge-sheet-v5",
+        "sequence": 0,
+        "toolName": "edit_image",
+        "arguments": {
+          "prompt": "Edit this exact sheet. Keep the same flat white icon style, same even chroma green background, same circle thickness, same sharp triangular arrowheads, and the same crate and person drawings. Do not invent C-shaped arrows, open clips, or a different badge style. The outer circle-and-arrowhead must be disconnected from the inner icon. They are two separate pieces that can rotate independently. Output four separate white marks in one row, with wide empty green gaps: 1. Only the outer white ring and right-pointing triangular arrowhead from the leftmost crate badge. The inside of the circle is empty green. No crate inside. 2. Only the crate drawing from the leftmost badge, same size and shape, with no circle around it. 3. Only a matching white ring with the same sharp triangular arrowhead pointing left. The inside of the circle is empty green. No crate inside. 4. Only the person bust from the second badge, same size and shape, with no circle around it. Keep every mark pure flat white. No gray, no shading, no text, no labels, no extra objects.",
+          "model": "qwen-lightning",
+          "sourceImageIndex": -1,
+          "width": 1536,
+          "height": 1024,
+          "outputFormat": "png"
+        }
+      }
+    ],
+    "events": [
+      {
+        "id": "evt_wf_durable_workflow_b3ce2ff7-e09d-46ec-8f4f-1c0bb4f18697_lease_lease_wf_durable_workflow_b3ce2ff7-e09d-46ec-8f4f-1c0bb4f18697_d7822ad1-91ac-40e7-a595-bd0f1f29bc0f",
+        "workflowId": "wf_durable_workflow_b3ce2ff7-e09d-46ec-8f4f-1c0bb4f18697",
+        "sequence": 0,
+        "timestamp": "2026-12-30T12:34:03.282Z",
+        "type": "workflow_progress",
+        "status": "running",
+        "message": "Workflow lease acquired by executor",
+        "data": {
+          "leaseId": "lease_wf_durable_workflow_b3ce2ff7-e09d-46ec-8f4f-1c0bb4f18697_d7822ad1-91ac-40e7-a595-bd0f1f29bc0f",
+          "ownerId": "sogni-api:local:3692809",
+          "expiresAt": "2026-12-30T12:36:03.282Z",
+          "recovering": false
+        }
+      },
+      {
+        "id": "evt_wf_durable_workflow_b3ce2ff7-e09d-46ec-8f4f-1c0bb4f18697_seat-badge-sheet-v5_restart_recovery_1",
+        "workflowId": "wf_durable_workflow_b3ce2ff7-e09d-46ec-8f4f-1c0bb4f18697",
+        "sequence": 1,
+        "timestamp": "2026-12-30T12:36:08.450Z",
+        "type": "workflow_progress",
+        "status": "running",
+        "message": "Recovered step seat-badge-sheet-v5 after its executor stopped (reattached)",
+        "data": {
+          "stepId": "seat-badge-sheet-v5",
+          "toolName": "edit_image",
+          "outcome": "reattached",
+          "projectIds": [
+            "DA3D9E97-D982-4C74-92A9-1D07E1FF04ED"
+          ]
+        }
+      },
+      {
+        "id": "evt_seat-badge-sheet-v5_started",
+        "workflowId": "wf_durable_workflow_b3ce2ff7-e09d-46ec-8f4f-1c0bb4f18697",
+        "sequence": 0,
+        "timestamp": "2026-12-30T12:36:08.450Z",
+        "type": "step_started",
+        "status": "running",
+        "message": "Executing edit_image",
+        "data": {
+          "stepId": "seat-badge-sheet-v5",
+          "toolName": "edit_image"
+        }
+      },
+      {
+        "id": "evt_seat-badge-sheet-v5_completed",
+        "workflowId": "wf_durable_workflow_b3ce2ff7-e09d-46ec-8f4f-1c0bb4f18697",
+        "sequence": 1,
+        "timestamp": "2026-12-30T12:36:08.450Z",
+        "type": "step_completed",
+        "status": "completed",
+        "message": "Completed edit_image",
+        "data": {
+          "stepId": "seat-badge-sheet-v5",
+          "toolName": "edit_image",
+          "artifactIds": [
+            "art_wf_durable_workflow_b3ce2ff7-e09d-46ec-8f4f-1c0bb4f18697_seat-badge-sheet-v5_1"
+          ],
+          "billingPreview": {
+            "authority": "sogni-api",
+            "status": "unavailable",
+            "source": "not-requested",
+            "error": "No billing preview was captured before execution"
+          },
+          "billingActual": {
+            "authority": "sogni-api",
+            "status": "pending-project-settlement",
+            "settlement": {
+              "status": "pending-project-settlement",
+              "source": "pending"
+            }
+          }
+        }
+      }
+    ],
+    "artifacts": [
+      {
+        "id": "art_wf_durable_workflow_b3ce2ff7-e09d-46ec-8f4f-1c0bb4f18697_seat-badge-sheet-v5_1",
+        "kind": "image",
+        "url": "https://media.sogni.ai/2026-12-30/DA3D9E97-D982-4C74-92A9-1D07E1FF04ED/complete-E101B4A7-8136-4F7F-BE98-FB643DF9BF8A.png?verify=1798588800-bk9ockczaSuxeu2wsy2mUcBccfPnrXXciZ-nYFK8xDc",
+        "mimeType": "image/png",
+        "width": 1536,
+        "height": 1024,
+        "toolName": "edit_image",
+        "stepId": "seat-badge-sheet-v5",
+        "metadata": {
+          "modelId": "qwen_image_edit_2511_fp8_lightning"
+        }
+      }
+    ],
+    "timestamps": {
+      "createdAt": "2026-12-30T12:34:03.259Z",
+      "updatedAt": "2026-12-30T12:36:08.464Z",
+      "completedAt": "2026-12-30T12:36:08.458Z"
+    },
+    "recovery": null,
+    "quality": {
+      "postflightAudits": [
+        {
+          "id": "audit_wf_durable_workflow_b3ce2ff7-e09d-46ec-8f4f-1c0bb4f18697_seat-badge-sheet-v5_0",
+          "workflowId": "wf_durable_workflow_b3ce2ff7-e09d-46ec-8f4f-1c0bb4f18697",
+          "stepId": "seat-badge-sheet-v5",
+          "timestamp": "2026-12-30T12:36:08.450Z",
+          "ok": true,
+          "expectedCount": 1,
+          "producedCount": 1,
+          "fatalIssues": [],
+          "minorIssues": [],
+          "warnings": [
+            "audit_rules_applied:1/1"
+          ]
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "seat-badge-sheet-v5",
+      "workflowId": "wf_durable_workflow_b3ce2ff7-e09d-46ec-8f4f-1c0bb4f18697",
+      "sequence": 0,
+      "status": "completed",
+      "backbone": {
+        "schemaVersion": "2026-07-18.1",
+        "modelKnowledgeVersion": "2026-07-18.1",
+        "routingPolicyVersion": "2026-04-27.1"
+      },
+      "implementation": {
+        "runtime": "sogni-api",
+        "version": "ee86ff0bf349-20261230T033652Z"
+      },
+      "tool": {
+        "name": "edit_image",
+        "schemaVersion": "2026-07-18.1"
+      },
+      "input": {
+        "arguments": {
+          "prompt": "Edit this exact sheet. Keep the same flat white icon style, same even chroma green background, same circle thickness, same sharp triangular arrowheads, and the same crate and person drawings. Do not invent C-shaped arrows, open clips, or a different badge style. The outer circle-and-arrowhead must be disconnected from the inner icon. They are two separate pieces that can rotate independently. Output four separate white marks in one row, with wide empty green gaps: 1. Only the outer white ring and right-pointing triangular arrowhead from the leftmost crate badge. The inside of the circle is empty green. No crate inside. 2. Only the crate drawing from the leftmost badge, same size and shape, with no circle around it. 3. Only a matching white ring with the same sharp triangular arrowhead pointing left. The inside of the circle is empty green. No crate inside. 4. Only the person bust from the second badge, same size and shape, with no circle around it. Keep every mark pure flat white. No gray, no shading, no text, no labels, no extra objects.",
+          "model": "qwen-lightning",
+          "sourceImageIndex": -1,
+          "width": 1536,
+          "height": 1024,
+          "outputFormat": "png"
+        },
+        "normalizedArguments": {
+          "prompt": "Edit this exact sheet. Keep the same flat white icon style, same even chroma green background, same circle thickness, same sharp triangular arrowheads, and the same crate and person drawings. Do not invent C-shaped arrows, open clips, or a different badge style. The outer circle-and-arrowhead must be disconnected from the inner icon. They are two separate pieces that can rotate independently. Output four separate white marks in one row, with wide empty green gaps: 1. Only the outer white ring and right-pointing triangular arrowhead from the leftmost crate badge. The inside of the circle is empty green. No crate inside. 2. Only the crate drawing from the leftmost badge, same size and shape, with no circle around it. 3. Only a matching white ring with the same sharp triangular arrowhead pointing left. The inside of the circle is empty green. No crate inside. 4. Only the person bust from the second badge, same size and shape, with no circle around it. Keep every mark pure flat white. No gray, no shading, no text, no labels, no extra objects.",
+          "model": "qwen_image_edit_2511_fp8_lightning",
+          "sourceImageIndex": -1,
+          "width": 1536,
+          "height": 1024,
+          "outputFormat": "png",
+          "numberOfMedia": 1
+        }
+      },
+      "generation": {
+        "selectedModel": "qwen_image_edit_2511_fp8_lightning",
+        "params": {
+          "type": "image",
+          "modelId": "qwen_image_edit_2511_fp8_lightning",
+          "numberOfMedia": 1,
+          "width": 1536,
+          "height": 1024
+        }
+      },
+      "routing": {
+        "selectedBy": "requested-or-fallback",
+        "reasons": [
+          "requested model \"qwen-lightning\" resolved to \"qwen_image_edit_2511_fp8_lightning\""
+        ],
+        "alternatives": [
+          {
+            "modelId": "qwen_image_edit_2511_fp8_lightning",
+            "available": true,
+            "reason": "executed model"
+          }
+        ]
+      },
+      "cost": {
+        "estimate": {
+          "costClass": "image.premium",
+          "unit": "image",
+          "quantity": 1
+        },
+        "actual": {
+          "authority": "sogni-api",
+          "status": "pending-project-settlement",
+          "settlement": {
+            "status": "pending-project-settlement",
+            "source": "pending"
+          }
+        }
+      },
+      "artifacts": [
+        {
+          "id": "art_wf_durable_workflow_b3ce2ff7-e09d-46ec-8f4f-1c0bb4f18697_seat-badge-sheet-v5_1",
+          "kind": "image",
+          "url": "https://media.sogni.ai/2026-12-30/DA3D9E97-D982-4C74-92A9-1D07E1FF04ED/complete-E101B4A7-8136-4F7F-BE98-FB643DF9BF8A.png?verify=1798588800-bk9ockczaSuxeu2wsy2mUcBccfPnrXXciZ-nYFK8xDc",
+          "mimeType": "image/png",
+          "width": 1536,
+          "height": 1024,
+          "toolName": "edit_image",
+          "stepId": "seat-badge-sheet-v5",
+          "metadata": {
+            "modelId": "qwen_image_edit_2511_fp8_lightning"
+          }
+        }
+      ],
+      "idempotencyKey": "wf_durable_workflow_b3ce2ff7-e09d-46ec-8f4f-1c0bb4f18697:seat-badge-sheet-v5:v1",
+      "retry": {
+        "count": 0,
+        "classification": "none"
+      },
+      "timestamps": {
+        "createdAt": "2026-12-30T12:36:08.450Z",
+        "updatedAt": "2026-12-30T12:36:08.450Z",
+        "completedAt": "2026-12-30T12:36:08.450Z"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt_wf_durable_workflow_b3ce2ff7-e09d-46ec-8f4f-1c0bb4f18697_lease_lease_wf_durable_workflow_b3ce2ff7-e09d-46ec-8f4f-1c0bb4f18697_d7822ad1-91ac-40e7-a595-bd0f1f29bc0f",
+      "workflowId": "wf_durable_workflow_b3ce2ff7-e09d-46ec-8f4f-1c0bb4f18697",
+      "sequence": 0,
+      "timestamp": "2026-12-30T12:34:03.282Z",
+      "type": "workflow_progress",
+      "status": "running",
+      "message": "Workflow lease acquired by executor",
+      "data": {
+        "leaseId": "lease_wf_durable_workflow_b3ce2ff7-e09d-46ec-8f4f-1c0bb4f18697_d7822ad1-91ac-40e7-a595-bd0f1f29bc0f",
+        "ownerId": "sogni-api:local:3692809",
+        "expiresAt": "2026-12-30T12:36:03.282Z",
+        "recovering": false
+      }
+    },
+    {
+      "id": "evt_wf_durable_workflow_b3ce2ff7-e09d-46ec-8f4f-1c0bb4f18697_lease_lease_wf_durable_workflow_b3ce2ff7-e09d-46ec-8f4f-1c0bb4f18697_5b3d543d-5709-4c98-a974-047391bb6b57",
+      "workflowId": "wf_durable_workflow_b3ce2ff7-e09d-46ec-8f4f-1c0bb4f18697",
+      "sequence": 1,
+      "timestamp": "2026-12-30T12:36:08.398Z",
+      "type": "workflow_progress",
+      "status": "running",
+      "message": "Workflow lease acquired by executor",
+      "data": {
+        "leaseId": "lease_wf_durable_workflow_b3ce2ff7-e09d-46ec-8f4f-1c0bb4f18697_5b3d543d-5709-4c98-a974-047391bb6b57",
+        "ownerId": "sogni-api:local:3408320",
+        "expiresAt": "2026-12-30T12:38:08.398Z",
+        "recovering": false
+      }
+    },
+    {
+      "id": "evt_wf_durable_workflow_b3ce2ff7-e09d-46ec-8f4f-1c0bb4f18697_seat-badge-sheet-v5_restart_recovery_1",
+      "workflowId": "wf_durable_workflow_b3ce2ff7-e09d-46ec-8f4f-1c0bb4f18697",
+      "sequence": 1,
+      "timestamp": "2026-12-30T12:36:08.450Z",
+      "type": "workflow_progress",
+      "status": "running",
+      "message": "Recovered step seat-badge-sheet-v5 after its executor stopped (reattached)",
+      "data": {
+        "stepId": "seat-badge-sheet-v5",
+        "toolName": "edit_image",
+        "outcome": "reattached",
+        "projectIds": [
+          "DA3D9E97-D982-4C74-92A9-1D07E1FF04ED"
+        ]
+      }
+    },
+    {
+      "id": "evt_seat-badge-sheet-v5_started",
+      "workflowId": "wf_durable_workflow_b3ce2ff7-e09d-46ec-8f4f-1c0bb4f18697",
+      "sequence": 0,
+      "timestamp": "2026-12-30T12:36:08.450Z",
+      "type": "step_started",
+      "status": "running",
+      "message": "Executing edit_image",
+      "data": {
+        "stepId": "seat-badge-sheet-v5",
+        "toolName": "edit_image"
+      }
+    },
+    {
+      "id": "evt_seat-badge-sheet-v5_completed",
+      "workflowId": "wf_durable_workflow_b3ce2ff7-e09d-46ec-8f4f-1c0bb4f18697",
+      "sequence": 1,
+      "timestamp": "2026-12-30T12:36:08.450Z",
+      "type": "step_completed",
+      "status": "completed",
+      "message": "Completed edit_image",
+      "data": {
+        "stepId": "seat-badge-sheet-v5",
+        "toolName": "edit_image",
+        "artifactIds": [
+          "art_wf_durable_workflow_b3ce2ff7-e09d-46ec-8f4f-1c0bb4f18697_seat-badge-sheet-v5_1"
+        ],
+        "billingPreview": {
+          "authority": "sogni-api",
+          "status": "unavailable",
+          "source": "not-requested",
+          "error": "No billing preview was captured before execution"
+        },
+        "billingActual": {
+          "authority": "sogni-api",
+          "status": "pending-project-settlement",
+          "settlement": {
+            "status": "pending-project-settlement",
+            "source": "pending"
+          }
+        }
+      }
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "art_wf_durable_workflow_b3ce2ff7-e09d-46ec-8f4f-1c0bb4f18697_seat-badge-sheet-v5_1",
+      "kind": "image",
+      "url": "https://media.sogni.ai/2026-12-30/DA3D9E97-D982-4C74-92A9-1D07E1FF04ED/complete-E101B4A7-8136-4F7F-BE98-FB643DF9BF8A.png?verify=1798588800-bk9ockczaSuxeu2wsy2mUcBccfPnrXXciZ-nYFK8xDc",
+      "mimeType": "image/png",
+      "width": 1536,
+      "height": 1024,
+      "toolName": "edit_image",
+      "stepId": "seat-badge-sheet-v5",
+      "metadata": {
+        "modelId": "qwen_image_edit_2511_fp8_lightning"
+      }
+    }
+  ],
+  "billingPreviews": [
+    {
+      "id": "seat-badge-sheet-v5",
+      "authority": "sogni-api",
+      "estimate": {
+        "costClass": "image.premium",
+        "unit": "image",
+        "quantity": 1
+      },
+      "preview": {
+        "authority": "sogni-api",
+        "status": "unavailable",
+        "source": "not-requested",
+        "error": "No billing preview was captured before execution"
+      },
+      "actual": {
+        "authority": "sogni-api",
+        "status": "pending-project-settlement",
+        "settlement": {
+          "status": "pending-project-settlement",
+          "source": "pending"
+        }
+      }
+    }
+  ],
+  "dispatchLedgerVersion": 1,
+  "createTime": 1798634043260,
+  "updateTime": 1798634168464,
+  "dispatchLedger": [
+    {
+      "entryId": "seat-badge-sheet-v5:1:3ade5cd8-62dc-4466-a10a-55035835c6fc",
+      "toolCallId": "wf_durable_workflow_b3ce2ff7-e09d-46ec-8f4f-1c0bb4f18697_seat-badge-sheet-v5",
+      "toolName": "edit_image",
+      "stepId": "seat-badge-sheet-v5",
+      "attempt": 1,
+      "state": "project_created",
+      "projectIds": [
+        "DA3D9E97-D982-4C74-92A9-1D07E1FF04ED"
+      ],
+      "appSource": "beyond-the-end-art-pipe",
+      "createdAt": 1798634043327,
+      "updatedAt": 1798634046134,
+      "createStartedAt": 1798634043683,
+      "checkpointed": true
+    }
+  ],
+  "executorHandoff": {
+    "count": 1,
+    "lastHandoffAt": "2026-12-30T12:34:09.850Z",
+    "pending": false,
+    "lastResumedAt": "2026-12-30T12:36:08.398Z"
+  },
+  "billingPreview": {
+    "authority": "sogni-api",
+    "estimate": {
+      "costClass": "image.premium",
+      "unit": "image",
+      "quantity": 1
+    },
+    "preview": {
+      "authority": "sogni-api",
+      "status": "unavailable",
+      "source": "not-requested",
+      "error": "No billing preview was captured before execution"
+    },
+    "actual": {
+      "authority": "sogni-api",
+      "status": "pending-project-settlement",
+      "settlement": {
+        "status": "pending-project-settlement",
+        "source": "pending"
+      }
+    }
+  },
+  "quality": {
+    "postflightAudits": [
+      {
+        "id": "audit_wf_durable_workflow_b3ce2ff7-e09d-46ec-8f4f-1c0bb4f18697_seat-badge-sheet-v5_0",
+        "workflowId": "wf_durable_workflow_b3ce2ff7-e09d-46ec-8f4f-1c0bb4f18697",
+        "stepId": "seat-badge-sheet-v5",
+        "timestamp": "2026-12-30T12:36:08.450Z",
+        "ok": true,
+        "expectedCount": 1,
+        "producedCount": 1,
+        "fatalIssues": [],
+        "minorIssues": [],
+        "warnings": [
+          "audit_rules_applied:1/1"
+        ]
+      }
+    ]
+  },
+  "recovery": null
+}

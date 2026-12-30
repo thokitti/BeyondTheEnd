@@ -1,4 +1,4 @@
-import { frameBoxCss } from "../cardFrame";
+import { FRAME_FACE, frameBoxCss } from "../cardFrame";
 import {
   seriesStaticFrameSrc,
   seriesStaticLayout,
@@ -17,6 +17,8 @@ import {
 } from "../locationData";
 import { locationLevelTooltip } from "./cardLevelHover";
 import { bindHotZone } from "./tooltip";
+import { locationOpenIconBox } from "./paintLocationFace";
+import { locationHasSeatConfig } from "../productionSeats";
 
 /**
  * Runtime DOM Location card: frame regions as separate content boxes
@@ -134,6 +136,19 @@ export function assembleLocationCard(loc: StarterLocation): HTMLElement {
   bindHotZone(levelEl, levelTip.title, levelTip.detail);
   root.classList.add("loc-card-has-level", "loc-card-level-well");
   themeEl.textContent = loc.theme;
+  if (locationHasSeatConfig(loc.id)) {
+    const box = locationOpenIconBox(loc);
+    const mark = document.createElement("div");
+    mark.className = "loc-card-open-mark";
+    mark.style.left = `${(box.left / FRAME_FACE.width) * 100}%`;
+    mark.style.top = `${(box.top / FRAME_FACE.height) * 100}%`;
+    mark.style.width = `${(box.size / FRAME_FACE.width) * 100}%`;
+    mark.style.height = `${(box.size / FRAME_FACE.height) * 100}%`;
+    for (let i = 0; i < 9; i++) {
+      mark.appendChild(document.createElement("span"));
+    }
+    root.appendChild(mark);
+  }
 
   const { inputs, emptyIn, outs } = faceRecipeSlots(loc);
   const inCol = root.querySelector<HTMLElement>(".loc-card-in");

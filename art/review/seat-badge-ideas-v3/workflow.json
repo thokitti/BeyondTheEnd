@@ -1,0 +1,1272 @@
+{
+  "workflowId": "wf_durable_workflow_694778b4-8b12-46fc-9146-69f2da2a7f61",
+  "title": "BTE seat badge ideas v3 t2i",
+  "ownerAddressSID": 304839,
+  "ownerWalletAddress": "0x67DaafeDe4d0b92fc01302Ba9B20fe8Aa9BbeA62",
+  "idempotencyKey": "bte-seat-badge-ideas-v3-t2i-1",
+  "appSource": "beyond-the-end-art-pipe",
+  "safeContentFilter": true,
+  "billingMode": "subscription",
+  "agentTelemetry": {
+    "appSource": "unknown",
+    "interactionKind": "unknown",
+    "workloadKind": "unknown",
+    "agentFramework": "unknown",
+    "agentSurface": "unknown",
+    "executionMode": "unknown",
+    "operationScope": "top_level",
+    "operationId": "wf_durable_workflow_694778b4-8b12-46fc-9146-69f2da2a7f61",
+    "rootOperationId": "wf_durable_workflow_694778b4-8b12-46fc-9146-69f2da2a7f61",
+    "costOwnership": "derived"
+  },
+  "llmAttribution": {
+    "authMethod": "api_key",
+    "apiKeyFingerprint": "75a8d0ca29befeac",
+    "apiKeyId": "82cd42be-d31e-4be6-88c2-a270f07e09b2"
+  },
+  "status": "completed",
+  "input": {
+    "title": "BTE seat badge ideas v3 t2i",
+    "steps": [
+      {
+        "id": "seat-badge-sheet-v3",
+        "toolName": "generate_image",
+        "arguments": {
+          "model": "krea-2-turbo",
+          "width": 1536,
+          "height": 1024,
+          "prompt": "A flat icon suggestion sheet on a perfectly even chroma green background #00FF00. Four large white game badges in one row, with wide empty green gaps between them. Every mark is pure flat white #FFFFFF. No gray, no shading, no gradient, no colored outline, no drop shadow, no texture. Each badge is a big white ring-circle. The icon inside the circle is large and fills most of the circle. The circle is the body of an arrow. A large clear arrowhead is attached directly to the circle. The arrowhead must be unmistakable: a sharp triangular point, two wide wings, straight edges, a pointed tip. The arrowhead is almost as tall as the circle diameter, bold, geometric, and easy to read at small size. Do not draw a small rounded nub, a play-button blob, a teardrop, or a stubby bump. Left: white circle with a large white crate inside, large sharp triangle arrowhead attached on the right. Second: white circle with a large white person bust inside, large sharp triangle arrowhead attached on the right. Third: white circle with a large white crate inside, large sharp triangle arrowhead attached on the left. Right: white circle with a large white person bust inside, large sharp triangle arrowhead attached on the left. The icons must stay big. Do not put a tiny icon inside a small circle inside a large arrow. No text, no labels, no numbers, no frames, no cards, no scenery, no extra objects."
+        }
+      }
+    ],
+    "assetManifest": {
+      "assets": [],
+      "next_index": 1,
+      "updated_at": "2026-12-30T12:29:27.190Z"
+    }
+  },
+  "plan": {
+    "workflowId": "wf_durable_workflow_694778b4-8b12-46fc-9146-69f2da2a7f61",
+    "status": "completed",
+    "backbone": {
+      "schemaVersion": "2026-07-18.1",
+      "modelKnowledgeVersion": "2026-07-18.1",
+      "routingPolicyVersion": "2026-04-27.1"
+    },
+    "title": "BTE seat badge ideas v3 t2i",
+    "input": {
+      "title": "BTE seat badge ideas v3 t2i",
+      "steps": [
+        {
+          "id": "seat-badge-sheet-v3",
+          "toolName": "generate_image",
+          "arguments": {
+            "model": "krea-2-turbo",
+            "width": 1536,
+            "height": 1024,
+            "prompt": "A flat icon suggestion sheet on a perfectly even chroma green background #00FF00. Four large white game badges in one row, with wide empty green gaps between them. Every mark is pure flat white #FFFFFF. No gray, no shading, no gradient, no colored outline, no drop shadow, no texture. Each badge is a big white ring-circle. The icon inside the circle is large and fills most of the circle. The circle is the body of an arrow. A large clear arrowhead is attached directly to the circle. The arrowhead must be unmistakable: a sharp triangular point, two wide wings, straight edges, a pointed tip. The arrowhead is almost as tall as the circle diameter, bold, geometric, and easy to read at small size. Do not draw a small rounded nub, a play-button blob, a teardrop, or a stubby bump. Left: white circle with a large white crate inside, large sharp triangle arrowhead attached on the right. Second: white circle with a large white person bust inside, large sharp triangle arrowhead attached on the right. Third: white circle with a large white crate inside, large sharp triangle arrowhead attached on the left. Right: white circle with a large white person bust inside, large sharp triangle arrowhead attached on the left. The icons must stay big. Do not put a tiny icon inside a small circle inside a large arrow. No text, no labels, no numbers, no frames, no cards, no scenery, no extra objects."
+          }
+        }
+      ],
+      "assetManifest": {
+        "assets": [],
+        "next_index": 1,
+        "updated_at": "2026-12-30T12:29:27.190Z"
+      }
+    },
+    "steps": [
+      {
+        "id": "seat-badge-sheet-v3",
+        "sequence": 0,
+        "toolName": "generate_image",
+        "arguments": {
+          "model": "krea-2-turbo",
+          "width": 1536,
+          "height": 1024,
+          "prompt": "A flat icon suggestion sheet on a perfectly even chroma green background #00FF00. Four large white game badges in one row, with wide empty green gaps between them. Every mark is pure flat white #FFFFFF. No gray, no shading, no gradient, no colored outline, no drop shadow, no texture. Each badge is a big white ring-circle. The icon inside the circle is large and fills most of the circle. The circle is the body of an arrow. A large clear arrowhead is attached directly to the circle. The arrowhead must be unmistakable: a sharp triangular point, two wide wings, straight edges, a pointed tip. The arrowhead is almost as tall as the circle diameter, bold, geometric, and easy to read at small size. Do not draw a small rounded nub, a play-button blob, a teardrop, or a stubby bump. Left: white circle with a large white crate inside, large sharp triangle arrowhead attached on the right. Second: white circle with a large white person bust inside, large sharp triangle arrowhead attached on the right. Third: white circle with a large white crate inside, large sharp triangle arrowhead attached on the left. Right: white circle with a large white person bust inside, large sharp triangle arrowhead attached on the left. The icons must stay big. Do not put a tiny icon inside a small circle inside a large arrow. No text, no labels, no numbers, no frames, no cards, no scenery, no extra objects."
+        }
+      }
+    ],
+    "events": [
+      {
+        "id": "evt_seat-badge-sheet-v3_started",
+        "workflowId": "wf_durable_workflow_694778b4-8b12-46fc-9146-69f2da2a7f61",
+        "sequence": 0,
+        "timestamp": "2026-12-30T12:29:41.748Z",
+        "type": "step_started",
+        "status": "running",
+        "message": "Executing generate_image",
+        "data": {
+          "stepId": "seat-badge-sheet-v3",
+          "toolName": "generate_image"
+        }
+      },
+      {
+        "id": "evt_seat-badge-sheet-v3_completed",
+        "workflowId": "wf_durable_workflow_694778b4-8b12-46fc-9146-69f2da2a7f61",
+        "sequence": 1,
+        "timestamp": "2026-12-30T12:29:41.748Z",
+        "type": "step_completed",
+        "status": "completed",
+        "message": "Completed generate_image",
+        "data": {
+          "stepId": "seat-badge-sheet-v3",
+          "toolName": "generate_image",
+          "artifactIds": [
+            "art_wf_durable_workflow_694778b4-8b12-46fc-9146-69f2da2a7f61_seat-badge-sheet-v3_1"
+          ],
+          "billingPreview": {
+            "authority": "sogni-api",
+            "status": "available",
+            "source": "sdk-estimate-cost",
+            "requested": {
+              "model": "krea2_turbo_fp8_scaled",
+              "imageCount": 1,
+              "stepCount": 20,
+              "previewCount": 0,
+              "cnEnabled": false,
+              "tokenType": "spark",
+              "network": "fast",
+              "guidance": 0,
+              "contextImages": 0,
+              "width": 1536,
+              "height": 1024
+            },
+            "quote": {
+              "token": "5.475086906141367",
+              "usd": "0.027375434530706587"
+            }
+          },
+          "billingActual": {
+            "authority": "sogni-api",
+            "status": "available",
+            "projectId": "24E4922F-DA92-444A-B7FC-F2D33463B16C",
+            "project": {
+              "source": "sogni-project",
+              "projectId": "24E4922F-DA92-444A-B7FC-F2D33463B16C",
+              "projectSID": 44815163,
+              "status": "completed",
+              "reason": "allJobsCompleted",
+              "network": "fast",
+              "tokenType": "spark",
+              "costEstimate": {
+                "rate": {
+                  "costPerBaseHQRenderInUSD": "0.005",
+                  "marketUSDPriceSogni": "0.005965",
+                  "costPerRenderSecUSD": "0.000057937427578215",
+                  "costPerRenderSecToken": "0.011587485515643105",
+                  "costPerRenderSecSpark": "0.011587485515643105",
+                  "costPerRenderSecSogni": "0.009712896492575947",
+                  "network": "fast",
+                  "networkCostMultiplier": "1"
+                },
+                "quote": {
+                  "model": {
+                    "weight": "3.650057937427578215",
+                    "secPerStep": "26.25",
+                    "secPerPreview": "0",
+                    "secForCN": "0"
+                  },
+                  "job": {
+                    "costInRenderSec": "315",
+                    "costInUSD": "0.018250289687137725",
+                    "costInToken": "3.650057937427578075",
+                    "costInSpark": "3.650057937427578075",
+                    "costInSogni": "3.059562395161423305",
+                    "calculatedStepCount": 8
+                  },
+                  "project": {
+                    "costInRenderSec": "315",
+                    "costInUSD": "0.018250289687137725",
+                    "costInToken": "3.650057937427578075",
+                    "costInSpark": "3.650057937427578075",
+                    "costInSogni": "3.059562395161423305"
+                  }
+                }
+              },
+              "costActual": {
+                "costInRenderSec": "315",
+                "costInUSD": "0.018250289687137725",
+                "costInToken": "3.650057937427578075",
+                "costInSpark": "3.650057937427578075",
+                "costInSogni": "3.059562395161423305"
+              },
+              "completedWorkerJobs": [
+                {
+                  "id": "24E4922F-DA92-444A-B7FC-F2D33463B16C-0",
+                  "SID": "44815163-1",
+                  "network": "fast",
+                  "costActual": {
+                    "costInRenderSec": "315",
+                    "costInUSD": "0.018250289687137725",
+                    "costInToken": "3.650057937427578075",
+                    "costInSpark": "3.650057937427578075",
+                    "costInSogni": "3.059562395161423305"
+                  }
+                }
+              ]
+            },
+            "settlement": {
+              "status": "project-cost-actual-available",
+              "source": "sogni-project",
+              "tokenType": "spark"
+            }
+          }
+        }
+      }
+    ],
+    "artifacts": [
+      {
+        "id": "art_wf_durable_workflow_694778b4-8b12-46fc-9146-69f2da2a7f61_seat-badge-sheet-v3_1",
+        "kind": "image",
+        "url": "https://media.sogni.ai/2026-12-30/24E4922F-DA92-444A-B7FC-F2D33463B16C/complete-4D8EBC40-3AC6-425D-8E16-9274F58DF2CB.png?verify=1798588800-2WIBStl9sB1PHG7bSAfYVwJBE6A55xgOIpJymYJipQ0",
+        "mimeType": "image/png",
+        "width": 1536,
+        "height": 1024,
+        "toolName": "generate_image",
+        "stepId": "seat-badge-sheet-v3",
+        "metadata": {
+          "modelId": "krea2_turbo_fp8_scaled",
+          "projectId": "24E4922F-DA92-444A-B7FC-F2D33463B16C"
+        }
+      }
+    ],
+    "timestamps": {
+      "createdAt": "2026-12-30T12:29:27.184Z",
+      "updatedAt": "2026-12-30T12:29:41.768Z",
+      "completedAt": "2026-12-30T12:29:41.762Z"
+    },
+    "quality": {
+      "postflightAudits": [
+        {
+          "id": "audit_wf_durable_workflow_694778b4-8b12-46fc-9146-69f2da2a7f61_seat-badge-sheet-v3_0",
+          "workflowId": "wf_durable_workflow_694778b4-8b12-46fc-9146-69f2da2a7f61",
+          "stepId": "seat-badge-sheet-v3",
+          "timestamp": "2026-12-30T12:29:41.757Z",
+          "ok": true,
+          "expectedCount": 1,
+          "producedCount": 1,
+          "fatalIssues": [],
+          "minorIssues": [],
+          "warnings": [
+            "audit_rules_applied:1/1"
+          ]
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "seat-badge-sheet-v3",
+      "workflowId": "wf_durable_workflow_694778b4-8b12-46fc-9146-69f2da2a7f61",
+      "sequence": 0,
+      "status": "completed",
+      "backbone": {
+        "schemaVersion": "2026-07-18.1",
+        "modelKnowledgeVersion": "2026-07-18.1",
+        "routingPolicyVersion": "2026-04-27.1"
+      },
+      "implementation": {
+        "runtime": "sogni-api",
+        "version": "acff98b7ff9e-20261230T105719Z"
+      },
+      "tool": {
+        "name": "generate_image",
+        "schemaVersion": "2026-07-18.1"
+      },
+      "input": {
+        "arguments": {
+          "model": "krea-2-turbo",
+          "width": 1536,
+          "height": 1024,
+          "prompt": "A flat icon suggestion sheet on a perfectly even chroma green background #00FF00. Four large white game badges in one row, with wide empty green gaps between them. Every mark is pure flat white #FFFFFF. No gray, no shading, no gradient, no colored outline, no drop shadow, no texture. Each badge is a big white ring-circle. The icon inside the circle is large and fills most of the circle. The circle is the body of an arrow. A large clear arrowhead is attached directly to the circle. The arrowhead must be unmistakable: a sharp triangular point, two wide wings, straight edges, a pointed tip. The arrowhead is almost as tall as the circle diameter, bold, geometric, and easy to read at small size. Do not draw a small rounded nub, a play-button blob, a teardrop, or a stubby bump. Left: white circle with a large white crate inside, large sharp triangle arrowhead attached on the right. Second: white circle with a large white person bust inside, large sharp triangle arrowhead attached on the right. Third: white circle with a large white crate inside, large sharp triangle arrowhead attached on the left. Right: white circle with a large white person bust inside, large sharp triangle arrowhead attached on the left. The icons must stay big. Do not put a tiny icon inside a small circle inside a large arrow. No text, no labels, no numbers, no frames, no cards, no scenery, no extra objects."
+        },
+        "normalizedArguments": {
+          "model": "krea2_turbo_fp8_scaled",
+          "width": 1536,
+          "height": 1024,
+          "prompt": "A flat icon suggestion sheet on a perfectly even chroma green background #00FF00. Four large white game badges in one row, with wide empty green gaps between them. Every mark is pure flat white #FFFFFF. No gray, no shading, no gradient, no colored outline, no drop shadow, no texture. Each badge is a big white ring-circle. The icon inside the circle is large and fills most of the circle. The circle is the body of an arrow. A large clear arrowhead is attached directly to the circle. The arrowhead must be unmistakable: a sharp triangular point, two wide wings, straight edges, a pointed tip. The arrowhead is almost as tall as the circle diameter, bold, geometric, and easy to read at small size. Do not draw a small rounded nub, a play-button blob, a teardrop, or a stubby bump. Left: white circle with a large white crate inside, large sharp triangle arrowhead attached on the right. Second: white circle with a large white person bust inside, large sharp triangle arrowhead attached on the right. Third: white circle with a large white crate inside, large sharp triangle arrowhead attached on the left. Right: white circle with a large white person bust inside, large sharp triangle arrowhead attached on the left. The icons must stay big. Do not put a tiny icon inside a small circle inside a large arrow. No text, no labels, no numbers, no frames, no cards, no scenery, no extra objects.",
+          "numberOfMedia": 1
+        }
+      },
+      "generation": {
+        "selectedModel": "krea2_turbo_fp8_scaled",
+        "params": {
+          "type": "image",
+          "modelId": "krea2_turbo_fp8_scaled",
+          "positivePrompt": "A flat icon suggestion sheet on a perfectly even chroma green background #00FF00. Four large white game badges in one row, with wide empty green gaps between them. Every mark is pure flat white #FFFFFF. No gray, no shading, no gradient, no colored outline, no drop shadow, no texture. Each badge is a big white ring-circle. The icon inside the circle is large and fills most of the circle. The circle is the body of an arrow. A large clear arrowhead is attached directly to the circle. The arrowhead must be unmistakable: a sharp triangular point, two wide wings, straight edges, a pointed tip. The arrowhead is almost as tall as the circle diameter, bold, geometric, and easy to read at small size. Do not draw a small rounded nub, a play-button blob, a teardrop, or a stubby bump. Left: white circle with a large white crate inside, large sharp triangle arrowhead attached on the right. Second: white circle with a large white person bust inside, large sharp triangle arrowhead attached on the right. Third: white circle with a large white crate inside, large sharp triangle arrowhead attached on the left. Right: white circle with a large white person bust inside, large sharp triangle arrowhead attached on the left. The icons must stay big. Do not put a tiny icon inside a small circle inside a large arrow. No text, no labels, no numbers, no frames, no cards, no scenery, no extra objects.",
+          "numberOfMedia": 1,
+          "width": 1536,
+          "height": 1024
+        }
+      },
+      "routing": {
+        "selectedBy": "requested-or-fallback",
+        "reasons": [
+          "requested model \"krea-2-turbo\" resolved to \"krea2_turbo_fp8_scaled\""
+        ],
+        "alternatives": [
+          {
+            "modelId": "krea2_turbo_fp8_scaled",
+            "available": true,
+            "reason": "executed model"
+          }
+        ]
+      },
+      "cost": {
+        "estimate": {
+          "costClass": "image.standard",
+          "unit": "image",
+          "quantity": 1
+        },
+        "actual": {
+          "authority": "sogni-api",
+          "status": "available",
+          "projectId": "24E4922F-DA92-444A-B7FC-F2D33463B16C",
+          "project": {
+            "source": "sogni-project",
+            "projectId": "24E4922F-DA92-444A-B7FC-F2D33463B16C",
+            "projectSID": 44815163,
+            "status": "completed",
+            "reason": "allJobsCompleted",
+            "network": "fast",
+            "tokenType": "spark",
+            "costEstimate": {
+              "rate": {
+                "costPerBaseHQRenderInUSD": "0.005",
+                "marketUSDPriceSogni": "0.005965",
+                "costPerRenderSecUSD": "0.000057937427578215",
+                "costPerRenderSecToken": "0.011587485515643105",
+                "costPerRenderSecSpark": "0.011587485515643105",
+                "costPerRenderSecSogni": "0.009712896492575947",
+                "network": "fast",
+                "networkCostMultiplier": "1"
+              },
+              "quote": {
+                "model": {
+                  "weight": "3.650057937427578215",
+                  "secPerStep": "26.25",
+                  "secPerPreview": "0",
+                  "secForCN": "0"
+                },
+                "job": {
+                  "costInRenderSec": "315",
+                  "costInUSD": "0.018250289687137725",
+                  "costInToken": "3.650057937427578075",
+                  "costInSpark": "3.650057937427578075",
+                  "costInSogni": "3.059562395161423305",
+                  "calculatedStepCount": 8
+                },
+                "project": {
+                  "costInRenderSec": "315",
+                  "costInUSD": "0.018250289687137725",
+                  "costInToken": "3.650057937427578075",
+                  "costInSpark": "3.650057937427578075",
+                  "costInSogni": "3.059562395161423305"
+                }
+              }
+            },
+            "costActual": {
+              "costInRenderSec": "315",
+              "costInUSD": "0.018250289687137725",
+              "costInToken": "3.650057937427578075",
+              "costInSpark": "3.650057937427578075",
+              "costInSogni": "3.059562395161423305"
+            },
+            "completedWorkerJobs": [
+              {
+                "id": "24E4922F-DA92-444A-B7FC-F2D33463B16C-0",
+                "SID": "44815163-1",
+                "network": "fast",
+                "costActual": {
+                  "costInRenderSec": "315",
+                  "costInUSD": "0.018250289687137725",
+                  "costInToken": "3.650057937427578075",
+                  "costInSpark": "3.650057937427578075",
+                  "costInSogni": "3.059562395161423305"
+                }
+              }
+            ]
+          },
+          "settlement": {
+            "status": "project-cost-actual-available",
+            "source": "sogni-project",
+            "tokenType": "spark"
+          }
+        }
+      },
+      "artifacts": [
+        {
+          "id": "art_wf_durable_workflow_694778b4-8b12-46fc-9146-69f2da2a7f61_seat-badge-sheet-v3_1",
+          "kind": "image",
+          "url": "https://media.sogni.ai/2026-12-30/24E4922F-DA92-444A-B7FC-F2D33463B16C/complete-4D8EBC40-3AC6-425D-8E16-9274F58DF2CB.png?verify=1798588800-2WIBStl9sB1PHG7bSAfYVwJBE6A55xgOIpJymYJipQ0",
+          "mimeType": "image/png",
+          "width": 1536,
+          "height": 1024,
+          "toolName": "generate_image",
+          "stepId": "seat-badge-sheet-v3",
+          "metadata": {
+            "modelId": "krea2_turbo_fp8_scaled",
+            "projectId": "24E4922F-DA92-444A-B7FC-F2D33463B16C"
+          }
+        }
+      ],
+      "idempotencyKey": "wf_durable_workflow_694778b4-8b12-46fc-9146-69f2da2a7f61:seat-badge-sheet-v3:v1",
+      "retry": {
+        "count": 0,
+        "classification": "none"
+      },
+      "timestamps": {
+        "createdAt": "2026-12-30T12:29:41.748Z",
+        "updatedAt": "2026-12-30T12:29:41.748Z",
+        "completedAt": "2026-12-30T12:29:41.748Z"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt_wf_durable_workflow_694778b4-8b12-46fc-9146-69f2da2a7f61_lease_lease_wf_durable_workflow_694778b4-8b12-46fc-9146-69f2da2a7f61_b14cb1e9-cff5-4aa7-825d-7c15965c87b4",
+      "workflowId": "wf_durable_workflow_694778b4-8b12-46fc-9146-69f2da2a7f61",
+      "sequence": 0,
+      "timestamp": "2026-12-30T12:29:27.193Z",
+      "type": "workflow_progress",
+      "status": "running",
+      "message": "Workflow lease acquired by executor",
+      "data": {
+        "leaseId": "lease_wf_durable_workflow_694778b4-8b12-46fc-9146-69f2da2a7f61_b14cb1e9-cff5-4aa7-825d-7c15965c87b4",
+        "ownerId": "sogni-api:local:3692287",
+        "expiresAt": "2026-12-30T12:31:27.193Z",
+        "recovering": false
+      }
+    },
+    {
+      "id": "evt_seat-badge-sheet-v3_started",
+      "workflowId": "wf_durable_workflow_694778b4-8b12-46fc-9146-69f2da2a7f61",
+      "sequence": 0,
+      "timestamp": "2026-12-30T12:29:41.748Z",
+      "type": "step_started",
+      "status": "running",
+      "message": "Executing generate_image",
+      "data": {
+        "stepId": "seat-badge-sheet-v3",
+        "toolName": "generate_image"
+      }
+    },
+    {
+      "id": "evt_seat-badge-sheet-v3_completed",
+      "workflowId": "wf_durable_workflow_694778b4-8b12-46fc-9146-69f2da2a7f61",
+      "sequence": 1,
+      "timestamp": "2026-12-30T12:29:41.748Z",
+      "type": "step_completed",
+      "status": "completed",
+      "message": "Completed generate_image",
+      "data": {
+        "stepId": "seat-badge-sheet-v3",
+        "toolName": "generate_image",
+        "artifactIds": [
+          "art_wf_durable_workflow_694778b4-8b12-46fc-9146-69f2da2a7f61_seat-badge-sheet-v3_1"
+        ],
+        "billingPreview": {
+          "authority": "sogni-api",
+          "status": "available",
+          "source": "sdk-estimate-cost",
+          "requested": {
+            "model": "krea2_turbo_fp8_scaled",
+            "imageCount": 1,
+            "stepCount": 20,
+            "previewCount": 0,
+            "cnEnabled": false,
+            "startingImageStrength": null,
+            "tokenType": "spark",
+            "network": "fast",
+            "guidance": 0,
+            "contextImages": 0,
+            "width": 1536,
+            "height": 1024
+          },
+          "quote": {
+            "token": "5.475086906141367",
+            "usd": "0.027375434530706587"
+          }
+        },
+        "billingActual": {
+          "authority": "sogni-api",
+          "status": "available",
+          "projectId": "24E4922F-DA92-444A-B7FC-F2D33463B16C",
+          "project": {
+            "source": "sogni-project",
+            "projectId": "24E4922F-DA92-444A-B7FC-F2D33463B16C",
+            "projectSID": 44815163,
+            "status": "completed",
+            "reason": "allJobsCompleted",
+            "network": "fast",
+            "tokenType": "spark",
+            "costEstimate": {
+              "rate": {
+                "costPerBaseHQRenderInUSD": "0.005",
+                "marketUSDPriceSogni": "0.005965",
+                "costPerRenderSecUSD": "0.000057937427578215",
+                "costPerRenderSecToken": "0.011587485515643105",
+                "costPerRenderSecSpark": "0.011587485515643105",
+                "costPerRenderSecSogni": "0.009712896492575947",
+                "network": "fast",
+                "networkCostMultiplier": "1"
+              },
+              "quote": {
+                "model": {
+                  "weight": "3.650057937427578215",
+                  "secPerStep": "26.25",
+                  "secPerPreview": "0",
+                  "secForCN": "0"
+                },
+                "job": {
+                  "costInRenderSec": "315",
+                  "costInUSD": "0.018250289687137725",
+                  "costInToken": "3.650057937427578075",
+                  "costInSpark": "3.650057937427578075",
+                  "costInSogni": "3.059562395161423305",
+                  "calculatedStepCount": 8
+                },
+                "project": {
+                  "costInRenderSec": "315",
+                  "costInUSD": "0.018250289687137725",
+                  "costInToken": "3.650057937427578075",
+                  "costInSpark": "3.650057937427578075",
+                  "costInSogni": "3.059562395161423305"
+                }
+              }
+            },
+            "costActual": {
+              "costInRenderSec": "315",
+              "costInUSD": "0.018250289687137725",
+              "costInToken": "3.650057937427578075",
+              "costInSpark": "3.650057937427578075",
+              "costInSogni": "3.059562395161423305"
+            },
+            "completedWorkerJobs": [
+              {
+                "id": "24E4922F-DA92-444A-B7FC-F2D33463B16C-0",
+                "SID": "44815163-1",
+                "network": "fast",
+                "costActual": {
+                  "costInRenderSec": "315",
+                  "costInUSD": "0.018250289687137725",
+                  "costInToken": "3.650057937427578075",
+                  "costInSpark": "3.650057937427578075",
+                  "costInSogni": "3.059562395161423305"
+                }
+              }
+            ]
+          },
+          "settlement": {
+            "status": "project-cost-actual-available",
+            "source": "sogni-project",
+            "tokenType": "spark"
+          }
+        }
+      }
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "art_wf_durable_workflow_694778b4-8b12-46fc-9146-69f2da2a7f61_seat-badge-sheet-v3_1",
+      "kind": "image",
+      "url": "https://media.sogni.ai/2026-12-30/24E4922F-DA92-444A-B7FC-F2D33463B16C/complete-4D8EBC40-3AC6-425D-8E16-9274F58DF2CB.png?verify=1798588800-2WIBStl9sB1PHG7bSAfYVwJBE6A55xgOIpJymYJipQ0",
+      "mimeType": "image/png",
+      "width": 1536,
+      "height": 1024,
+      "toolName": "generate_image",
+      "stepId": "seat-badge-sheet-v3",
+      "metadata": {
+        "modelId": "krea2_turbo_fp8_scaled",
+        "projectId": "24E4922F-DA92-444A-B7FC-F2D33463B16C"
+      }
+    }
+  ],
+  "billingPreviews": [
+    {
+      "id": "seat-badge-sheet-v3",
+      "authority": "sogni-api",
+      "estimate": {
+        "costClass": "image.standard",
+        "unit": "image",
+        "quantity": 1
+      },
+      "preview": {
+        "authority": "sogni-api",
+        "status": "available",
+        "source": "sdk-estimate-cost",
+        "requested": {
+          "model": "krea2_turbo_fp8_scaled",
+          "imageCount": 1,
+          "stepCount": 20,
+          "previewCount": 0,
+          "cnEnabled": false,
+          "startingImageStrength": null,
+          "tokenType": "spark",
+          "network": "fast",
+          "guidance": 0,
+          "contextImages": 0,
+          "width": 1536,
+          "height": 1024
+        },
+        "quote": {
+          "token": "5.475086906141367",
+          "usd": "0.027375434530706587"
+        }
+      },
+      "actual": {
+        "authority": "sogni-api",
+        "status": "available",
+        "projectId": "24E4922F-DA92-444A-B7FC-F2D33463B16C",
+        "project": {
+          "source": "sogni-project",
+          "projectId": "24E4922F-DA92-444A-B7FC-F2D33463B16C",
+          "projectSID": 44815163,
+          "status": "completed",
+          "reason": "allJobsCompleted",
+          "network": "fast",
+          "tokenType": "spark",
+          "costEstimate": {
+            "rate": {
+              "costPerBaseHQRenderInUSD": "0.005",
+              "marketUSDPriceSogni": "0.005965",
+              "costPerRenderSecUSD": "0.000057937427578215",
+              "costPerRenderSecToken": "0.011587485515643105",
+              "costPerRenderSecSpark": "0.011587485515643105",
+              "costPerRenderSecSogni": "0.009712896492575947",
+              "network": "fast",
+              "networkCostMultiplier": "1"
+            },
+            "quote": {
+              "model": {
+                "weight": "3.650057937427578215",
+                "secPerStep": "26.25",
+                "secPerPreview": "0",
+                "secForCN": "0"
+              },
+              "job": {
+                "costInRenderSec": "315",
+                "costInUSD": "0.018250289687137725",
+                "costInToken": "3.650057937427578075",
+                "costInSpark": "3.650057937427578075",
+                "costInSogni": "3.059562395161423305",
+                "calculatedStepCount": 8
+              },
+              "project": {
+                "costInRenderSec": "315",
+                "costInUSD": "0.018250289687137725",
+                "costInToken": "3.650057937427578075",
+                "costInSpark": "3.650057937427578075",
+                "costInSogni": "3.059562395161423305"
+              }
+            }
+          },
+          "costActual": {
+            "costInRenderSec": "315",
+            "costInUSD": "0.018250289687137725",
+            "costInToken": "3.650057937427578075",
+            "costInSpark": "3.650057937427578075",
+            "costInSogni": "3.059562395161423305"
+          },
+          "completedWorkerJobs": [
+            {
+              "id": "24E4922F-DA92-444A-B7FC-F2D33463B16C-0",
+              "SID": "44815163-1",
+              "network": "fast",
+              "costActual": {
+                "costInRenderSec": "315",
+                "costInUSD": "0.018250289687137725",
+                "costInToken": "3.650057937427578075",
+                "costInSpark": "3.650057937427578075",
+                "costInSogni": "3.059562395161423305"
+              }
+            }
+          ]
+        },
+        "settlement": {
+          "status": "project-cost-actual-available",
+          "source": "sogni-project",
+          "tokenType": "spark"
+        }
+      }
+    }
+  ],
+  "dispatchLedgerVersion": 1,
+  "createTime": 1798633767184,
+  "updateTime": 1798633781768,
+  "dispatchLedger": [
+    {
+      "entryId": "seat-badge-sheet-v3:1:fc7050be-6434-43db-b265-d185637a36c0",
+      "toolCallId": "wf_durable_workflow_694778b4-8b12-46fc-9146-69f2da2a7f61_seat-badge-sheet-v3",
+      "toolName": "generate_image",
+      "stepId": "seat-badge-sheet-v3",
+      "attempt": 1,
+      "state": "resolved",
+      "projectIds": [
+        "24E4922F-DA92-444A-B7FC-F2D33463B16C"
+      ],
+      "appSource": "beyond-the-end-art-pipe",
+      "createdAt": 1798633767208,
+      "updatedAt": 1798633781754,
+      "createStartedAt": 1798633767215,
+      "result": {
+        "content": "{\"success\":true,\"message\":\"Successfully generated 1 image using krea2_turbo_fp8_scaled. The result is already displayed to the user. Do NOT include any URLs or links in your response.\",\"mediaType\":\"image\",\"resultCount\":1,\"startIndex\":0,\"indices\":[0]}",
+        "mediaUrls": [
+          {
+            "url": "https://media.sogni.ai/2026-12-30/24E4922F-DA92-444A-B7FC-F2D33463B16C/complete-4D8EBC40-3AC6-425D-8E16-9274F58DF2CB.png?verify=1798588800-2WIBStl9sB1PHG7bSAfYVwJBE6A55xgOIpJymYJipQ0",
+            "mediaType": "image",
+            "width": 1536,
+            "height": 1024,
+            "modelKey": "krea-2-turbo",
+            "modelDisplayName": "Krea 2 Turbo",
+            "toolName": "generate_image"
+          }
+        ],
+        "creativeAgent": {
+          "workflowId": "wf_durable_workflow_694778b4-8b12-46fc-9146-69f2da2a7f61",
+          "status": "completed",
+          "step": {
+            "id": "seat-badge-sheet-v3",
+            "workflowId": "wf_durable_workflow_694778b4-8b12-46fc-9146-69f2da2a7f61",
+            "sequence": 0,
+            "status": "completed",
+            "backbone": {
+              "schemaVersion": "2026-07-18.1",
+              "modelKnowledgeVersion": "2026-07-18.1",
+              "routingPolicyVersion": "2026-04-27.1"
+            },
+            "implementation": {
+              "runtime": "sogni-api",
+              "version": "acff98b7ff9e-20261230T105719Z"
+            },
+            "tool": {
+              "name": "generate_image",
+              "schemaVersion": "2026-07-18.1"
+            },
+            "input": {
+              "arguments": {
+                "model": "krea-2-turbo",
+                "width": 1536,
+                "height": 1024,
+                "prompt": "A flat icon suggestion sheet on a perfectly even chroma green background #00FF00. Four large white game badges in one row, with wide empty green gaps between them. Every mark is pure flat white #FFFFFF. No gray, no shading, no gradient, no colored outline, no drop shadow, no texture. Each badge is a big white ring-circle. The icon inside the circle is large and fills most of the circle. The circle is the body of an arrow. A large clear arrowhead is attached directly to the circle. The arrowhead must be unmistakable: a sharp triangular point, two wide wings, straight edges, a pointed tip. The arrowhead is almost as tall as the circle diameter, bold, geometric, and easy to read at small size. Do not draw a small rounded nub, a play-button blob, a teardrop, or a stubby bump. Left: white circle with a large white crate inside, large sharp triangle arrowhead attached on the right. Second: white circle with a large white person bust inside, large sharp triangle arrowhead attached on the right. Third: white circle with a large white crate inside, large sharp triangle arrowhead attached on the left. Right: white circle with a large white person bust inside, large sharp triangle arrowhead attached on the left. The icons must stay big. Do not put a tiny icon inside a small circle inside a large arrow. No text, no labels, no numbers, no frames, no cards, no scenery, no extra objects."
+              },
+              "normalizedArguments": {
+                "model": "krea2_turbo_fp8_scaled",
+                "width": 1536,
+                "height": 1024,
+                "prompt": "A flat icon suggestion sheet on a perfectly even chroma green background #00FF00. Four large white game badges in one row, with wide empty green gaps between them. Every mark is pure flat white #FFFFFF. No gray, no shading, no gradient, no colored outline, no drop shadow, no texture. Each badge is a big white ring-circle. The icon inside the circle is large and fills most of the circle. The circle is the body of an arrow. A large clear arrowhead is attached directly to the circle. The arrowhead must be unmistakable: a sharp triangular point, two wide wings, straight edges, a pointed tip. The arrowhead is almost as tall as the circle diameter, bold, geometric, and easy to read at small size. Do not draw a small rounded nub, a play-button blob, a teardrop, or a stubby bump. Left: white circle with a large white crate inside, large sharp triangle arrowhead attached on the right. Second: white circle with a large white person bust inside, large sharp triangle arrowhead attached on the right. Third: white circle with a large white crate inside, large sharp triangle arrowhead attached on the left. Right: white circle with a large white person bust inside, large sharp triangle arrowhead attached on the left. The icons must stay big. Do not put a tiny icon inside a small circle inside a large arrow. No text, no labels, no numbers, no frames, no cards, no scenery, no extra objects.",
+                "numberOfMedia": 1
+              }
+            },
+            "generation": {
+              "selectedModel": "krea2_turbo_fp8_scaled",
+              "params": {
+                "type": "image",
+                "modelId": "krea2_turbo_fp8_scaled",
+                "positivePrompt": "A flat icon suggestion sheet on a perfectly even chroma green background #00FF00. Four large white game badges in one row, with wide empty green gaps between them. Every mark is pure flat white #FFFFFF. No gray, no shading, no gradient, no colored outline, no drop shadow, no texture. Each badge is a big white ring-circle. The icon inside the circle is large and fills most of the circle. The circle is the body of an arrow. A large clear arrowhead is attached directly to the circle. The arrowhead must be unmistakable: a sharp triangular point, two wide wings, straight edges, a pointed tip. The arrowhead is almost as tall as the circle diameter, bold, geometric, and easy to read at small size. Do not draw a small rounded nub, a play-button blob, a teardrop, or a stubby bump. Left: white circle with a large white crate inside, large sharp triangle arrowhead attached on the right. Second: white circle with a large white person bust inside, large sharp triangle arrowhead attached on the right. Third: white circle with a large white crate inside, large sharp triangle arrowhead attached on the left. Right: white circle with a large white person bust inside, large sharp triangle arrowhead attached on the left. The icons must stay big. Do not put a tiny icon inside a small circle inside a large arrow. No text, no labels, no numbers, no frames, no cards, no scenery, no extra objects.",
+                "numberOfMedia": 1,
+                "width": 1536,
+                "height": 1024
+              }
+            },
+            "routing": {
+              "selectedBy": "requested-or-fallback",
+              "reasons": [
+                "requested model \"krea-2-turbo\" resolved to \"krea2_turbo_fp8_scaled\""
+              ],
+              "alternatives": [
+                {
+                  "modelId": "krea2_turbo_fp8_scaled",
+                  "available": true,
+                  "reason": "executed model"
+                }
+              ]
+            },
+            "cost": {
+              "estimate": {
+                "costClass": "image.standard",
+                "unit": "image",
+                "quantity": 1
+              },
+              "actual": {
+                "authority": "sogni-api",
+                "status": "available",
+                "projectId": "24E4922F-DA92-444A-B7FC-F2D33463B16C",
+                "project": {
+                  "source": "sogni-project",
+                  "projectId": "24E4922F-DA92-444A-B7FC-F2D33463B16C",
+                  "projectSID": 44815163,
+                  "status": "completed",
+                  "reason": "allJobsCompleted",
+                  "network": "fast",
+                  "tokenType": "spark",
+                  "costEstimate": {
+                    "rate": {
+                      "costPerBaseHQRenderInUSD": "0.005",
+                      "marketUSDPriceSogni": "0.005965",
+                      "costPerRenderSecUSD": "0.000057937427578215",
+                      "costPerRenderSecToken": "0.011587485515643105",
+                      "costPerRenderSecSpark": "0.011587485515643105",
+                      "costPerRenderSecSogni": "0.009712896492575947",
+                      "network": "fast",
+                      "networkCostMultiplier": "1"
+                    },
+                    "quote": {
+                      "model": {
+                        "weight": "3.650057937427578215",
+                        "secPerStep": "26.25",
+                        "secPerPreview": "0",
+                        "secForCN": "0"
+                      },
+                      "job": {
+                        "costInRenderSec": "315",
+                        "costInUSD": "0.018250289687137725",
+                        "costInToken": "3.650057937427578075",
+                        "costInSpark": "3.650057937427578075",
+                        "costInSogni": "3.059562395161423305",
+                        "calculatedStepCount": 8
+                      },
+                      "project": {
+                        "costInRenderSec": "315",
+                        "costInUSD": "0.018250289687137725",
+                        "costInToken": "3.650057937427578075",
+                        "costInSpark": "3.650057937427578075",
+                        "costInSogni": "3.059562395161423305"
+                      }
+                    }
+                  },
+                  "costActual": {
+                    "costInRenderSec": "315",
+                    "costInUSD": "0.018250289687137725",
+                    "costInToken": "3.650057937427578075",
+                    "costInSpark": "3.650057937427578075",
+                    "costInSogni": "3.059562395161423305"
+                  },
+                  "completedWorkerJobs": [
+                    {
+                      "id": "24E4922F-DA92-444A-B7FC-F2D33463B16C-0",
+                      "SID": "44815163-1",
+                      "network": "fast",
+                      "costActual": {
+                        "costInRenderSec": "315",
+                        "costInUSD": "0.018250289687137725",
+                        "costInToken": "3.650057937427578075",
+                        "costInSpark": "3.650057937427578075",
+                        "costInSogni": "3.059562395161423305"
+                      }
+                    }
+                  ]
+                },
+                "settlement": {
+                  "status": "project-cost-actual-available",
+                  "source": "sogni-project",
+                  "tokenType": "spark"
+                }
+              }
+            },
+            "artifacts": [
+              {
+                "id": "art_wf_durable_workflow_694778b4-8b12-46fc-9146-69f2da2a7f61_seat-badge-sheet-v3_1",
+                "kind": "image",
+                "url": "https://media.sogni.ai/2026-12-30/24E4922F-DA92-444A-B7FC-F2D33463B16C/complete-4D8EBC40-3AC6-425D-8E16-9274F58DF2CB.png?verify=1798588800-2WIBStl9sB1PHG7bSAfYVwJBE6A55xgOIpJymYJipQ0",
+                "mimeType": "image/png",
+                "width": 1536,
+                "height": 1024,
+                "toolName": "generate_image",
+                "stepId": "seat-badge-sheet-v3",
+                "metadata": {
+                  "modelId": "krea2_turbo_fp8_scaled",
+                  "projectId": "24E4922F-DA92-444A-B7FC-F2D33463B16C"
+                }
+              }
+            ],
+            "idempotencyKey": "wf_durable_workflow_694778b4-8b12-46fc-9146-69f2da2a7f61:seat-badge-sheet-v3:v1",
+            "retry": {
+              "count": 0,
+              "classification": "none"
+            },
+            "timestamps": {
+              "createdAt": "2026-12-30T12:29:41.748Z",
+              "updatedAt": "2026-12-30T12:29:41.748Z",
+              "completedAt": "2026-12-30T12:29:41.748Z"
+            }
+          },
+          "events": [
+            {
+              "id": "evt_seat-badge-sheet-v3_started",
+              "workflowId": "wf_durable_workflow_694778b4-8b12-46fc-9146-69f2da2a7f61",
+              "sequence": 0,
+              "timestamp": "2026-12-30T12:29:41.748Z",
+              "type": "step_started",
+              "status": "running",
+              "message": "Executing generate_image",
+              "data": {
+                "stepId": "seat-badge-sheet-v3",
+                "toolName": "generate_image"
+              }
+            },
+            {
+              "id": "evt_seat-badge-sheet-v3_completed",
+              "workflowId": "wf_durable_workflow_694778b4-8b12-46fc-9146-69f2da2a7f61",
+              "sequence": 1,
+              "timestamp": "2026-12-30T12:29:41.748Z",
+              "type": "step_completed",
+              "status": "completed",
+              "message": "Completed generate_image",
+              "data": {
+                "stepId": "seat-badge-sheet-v3",
+                "toolName": "generate_image",
+                "artifactIds": [
+                  "art_wf_durable_workflow_694778b4-8b12-46fc-9146-69f2da2a7f61_seat-badge-sheet-v3_1"
+                ],
+                "billingPreview": {
+                  "authority": "sogni-api",
+                  "status": "available",
+                  "source": "sdk-estimate-cost",
+                  "requested": {
+                    "model": "krea2_turbo_fp8_scaled",
+                    "imageCount": 1,
+                    "stepCount": 20,
+                    "previewCount": 0,
+                    "cnEnabled": false,
+                    "tokenType": "spark",
+                    "network": "fast",
+                    "guidance": 0,
+                    "contextImages": 0,
+                    "width": 1536,
+                    "height": 1024
+                  },
+                  "quote": {
+                    "token": "5.475086906141367",
+                    "usd": "0.027375434530706587"
+                  }
+                },
+                "billingActual": {
+                  "authority": "sogni-api",
+                  "status": "available",
+                  "projectId": "24E4922F-DA92-444A-B7FC-F2D33463B16C",
+                  "project": {
+                    "source": "sogni-project",
+                    "projectId": "24E4922F-DA92-444A-B7FC-F2D33463B16C",
+                    "projectSID": 44815163,
+                    "status": "completed",
+                    "reason": "allJobsCompleted",
+                    "network": "fast",
+                    "tokenType": "spark",
+                    "costEstimate": {
+                      "rate": {
+                        "costPerBaseHQRenderInUSD": "0.005",
+                        "marketUSDPriceSogni": "0.005965",
+                        "costPerRenderSecUSD": "0.000057937427578215",
+                        "costPerRenderSecToken": "0.011587485515643105",
+                        "costPerRenderSecSpark": "0.011587485515643105",
+                        "costPerRenderSecSogni": "0.009712896492575947",
+                        "network": "fast",
+                        "networkCostMultiplier": "1"
+                      },
+                      "quote": {
+                        "model": {
+                          "weight": "3.650057937427578215",
+                          "secPerStep": "26.25",
+                          "secPerPreview": "0",
+                          "secForCN": "0"
+                        },
+                        "job": {
+                          "costInRenderSec": "315",
+                          "costInUSD": "0.018250289687137725",
+                          "costInToken": "3.650057937427578075",
+                          "costInSpark": "3.650057937427578075",
+                          "costInSogni": "3.059562395161423305",
+                          "calculatedStepCount": 8
+                        },
+                        "project": {
+                          "costInRenderSec": "315",
+                          "costInUSD": "0.018250289687137725",
+                          "costInToken": "3.650057937427578075",
+                          "costInSpark": "3.650057937427578075",
+                          "costInSogni": "3.059562395161423305"
+                        }
+                      }
+                    },
+                    "costActual": {
+                      "costInRenderSec": "315",
+                      "costInUSD": "0.018250289687137725",
+                      "costInToken": "3.650057937427578075",
+                      "costInSpark": "3.650057937427578075",
+                      "costInSogni": "3.059562395161423305"
+                    },
+                    "completedWorkerJobs": [
+                      {
+                        "id": "24E4922F-DA92-444A-B7FC-F2D33463B16C-0",
+                        "SID": "44815163-1",
+                        "network": "fast",
+                        "costActual": {
+                          "costInRenderSec": "315",
+                          "costInUSD": "0.018250289687137725",
+                          "costInToken": "3.650057937427578075",
+                          "costInSpark": "3.650057937427578075",
+                          "costInSogni": "3.059562395161423305"
+                        }
+                      }
+                    ]
+                  },
+                  "settlement": {
+                    "status": "project-cost-actual-available",
+                    "source": "sogni-project",
+                    "tokenType": "spark"
+                  }
+                }
+              }
+            }
+          ],
+          "artifacts": [
+            {
+              "id": "art_wf_durable_workflow_694778b4-8b12-46fc-9146-69f2da2a7f61_seat-badge-sheet-v3_1",
+              "kind": "image",
+              "url": "https://media.sogni.ai/2026-12-30/24E4922F-DA92-444A-B7FC-F2D33463B16C/complete-4D8EBC40-3AC6-425D-8E16-9274F58DF2CB.png?verify=1798588800-2WIBStl9sB1PHG7bSAfYVwJBE6A55xgOIpJymYJipQ0",
+              "mimeType": "image/png",
+              "width": 1536,
+              "height": 1024,
+              "toolName": "generate_image",
+              "stepId": "seat-badge-sheet-v3",
+              "metadata": {
+                "modelId": "krea2_turbo_fp8_scaled",
+                "projectId": "24E4922F-DA92-444A-B7FC-F2D33463B16C"
+              }
+            }
+          ],
+          "billingPreview": {
+            "authority": "sogni-api",
+            "estimate": {
+              "costClass": "image.standard",
+              "unit": "image",
+              "quantity": 1
+            },
+            "preview": {
+              "authority": "sogni-api",
+              "status": "available",
+              "source": "sdk-estimate-cost",
+              "requested": {
+                "model": "krea2_turbo_fp8_scaled",
+                "imageCount": 1,
+                "stepCount": 20,
+                "previewCount": 0,
+                "cnEnabled": false,
+                "tokenType": "spark",
+                "network": "fast",
+                "guidance": 0,
+                "contextImages": 0,
+                "width": 1536,
+                "height": 1024
+              },
+              "quote": {
+                "token": "5.475086906141367",
+                "usd": "0.027375434530706587"
+              }
+            },
+            "actual": {
+              "authority": "sogni-api",
+              "status": "available",
+              "projectId": "24E4922F-DA92-444A-B7FC-F2D33463B16C",
+              "project": {
+                "source": "sogni-project",
+                "projectId": "24E4922F-DA92-444A-B7FC-F2D33463B16C",
+                "projectSID": 44815163,
+                "status": "completed",
+                "reason": "allJobsCompleted",
+                "network": "fast",
+                "tokenType": "spark",
+                "costEstimate": {
+                  "rate": {
+                    "costPerBaseHQRenderInUSD": "0.005",
+                    "marketUSDPriceSogni": "0.005965",
+                    "costPerRenderSecUSD": "0.000057937427578215",
+                    "costPerRenderSecToken": "0.011587485515643105",
+                    "costPerRenderSecSpark": "0.011587485515643105",
+                    "costPerRenderSecSogni": "0.009712896492575947",
+                    "network": "fast",
+                    "networkCostMultiplier": "1"
+                  },
+                  "quote": {
+                    "model": {
+                      "weight": "3.650057937427578215",
+                      "secPerStep": "26.25",
+                      "secPerPreview": "0",
+                      "secForCN": "0"
+                    },
+                    "job": {
+                      "costInRenderSec": "315",
+                      "costInUSD": "0.018250289687137725",
+                      "costInToken": "3.650057937427578075",
+                      "costInSpark": "3.650057937427578075",
+                      "costInSogni": "3.059562395161423305",
+                      "calculatedStepCount": 8
+                    },
+                    "project": {
+                      "costInRenderSec": "315",
+                      "costInUSD": "0.018250289687137725",
+                      "costInToken": "3.650057937427578075",
+                      "costInSpark": "3.650057937427578075",
+                      "costInSogni": "3.059562395161423305"
+                    }
+                  }
+                },
+                "costActual": {
+                  "costInRenderSec": "315",
+                  "costInUSD": "0.018250289687137725",
+                  "costInToken": "3.650057937427578075",
+                  "costInSpark": "3.650057937427578075",
+                  "costInSogni": "3.059562395161423305"
+                },
+                "completedWorkerJobs": [
+                  {
+                    "id": "24E4922F-DA92-444A-B7FC-F2D33463B16C-0",
+                    "SID": "44815163-1",
+                    "network": "fast",
+                    "costActual": {
+                      "costInRenderSec": "315",
+                      "costInUSD": "0.018250289687137725",
+                      "costInToken": "3.650057937427578075",
+                      "costInSpark": "3.650057937427578075",
+                      "costInSogni": "3.059562395161423305"
+                    }
+                  }
+                ]
+              },
+              "settlement": {
+                "status": "project-cost-actual-available",
+                "source": "sogni-project",
+                "tokenType": "spark"
+              }
+            }
+          }
+        }
+      },
+      "checkpointed": true
+    }
+  ],
+  "billingPreview": {
+    "authority": "sogni-api",
+    "estimate": {
+      "costClass": "image.standard",
+      "unit": "image",
+      "quantity": 1
+    },
+    "preview": {
+      "authority": "sogni-api",
+      "status": "available",
+      "source": "sdk-estimate-cost",
+      "requested": {
+        "model": "krea2_turbo_fp8_scaled",
+        "imageCount": 1,
+        "stepCount": 20,
+        "previewCount": 0,
+        "cnEnabled": false,
+        "tokenType": "spark",
+        "network": "fast",
+        "guidance": 0,
+        "contextImages": 0,
+        "width": 1536,
+        "height": 1024
+      },
+      "quote": {
+        "token": "5.475086906141367",
+        "usd": "0.027375434530706587"
+      }
+    },
+    "actual": {
+      "authority": "sogni-api",
+      "status": "available",
+      "projectId": "24E4922F-DA92-444A-B7FC-F2D33463B16C",
+      "project": {
+        "source": "sogni-project",
+        "projectId": "24E4922F-DA92-444A-B7FC-F2D33463B16C",
+        "projectSID": 44815163,
+        "status": "completed",
+        "reason": "allJobsCompleted",
+        "network": "fast",
+        "tokenType": "spark",
+        "costEstimate": {
+          "rate": {
+            "costPerBaseHQRenderInUSD": "0.005",
+            "marketUSDPriceSogni": "0.005965",
+            "costPerRenderSecUSD": "0.000057937427578215",
+            "costPerRenderSecToken": "0.011587485515643105",
+            "costPerRenderSecSpark": "0.011587485515643105",
+            "costPerRenderSecSogni": "0.009712896492575947",
+            "network": "fast",
+            "networkCostMultiplier": "1"
+          },
+          "quote": {
+            "model": {
+              "weight": "3.650057937427578215",
+              "secPerStep": "26.25",
+              "secPerPreview": "0",
+              "secForCN": "0"
+            },
+            "job": {
+              "costInRenderSec": "315",
+              "costInUSD": "0.018250289687137725",
+              "costInToken": "3.650057937427578075",
+              "costInSpark": "3.650057937427578075",
+              "costInSogni": "3.059562395161423305",
+              "calculatedStepCount": 8
+            },
+            "project": {
+              "costInRenderSec": "315",
+              "costInUSD": "0.018250289687137725",
+              "costInToken": "3.650057937427578075",
+              "costInSpark": "3.650057937427578075",
+              "costInSogni": "3.059562395161423305"
+            }
+          }
+        },
+        "costActual": {
+          "costInRenderSec": "315",
+          "costInUSD": "0.018250289687137725",
+          "costInToken": "3.650057937427578075",
+          "costInSpark": "3.650057937427578075",
+          "costInSogni": "3.059562395161423305"
+        },
+        "completedWorkerJobs": [
+          {
+            "id": "24E4922F-DA92-444A-B7FC-F2D33463B16C-0",
+            "SID": "44815163-1",
+            "network": "fast",
+            "costActual": {
+              "costInRenderSec": "315",
+              "costInUSD": "0.018250289687137725",
+              "costInToken": "3.650057937427578075",
+              "costInSpark": "3.650057937427578075",
+              "costInSogni": "3.059562395161423305"
+            }
+          }
+        ]
+      },
+      "settlement": {
+        "status": "project-cost-actual-available",
+        "source": "sogni-project",
+        "tokenType": "spark"
+      }
+    }
+  },
+  "quality": {
+    "postflightAudits": [
+      {
+        "id": "audit_wf_durable_workflow_694778b4-8b12-46fc-9146-69f2da2a7f61_seat-badge-sheet-v3_0",
+        "workflowId": "wf_durable_workflow_694778b4-8b12-46fc-9146-69f2da2a7f61",
+        "stepId": "seat-badge-sheet-v3",
+        "timestamp": "2026-12-30T12:29:41.757Z",
+        "ok": true,
+        "expectedCount": 1,
+        "producedCount": 1,
+        "fatalIssues": [],
+        "minorIssues": [],
+        "warnings": [
+          "audit_rules_applied:1/1"
+        ]
+      }
+    ]
+  }
+}

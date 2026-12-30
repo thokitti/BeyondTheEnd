@@ -41,7 +41,7 @@ function resetGameHost(): void {
   hint.id = "hint";
   const inspectKey = formatBindCode(getBinding("inspectCard"));
   const selectKey = formatBindCode(getBinding("multiSelect"));
-  hint.textContent = `Scroll to zoom · Right-drag empty mat to pan · Mouse at window edge pans · Drag empty mat to select · Hold ${selectKey} and click to add cards · Drag a selection to move the group · Drop snaps to a cell · Drop on a stack to pile · Double-click a stack to cycle cards · Click a card to flip · Hold a card to lift, then drag · Click the kit mark by a character name to open · Drag a kit item out to the mat · Hold ${inspectKey} and hover a card to inspect · Space pause · Esc / Menu`;
+  hint.textContent = `Scroll to zoom · Right-drag empty mat to pan · Mouse at window edge pans · Drag empty mat to select · Hold ${selectKey} and click to add cards · Drag a selection to move the group · Drop snaps to a cell · Drop on a stack to pile · Double-click a stack to cycle cards · Click a card to flip · Hold a card to lift, then drag · Click the kit mark by a character name to open · Hover a production card to see worker seats and resource direction · Click the seat mark on a production card to set in and out fields · Drag a kit item out to the mat · Hold ${inspectKey} and hover a card to inspect · Space pause · Esc / Menu`;
   game.appendChild(hint);
 }
 

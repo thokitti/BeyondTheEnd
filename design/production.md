@@ -5,7 +5,7 @@ Parent: [overview.md](overview.md) · Loop rules: [gameplay.md](gameplay.md)
 How goods move, what is a Resource vs an Item, quality, and early chains.  
 Archive: `Old/production-chain-design/`, `Old/production-chain-breakdown/` — reference only.
 
-**Steering line:** People, buildings, and Items on the mat; bulk as stackable cards and storage; equipped gear can nest in a person. Farming uses **Field** and **Pasture**, each with up to **9** nested production cards — [cards/location.md](cards/location.md#nested). Blueprints: [technology.md](technology.md). Stacks, seats, carts: [logistics.md](logistics.md).
+**Steering line:** People, buildings, and Items on the mat; bulk as stackable cards and storage; equipped gear can nest in a person. Farming uses **Field** and **Pasture**, each with up to **9** nested production cards — [cards/location.md](cards/location.md#nested). Blueprints: [blueprints.md](blueprints.md). Stacks, seats, carts: [logistics.md](logistics.md).
 
 ---
 
@@ -15,7 +15,7 @@ Archive: `Old/production-chain-design/`, `Old/production-chain-breakdown/` — r
 - Named [characters](cards/character.md) are scarce staffing.
 - **Bulk goods** = stackable cards (stack cap starts at **3**, up to **6**) and typed storage. HUD may show totals. **Items** = gear cards. **Local** = neighbor-only flows.
 - Progression: day-one apples and bats, not ICBMs; deeper board setup → better quality. The camp stays a **mix** of crude and recovered work.
-- Constructed **buildings are Location cards**. They enter play by finishing scarce blueprints, not a build menu — [technology.md](technology.md).
+- Constructed **buildings are Location cards**. They enter play by finishing scarce blueprints, not a build menu — [blueprints.md](blueprints.md).
 - **Scavenge world:** unique cards stay few. Scale-up adds diverse benches and storage, not eight smithies — [logistics.md](logistics.md).
 
 ---
@@ -227,7 +227,7 @@ Exact damage / armor / efficiency tables stay open for playtest.
 **External** Locations = claim/pick / explore (Rural, Suburbs, City, Forest, Mine…).  
 **Buildings** = finish a blueprint, spend bulk goods, place a Location card on the grid (Field, Pasture, Granary, Workshop, Generator, …).
 
-No traditional build menu. Unlocks come from recovered plans + people engineering them — [technology.md](technology.md). Leader capacity still limits how much board you can run. Exact costs TBD.
+No traditional build menu. Unlocks come from recovered plans + people engineering them — [blueprints.md](blueprints.md). Leader capacity still limits how much board you can run. Smelter plan: **Iron bar ×10** and **Wood ×5** — [blueprints.md](blueprints.md#21-smelter). Other build costs TBD.
 
 Early useful order (working, once plans exist): **Granary / Storage** → **Field** → **Pasture** when animals and feed exist → **Workshop** / **Cook** → **Generator**. Mine is an external harvest site, claimed or encountered.
 
@@ -272,13 +272,14 @@ Ideas we like; not required for first playable loop. Hand/staging rules that sup
 
 ### Blueprints: finish vs sell
 
-Canon path: [technology.md](technology.md).
+Canon path: [blueprints.md](blueprints.md).
 
 - Finding a blueprint → usually **hand** → **engineer**  
-- Knowledge is **permanent**; you do not forget tracers because you traded the paper  
-- **Spare** blueprint card after finish → can **sell** to neighbors / wanderers  
-- Instance spares (extra cow, spare Item) → sell or keep; they are not finished knowledge
-- Engineered recipes can live on Workshops once the colony knows them
+- Working reuse: uses = tier, linear. Each finish spends 1 use and makes a new card — [blueprints.md](blueprints.md)  
+- Easy plans work on the board. Some plans need a Workshop  
+- Output level = average level of the characters who worked the job  
+- **Spare** uses or a spent paper may still be sellable later  
+- Instance spares (extra cow, spare Item) → sell or keep
 
 ### Neighbors & trade
 
@@ -294,7 +295,7 @@ Canon path: [technology.md](technology.md).
 - **Parts**, Chemicals, richer roster unlocked by buildings  
 - **Vehicles** + expedition Locations as adjacency hubs; cart / pickup as transporter — [logistics.md](logistics.md)
 - Endgame tribe **~20–40** people, expedition spares, multi-ending landmarks — [ip.md](ip.md)  
-- Engineering / unlocks: [technology.md](technology.md) · catalog [blueprints.md](blueprints.md)
+- Blueprints, engineering, unlocks: [blueprints.md](blueprints.md)
 - Cook/Bakery food line: recipes that change feed value, rot timer, and quality  
 
 ---
@@ -320,7 +321,7 @@ Canon path: [technology.md](technology.md).
 - Logistics opens: [logistics.md](logistics.md#open)
 - Ammunition craft timing; Parts / Chem entry point — [cards/item.md](cards/item.md#12-ammunition)  
 - Board-then-equip vs spawn-in-slot for crafted Items  
-- Blueprint engineering details — [technology.md](technology.md#open)  
+- Blueprint engineering details — [blueprints.md](blueprints.md#open)  
 - Quality formula `step` and the damage / armor / efficiency tables  
 - Neighbor standing meter vs discrete friendly/hostile tags  
 - Whether selling a blueprint gives the buyer knowledge only as flavor or a real rival buff  
@@ -329,4 +330,4 @@ Canon path: [technology.md](technology.md).
 
 ## Related
 
-- [gameplay.md](gameplay.md) · [logistics.md](logistics.md) · [technology.md](technology.md) · [blueprints.md](blueprints.md) · [gui.md](gui.md) · [ip.md](ip.md) · [cards/location.md](cards/location.md) · [cards/item.md](cards/item.md) · [cards/character.md](cards/character.md) · [cards/event.md](cards/event.md)
+- [gameplay.md](gameplay.md) · [logistics.md](logistics.md) · [blueprints.md](blueprints.md) · [gui.md](gui.md) · [ip.md](ip.md) · [cards/location.md](cards/location.md) · [cards/item.md](cards/item.md) · [cards/character.md](cards/character.md) · [cards/event.md](cards/event.md)

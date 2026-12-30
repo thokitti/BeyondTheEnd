@@ -1,0 +1,1312 @@
+{
+  "workflowId": "wf_durable_workflow_d9896772-dbaa-4ff8-97a9-7cf2d158bae1",
+  "title": "BTE seat badge masters v1 edit",
+  "ownerAddressSID": 304839,
+  "ownerWalletAddress": "0x67DaafeDe4d0b92fc01302Ba9B20fe8Aa9BbeA62",
+  "idempotencyKey": "bte-seat-badge-masters-v1-edit-1",
+  "appSource": "beyond-the-end-art-pipe",
+  "safeContentFilter": true,
+  "billingMode": "subscription",
+  "agentTelemetry": {
+    "appSource": "unknown",
+    "interactionKind": "unknown",
+    "workloadKind": "unknown",
+    "agentFramework": "unknown",
+    "agentSurface": "unknown",
+    "executionMode": "unknown",
+    "operationScope": "top_level",
+    "operationId": "wf_durable_workflow_d9896772-dbaa-4ff8-97a9-7cf2d158bae1",
+    "rootOperationId": "wf_durable_workflow_d9896772-dbaa-4ff8-97a9-7cf2d158bae1",
+    "costOwnership": "derived"
+  },
+  "llmAttribution": {
+    "authMethod": "api_key",
+    "apiKeyFingerprint": "75a8d0ca29befeac",
+    "apiKeyId": "82cd42be-d31e-4be6-88c2-a270f07e09b2"
+  },
+  "status": "completed",
+  "input": {
+    "title": "BTE seat badge masters v1 edit",
+    "mediaReferences": [
+      {
+        "kind": "image",
+        "url": "https://media-input.sogni.ai/2026-12-30/bte-seat-masters-v1-72bc220e-f/referenceImage.png?verify=1798588800-ipp0wnpTSTboHe3FQx9hmv38rbHyBtHWJLjd2vld9zA"
+      }
+    ],
+    "steps": [
+      {
+        "id": "seat-badge-masters-v1-edit",
+        "toolName": "edit_image",
+        "arguments": {
+          "prompt": "Edit this exact sheet. Keep the same flat white icon style, same even chroma green background, same circle thickness, and the same sharp triangular arrowhead. Do not invent C-shaped arrows or open clips. Output four separate white marks in one row, evenly spaced, with wide empty green gaps. 1. Keep the leftmost mark exactly: a closed white ring-circle with a sharp triangular arrowhead on the right, empty green interior, no icon inside. 2. Only the crate drawing from the second badge, same crate shape, with no circle around it. Size the crate so it would fit inside the first circle. 3. Only the person bust from the fourth badge, same person shape, with no circle around it. Size the person so it would fit inside the first circle. 4. Only a simple white diagonal slash, no circle around it, sized to fit inside the first circle. Every mark is pure flat white. Same stroke weight. No gray, no shading, no text, no labels, no extra objects.",
+          "model": "qwen_image_edit_2511_fp8_lightning",
+          "sourceImageIndex": -1,
+          "width": 1536,
+          "height": 1024,
+          "outputFormat": "png"
+        }
+      }
+    ],
+    "assetManifest": {
+      "assets": [],
+      "next_index": 1,
+      "updated_at": "2026-12-30T13:39:42.121Z"
+    }
+  },
+  "plan": {
+    "workflowId": "wf_durable_workflow_d9896772-dbaa-4ff8-97a9-7cf2d158bae1",
+    "status": "completed",
+    "backbone": {
+      "schemaVersion": "2026-07-18.1",
+      "modelKnowledgeVersion": "2026-07-18.1",
+      "routingPolicyVersion": "2026-04-27.1"
+    },
+    "title": "BTE seat badge masters v1 edit",
+    "input": {
+      "title": "BTE seat badge masters v1 edit",
+      "mediaReferences": [
+        {
+          "kind": "image",
+          "url": "https://media-input.sogni.ai/2026-12-30/bte-seat-masters-v1-72bc220e-f/referenceImage.png?verify=1798588800-ipp0wnpTSTboHe3FQx9hmv38rbHyBtHWJLjd2vld9zA"
+        }
+      ],
+      "steps": [
+        {
+          "id": "seat-badge-masters-v1-edit",
+          "toolName": "edit_image",
+          "arguments": {
+            "prompt": "Edit this exact sheet. Keep the same flat white icon style, same even chroma green background, same circle thickness, and the same sharp triangular arrowhead. Do not invent C-shaped arrows or open clips. Output four separate white marks in one row, evenly spaced, with wide empty green gaps. 1. Keep the leftmost mark exactly: a closed white ring-circle with a sharp triangular arrowhead on the right, empty green interior, no icon inside. 2. Only the crate drawing from the second badge, same crate shape, with no circle around it. Size the crate so it would fit inside the first circle. 3. Only the person bust from the fourth badge, same person shape, with no circle around it. Size the person so it would fit inside the first circle. 4. Only a simple white diagonal slash, no circle around it, sized to fit inside the first circle. Every mark is pure flat white. Same stroke weight. No gray, no shading, no text, no labels, no extra objects.",
+            "model": "qwen_image_edit_2511_fp8_lightning",
+            "sourceImageIndex": -1,
+            "width": 1536,
+            "height": 1024,
+            "outputFormat": "png"
+          }
+        }
+      ],
+      "assetManifest": {
+        "assets": [],
+        "next_index": 1,
+        "updated_at": "2026-12-30T13:39:42.121Z"
+      }
+    },
+    "steps": [
+      {
+        "id": "seat-badge-masters-v1-edit",
+        "sequence": 0,
+        "toolName": "edit_image",
+        "arguments": {
+          "prompt": "Edit this exact sheet. Keep the same flat white icon style, same even chroma green background, same circle thickness, and the same sharp triangular arrowhead. Do not invent C-shaped arrows or open clips. Output four separate white marks in one row, evenly spaced, with wide empty green gaps. 1. Keep the leftmost mark exactly: a closed white ring-circle with a sharp triangular arrowhead on the right, empty green interior, no icon inside. 2. Only the crate drawing from the second badge, same crate shape, with no circle around it. Size the crate so it would fit inside the first circle. 3. Only the person bust from the fourth badge, same person shape, with no circle around it. Size the person so it would fit inside the first circle. 4. Only a simple white diagonal slash, no circle around it, sized to fit inside the first circle. Every mark is pure flat white. Same stroke weight. No gray, no shading, no text, no labels, no extra objects.",
+          "model": "qwen-lightning",
+          "sourceImageIndex": -1,
+          "width": 1536,
+          "height": 1024,
+          "outputFormat": "png"
+        }
+      }
+    ],
+    "events": [
+      {
+        "id": "evt_seat-badge-masters-v1-edit_started",
+        "workflowId": "wf_durable_workflow_d9896772-dbaa-4ff8-97a9-7cf2d158bae1",
+        "sequence": 0,
+        "timestamp": "2026-12-30T13:40:55.828Z",
+        "type": "step_started",
+        "status": "running",
+        "message": "Executing edit_image",
+        "data": {
+          "stepId": "seat-badge-masters-v1-edit",
+          "toolName": "edit_image"
+        }
+      },
+      {
+        "id": "evt_seat-badge-masters-v1-edit_completed",
+        "workflowId": "wf_durable_workflow_d9896772-dbaa-4ff8-97a9-7cf2d158bae1",
+        "sequence": 1,
+        "timestamp": "2026-12-30T13:40:55.828Z",
+        "type": "step_completed",
+        "status": "completed",
+        "message": "Completed edit_image",
+        "data": {
+          "stepId": "seat-badge-masters-v1-edit",
+          "toolName": "edit_image",
+          "artifactIds": [
+            "art_wf_durable_workflow_d9896772-dbaa-4ff8-97a9-7cf2d158bae1_seat-badge-masters-v1-edit_1"
+          ],
+          "billingPreview": {
+            "authority": "sogni-api",
+            "status": "available",
+            "source": "sdk-estimate-cost",
+            "requested": {
+              "model": "qwen_image_edit_2511_fp8_lightning",
+              "imageCount": 1,
+              "stepCount": 20,
+              "previewCount": 0,
+              "cnEnabled": false,
+              "tokenType": "spark",
+              "network": "fast",
+              "guidance": 0,
+              "contextImages": 1,
+              "width": 1536,
+              "height": 1024,
+              "outputFormat": "png"
+            },
+            "quote": {
+              "token": "11.993047508690614",
+              "usd": "0.059965237543452524"
+            }
+          },
+          "billingActual": {
+            "authority": "sogni-api",
+            "status": "available",
+            "projectId": "A9B47D6E-95F9-4D0B-B9C5-C57650A9AF37",
+            "project": {
+              "source": "sogni-project",
+              "projectId": "A9B47D6E-95F9-4D0B-B9C5-C57650A9AF37",
+              "projectSID": 44836080,
+              "status": "completed",
+              "reason": "allJobsCompleted",
+              "network": "fast",
+              "tokenType": "spark",
+              "costEstimate": {
+                "rate": {
+                  "costPerBaseHQRenderInUSD": "0.005",
+                  "marketUSDPriceSogni": "0.005987",
+                  "costPerRenderSecUSD": "0.000057937427578215",
+                  "costPerRenderSecToken": "0.011587485515643105",
+                  "costPerRenderSecSpark": "0.011587485515643105",
+                  "costPerRenderSecSogni": "0.009677205207652501",
+                  "network": "fast",
+                  "networkCostMultiplier": "1"
+                },
+                "quote": {
+                  "model": {
+                    "weight": "5.996523754345307068",
+                    "secPerStep": "44.75",
+                    "secPerPreview": "0",
+                    "secForCN": "0"
+                  },
+                  "job": {
+                    "costInRenderSec": "517.5",
+                    "costInUSD": "0.029982618771726262",
+                    "costInToken": "5.996523754345306837",
+                    "costInSpark": "5.996523754345306837",
+                    "costInSogni": "5.007953694960169267",
+                    "calculatedStepCount": 4
+                  },
+                  "project": {
+                    "costInRenderSec": "517.5",
+                    "costInUSD": "0.029982618771726262",
+                    "costInToken": "5.996523754345306837",
+                    "costInSpark": "5.996523754345306837",
+                    "costInSogni": "5.007953694960169267"
+                  }
+                }
+              },
+              "costActual": {
+                "costInRenderSec": "517.5",
+                "costInUSD": "0.029982618771726262",
+                "costInToken": "5.996523754345306837",
+                "costInSpark": "5.996523754345306837",
+                "costInSogni": "5.007953694960169267"
+              },
+              "completedWorkerJobs": [
+                {
+                  "id": "A9B47D6E-95F9-4D0B-B9C5-C57650A9AF37-0",
+                  "SID": "44836080-1",
+                  "network": "fast",
+                  "costActual": {
+                    "costInRenderSec": "517.5",
+                    "costInUSD": "0.029982618771726262",
+                    "costInToken": "5.996523754345306837",
+                    "costInSpark": "5.996523754345306837",
+                    "costInSogni": "5.007953694960169267"
+                  }
+                }
+              ]
+            },
+            "settlement": {
+              "status": "project-cost-actual-available",
+              "source": "sogni-project",
+              "tokenType": "spark"
+            }
+          }
+        }
+      }
+    ],
+    "artifacts": [
+      {
+        "id": "art_wf_durable_workflow_d9896772-dbaa-4ff8-97a9-7cf2d158bae1_seat-badge-masters-v1-edit_1",
+        "kind": "image",
+        "url": "https://media.sogni.ai/2026-12-30/A9B47D6E-95F9-4D0B-B9C5-C57650A9AF37/complete-44B3FE03-9C3D-4FEA-9EEB-AD3EB9390A6A.png?verify=1798588800-FKlHdvUiuxLl8nST9vUuTd1vO7TWAfq3SaqCbHyTQHA",
+        "mimeType": "image/png",
+        "width": 1536,
+        "height": 1024,
+        "toolName": "edit_image",
+        "stepId": "seat-badge-masters-v1-edit",
+        "metadata": {
+          "modelId": "qwen_image_edit_2511_fp8_lightning",
+          "projectId": "A9B47D6E-95F9-4D0B-B9C5-C57650A9AF37"
+        }
+      }
+    ],
+    "timestamps": {
+      "createdAt": "2026-12-30T13:39:42.115Z",
+      "updatedAt": "2026-12-30T13:40:55.851Z",
+      "completedAt": "2026-12-30T13:40:55.843Z"
+    },
+    "quality": {
+      "postflightAudits": [
+        {
+          "id": "audit_wf_durable_workflow_d9896772-dbaa-4ff8-97a9-7cf2d158bae1_seat-badge-masters-v1-edit_0",
+          "workflowId": "wf_durable_workflow_d9896772-dbaa-4ff8-97a9-7cf2d158bae1",
+          "stepId": "seat-badge-masters-v1-edit",
+          "timestamp": "2026-12-30T13:40:55.836Z",
+          "ok": true,
+          "expectedCount": 1,
+          "producedCount": 1,
+          "fatalIssues": [],
+          "minorIssues": [],
+          "warnings": [
+            "audit_rules_applied:1/1"
+          ]
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "seat-badge-masters-v1-edit",
+      "workflowId": "wf_durable_workflow_d9896772-dbaa-4ff8-97a9-7cf2d158bae1",
+      "sequence": 0,
+      "status": "completed",
+      "backbone": {
+        "schemaVersion": "2026-07-18.1",
+        "modelKnowledgeVersion": "2026-07-18.1",
+        "routingPolicyVersion": "2026-04-27.1"
+      },
+      "implementation": {
+        "runtime": "sogni-api",
+        "version": "84bc41ab6a54-20261230T123400Z"
+      },
+      "tool": {
+        "name": "edit_image",
+        "schemaVersion": "2026-07-18.1"
+      },
+      "input": {
+        "arguments": {
+          "prompt": "Edit this exact sheet. Keep the same flat white icon style, same even chroma green background, same circle thickness, and the same sharp triangular arrowhead. Do not invent C-shaped arrows or open clips. Output four separate white marks in one row, evenly spaced, with wide empty green gaps. 1. Keep the leftmost mark exactly: a closed white ring-circle with a sharp triangular arrowhead on the right, empty green interior, no icon inside. 2. Only the crate drawing from the second badge, same crate shape, with no circle around it. Size the crate so it would fit inside the first circle. 3. Only the person bust from the fourth badge, same person shape, with no circle around it. Size the person so it would fit inside the first circle. 4. Only a simple white diagonal slash, no circle around it, sized to fit inside the first circle. Every mark is pure flat white. Same stroke weight. No gray, no shading, no text, no labels, no extra objects.",
+          "model": "qwen-lightning",
+          "sourceImageIndex": -1,
+          "width": 1536,
+          "height": 1024,
+          "outputFormat": "png"
+        },
+        "normalizedArguments": {
+          "prompt": "Edit this exact sheet. Keep the same flat white icon style, same even chroma green background, same circle thickness, and the same sharp triangular arrowhead. Do not invent C-shaped arrows or open clips. Output four separate white marks in one row, evenly spaced, with wide empty green gaps. 1. Keep the leftmost mark exactly: a closed white ring-circle with a sharp triangular arrowhead on the right, empty green interior, no icon inside. 2. Only the crate drawing from the second badge, same crate shape, with no circle around it. Size the crate so it would fit inside the first circle. 3. Only the person bust from the fourth badge, same person shape, with no circle around it. Size the person so it would fit inside the first circle. 4. Only a simple white diagonal slash, no circle around it, sized to fit inside the first circle. Every mark is pure flat white. Same stroke weight. No gray, no shading, no text, no labels, no extra objects.",
+          "model": "qwen_image_edit_2511_fp8_lightning",
+          "sourceImageIndex": -1,
+          "width": 1536,
+          "height": 1024,
+          "outputFormat": "png",
+          "numberOfMedia": 1
+        }
+      },
+      "generation": {
+        "selectedModel": "qwen_image_edit_2511_fp8_lightning",
+        "params": {
+          "type": "image",
+          "modelId": "qwen_image_edit_2511_fp8_lightning",
+          "positivePrompt": "Edit this exact sheet. Keep the same flat white icon style, same even chroma green background, same circle thickness, and the same sharp triangular arrowhead. Do not invent C-shaped arrows or open clips. Output four separate white marks in one row, evenly spaced, with wide empty green gaps. 1. Keep the leftmost mark exactly: a closed white ring-circle with a sharp triangular arrowhead on the right, empty green interior, no icon inside. 2. Only the crate drawing from the second badge, same crate shape, with no circle around it. Size the crate so it would fit inside the first circle. 3. Only the person bust from the fourth badge, same person shape, with no circle around it. Size the person so it would fit inside the first circle. 4. Only a simple white diagonal slash, no circle around it, sized to fit inside the first circle. Every mark is pure flat white. Same stroke weight. No gray, no shading, no text, no labels, no extra objects.",
+          "numberOfMedia": 1,
+          "width": 1536,
+          "height": 1024,
+          "contextImages": [
+            "[Blob]"
+          ],
+          "outputFormat": "png"
+        }
+      },
+      "routing": {
+        "selectedBy": "requested-or-fallback",
+        "reasons": [
+          "requested model \"qwen-lightning\" resolved to \"qwen_image_edit_2511_fp8_lightning\""
+        ],
+        "alternatives": [
+          {
+            "modelId": "qwen_image_edit_2511_fp8_lightning",
+            "available": true,
+            "reason": "executed model"
+          }
+        ]
+      },
+      "cost": {
+        "estimate": {
+          "costClass": "image.premium",
+          "unit": "image",
+          "quantity": 1
+        },
+        "actual": {
+          "authority": "sogni-api",
+          "status": "available",
+          "projectId": "A9B47D6E-95F9-4D0B-B9C5-C57650A9AF37",
+          "project": {
+            "source": "sogni-project",
+            "projectId": "A9B47D6E-95F9-4D0B-B9C5-C57650A9AF37",
+            "projectSID": 44836080,
+            "status": "completed",
+            "reason": "allJobsCompleted",
+            "network": "fast",
+            "tokenType": "spark",
+            "costEstimate": {
+              "rate": {
+                "costPerBaseHQRenderInUSD": "0.005",
+                "marketUSDPriceSogni": "0.005987",
+                "costPerRenderSecUSD": "0.000057937427578215",
+                "costPerRenderSecToken": "0.011587485515643105",
+                "costPerRenderSecSpark": "0.011587485515643105",
+                "costPerRenderSecSogni": "0.009677205207652501",
+                "network": "fast",
+                "networkCostMultiplier": "1"
+              },
+              "quote": {
+                "model": {
+                  "weight": "5.996523754345307068",
+                  "secPerStep": "44.75",
+                  "secPerPreview": "0",
+                  "secForCN": "0"
+                },
+                "job": {
+                  "costInRenderSec": "517.5",
+                  "costInUSD": "0.029982618771726262",
+                  "costInToken": "5.996523754345306837",
+                  "costInSpark": "5.996523754345306837",
+                  "costInSogni": "5.007953694960169267",
+                  "calculatedStepCount": 4
+                },
+                "project": {
+                  "costInRenderSec": "517.5",
+                  "costInUSD": "0.029982618771726262",
+                  "costInToken": "5.996523754345306837",
+                  "costInSpark": "5.996523754345306837",
+                  "costInSogni": "5.007953694960169267"
+                }
+              }
+            },
+            "costActual": {
+              "costInRenderSec": "517.5",
+              "costInUSD": "0.029982618771726262",
+              "costInToken": "5.996523754345306837",
+              "costInSpark": "5.996523754345306837",
+              "costInSogni": "5.007953694960169267"
+            },
+            "completedWorkerJobs": [
+              {
+                "id": "A9B47D6E-95F9-4D0B-B9C5-C57650A9AF37-0",
+                "SID": "44836080-1",
+                "network": "fast",
+                "costActual": {
+                  "costInRenderSec": "517.5",
+                  "costInUSD": "0.029982618771726262",
+                  "costInToken": "5.996523754345306837",
+                  "costInSpark": "5.996523754345306837",
+                  "costInSogni": "5.007953694960169267"
+                }
+              }
+            ]
+          },
+          "settlement": {
+            "status": "project-cost-actual-available",
+            "source": "sogni-project",
+            "tokenType": "spark"
+          }
+        }
+      },
+      "artifacts": [
+        {
+          "id": "art_wf_durable_workflow_d9896772-dbaa-4ff8-97a9-7cf2d158bae1_seat-badge-masters-v1-edit_1",
+          "kind": "image",
+          "url": "https://media.sogni.ai/2026-12-30/A9B47D6E-95F9-4D0B-B9C5-C57650A9AF37/complete-44B3FE03-9C3D-4FEA-9EEB-AD3EB9390A6A.png?verify=1798588800-FKlHdvUiuxLl8nST9vUuTd1vO7TWAfq3SaqCbHyTQHA",
+          "mimeType": "image/png",
+          "width": 1536,
+          "height": 1024,
+          "toolName": "edit_image",
+          "stepId": "seat-badge-masters-v1-edit",
+          "metadata": {
+            "modelId": "qwen_image_edit_2511_fp8_lightning",
+            "projectId": "A9B47D6E-95F9-4D0B-B9C5-C57650A9AF37"
+          }
+        }
+      ],
+      "idempotencyKey": "wf_durable_workflow_d9896772-dbaa-4ff8-97a9-7cf2d158bae1:seat-badge-masters-v1-edit:v1",
+      "retry": {
+        "count": 0,
+        "classification": "none"
+      },
+      "timestamps": {
+        "createdAt": "2026-12-30T13:40:55.828Z",
+        "updatedAt": "2026-12-30T13:40:55.828Z",
+        "completedAt": "2026-12-30T13:40:55.828Z"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt_wf_durable_workflow_d9896772-dbaa-4ff8-97a9-7cf2d158bae1_lease_lease_wf_durable_workflow_d9896772-dbaa-4ff8-97a9-7cf2d158bae1_2c5b2aeb-f6cb-473c-8647-04ad7767b881",
+      "workflowId": "wf_durable_workflow_d9896772-dbaa-4ff8-97a9-7cf2d158bae1",
+      "sequence": 0,
+      "timestamp": "2026-12-30T13:39:42.123Z",
+      "type": "workflow_progress",
+      "status": "running",
+      "message": "Workflow lease acquired by executor",
+      "data": {
+        "leaseId": "lease_wf_durable_workflow_d9896772-dbaa-4ff8-97a9-7cf2d158bae1_2c5b2aeb-f6cb-473c-8647-04ad7767b881",
+        "ownerId": "sogni-api:local:3774841",
+        "expiresAt": "2026-12-30T13:41:42.123Z",
+        "recovering": false
+      }
+    },
+    {
+      "id": "evt_seat-badge-masters-v1-edit_started",
+      "workflowId": "wf_durable_workflow_d9896772-dbaa-4ff8-97a9-7cf2d158bae1",
+      "sequence": 0,
+      "timestamp": "2026-12-30T13:40:55.828Z",
+      "type": "step_started",
+      "status": "running",
+      "message": "Executing edit_image",
+      "data": {
+        "stepId": "seat-badge-masters-v1-edit",
+        "toolName": "edit_image"
+      }
+    },
+    {
+      "id": "evt_seat-badge-masters-v1-edit_completed",
+      "workflowId": "wf_durable_workflow_d9896772-dbaa-4ff8-97a9-7cf2d158bae1",
+      "sequence": 1,
+      "timestamp": "2026-12-30T13:40:55.828Z",
+      "type": "step_completed",
+      "status": "completed",
+      "message": "Completed edit_image",
+      "data": {
+        "stepId": "seat-badge-masters-v1-edit",
+        "toolName": "edit_image",
+        "artifactIds": [
+          "art_wf_durable_workflow_d9896772-dbaa-4ff8-97a9-7cf2d158bae1_seat-badge-masters-v1-edit_1"
+        ],
+        "billingPreview": {
+          "authority": "sogni-api",
+          "status": "available",
+          "source": "sdk-estimate-cost",
+          "requested": {
+            "model": "qwen_image_edit_2511_fp8_lightning",
+            "imageCount": 1,
+            "stepCount": 20,
+            "previewCount": 0,
+            "cnEnabled": false,
+            "startingImageStrength": null,
+            "tokenType": "spark",
+            "network": "fast",
+            "guidance": 0,
+            "contextImages": 1,
+            "width": 1536,
+            "height": 1024,
+            "outputFormat": "png"
+          },
+          "quote": {
+            "token": "11.993047508690614",
+            "usd": "0.059965237543452524"
+          }
+        },
+        "billingActual": {
+          "authority": "sogni-api",
+          "status": "available",
+          "projectId": "A9B47D6E-95F9-4D0B-B9C5-C57650A9AF37",
+          "project": {
+            "source": "sogni-project",
+            "projectId": "A9B47D6E-95F9-4D0B-B9C5-C57650A9AF37",
+            "projectSID": 44836080,
+            "status": "completed",
+            "reason": "allJobsCompleted",
+            "network": "fast",
+            "tokenType": "spark",
+            "costEstimate": {
+              "rate": {
+                "costPerBaseHQRenderInUSD": "0.005",
+                "marketUSDPriceSogni": "0.005987",
+                "costPerRenderSecUSD": "0.000057937427578215",
+                "costPerRenderSecToken": "0.011587485515643105",
+                "costPerRenderSecSpark": "0.011587485515643105",
+                "costPerRenderSecSogni": "0.009677205207652501",
+                "network": "fast",
+                "networkCostMultiplier": "1"
+              },
+              "quote": {
+                "model": {
+                  "weight": "5.996523754345307068",
+                  "secPerStep": "44.75",
+                  "secPerPreview": "0",
+                  "secForCN": "0"
+                },
+                "job": {
+                  "costInRenderSec": "517.5",
+                  "costInUSD": "0.029982618771726262",
+                  "costInToken": "5.996523754345306837",
+                  "costInSpark": "5.996523754345306837",
+                  "costInSogni": "5.007953694960169267",
+                  "calculatedStepCount": 4
+                },
+                "project": {
+                  "costInRenderSec": "517.5",
+                  "costInUSD": "0.029982618771726262",
+                  "costInToken": "5.996523754345306837",
+                  "costInSpark": "5.996523754345306837",
+                  "costInSogni": "5.007953694960169267"
+                }
+              }
+            },
+            "costActual": {
+              "costInRenderSec": "517.5",
+              "costInUSD": "0.029982618771726262",
+              "costInToken": "5.996523754345306837",
+              "costInSpark": "5.996523754345306837",
+              "costInSogni": "5.007953694960169267"
+            },
+            "completedWorkerJobs": [
+              {
+                "id": "A9B47D6E-95F9-4D0B-B9C5-C57650A9AF37-0",
+                "SID": "44836080-1",
+                "network": "fast",
+                "costActual": {
+                  "costInRenderSec": "517.5",
+                  "costInUSD": "0.029982618771726262",
+                  "costInToken": "5.996523754345306837",
+                  "costInSpark": "5.996523754345306837",
+                  "costInSogni": "5.007953694960169267"
+                }
+              }
+            ]
+          },
+          "settlement": {
+            "status": "project-cost-actual-available",
+            "source": "sogni-project",
+            "tokenType": "spark"
+          }
+        }
+      }
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "art_wf_durable_workflow_d9896772-dbaa-4ff8-97a9-7cf2d158bae1_seat-badge-masters-v1-edit_1",
+      "kind": "image",
+      "url": "https://media.sogni.ai/2026-12-30/A9B47D6E-95F9-4D0B-B9C5-C57650A9AF37/complete-44B3FE03-9C3D-4FEA-9EEB-AD3EB9390A6A.png?verify=1798588800-FKlHdvUiuxLl8nST9vUuTd1vO7TWAfq3SaqCbHyTQHA",
+      "mimeType": "image/png",
+      "width": 1536,
+      "height": 1024,
+      "toolName": "edit_image",
+      "stepId": "seat-badge-masters-v1-edit",
+      "metadata": {
+        "modelId": "qwen_image_edit_2511_fp8_lightning",
+        "projectId": "A9B47D6E-95F9-4D0B-B9C5-C57650A9AF37"
+      }
+    }
+  ],
+  "billingPreviews": [
+    {
+      "id": "seat-badge-masters-v1-edit",
+      "authority": "sogni-api",
+      "estimate": {
+        "costClass": "image.premium",
+        "unit": "image",
+        "quantity": 1
+      },
+      "preview": {
+        "authority": "sogni-api",
+        "status": "available",
+        "source": "sdk-estimate-cost",
+        "requested": {
+          "model": "qwen_image_edit_2511_fp8_lightning",
+          "imageCount": 1,
+          "stepCount": 20,
+          "previewCount": 0,
+          "cnEnabled": false,
+          "startingImageStrength": null,
+          "tokenType": "spark",
+          "network": "fast",
+          "guidance": 0,
+          "contextImages": 1,
+          "width": 1536,
+          "height": 1024,
+          "outputFormat": "png"
+        },
+        "quote": {
+          "token": "11.993047508690614",
+          "usd": "0.059965237543452524"
+        }
+      },
+      "actual": {
+        "authority": "sogni-api",
+        "status": "available",
+        "projectId": "A9B47D6E-95F9-4D0B-B9C5-C57650A9AF37",
+        "project": {
+          "source": "sogni-project",
+          "projectId": "A9B47D6E-95F9-4D0B-B9C5-C57650A9AF37",
+          "projectSID": 44836080,
+          "status": "completed",
+          "reason": "allJobsCompleted",
+          "network": "fast",
+          "tokenType": "spark",
+          "costEstimate": {
+            "rate": {
+              "costPerBaseHQRenderInUSD": "0.005",
+              "marketUSDPriceSogni": "0.005987",
+              "costPerRenderSecUSD": "0.000057937427578215",
+              "costPerRenderSecToken": "0.011587485515643105",
+              "costPerRenderSecSpark": "0.011587485515643105",
+              "costPerRenderSecSogni": "0.009677205207652501",
+              "network": "fast",
+              "networkCostMultiplier": "1"
+            },
+            "quote": {
+              "model": {
+                "weight": "5.996523754345307068",
+                "secPerStep": "44.75",
+                "secPerPreview": "0",
+                "secForCN": "0"
+              },
+              "job": {
+                "costInRenderSec": "517.5",
+                "costInUSD": "0.029982618771726262",
+                "costInToken": "5.996523754345306837",
+                "costInSpark": "5.996523754345306837",
+                "costInSogni": "5.007953694960169267",
+                "calculatedStepCount": 4
+              },
+              "project": {
+                "costInRenderSec": "517.5",
+                "costInUSD": "0.029982618771726262",
+                "costInToken": "5.996523754345306837",
+                "costInSpark": "5.996523754345306837",
+                "costInSogni": "5.007953694960169267"
+              }
+            }
+          },
+          "costActual": {
+            "costInRenderSec": "517.5",
+            "costInUSD": "0.029982618771726262",
+            "costInToken": "5.996523754345306837",
+            "costInSpark": "5.996523754345306837",
+            "costInSogni": "5.007953694960169267"
+          },
+          "completedWorkerJobs": [
+            {
+              "id": "A9B47D6E-95F9-4D0B-B9C5-C57650A9AF37-0",
+              "SID": "44836080-1",
+              "network": "fast",
+              "costActual": {
+                "costInRenderSec": "517.5",
+                "costInUSD": "0.029982618771726262",
+                "costInToken": "5.996523754345306837",
+                "costInSpark": "5.996523754345306837",
+                "costInSogni": "5.007953694960169267"
+              }
+            }
+          ]
+        },
+        "settlement": {
+          "status": "project-cost-actual-available",
+          "source": "sogni-project",
+          "tokenType": "spark"
+        }
+      }
+    }
+  ],
+  "dispatchLedgerVersion": 1,
+  "createTime": 1798637982115,
+  "updateTime": 1798638055851,
+  "dispatchLedger": [
+    {
+      "entryId": "seat-badge-masters-v1-edit:1:205cf82b-2abd-45bf-936b-3f5c205a43be",
+      "toolCallId": "wf_durable_workflow_d9896772-dbaa-4ff8-97a9-7cf2d158bae1_seat-badge-masters-v1-edit",
+      "toolName": "edit_image",
+      "stepId": "seat-badge-masters-v1-edit",
+      "attempt": 1,
+      "state": "resolved",
+      "projectIds": [
+        "A9B47D6E-95F9-4D0B-B9C5-C57650A9AF37"
+      ],
+      "appSource": "beyond-the-end-art-pipe",
+      "createdAt": 1798637982272,
+      "updatedAt": 1798638055832,
+      "createStartedAt": 1798637982628,
+      "result": {
+        "content": "{\"success\":true,\"message\":\"Successfully generated 1 image using qwen_image_edit_2511_fp8_lightning. The result is already displayed to the user. Do NOT include any URLs or links in your response.\",\"mediaType\":\"image\",\"resultCount\":1,\"startIndex\":0,\"indices\":[0]}",
+        "mediaUrls": [
+          {
+            "url": "https://media.sogni.ai/2026-12-30/A9B47D6E-95F9-4D0B-B9C5-C57650A9AF37/complete-44B3FE03-9C3D-4FEA-9EEB-AD3EB9390A6A.png?verify=1798588800-FKlHdvUiuxLl8nST9vUuTd1vO7TWAfq3SaqCbHyTQHA",
+            "mediaType": "image",
+            "width": 1536,
+            "height": 1024,
+            "modelKey": "qwen-lightning",
+            "modelDisplayName": "Qwen Image Edit Lightning",
+            "toolName": "edit_image"
+          }
+        ],
+        "creativeAgent": {
+          "workflowId": "wf_durable_workflow_d9896772-dbaa-4ff8-97a9-7cf2d158bae1",
+          "status": "completed",
+          "step": {
+            "id": "seat-badge-masters-v1-edit",
+            "workflowId": "wf_durable_workflow_d9896772-dbaa-4ff8-97a9-7cf2d158bae1",
+            "sequence": 0,
+            "status": "completed",
+            "backbone": {
+              "schemaVersion": "2026-07-18.1",
+              "modelKnowledgeVersion": "2026-07-18.1",
+              "routingPolicyVersion": "2026-04-27.1"
+            },
+            "implementation": {
+              "runtime": "sogni-api",
+              "version": "84bc41ab6a54-20261230T123400Z"
+            },
+            "tool": {
+              "name": "edit_image",
+              "schemaVersion": "2026-07-18.1"
+            },
+            "input": {
+              "arguments": {
+                "prompt": "Edit this exact sheet. Keep the same flat white icon style, same even chroma green background, same circle thickness, and the same sharp triangular arrowhead. Do not invent C-shaped arrows or open clips. Output four separate white marks in one row, evenly spaced, with wide empty green gaps. 1. Keep the leftmost mark exactly: a closed white ring-circle with a sharp triangular arrowhead on the right, empty green interior, no icon inside. 2. Only the crate drawing from the second badge, same crate shape, with no circle around it. Size the crate so it would fit inside the first circle. 3. Only the person bust from the fourth badge, same person shape, with no circle around it. Size the person so it would fit inside the first circle. 4. Only a simple white diagonal slash, no circle around it, sized to fit inside the first circle. Every mark is pure flat white. Same stroke weight. No gray, no shading, no text, no labels, no extra objects.",
+                "model": "qwen-lightning",
+                "sourceImageIndex": -1,
+                "width": 1536,
+                "height": 1024,
+                "outputFormat": "png"
+              },
+              "normalizedArguments": {
+                "prompt": "Edit this exact sheet. Keep the same flat white icon style, same even chroma green background, same circle thickness, and the same sharp triangular arrowhead. Do not invent C-shaped arrows or open clips. Output four separate white marks in one row, evenly spaced, with wide empty green gaps. 1. Keep the leftmost mark exactly: a closed white ring-circle with a sharp triangular arrowhead on the right, empty green interior, no icon inside. 2. Only the crate drawing from the second badge, same crate shape, with no circle around it. Size the crate so it would fit inside the first circle. 3. Only the person bust from the fourth badge, same person shape, with no circle around it. Size the person so it would fit inside the first circle. 4. Only a simple white diagonal slash, no circle around it, sized to fit inside the first circle. Every mark is pure flat white. Same stroke weight. No gray, no shading, no text, no labels, no extra objects.",
+                "model": "qwen_image_edit_2511_fp8_lightning",
+                "sourceImageIndex": -1,
+                "width": 1536,
+                "height": 1024,
+                "outputFormat": "png",
+                "numberOfMedia": 1
+              }
+            },
+            "generation": {
+              "selectedModel": "qwen_image_edit_2511_fp8_lightning",
+              "params": {
+                "type": "image",
+                "modelId": "qwen_image_edit_2511_fp8_lightning",
+                "positivePrompt": "Edit this exact sheet. Keep the same flat white icon style, same even chroma green background, same circle thickness, and the same sharp triangular arrowhead. Do not invent C-shaped arrows or open clips. Output four separate white marks in one row, evenly spaced, with wide empty green gaps. 1. Keep the leftmost mark exactly: a closed white ring-circle with a sharp triangular arrowhead on the right, empty green interior, no icon inside. 2. Only the crate drawing from the second badge, same crate shape, with no circle around it. Size the crate so it would fit inside the first circle. 3. Only the person bust from the fourth badge, same person shape, with no circle around it. Size the person so it would fit inside the first circle. 4. Only a simple white diagonal slash, no circle around it, sized to fit inside the first circle. Every mark is pure flat white. Same stroke weight. No gray, no shading, no text, no labels, no extra objects.",
+                "numberOfMedia": 1,
+                "width": 1536,
+                "height": 1024,
+                "contextImages": [
+                  "[Blob]"
+                ],
+                "outputFormat": "png"
+              }
+            },
+            "routing": {
+              "selectedBy": "requested-or-fallback",
+              "reasons": [
+                "requested model \"qwen-lightning\" resolved to \"qwen_image_edit_2511_fp8_lightning\""
+              ],
+              "alternatives": [
+                {
+                  "modelId": "qwen_image_edit_2511_fp8_lightning",
+                  "available": true,
+                  "reason": "executed model"
+                }
+              ]
+            },
+            "cost": {
+              "estimate": {
+                "costClass": "image.premium",
+                "unit": "image",
+                "quantity": 1
+              },
+              "actual": {
+                "authority": "sogni-api",
+                "status": "available",
+                "projectId": "A9B47D6E-95F9-4D0B-B9C5-C57650A9AF37",
+                "project": {
+                  "source": "sogni-project",
+                  "projectId": "A9B47D6E-95F9-4D0B-B9C5-C57650A9AF37",
+                  "projectSID": 44836080,
+                  "status": "completed",
+                  "reason": "allJobsCompleted",
+                  "network": "fast",
+                  "tokenType": "spark",
+                  "costEstimate": {
+                    "rate": {
+                      "costPerBaseHQRenderInUSD": "0.005",
+                      "marketUSDPriceSogni": "0.005987",
+                      "costPerRenderSecUSD": "0.000057937427578215",
+                      "costPerRenderSecToken": "0.011587485515643105",
+                      "costPerRenderSecSpark": "0.011587485515643105",
+                      "costPerRenderSecSogni": "0.009677205207652501",
+                      "network": "fast",
+                      "networkCostMultiplier": "1"
+                    },
+                    "quote": {
+                      "model": {
+                        "weight": "5.996523754345307068",
+                        "secPerStep": "44.75",
+                        "secPerPreview": "0",
+                        "secForCN": "0"
+                      },
+                      "job": {
+                        "costInRenderSec": "517.5",
+                        "costInUSD": "0.029982618771726262",
+                        "costInToken": "5.996523754345306837",
+                        "costInSpark": "5.996523754345306837",
+                        "costInSogni": "5.007953694960169267",
+                        "calculatedStepCount": 4
+                      },
+                      "project": {
+                        "costInRenderSec": "517.5",
+                        "costInUSD": "0.029982618771726262",
+                        "costInToken": "5.996523754345306837",
+                        "costInSpark": "5.996523754345306837",
+                        "costInSogni": "5.007953694960169267"
+                      }
+                    }
+                  },
+                  "costActual": {
+                    "costInRenderSec": "517.5",
+                    "costInUSD": "0.029982618771726262",
+                    "costInToken": "5.996523754345306837",
+                    "costInSpark": "5.996523754345306837",
+                    "costInSogni": "5.007953694960169267"
+                  },
+                  "completedWorkerJobs": [
+                    {
+                      "id": "A9B47D6E-95F9-4D0B-B9C5-C57650A9AF37-0",
+                      "SID": "44836080-1",
+                      "network": "fast",
+                      "costActual": {
+                        "costInRenderSec": "517.5",
+                        "costInUSD": "0.029982618771726262",
+                        "costInToken": "5.996523754345306837",
+                        "costInSpark": "5.996523754345306837",
+                        "costInSogni": "5.007953694960169267"
+                      }
+                    }
+                  ]
+                },
+                "settlement": {
+                  "status": "project-cost-actual-available",
+                  "source": "sogni-project",
+                  "tokenType": "spark"
+                }
+              }
+            },
+            "artifacts": [
+              {
+                "id": "art_wf_durable_workflow_d9896772-dbaa-4ff8-97a9-7cf2d158bae1_seat-badge-masters-v1-edit_1",
+                "kind": "image",
+                "url": "https://media.sogni.ai/2026-12-30/A9B47D6E-95F9-4D0B-B9C5-C57650A9AF37/complete-44B3FE03-9C3D-4FEA-9EEB-AD3EB9390A6A.png?verify=1798588800-FKlHdvUiuxLl8nST9vUuTd1vO7TWAfq3SaqCbHyTQHA",
+                "mimeType": "image/png",
+                "width": 1536,
+                "height": 1024,
+                "toolName": "edit_image",
+                "stepId": "seat-badge-masters-v1-edit",
+                "metadata": {
+                  "modelId": "qwen_image_edit_2511_fp8_lightning",
+                  "projectId": "A9B47D6E-95F9-4D0B-B9C5-C57650A9AF37"
+                }
+              }
+            ],
+            "idempotencyKey": "wf_durable_workflow_d9896772-dbaa-4ff8-97a9-7cf2d158bae1:seat-badge-masters-v1-edit:v1",
+            "retry": {
+              "count": 0,
+              "classification": "none"
+            },
+            "timestamps": {
+              "createdAt": "2026-12-30T13:40:55.828Z",
+              "updatedAt": "2026-12-30T13:40:55.828Z",
+              "completedAt": "2026-12-30T13:40:55.828Z"
+            }
+          },
+          "events": [
+            {
+              "id": "evt_seat-badge-masters-v1-edit_started",
+              "workflowId": "wf_durable_workflow_d9896772-dbaa-4ff8-97a9-7cf2d158bae1",
+              "sequence": 0,
+              "timestamp": "2026-12-30T13:40:55.828Z",
+              "type": "step_started",
+              "status": "running",
+              "message": "Executing edit_image",
+              "data": {
+                "stepId": "seat-badge-masters-v1-edit",
+                "toolName": "edit_image"
+              }
+            },
+            {
+              "id": "evt_seat-badge-masters-v1-edit_completed",
+              "workflowId": "wf_durable_workflow_d9896772-dbaa-4ff8-97a9-7cf2d158bae1",
+              "sequence": 1,
+              "timestamp": "2026-12-30T13:40:55.828Z",
+              "type": "step_completed",
+              "status": "completed",
+              "message": "Completed edit_image",
+              "data": {
+                "stepId": "seat-badge-masters-v1-edit",
+                "toolName": "edit_image",
+                "artifactIds": [
+                  "art_wf_durable_workflow_d9896772-dbaa-4ff8-97a9-7cf2d158bae1_seat-badge-masters-v1-edit_1"
+                ],
+                "billingPreview": {
+                  "authority": "sogni-api",
+                  "status": "available",
+                  "source": "sdk-estimate-cost",
+                  "requested": {
+                    "model": "qwen_image_edit_2511_fp8_lightning",
+                    "imageCount": 1,
+                    "stepCount": 20,
+                    "previewCount": 0,
+                    "cnEnabled": false,
+                    "tokenType": "spark",
+                    "network": "fast",
+                    "guidance": 0,
+                    "contextImages": 1,
+                    "width": 1536,
+                    "height": 1024,
+                    "outputFormat": "png"
+                  },
+                  "quote": {
+                    "token": "11.993047508690614",
+                    "usd": "0.059965237543452524"
+                  }
+                },
+                "billingActual": {
+                  "authority": "sogni-api",
+                  "status": "available",
+                  "projectId": "A9B47D6E-95F9-4D0B-B9C5-C57650A9AF37",
+                  "project": {
+                    "source": "sogni-project",
+                    "projectId": "A9B47D6E-95F9-4D0B-B9C5-C57650A9AF37",
+                    "projectSID": 44836080,
+                    "status": "completed",
+                    "reason": "allJobsCompleted",
+                    "network": "fast",
+                    "tokenType": "spark",
+                    "costEstimate": {
+                      "rate": {
+                        "costPerBaseHQRenderInUSD": "0.005",
+                        "marketUSDPriceSogni": "0.005987",
+                        "costPerRenderSecUSD": "0.000057937427578215",
+                        "costPerRenderSecToken": "0.011587485515643105",
+                        "costPerRenderSecSpark": "0.011587485515643105",
+                        "costPerRenderSecSogni": "0.009677205207652501",
+                        "network": "fast",
+                        "networkCostMultiplier": "1"
+                      },
+                      "quote": {
+                        "model": {
+                          "weight": "5.996523754345307068",
+                          "secPerStep": "44.75",
+                          "secPerPreview": "0",
+                          "secForCN": "0"
+                        },
+                        "job": {
+                          "costInRenderSec": "517.5",
+                          "costInUSD": "0.029982618771726262",
+                          "costInToken": "5.996523754345306837",
+                          "costInSpark": "5.996523754345306837",
+                          "costInSogni": "5.007953694960169267",
+                          "calculatedStepCount": 4
+                        },
+                        "project": {
+                          "costInRenderSec": "517.5",
+                          "costInUSD": "0.029982618771726262",
+                          "costInToken": "5.996523754345306837",
+                          "costInSpark": "5.996523754345306837",
+                          "costInSogni": "5.007953694960169267"
+                        }
+                      }
+                    },
+                    "costActual": {
+                      "costInRenderSec": "517.5",
+                      "costInUSD": "0.029982618771726262",
+                      "costInToken": "5.996523754345306837",
+                      "costInSpark": "5.996523754345306837",
+                      "costInSogni": "5.007953694960169267"
+                    },
+                    "completedWorkerJobs": [
+                      {
+                        "id": "A9B47D6E-95F9-4D0B-B9C5-C57650A9AF37-0",
+                        "SID": "44836080-1",
+                        "network": "fast",
+                        "costActual": {
+                          "costInRenderSec": "517.5",
+                          "costInUSD": "0.029982618771726262",
+                          "costInToken": "5.996523754345306837",
+                          "costInSpark": "5.996523754345306837",
+                          "costInSogni": "5.007953694960169267"
+                        }
+                      }
+                    ]
+                  },
+                  "settlement": {
+                    "status": "project-cost-actual-available",
+                    "source": "sogni-project",
+                    "tokenType": "spark"
+                  }
+                }
+              }
+            }
+          ],
+          "artifacts": [
+            {
+              "id": "art_wf_durable_workflow_d9896772-dbaa-4ff8-97a9-7cf2d158bae1_seat-badge-masters-v1-edit_1",
+              "kind": "image",
+              "url": "https://media.sogni.ai/2026-12-30/A9B47D6E-95F9-4D0B-B9C5-C57650A9AF37/complete-44B3FE03-9C3D-4FEA-9EEB-AD3EB9390A6A.png?verify=1798588800-FKlHdvUiuxLl8nST9vUuTd1vO7TWAfq3SaqCbHyTQHA",
+              "mimeType": "image/png",
+              "width": 1536,
+              "height": 1024,
+              "toolName": "edit_image",
+              "stepId": "seat-badge-masters-v1-edit",
+              "metadata": {
+                "modelId": "qwen_image_edit_2511_fp8_lightning",
+                "projectId": "A9B47D6E-95F9-4D0B-B9C5-C57650A9AF37"
+              }
+            }
+          ],
+          "billingPreview": {
+            "authority": "sogni-api",
+            "estimate": {
+              "costClass": "image.premium",
+              "unit": "image",
+              "quantity": 1
+            },
+            "preview": {
+              "authority": "sogni-api",
+              "status": "available",
+              "source": "sdk-estimate-cost",
+              "requested": {
+                "model": "qwen_image_edit_2511_fp8_lightning",
+                "imageCount": 1,
+                "stepCount": 20,
+                "previewCount": 0,
+                "cnEnabled": false,
+                "tokenType": "spark",
+                "network": "fast",
+                "guidance": 0,
+                "contextImages": 1,
+                "width": 1536,
+                "height": 1024,
+                "outputFormat": "png"
+              },
+              "quote": {
+                "token": "11.993047508690614",
+                "usd": "0.059965237543452524"
+              }
+            },
+            "actual": {
+              "authority": "sogni-api",
+              "status": "available",
+              "projectId": "A9B47D6E-95F9-4D0B-B9C5-C57650A9AF37",
+              "project": {
+                "source": "sogni-project",
+                "projectId": "A9B47D6E-95F9-4D0B-B9C5-C57650A9AF37",
+                "projectSID": 44836080,
+                "status": "completed",
+                "reason": "allJobsCompleted",
+                "network": "fast",
+                "tokenType": "spark",
+                "costEstimate": {
+                  "rate": {
+                    "costPerBaseHQRenderInUSD": "0.005",
+                    "marketUSDPriceSogni": "0.005987",
+                    "costPerRenderSecUSD": "0.000057937427578215",
+                    "costPerRenderSecToken": "0.011587485515643105",
+                    "costPerRenderSecSpark": "0.011587485515643105",
+                    "costPerRenderSecSogni": "0.009677205207652501",
+                    "network": "fast",
+                    "networkCostMultiplier": "1"
+                  },
+                  "quote": {
+                    "model": {
+                      "weight": "5.996523754345307068",
+                      "secPerStep": "44.75",
+                      "secPerPreview": "0",
+                      "secForCN": "0"
+                    },
+                    "job": {
+                      "costInRenderSec": "517.5",
+                      "costInUSD": "0.029982618771726262",
+                      "costInToken": "5.996523754345306837",
+                      "costInSpark": "5.996523754345306837",
+                      "costInSogni": "5.007953694960169267",
+                      "calculatedStepCount": 4
+                    },
+                    "project": {
+                      "costInRenderSec": "517.5",
+                      "costInUSD": "0.029982618771726262",
+                      "costInToken": "5.996523754345306837",
+                      "costInSpark": "5.996523754345306837",
+                      "costInSogni": "5.007953694960169267"
+                    }
+                  }
+                },
+                "costActual": {
+                  "costInRenderSec": "517.5",
+                  "costInUSD": "0.029982618771726262",
+                  "costInToken": "5.996523754345306837",
+                  "costInSpark": "5.996523754345306837",
+                  "costInSogni": "5.007953694960169267"
+                },
+                "completedWorkerJobs": [
+                  {
+                    "id": "A9B47D6E-95F9-4D0B-B9C5-C57650A9AF37-0",
+                    "SID": "44836080-1",
+                    "network": "fast",
+                    "costActual": {
+                      "costInRenderSec": "517.5",
+                      "costInUSD": "0.029982618771726262",
+                      "costInToken": "5.996523754345306837",
+                      "costInSpark": "5.996523754345306837",
+                      "costInSogni": "5.007953694960169267"
+                    }
+                  }
+                ]
+              },
+              "settlement": {
+                "status": "project-cost-actual-available",
+                "source": "sogni-project",
+                "tokenType": "spark"
+              }
+            }
+          }
+        }
+      },
+      "checkpointed": true
+    }
+  ],
+  "billingPreview": {
+    "authority": "sogni-api",
+    "estimate": {
+      "costClass": "image.premium",
+      "unit": "image",
+      "quantity": 1
+    },
+    "preview": {
+      "authority": "sogni-api",
+      "status": "available",
+      "source": "sdk-estimate-cost",
+      "requested": {
+        "model": "qwen_image_edit_2511_fp8_lightning",
+        "imageCount": 1,
+        "stepCount": 20,
+        "previewCount": 0,
+        "cnEnabled": false,
+        "tokenType": "spark",
+        "network": "fast",
+        "guidance": 0,
+        "contextImages": 1,
+        "width": 1536,
+        "height": 1024,
+        "outputFormat": "png"
+      },
+      "quote": {
+        "token": "11.993047508690614",
+        "usd": "0.059965237543452524"
+      }
+    },
+    "actual": {
+      "authority": "sogni-api",
+      "status": "available",
+      "projectId": "A9B47D6E-95F9-4D0B-B9C5-C57650A9AF37",
+      "project": {
+        "source": "sogni-project",
+        "projectId": "A9B47D6E-95F9-4D0B-B9C5-C57650A9AF37",
+        "projectSID": 44836080,
+        "status": "completed",
+        "reason": "allJobsCompleted",
+        "network": "fast",
+        "tokenType": "spark",
+        "costEstimate": {
+          "rate": {
+            "costPerBaseHQRenderInUSD": "0.005",
+            "marketUSDPriceSogni": "0.005987",
+            "costPerRenderSecUSD": "0.000057937427578215",
+            "costPerRenderSecToken": "0.011587485515643105",
+            "costPerRenderSecSpark": "0.011587485515643105",
+            "costPerRenderSecSogni": "0.009677205207652501",
+            "network": "fast",
+            "networkCostMultiplier": "1"
+          },
+          "quote": {
+            "model": {
+              "weight": "5.996523754345307068",
+              "secPerStep": "44.75",
+              "secPerPreview": "0",
+              "secForCN": "0"
+            },
+            "job": {
+              "costInRenderSec": "517.5",
+              "costInUSD": "0.029982618771726262",
+              "costInToken": "5.996523754345306837",
+              "costInSpark": "5.996523754345306837",
+              "costInSogni": "5.007953694960169267",
+              "calculatedStepCount": 4
+            },
+            "project": {
+              "costInRenderSec": "517.5",
+              "costInUSD": "0.029982618771726262",
+              "costInToken": "5.996523754345306837",
+              "costInSpark": "5.996523754345306837",
+              "costInSogni": "5.007953694960169267"
+            }
+          }
+        },
+        "costActual": {
+          "costInRenderSec": "517.5",
+          "costInUSD": "0.029982618771726262",
+          "costInToken": "5.996523754345306837",
+          "costInSpark": "5.996523754345306837",
+          "costInSogni": "5.007953694960169267"
+        },
+        "completedWorkerJobs": [
+          {
+            "id": "A9B47D6E-95F9-4D0B-B9C5-C57650A9AF37-0",
+            "SID": "44836080-1",
+            "network": "fast",
+            "costActual": {
+              "costInRenderSec": "517.5",
+              "costInUSD": "0.029982618771726262",
+              "costInToken": "5.996523754345306837",
+              "costInSpark": "5.996523754345306837",
+              "costInSogni": "5.007953694960169267"
+            }
+          }
+        ]
+      },
+      "settlement": {
+        "status": "project-cost-actual-available",
+        "source": "sogni-project",
+        "tokenType": "spark"
+      }
+    }
+  },
+  "quality": {
+    "postflightAudits": [
+      {
+        "id": "audit_wf_durable_workflow_d9896772-dbaa-4ff8-97a9-7cf2d158bae1_seat-badge-masters-v1-edit_0",
+        "workflowId": "wf_durable_workflow_d9896772-dbaa-4ff8-97a9-7cf2d158bae1",
+        "stepId": "seat-badge-masters-v1-edit",
+        "timestamp": "2026-12-30T13:40:55.836Z",
+        "ok": true,
+        "expectedCount": 1,
+        "producedCount": 1,
+        "fatalIssues": [],
+        "minorIssues": [],
+        "warnings": [
+          "audit_rules_applied:1/1"
+        ]
+      }
+    ]
+  }
+}

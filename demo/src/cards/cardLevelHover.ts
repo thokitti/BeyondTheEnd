@@ -5,6 +5,7 @@ import {
   armorXpWell,
   isArmorStatic,
 } from "../armorFrame";
+import { BLUEPRINT_LEVEL_WELL, type BlueprintCard } from "../blueprintData";
 import type { CatalogCard } from "../cardCatalog";
 import { FRAME_FACE, FRAME_LAYOUT, QUALITY_STEPS } from "../cardFrame";
 import {
@@ -34,7 +35,11 @@ const CHAR_XP_HIT_R = 76;
 const CHAR_BADGE_HIT_R = 78;
 
 function qualityName(
-  quality: ItemCard["quality"] | StarterLocation["quality"] | CharacterCard["quality"],
+  quality:
+    | ItemCard["quality"]
+    | StarterLocation["quality"]
+    | CharacterCard["quality"]
+    | BlueprintCard["quality"],
 ): string {
   return QUALITY_STEPS.find((step) => step.id === quality)?.label ?? quality;
 }
@@ -87,6 +92,18 @@ export function itemLevelTooltip(item: ItemCard): CardLevelTip {
   return { title: item.name, detail: formatRows(rows) };
 }
 
+export function blueprintLevelTooltip(card: BlueprintCard): CardLevelTip {
+  return {
+    title: card.name,
+    detail: formatRows([
+      `Level: ${card.level}`,
+      "Type: Blueprint",
+      `Quality: ${qualityName(card.quality)}`,
+      `Uses: ${card.usesLeft}`,
+    ]),
+  };
+}
+
 export function locationLevelTooltip(loc: StarterLocation): CardLevelTip {
   return {
     title: loc.name,
@@ -134,6 +151,7 @@ export function catalogLevelTooltip(
 ): CardLevelTip | null {
   if (entry.kind === "item") return itemLevelTooltip(entry.item);
   if (entry.kind === "location") return locationLevelTooltip(entry.location);
+  if (entry.kind === "blueprint") return blueprintLevelTooltip(entry.blueprint);
   if (entry.kind === "character") {
     return characterLevelTooltip(entry.character, kit, ammoPacks, vitals);
   }
@@ -152,6 +170,16 @@ export function locationLevelHitFace(
 ): boolean {
   const well = seriesStaticWell("location", loc.quality);
   return hitCircle(x, y, well.cx, well.cy, WELL_HIT_R);
+}
+
+export function blueprintLevelHitFace(x: number, y: number): boolean {
+  return hitCircle(
+    x,
+    y,
+    BLUEPRINT_LEVEL_WELL.cx,
+    BLUEPRINT_LEVEL_WELL.cy,
+    BLUEPRINT_LEVEL_WELL.r,
+  );
 }
 
 function characterLevelWell(card: CharacterCard): {
@@ -196,6 +224,7 @@ export function catalogLevelHitFace(
   if (entry.kind === "location") {
     return locationLevelHitFace(x, y, entry.location);
   }
+  if (entry.kind === "blueprint") return blueprintLevelHitFace(x, y);
   if (entry.kind === "character") {
     return characterLevelHitFace(x, y, entry.character);
   }

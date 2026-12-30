@@ -2,7 +2,8 @@
  * Card library: components form templates; cards use a template setup.
  *
  * Face stack for standard series: paper (quality) → plate → punched frame → text.
- * Paper blueprint series currently ship as composed faces until those layers split.
+ * Whitepaper blueprints: shared paper → individual corner caps → text.
+ * Older paper blueprint mockups still ship as composed faces.
  */
 
 import {
@@ -49,6 +50,7 @@ export type TemplateSeriesId =
   | "standard.blueprint"
   | "blueprint.cyanotype"
   | "blueprint.whiteprint"
+  | "blueprint.whitepaper"
   | "blueprint.found"
   | "blueprint.soft"
   | "character.armor"
@@ -56,7 +58,30 @@ export type TemplateSeriesId =
   | "item.armor"
   | "event.armor";
 
-export type TemplateCompose = "standard" | "paper-face";
+export type TemplateCompose = "standard" | "paper-face" | "paper-corners";
+
+export type CornerSeat = "tl" | "tr" | "bl" | "br";
+export type WhitepaperMetal = "steel" | "copper" | "silver" | "gold";
+
+export const CORNER_SEATS: CornerSeat[] = ["tl", "tr", "bl", "br"];
+export const WHITEPAPER_METALS: WhitepaperMetal[] = [
+  "steel",
+  "copper",
+  "silver",
+  "gold",
+];
+
+/** Quality only changes the corner metal. Crude stays blank. */
+export const WHITEPAPER_QUALITY_METAL: Record<
+  CardQuality,
+  WhitepaperMetal | null
+> = {
+  crude: null,
+  plain: "steel",
+  good: "copper",
+  superior: "silver",
+  pristine: "gold",
+};
 
 export type TemplateSeries = {
   id: TemplateSeriesId;
@@ -125,7 +150,7 @@ export const TEMPLATE_SERIES: TemplateSeries[] = [
     family: "standard",
     typeId: "blueprint",
     compose: "standard",
-    liveDefault: true,
+    liveDefault: false,
   },
   {
     id: "blueprint.cyanotype",
@@ -142,6 +167,14 @@ export const TEMPLATE_SERIES: TemplateSeries[] = [
     typeId: "blueprint",
     compose: "paper-face",
     liveDefault: false,
+  },
+  {
+    id: "blueprint.whitepaper",
+    name: "Blueprint whitepaper",
+    family: "blueprint-paper",
+    typeId: "blueprint",
+    compose: "paper-corners",
+    liveDefault: true,
   },
   {
     id: "blueprint.found",
@@ -246,14 +279,51 @@ export function paperFaceSrc(
   seriesId: TemplateSeriesId,
   quality: CardQuality,
 ): string {
+  if (seriesId === "blueprint.whitepaper") return whitepaperPaperSrc();
   const slug = seriesId.replace("blueprint.", "");
   return `${TEMPLATE_ASSET_ROOT}/${slug}-${quality}-keyed.png`;
+}
+
+export function whitepaperPaperSrc(): string {
+  return `${TEMPLATE_ASSET_ROOT}/whitepaper-keyed.png`;
+}
+
+export function whitepaperMetalForQuality(
+  quality: CardQuality,
+): WhitepaperMetal | null {
+  return WHITEPAPER_QUALITY_METAL[quality];
+}
+
+export function whitepaperCornerSrc(
+  metal: WhitepaperMetal,
+  seat: CornerSeat,
+): string {
+  return `${TEMPLATE_ASSET_ROOT}/whitepaper-corner-${metal}-${seat}.png`;
+}
+
+export function whitepaperCornerCropSrc(
+  metal: WhitepaperMetal,
+  seat: CornerSeat,
+): string {
+  return `${TEMPLATE_ASSET_ROOT}/whitepaper-corner-${metal}-${seat}-crop.png`;
+}
+
+export function whitepaperCornerSrcs(quality: CardQuality): string[] {
+  const metal = whitepaperMetalForQuality(quality);
+  if (!metal) return [];
+  return CORNER_SEATS.map((seat) => whitepaperCornerSrc(metal, seat));
 }
 
 export function cornerCapSrc(
   seriesId: TemplateSeriesId,
   quality: CardQuality,
 ): string {
+  if (seriesId === "blueprint.whitepaper") {
+    const metal = whitepaperMetalForQuality(quality);
+    return metal
+      ? whitepaperCornerCropSrc(metal, "tl")
+      : whitepaperPaperSrc();
+  }
   if (seriesId.startsWith("blueprint.")) {
     const slug = seriesId.replace("blueprint.", "");
     return `${TEMPLATE_ASSET_ROOT}/${slug}-${quality}-corners.png`;
@@ -273,7 +343,7 @@ export function templateFaceSrc(
   }
   const ironType = ironManTypeFromSeries(series.id);
   if (ironType) return seriesStaticFrameSrc(ironType, quality);
-  if (series.compose === "paper-face") {
+  if (series.compose === "paper-face" || series.compose === "paper-corners") {
     return paperFaceSrc(series.id, quality);
   }
   return frameSrc(series.typeId, quality);
@@ -297,7 +367,9 @@ export function layoutForSeries(
   name: FrameBox;
   rules: FrameBox;
 } {
-  if (series.compose === "paper-face") return PAPER_FACE_LAYOUT;
+  if (series.compose === "paper-face" || series.compose === "paper-corners") {
+    return PAPER_FACE_LAYOUT;
+  }
   if (isArmorSeries(series.id)) {
     return {
       art: ARMOR_LAYOUT.art,
@@ -334,15 +406,22 @@ export const MAT_COMPONENTS: LibraryComponent[] = GALLERY_BACKGROUNDS.map(
   }),
 );
 
-export const PAPER_COMPONENTS: LibraryComponent[] = QUALITY_STEPS.map(
-  (step) => ({
+export const PAPER_COMPONENTS: LibraryComponent[] = [
+  ...QUALITY_STEPS.map((step) => ({
     id: `component.paper.${step.id}`,
     name: `${step.label} paper`,
-    kind: "paper",
+    kind: "paper" as const,
     src: paperSrc(step.id),
     caption: `paper-${step.id}`,
-  }),
-);
+  })),
+  {
+    id: "component.paper.blueprint.whitepaper",
+    name: "Whitepaper",
+    kind: "paper",
+    src: whitepaperPaperSrc(),
+    caption: "whitepaper",
+  },
+];
 
 export const CORNER_CAP_COMPONENTS: LibraryComponent[] = [
   ...QUALITY_STEPS.map((step) => ({
@@ -352,15 +431,26 @@ export const CORNER_CAP_COMPONENTS: LibraryComponent[] = [
     src: cornerCapSrc("standard.location", step.id),
     caption: qualityLabel(step.id),
   })),
-  ...TEMPLATE_SERIES.filter((series) => series.family === "blueprint-paper").flatMap(
+  ...TEMPLATE_SERIES.filter(
     (series) =>
-      QUALITY_STEPS.map((step) => ({
-        id: `component.corner.${series.id}.${step.id}`,
-        name: `${series.name} · ${step.label}`,
-        kind: "cornerCap" as const,
-        src: cornerCapSrc(series.id, step.id),
-        caption: `${series.id}.${step.id}`,
-      })),
+      series.family === "blueprint-paper" && series.id !== "blueprint.whitepaper",
+  ).flatMap((series) =>
+    QUALITY_STEPS.map((step) => ({
+      id: `component.corner.${series.id}.${step.id}`,
+      name: `${series.name} · ${step.label}`,
+      kind: "cornerCap" as const,
+      src: cornerCapSrc(series.id, step.id),
+      caption: `${series.id}.${step.id}`,
+    })),
+  ),
+  ...WHITEPAPER_METALS.flatMap((metal) =>
+    CORNER_SEATS.map((seat) => ({
+      id: `component.corner.blueprint.whitepaper.${metal}.${seat}`,
+      name: `Whitepaper ${metal} · ${seat.toUpperCase()}`,
+      kind: "cornerCap" as const,
+      src: whitepaperCornerCropSrc(metal, seat),
+      caption: `whitepaper-${metal}-${seat}`,
+    })),
   ),
 ];
 

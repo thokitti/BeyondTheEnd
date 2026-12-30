@@ -15,7 +15,7 @@ Hub for the game design spec. **This folder is canon for design.**
 3. **Colony rebuild** — start small; grow the playable board.
 4. **Cards as systems** — people, places, and Items on the mat; equipped gear can nest in a character; Field and Pasture hold nested production cards; bulk goods stack and store — [logistics.md](logistics.md).
 5. **Strategic colony play** — scarce named characters and layout. Pace stays calm; click speed is not the skill.
-6. **Scavenge world** — cards are scarce finds. No traditional build menu; blueprints must be engineered — [technology.md](technology.md).
+6. **Scavenge world** — cards are scarce finds. No traditional build menu; blueprints must be engineered — [blueprints.md](blueprints.md).
 
 **Playtest:** text-only cards for now; art is planned, not required — see [gui.md](gui.md#playtest-art-policy).
 
@@ -31,8 +31,7 @@ Hub for the game design spec. **This folder is canon for design.**
 | [hunger.md](hunger.md) | Personal hunger, edible items, food value, degradation, Rations, character-face hunger icon |
 | [production.md](production.md) | Goods, resource card inventory, quality, chains, finished Locations, later-parked ideas |
 | [logistics.md](logistics.md) | Stack cap 3→6, 4 worker / 8 resource seats, storage, carts |
-| [technology.md](technology.md) | Scarcity, blueprints, engineering, unlocks |
-| [blueprints.md](blueprints.md) | Blueprint card catalog |
+| [blueprints.md](blueprints.md) | Scarcity, blueprints, engineering, unlocks, catalog |
 | [gui.md](gui.md) | Menus, HUD, stockpile UI, presentation |
 | [frames.md](frames.md) | Play-card frame creation: one-card workflow, size and resolution targets, face space budget, art/rules split, quality climb, type color, XP housing, static plaque, backside, production cutouts |
 | [ip.md](ip.md) | Shared IP, frigate, trilogy, long-game endings — intro cards stay as written |
@@ -61,7 +60,7 @@ Shared mat chrome: **name on top**, so a stack still reads. Mat types share one 
 | **Location** | [cards/location.md](cards/location.md) | Mat cells with recipes — buildings, storage, external/scavenge sites. Field and Pasture hold up to 9 nested production cards. | Brown body; recipe / seat face; reads as a place |
 | **Item** | [cards/item.md](cards/item.md) | Portable gear in one of nine kit subcategories, plus consumables including ammunition. Can sit on the mat, in hand, or in a haul stack; nests in the matching Character slot when equipped | Yellow body; object plate; hold / stack / equip |
 | **Event / Action** | [cards/event.md](cards/event.md) | Pressure, opportunity, one-shots | Rust-red body; reads as a beat sitting on the board |
-| **Blueprint** *(working)* | [blueprints.md](blueprints.md) | Scarce plans; engineer into Locations, recipes, enhancements, colony rules, story | Blue body; plan face; looks unfinished until people finish it |
+| **Blueprint** *(working)* | [blueprints.md](blueprints.md) | Scarce plans; engineer into a new Item or Location card. Uses follow tier. Easy plans work on the board; some need a Workshop | Whitepaper sheet; quality corners; looks unfinished until people finish it |
 | **Story** | [cards/story.md](cards/story.md) | Intro + lore beats; **not** board adjacency | Narrative card: A3 layout; not a mat frame |
 
 **Bulk goods** (Meat, Wood, Plank, Iron ore, Iron bar, Fabric, Power Cells) are already mat cards. **Food** is the resource group for edible cards such as Meat. Whether bulk goods stay their own type or fold into **Item** is still open. Either way they need a stack-readable name band. Food-group cards also carry **feed value** and a **rot timer** — [cards/item.md](cards/item.md#10-food), [production.md](production.md#inventory).
@@ -81,7 +80,7 @@ Deferred (not MVP systems): deep faction kits, broad named-item catalogs, rarity
 - **Seats:** 4 orthogonal worker seats; 8 resource in/out seats — [logistics.md](logistics.md).
 - **People vs goods vs gear:** [gameplay.md](gameplay.md#what-is-a-card).
 - **Board verbs:** produce / craft while staffed; explore adjacent until the timer finishes (leave = reset); engineer a blueprint; melee adjacent; ranged over multiple fields — [gameplay.md](gameplay.md#board-verbs).
-- **Buildings** enter as engineered blueprint Locations, not a build menu — [technology.md](technology.md).
+- **Buildings** enter as engineered blueprint Locations, not a build menu — [blueprints.md](blueprints.md).
 - **Hand / staging:** finds land in hand before mat (working) — [gameplay.md](gameplay.md#hand--staging-working).
 - **Combat:** order a strike; resolve = auto; cooldown between hits; 1 melee + 1 ranged by range — [gameplay.md](gameplay.md#combat).
 - **Per-card actions:** Attack / explore / special (order) · Defense (passive) · Production (while staffed and free to work) — per type docs.

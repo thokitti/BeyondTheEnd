@@ -1,4 +1,4 @@
-/** Live gold contribution links between working cards. */
+/** Live contribution links between working cards, tinted from the source card. */
 
 import * as THREE from "three";
 import { FRAME_FACE } from "./cardFrame";
@@ -26,6 +26,12 @@ export type ContribInset = {
   bottom: number;
 };
 
+export type ContribTint = {
+  r: number;
+  g: number;
+  b: number;
+};
+
 export type ContribCard = {
   id: number;
   group: THREE.Group;
@@ -33,6 +39,7 @@ export type ContribCard = {
   inset: ContribInset;
   face: HTMLCanvasElement | null;
   faceSerial: number;
+  tint: ContribTint;
 };
 
 export type ContribFxHandles = {
@@ -74,7 +81,32 @@ type Traveler = {
 type ContactPaint = {
   u: number;
   v: number;
+  tint: ContribTint;
 };
+
+const FALLBACK_TINT: ContribTint = { r: 255, g: 184, b: 80 };
+
+function liftTint(tint: ContribTint, towardWhite: number): ContribTint {
+  return {
+    r: Math.round(tint.r + (255 - tint.r) * towardWhite),
+    g: Math.round(tint.g + (255 - tint.g) * towardWhite),
+    b: Math.round(tint.b + (255 - tint.b) * towardWhite),
+  };
+}
+
+function glowTint(tint: ContribTint): ContribTint {
+  return liftTint(tint, 0.28);
+}
+
+function applyTint(material: THREE.MeshBasicMaterial, tint: ContribTint): void {
+  const glow = glowTint(tint);
+  material.color.setRGB(
+    glow.r / 255,
+    glow.g / 255,
+    glow.b / 255,
+    THREE.SRGBColorSpace,
+  );
+}
 
 function cycleLabel(style: ContribStyle): string {
   return style;
@@ -121,9 +153,9 @@ function paintMoteCanvas(): HTMLCanvasElement {
   const ctx = canvas.getContext("2d");
   if (!ctx) throw new Error("2D canvas context unavailable");
   const glow = ctx.createRadialGradient(32, 32, 2, 32, 32, 30);
-  glow.addColorStop(0, "rgba(255, 236, 190, 0.95)");
-  glow.addColorStop(0.35, "rgba(255, 196, 92, 0.7)");
-  glow.addColorStop(1, "rgba(255, 170, 60, 0)");
+  glow.addColorStop(0, "rgba(255, 255, 255, 0.95)");
+  glow.addColorStop(0.35, "rgba(255, 255, 255, 0.7)");
+  glow.addColorStop(1, "rgba(255, 255, 255, 0)");
   ctx.fillStyle = glow;
   ctx.fillRect(0, 0, 64, 64);
   return canvas;
@@ -136,11 +168,11 @@ function paintSheenCanvas(): HTMLCanvasElement {
   const ctx = canvas.getContext("2d");
   if (!ctx) throw new Error("2D canvas context unavailable");
   const glow = ctx.createLinearGradient(0, 0, 128, 0);
-  glow.addColorStop(0, "rgba(255, 196, 92, 0)");
-  glow.addColorStop(0.35, "rgba(255, 210, 120, 0.15)");
-  glow.addColorStop(0.5, "rgba(255, 236, 190, 0.9)");
-  glow.addColorStop(0.65, "rgba(255, 210, 120, 0.15)");
-  glow.addColorStop(1, "rgba(255, 196, 92, 0)");
+  glow.addColorStop(0, "rgba(255, 255, 255, 0)");
+  glow.addColorStop(0.35, "rgba(255, 255, 255, 0.15)");
+  glow.addColorStop(0.5, "rgba(255, 255, 255, 0.9)");
+  glow.addColorStop(0.65, "rgba(255, 255, 255, 0.15)");
+  glow.addColorStop(1, "rgba(255, 255, 255, 0)");
   ctx.fillStyle = glow;
   ctx.fillRect(0, 0, 128, 32);
   const fade = ctx.createLinearGradient(0, 0, 0, 32);
@@ -159,11 +191,11 @@ function paintChevronCanvas(): HTMLCanvasElement {
   canvas.height = 64;
   const ctx = canvas.getContext("2d");
   if (!ctx) throw new Error("2D canvas context unavailable");
-  ctx.strokeStyle = "rgba(255, 214, 140, 0.55)";
+  ctx.strokeStyle = "rgba(255, 255, 255, 0.7)";
   ctx.lineWidth = 6;
   ctx.lineCap = "round";
   ctx.lineJoin = "round";
-  ctx.shadowColor = "rgba(255, 196, 92, 0.28)";
+  ctx.shadowColor = "rgba(255, 255, 255, 0.32)";
   ctx.shadowBlur = 6;
   ctx.beginPath();
   ctx.moveTo(18, 14);
@@ -363,10 +395,18 @@ function paintWarmth(
   for (const contact of contacts) {
     const cx = contact.u * w;
     const cy = contact.v * h;
+    const core = liftTint(contact.tint, 0.5);
+    const mid = liftTint(contact.tint, 0.18);
     const gradient = ctx.createRadialGradient(cx, cy, 1, cx, cy, radius);
-    gradient.addColorStop(0, `rgba(255, 220, 140, ${Math.min(0.92, alpha + 0.22)})`);
-    gradient.addColorStop(0.35, `rgba(255, 184, 80, ${alpha * 0.55})`);
-    gradient.addColorStop(1, "rgba(255, 176, 72, 0)");
+    gradient.addColorStop(
+      0,
+      `rgba(${core.r}, ${core.g}, ${core.b}, ${Math.min(0.92, alpha + 0.22)})`,
+    );
+    gradient.addColorStop(
+      0.35,
+      `rgba(${mid.r}, ${mid.g}, ${mid.b}, ${alpha * 0.55})`,
+    );
+    gradient.addColorStop(1, `rgba(${contact.tint.r}, ${contact.tint.g}, ${contact.tint.b}, 0)`);
     ctx.fillStyle = gradient;
     ctx.fillRect(0, 0, w, h);
   }
@@ -498,13 +538,21 @@ export function createContribFx(options: {
           const fromContact = contactHit(from, to, cardWidth, cardHeight);
           if (fromContact) {
             const fromPaint = paints.get(from.id) ?? [];
-            fromPaint.push({ u: fromContact.u, v: fromContact.v });
+            fromPaint.push({
+              u: fromContact.u,
+              v: fromContact.v,
+              tint: from.tint ?? FALLBACK_TINT,
+            });
             paints.set(from.id, fromPaint);
           }
           const toContact = contactHit(to, from, cardWidth, cardHeight);
           if (toContact) {
             const toPaint = paints.get(to.id) ?? [];
-            toPaint.push({ u: toContact.u, v: toContact.v });
+            toPaint.push({
+              u: toContact.u,
+              v: toContact.v,
+              tint: from.tint ?? FALLBACK_TINT,
+            });
             paints.set(to.id, toPaint);
           }
         }
@@ -563,6 +611,10 @@ export function createContribFx(options: {
         traveler.group.visible = true;
         traveler.group.position.set(0, TRAVEL_Y, 0);
 
+        const linkTint = link.from.tint ?? FALLBACK_TINT;
+        applyTint(traveler.moteMat, linkTint);
+        applyTint(traveler.sheenMat, linkTint);
+
         traveler.mote.visible = style === "mote";
         if (traveler.mote.visible) {
           traveler.mote.position.set(
@@ -588,6 +640,7 @@ export function createContribFx(options: {
         traveler.chevrons.forEach((chevron, chevronIndex) => {
           chevron.mesh.visible = style === "chevrons";
           if (!chevron.mesh.visible) return;
+          applyTint(chevron.material, linkTint);
           const t = (phase + chevronIndex / traveler.chevrons.length) % 1;
           chevron.mesh.position.set(
             startX + (endX - startX) * t,

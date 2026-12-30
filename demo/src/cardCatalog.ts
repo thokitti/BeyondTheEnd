@@ -1,4 +1,8 @@
-import { BLUEPRINT_CARDS, type BlueprintCard } from "./blueprintData";
+import {
+  BLUEPRINT_CARDS,
+  withBlueprintLevel,
+  type BlueprintCard,
+} from "./blueprintData";
 import {
   frameSrc,
   qualityForLevel,
@@ -110,7 +114,7 @@ export const CATALOG_CARDS: CatalogCard[] = [
     (blueprint): CatalogCard => ({
       id: blueprint.id,
       name: blueprint.name,
-      group: "Blueprints — stack size",
+      group: "Blueprints",
       kind: "blueprint",
       blueprint,
     }),
@@ -184,7 +188,13 @@ export function cloneCatalogCard(entry: CatalogCard): CatalogCard {
     return { ...entry, item: itemAtLevel({ ...entry.item }, entry.item.level) };
   }
   if (entry.kind === "blueprint") {
-    return { ...entry, blueprint: { ...entry.blueprint } };
+    return {
+      ...entry,
+      blueprint: withBlueprintLevel(
+        { ...entry.blueprint, usesLeft: entry.blueprint.usesLeft },
+        entry.blueprint.level,
+      ),
+    };
   }
   if (entry.kind === "character") {
     return {
@@ -206,6 +216,7 @@ export function cloneCatalogCard(entry: CatalogCard): CatalogCard {
 export function catalogLevel(entry: CatalogCard): number | null {
   if (entry.kind === "location") return entry.location.level;
   if (entry.kind === "item") return entry.item.level;
+  if (entry.kind === "blueprint") return entry.blueprint.level;
   if (entry.kind === "character") return entry.character.level;
   return null;
 }
@@ -252,6 +263,9 @@ export function withCatalogLevel(
   }
   if (entry.kind === "item") {
     return { ...entry, item: itemAtLevel(entry.item, level) };
+  }
+  if (entry.kind === "blueprint") {
+    return { ...entry, blueprint: withBlueprintLevel(entry.blueprint, level) };
   }
   if (entry.kind === "character") {
     return { ...entry, character: withCharacterLevel(entry.character, level) };

@@ -645,7 +645,7 @@ function populateStage(stage: HTMLElement, selected: string): void {
     );
     if (blueprints.length) {
       stage.appendChild(
-        makeLane("Blueprints — stack size", (row) => {
+        makeLane("Blueprints", (row) => {
           for (const card of blueprints) {
             row.appendChild(makeSlot(assembleBlueprintCard(card), card.id));
           }

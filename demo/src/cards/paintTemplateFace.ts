@@ -1,5 +1,11 @@
 import { FRAME_FACE } from "../cardFrame";
-import { layoutForSeries, seriesById, templatePaperSrc } from "../cardLibrary";
+import {
+  layoutForSeries,
+  seriesById,
+  templatePaperSrc,
+  whitepaperCornerSrcs,
+  whitepaperPaperSrc,
+} from "../cardLibrary";
 import {
   ARMOR_PRISTINE_TRACK_SRC,
   isArmorSeries,
@@ -36,7 +42,7 @@ function loadImage(src: string): Promise<HTMLImageElement> {
   });
 }
 
-/** Paint a template face: layered standard set, or a paper-face series. */
+/** Paint a template face: layered standard set, paper-face, or whitepaper corners. */
 export async function paintTemplateFace(
   card: TemplateCard,
   canvas?: HTMLCanvasElement,
@@ -52,21 +58,31 @@ export async function paintTemplateFace(
 
   const series = seriesById(card.seriesId);
   const layout = layoutForSeries(series, card.quality);
-  const frame = await loadImage(card.frameSrc);
 
   ctx.clearRect(0, 0, FACE_W, FACE_H);
   if (card.compose === "standard") {
     const paper = await loadImage(templatePaperSrc(series, card.quality));
+    const frame = await loadImage(card.frameSrc);
     await ensureCardFonts();
     ctx.drawImage(paper, 0, 0, FACE_W, FACE_H);
     if (isArmorSeries(series.id)) {
       const track = await loadImage(ARMOR_PRISTINE_TRACK_SRC);
       ctx.drawImage(track, 0, 0, FACE_W, FACE_H);
     }
-  } else {
+    ctx.drawImage(frame, 0, 0, FACE_W, FACE_H);
+  } else if (card.compose === "paper-corners") {
+    const paper = await loadImage(whitepaperPaperSrc());
     await ensureCardFonts();
+    ctx.drawImage(paper, 0, 0, FACE_W, FACE_H);
+    for (const src of whitepaperCornerSrcs(card.quality)) {
+      const corner = await loadImage(src);
+      ctx.drawImage(corner, 0, 0, FACE_W, FACE_H);
+    }
+  } else {
+    const frame = await loadImage(card.frameSrc);
+    await ensureCardFonts();
+    ctx.drawImage(frame, 0, 0, FACE_W, FACE_H);
   }
-  ctx.drawImage(frame, 0, 0, FACE_W, FACE_H);
 
   const nameSize = cq(7.4);
   const nameCx = (layout.name.left + layout.name.right) / 2;

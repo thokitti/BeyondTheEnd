@@ -16,7 +16,7 @@ Short working summary. **Expanded design lives in [`design/`](design/)** — sta
 3. **Colony rebuild** — Start small; expand the playable area and capability over time.
 4. **Cards as systems** — Characters, locations, and Items on the mat; equipped gear can nest in a character; Field and Pasture hold nested production cards; bulk goods as stacks and storage — [`design/logistics.md`](design/logistics.md).
 5. **Strategic colony play** — Scarce named characters and layout. Pace stays calm; click speed is not the skill.
-6. **Scavenge world** — Cards are scarce finds. No traditional build menu; blueprints must be engineered — [`design/technology.md`](design/technology.md).
+6. **Scavenge world** — Cards are scarce finds. No traditional build menu; blueprints must be engineered — [`design/blueprints.md`](design/blueprints.md).
 
 ---
 
@@ -88,7 +88,7 @@ Only types needed to express the loop later. Everything else is cut or deferred.
 | **Location** | Sites, buildings, storage; producers that need the right neighbors to run; can be defended. Storage opens and holds cards. Field and Pasture hold up to 9 nested production cards — [`design/cards/location.md`](design/cards/location.md#nested). | Brown body; recipe face |
 | **Item** | Portable gear and consumables. Equipped inside a Character. Consumables: food, healing, and ammunition — [`design/cards/item.md`](design/cards/item.md#consumables). Damage from weapons; commit = order strike, resolve = auto by range, then cooldown. | Yellow body; object plate |
 | **Event / Action** | One-shot or timed effects; pressure and opportunities. Explore adjacent; stay until the timer finishes. | Rust-red body; temporary beat |
-| **Blueprint** *(working)* | Scarce plans. Engineer into Locations, recipes, enhancements, colony rules, or story — [`design/blueprints.md`](design/blueprints.md). | Blue body; plan face |
+| **Blueprint** *(working)* | Scarce plans. Engineer into a new Item or Location card — [`design/blueprints.md`](design/blueprints.md). | Blue body; plan face |
 | **Story** | Intro + lore. Not board adjacency. | Narrative A3 card; not a mat frame |
 
 Shared mat chrome: **name on top**; one master frame; type currently from painted body color. Every play card has one quality: Crude, Plain, Good, Superior, or Pristine. Quality reads from wear, corner metal, and paper. Papers sit under punched frames. Bulk goods are mat cards; type vs Item still open. Full table: [`design/overview.md`](design/overview.md#card-types-mvp). Frame inherit: [`design/gui.md`](design/gui.md#frame-inherit).

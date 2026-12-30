@@ -1,0 +1,40 @@
+{
+  "input": {
+    "title": "BTE plate workbench v1",
+    "steps": [
+      {
+        "id": "a-open-shed",
+        "toolName": "generate_image",
+        "arguments": {
+          "prompt": "A solid heavy timber workbench standing in the open front of a repaired wooden work shed. An iron vise is bolted to the bench edge, hand tools hang in tidy order on the back wall, a large blank faded-blue plan sheet lies unrolled on the bench top held down by a wrench. Neat stack of planks and a few iron bars beside the bench. Dirt yard with sparse grass.\nPainterly post-collapse survival card game art, thick gouache and oil-paint brushwork, broad confident strokes, simplified readable shapes, muted earth palette of weathered timber brown, rust red, dirty cream, olive green and dusty blue-grey sky, soft warm daylight. Full-bleed illustration only, readable at small card size. No people, no card frame, no border, no user interface, no text, no letters, no logos.",
+          "model": "krea-2-turbo",
+          "width": 1024,
+          "height": 768
+        }
+      },
+      {
+        "id": "b-close",
+        "toolName": "generate_image",
+        "arguments": {
+          "prompt": "Close three-quarter view of one large sturdy timber workbench as the clear main subject under a patched corrugated roof. Iron vise, hammer, hand saw, clamps, and an unrolled blank blue plan sheet on the bench top. Pegboard with ordered tools behind, planks and iron bars on the shelf below. Abandoned countryside seen through the open side.\nPainterly post-collapse survival card game art, thick gouache and oil-paint brushwork, broad confident strokes, simplified readable shapes, muted earth palette of weathered timber brown, rust red, dirty cream, olive green and dusty blue-grey sky, soft warm daylight. Full-bleed illustration only, readable at small card size. No people, no card frame, no border, no user interface, no text, no letters, no logos.",
+          "model": "krea-2-turbo",
+          "width": 1024,
+          "height": 768
+        }
+      },
+      {
+        "id": "c-lean-to",
+        "toolName": "generate_image",
+        "arguments": {
+          "prompt": "A sturdy timber workbench under a lean-to roof against an old barn, seen from the yard. A drafting board with a blank faded-blue plan sheet, an iron vise, tools hanging in order, a half-built wooden and iron contraption on the bench. Crates, planks and iron bars stacked neatly. Overgrown yard and a distant utility pole.\nPainterly post-collapse survival card game art, thick gouache and oil-paint brushwork, broad confident strokes, simplified readable shapes, muted earth palette of weathered timber brown, rust red, dirty cream, olive green and dusty blue-grey sky, soft warm daylight. Full-bleed illustration only, readable at small card size. No people, no card frame, no border, no user interface, no text, no letters, no logos.",
+          "model": "krea-2-turbo",
+          "width": 1024,
+          "height": 768
+        }
+      }
+    ]
+  },
+  "billing_mode": "subscription",
+  "confirm_cost": true,
+  "app_source": "beyond-the-end-art-pipe"
+}

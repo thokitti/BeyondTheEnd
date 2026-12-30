@@ -104,6 +104,38 @@ function paintLevelNumeral(
   ctx.fillText(text, cx, cy);
 }
 
+/** Blueprint ink — type blue, readable on whitepaper. */
+export const BLUEPRINT_LEVEL_INK = "#2f6f8a";
+
+/** Blue ring and the same numeral size as Location and Item wells. */
+export function paintBlueprintLevel(
+  ctx: CanvasRenderingContext2D,
+  level: number,
+  well: { cx: number; cy: number; r: number },
+): void {
+  const text = String(level);
+  const fontSize = ironManWellLevelFontSize(level);
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(well.cx, well.cy, well.r - 4, 0, Math.PI * 2);
+  ctx.strokeStyle = BLUEPRINT_LEVEL_INK;
+  ctx.lineWidth = 7;
+  ctx.stroke();
+  ctx.font = `700 ${fontSize}px ${FONT_BODY}`;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "alphabetic";
+  ctx.letterSpacing = "0px";
+  const metrics = ctx.measureText(text);
+  const x =
+    well.cx + (metrics.actualBoundingBoxLeft - metrics.actualBoundingBoxRight) / 2;
+  const y =
+    well.cy +
+    (metrics.actualBoundingBoxAscent - metrics.actualBoundingBoxDescent) / 2;
+  ctx.fillStyle = BLUEPRINT_LEVEL_INK;
+  ctx.fillText(text, x, y);
+  ctx.restore();
+}
+
 /** Shared metal level marker for every non-character card. */
 export function paintCardLevel(
   ctx: CanvasRenderingContext2D,

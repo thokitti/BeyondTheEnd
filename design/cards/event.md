@@ -70,4 +70,4 @@ Frame: shared mat master, Event rust-red body, name on top; reads as a temporary
 
 ### Related
 
-- [story.md](story.md) · [gameplay.md](../gameplay.md) · [technology.md](../technology.md) · [production.md](../production.md) · [character.md](character.md) · [location.md](location.md) · [gui.md](../gui.md)
+- [story.md](story.md) · [gameplay.md](../gameplay.md) · [blueprints.md](../blueprints.md) · [production.md](../production.md) · [character.md](character.md) · [location.md](location.md) · [gui.md](../gui.md)

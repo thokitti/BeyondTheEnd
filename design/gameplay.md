@@ -9,7 +9,7 @@ Card specifics live under [cards/](cards/).
 
 ## Player fantasy
 
-Survivor-leader after an asteroid collapse. Grow an outpost through card placement and adjacency. **Named characters** are scarce — relationship with each inhabitant matters (RimWorld-shaped). Story via cards over time. This is a **scavenge world**: useful cards stay few — [technology.md](technology.md).
+Survivor-leader after an asteroid collapse. Grow an outpost through card placement and adjacency. **Named characters** are scarce — relationship with each inhabitant matters (RimWorld-shaped). Story via cards over time. This is a **scavenge world**: useful cards stay few — [blueprints.md](blueprints.md).
 
 **Introduction:** ten narrative [story cards](cards/story.md) (2034 Discovery → ~2063 New Dawn) before the board — not part of adjacency play. Keep that sequence as written.
 
@@ -138,7 +138,7 @@ A **small hand** (or staging tray) holds cards **not yet committed** to the mat.
 
 **Open:** exact hand cap; separate Schematics tray vs hand.
 
-Finds come from explore / scavenge / events. There is no traditional build menu — [technology.md](technology.md).
+Finds come from explore / scavenge / events. There is no traditional build menu — [blueprints.md](blueprints.md).
 
 ---
 
@@ -148,9 +148,9 @@ Typical producer needs neighbors:
 
 | Need | Neighbor role |
 |------|----------------|
-| Input stacks | On the **8** resource seats |
+| Input stacks | On resource seats set to **In** or **Both** |
 | Character | Staffing on a **4** worker seat (shared hinge OK) |
-| Output seat / storage | Chosen of the 8 seats; current stack cap, or cart into storage |
+| Output seat / storage | Chosen of the seats set to **Out** or **Both**; current stack cap, or cart into storage |
 
 People are the scarce staffing resource — not anonymous worker tokens.
 
@@ -173,7 +173,7 @@ Detail: [logistics.md](logistics.md), [cards/location.md](cards/location.md), [c
 
 No Local relay hop for MVP. Full goods rules: [production.md](production.md). Seats, stacks, storage, carts: [logistics.md](logistics.md).
 
-**Place buildings:** engineer a blueprint, spend bulk goods as asked → put the Location on the grid. Not a catalog build menu — [technology.md](technology.md).
+**Place buildings:** engineer a blueprint, spend bulk goods as asked → put the Location on the grid. Not a catalog build menu — [blueprints.md](blueprints.md).
 
 ---
 
@@ -230,7 +230,7 @@ First playable stays on this short rule. Later runs can last much longer: engine
 
 - Resources & materials: [production.md](production.md)
 - Stacks, seats, storage, carts: [logistics.md](logistics.md)
-- Blueprints, engineering, scarcity: [technology.md](technology.md) · catalog [blueprints.md](blueprints.md)
+- Blueprints, engineering, scarcity: [blueprints.md](blueprints.md)
 - Clock, pause, colony time, timed-job overlay: [clock.md](clock.md)
 - UI for stocks and feedback: [gui.md](gui.md)
 - Card types: [overview.md](overview.md#card-types-mvp)

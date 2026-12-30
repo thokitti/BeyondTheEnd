@@ -22,6 +22,8 @@ import {
 } from "../locationData";
 import { paintXpWellLevel } from "./paintCardLevel";
 import { cardContentSize, paintCardContent, paintCardTitle } from "./paintCardTitle";
+import { openMarkBox, openMarkHit, paintOpenMark, type OpenMarkDot } from "./openMark";
+import { locationHasSeatConfig } from "../productionSeats";
 
 const FACE_W = FRAME_FACE.width;
 const FACE_H = FRAME_FACE.height;
@@ -77,6 +79,27 @@ export async function ensureCardFonts(): Promise<void> {
   await fontsReady;
 }
 
+export type LocationFacePaintOpts = {
+  openIconHover?: boolean;
+};
+
+export function locationOpenIconBox(loc: StarterLocation) {
+  return openMarkBox(seriesStaticLayout("location", loc.quality).art);
+}
+
+export function locationOpenIconHit(
+  loc: StarterLocation,
+  u: number,
+  v: number,
+): boolean {
+  if (!locationHasSeatConfig(loc.id)) return false;
+  return openMarkHit(u, v, locationOpenIconBox(loc));
+}
+
+function productionOpenDots(): OpenMarkDot[] {
+  return Array.from({ length: 9 }, () => ({ kind: "plain" as const }));
+}
+
 /** Preload frame/plates/icons used by starter Locations. */
 export async function preloadLocationArt(
   locations: StarterLocation[],
@@ -104,6 +127,7 @@ export async function preloadLocationArt(
 export async function paintLocationFace(
   loc: StarterLocation,
   canvas?: HTMLCanvasElement,
+  opts?: LocationFacePaintOpts,
 ): Promise<HTMLCanvasElement> {
   const c = canvas ?? document.createElement("canvas");
   c.width = FACE_W * FACE_PAINT_SCALE;
@@ -186,6 +210,15 @@ export async function paintLocationFace(
     nameSize,
   );
   paintXpWellLevel(ctx, loc.level, seriesStaticWell("location", loc.quality));
+
+  if (locationHasSeatConfig(loc.id)) {
+    paintOpenMark(
+      ctx,
+      openMarkBox(layout.art),
+      Boolean(opts?.openIconHover),
+      productionOpenDots(),
+    );
+  }
 
   paintRules(ctx, loc, icons, layout);
 

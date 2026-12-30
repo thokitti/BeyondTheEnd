@@ -22,7 +22,7 @@ No Factorio belts. Distribution is stacks, seats, storage cards, and driven cart
 | **Workers** | **4** orthogonal | Staff, explore, drive a cart, share a hinge person |
 | **Resources** | **8** including diagonals | Input consume, output drop, crate / stack neighbors |
 
-People use the side seats. Goods may also sit on corners. UI must show which ring is which.
+People use the side seats. Goods may also sit on corners. UI must show which ring is which. A production building’s open seat faceplate can mark each of the 8 resource fields as Both, In, Out, or None. Hovering the closed building shows the same badge on every seat: one circle-and-arrowhead, one inner icon, one size, equal spacing. The arrow rotates on its own. The crate and person stay upright and sit inside the circle. A worker badge is green and points from the person to the building. An input badge is yellow and points from the item to the building. An output badge is brown and points from the building to the item. The same glyphs stay on while the seat faceplate is open — [cards/location.md](cards/location.md).
 
 Melee / explore stay on the worker ring unless a later rule says otherwise.
 
@@ -49,8 +49,8 @@ Bulk examples: Meat, Wood, Plank, Iron ore, Iron bar, Fabric, coal, fuel, Power 
 A producing Location:
 
 1. Needs workers on the **4** worker seats (staffing cap still applies).
-2. **Consumes** required input cards from the **8** resource seats at **cycle start**. A **Pasture** needs **animal food** on one of those seats — [cards/location.md](cards/location.md#pasture). Pulling an input mid-cycle does not affect the current cycle.
-3. **Outputs** to **one** chosen resource seat among those 8.
+2. **Consumes** required input cards from resource seats set to **In** or **Both** at **cycle start**. A **Pasture** needs **animal food** on one of those seats — [cards/location.md](cards/location.md#pasture). Pulling an input mid-cycle does not affect the current cycle.
+3. **Outputs** to **one** chosen resource seat among seats set to **Out** or **Both**.
 
 If the output seat already holds a stack at the current cap (start **3**, up to **6**), production **locks**. It resumes immediately when an output position is available. Same offtaker idea, now physical.
 
@@ -134,4 +134,4 @@ Wounds and people pulled into a fight cut staffing immediately.
 
 ## Related
 
-- [production.md](production.md) · [gameplay.md](gameplay.md) · [technology.md](technology.md) · [blueprints.md](blueprints.md) · [gui.md](gui.md) · [cards/location.md](cards/location.md) · [cards/character.md](cards/character.md)
+- [production.md](production.md) · [gameplay.md](gameplay.md) · [blueprints.md](blueprints.md) · [gui.md](gui.md) · [cards/location.md](cards/location.md) · [cards/character.md](cards/character.md)

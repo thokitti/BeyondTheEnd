@@ -17,6 +17,8 @@ Each Location has **4** worker seats and **8** resource seats. Each Location has
 
 **Field** and **Pasture** hold nested production cards, up to **9** inside. Nested crop and animal cards live under [Nested farm cards](#nested).
 
+Production buildings carry the same 3×3 open mark as a character, on the top-right of the art window. The closed mark stays white and static. Clicking that mark opens an inventory plane split in two. The upper band is a compact 3×3: the building sits in the middle, and the eight fields around it match the **8** resource seats. Each of those fields is a toggle shown with arrows or a none icon: **Both**, **In**, **Out**, or **None**. Default is Both. A click cycles Both, In, Out, None. In and Both seats can feed a cycle. Out and Both seats can take finished goods. None seats are ignored by that building’s consume and output. Worker seats stay on the **4** sides even when a field is none for resources. The lower band holds **3** reserved card slots for later blueprint and upgrade use. Those slots do not take cards yet. Hovering a closed production building on the mat shows the same badge on every seat: one circle-and-arrowhead, one inner icon, one size, equal spacing. The arrow rotates on its own. The crate and person stay upright and sit inside the circle. A worker badge is green and points from the person to the building. An input badge is yellow and points from the item to the building. An output badge is brown and points from the building to the item. Those same glyphs stay on while that building’s seat faceplate is open, and they follow each field toggle. Moving chevrons stay on live contribution.
+
 Frame: shared mat master, Location brown body, name on top, recipe / seat face — [overview.md](../overview.md#card-types-mvp), [gui.md](../gui.md#card-chrome-shared).
 
 ---
@@ -50,6 +52,7 @@ Frame: shared mat master, Location brown body, name on top, recipe / seat face �
   5.4 [Workshop](#workshop)
   5.5 [Smelter](#smelter)
   5.6 [Sawmill](#sawmill)
+  5.7 [Workbench](#workbench)
 6. [Nested farm cards](#nested)
   6.1 [Crop](#crop)
   6.2 [Animal](#animal)
@@ -101,6 +104,7 @@ Chance percents on externals are **independent** per work cycle. They do not sum
 | 5.4 | [Workshop](#workshop) | `location.building.workshop` | Blueprint | TBD | Craft Items | **1 min** | Iron bar and/or Fabric | Items | — | Stub |
 | 5.5 | [Smelter](#smelter) | `location.building.smelter` | Blueprint | TBD | Smelt ore | **1 min** | **Iron ore ×5** | **Iron bar ×1** | — | Working |
 | 5.6 | [Sawmill](#sawmill) | `location.building.sawmill` | Blueprint | TBD | Cut wood | **1 min** | **Wood ×1** | **Plank ×1** | — | Working |
+| 5.7 | [Workbench](#workbench) | `location.building.workbench` | Blueprint | TBD | Build advanced blueprints | Set by the blueprint | Set by the blueprint | Set by the blueprint | 1 blueprint | Card in demo |
 
 <a id="tables-nested"></a>
 
@@ -144,7 +148,7 @@ Named in other docs, not Location cards in this inventory yet.
 | Cook / Bakery | [production.md](../production.md) | Later food line: feed value, rot, quality |
 | Armory | [production.md](../production.md) | Later ammunition recipes |
 | Crate / general store | [logistics.md](../logistics.md) | Early mixed stash, smaller cap |
-| Smithy | [technology.md](../technology.md) | Plan example; Workshop is the current craft bench |
+| Smithy | [blueprints.md](../blueprints.md) | Plan example; Workshop is the current craft bench |
 
 Promote a row into a category table when the card is real.
 
@@ -157,7 +161,7 @@ Promote a row into a category table when the card is real.
 
 Places you **encounter or claim**. Often the first Location after intro. Multiple externals can sit on the mat over a run. Rural, Suburbs, and City are scavenge sites. Forest chops lumber and Mine extracts ore; both also have occasional **Scavenge**.
 
-**Explore** an unknown site: stand adjacent until the timer finishes; leaving resets the timer. A running explore shows the shared radial overlay on the Location picture — [clock.md](../clock.md#timed-job-overlay). **Work** a known site: worker on a 4-seat, free to work — [gameplay.md](../gameplay.md#board-verbs). Outputs land as bulk cards on a chosen resource seat, up to the current stack cap — [logistics.md](../logistics.md). **Scavenge** is a Location verb. A site that lists it can yield scarce cards (Item, later blueprint) — [technology.md](../technology.md). A traveling pack can add extra scavenge cards on those sites — [item.md](item.md#backpack).
+**Explore** an unknown site: stand adjacent until the timer finishes; leaving resets the timer. A running explore shows the shared radial overlay on the Location picture — [clock.md](../clock.md#timed-job-overlay). **Work** a known site: worker on a 4-seat, free to work — [gameplay.md](../gameplay.md#board-verbs). Outputs land as bulk cards on a chosen resource seat, up to the current stack cap — [logistics.md](../logistics.md). **Scavenge** is a Location verb. A site that lists it can yield scarce cards (Item, later blueprint) — [blueprints.md](../blueprints.md). A traveling pack can add extra scavenge cards on those sites — [item.md](item.md#backpack).
 
 Shared starter pattern: **Always** every successful work, plus independent chance outputs on the same OUT row. Each % is the likelihood that output spawns **that cycle**. Face: if it is not on OUT, it does not drop here. Runtime face budget: up to **3** icons — [gui.md](../gui.md#card-chrome-shared).
 
@@ -318,9 +322,11 @@ Hunt can also turn up **Meat**. That chance stays TBD beside the table above.
 
 ## 5. Production
 
-**Engineered** Location cards: finish a blueprint, spend bulk goods, place on the mat — [technology.md](../technology.md), [production.md](../production.md#build-buildings-cards). Need worker seats, resource seats, and storage rules as designed — [logistics.md](../logistics.md). Work cycle starts at **1 minute** — [4.1 Work time](#work-time).
+**Engineered** Location cards: finish a blueprint, spend bulk goods, place on the mat — [blueprints.md](../blueprints.md), [production.md](../production.md#build-buildings-cards). Need worker seats, resource seats, and storage rules as designed — [logistics.md](../logistics.md). Work cycle starts at **1 minute** — [4.1 Work time](#work-time).
 
 **Field** and **Pasture** hold nested production cards, up to **9** inside. Open the building the same way you open a person. The inside is a **3×3**. Empty slots are normal. Those nested cards are the production recipe. Nested card rules live under [Nested farm cards](#nested). Other Locations may take nested cards later.
+
+Other production buildings open a split inventory plane: a compact 3×3 sets whether each neighbor is Both, In, Out, or None for resources, and three reserved card slots sit below.
 
 One Field or one Pasture is capped at nine. Growth means more buildings, or fuller buildings. Board space still matters.
 
@@ -388,6 +394,7 @@ One Field or one Pasture is capped at nine. Growth means more buildings, or full
 - **Prefer:** Crafting, Labor.
 - **In:** **Iron ore ×5**
 - **Always:** **Iron bar ×1**
+- **Plan:** [Smelter](../blueprints.md#21-smelter) — own blueprint card. Finish that plan to make this Location.
 - **Demo:** `plate-smelter-krea-style-v1.png`
 - **Time:** **1 min**
 - **Status:** Working recipe.
@@ -405,6 +412,18 @@ One Field or one Pasture is capped at nine. Growth means more buildings, or full
 - **Demo:** `plate-sawmill-krea-style-v1.png`
 - **Time:** **1 min**
 - **Status:** Working recipe.
+
+<a id="workbench"></a>
+
+### 5.7 Workbench
+
+- **Id:** `location.building.workbench`
+- **Role:** Turns advanced blueprints into real things. It has no recipe of its own; the blueprint placed inside sets the job.
+- **Tier:** 2 and up. Starts at **level 13**, Plain.
+- **Inside:** one blueprint, in the bottom-left slot of the open building.
+- **Prefer:** Engineering.
+- **Demo:** `plate-workbench-v1.png`
+- **Status:** Card in demo. Blueprint slot not built yet.
 
 ---
 
@@ -544,4 +563,4 @@ Named in other docs, not Location cards in this inventory yet. The roster sits i
 
 ### 10.2 Related
 
-- [item.md](item.md) · [production.md](../production.md) · [logistics.md](../logistics.md) · [technology.md](../technology.md) · [blueprints.md](../blueprints.md) · [character.md](character.md) · [gui.md](../gui.md) · [event.md](event.md) · [story.md](story.md)
+- [item.md](item.md) · [production.md](../production.md) · [logistics.md](../logistics.md) · [blueprints.md](../blueprints.md) · [character.md](character.md) · [gui.md](../gui.md) · [event.md](event.md) · [story.md](story.md)

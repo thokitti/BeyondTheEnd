@@ -24,7 +24,8 @@ export type ExternalLocationId =
 
 export type BuildingLocationId =
   | "location.building.smelter"
-  | "location.building.sawmill";
+  | "location.building.sawmill"
+  | "location.building.workbench";
 
 export type LocationCardId = ExternalLocationId | BuildingLocationId;
 
@@ -425,6 +426,23 @@ export const PRODUCTION_LOCATIONS: StarterLocation[] = [
     quality: qualityForLevel(1),
     level: 1,
   },
+  {
+    // No recipe of its own: an advanced blueprint placed inside will set the job.
+    id: "location.building.workbench",
+    name: "Workbench",
+    cardLabel: "WORKBENCH",
+    theme: "Turns advanced blueprints into real things.",
+    pickLine: "Build advanced blueprints",
+    prefer: "Engineering",
+    plate: "plate-workbench-v1.png",
+    inputs: [],
+    always: [],
+    chances: [],
+    faceBg: "#38302a",
+    faceFg: "#e2cfae",
+    quality: qualityForLevel(13),
+    level: 13,
+  },
 ];
 
 /** All Location faces for Cards gallery / art preload. */
@@ -432,6 +450,20 @@ export const ALL_LOCATIONS: StarterLocation[] = [
   ...EXTERNAL_LOCATIONS,
   ...PRODUCTION_LOCATIONS,
 ];
+
+/** Rural, Suburbs, and City searches lose unfinished effort when the site goes idle. */
+export function locationLosesEffortWhenIdle(loc: StarterLocation): boolean {
+  return (
+    loc.id === "location.external.rural" ||
+    loc.id === "location.external.suburbs" ||
+    loc.id === "location.external.city"
+  );
+}
+
+/** False for buildings such as the Workbench that run no work cycle by themselves. */
+export function locationHasRecipe(loc: StarterLocation): boolean {
+  return loc.always.length > 0 || loc.chances.length > 0;
+}
 
 /** Live overlay caption for a staffed Location work cycle. */
 export function locationJobLabel(loc: StarterLocation): string {

@@ -72,7 +72,7 @@ Working late-game tribe size: **about 20–40 people**. Early play stays small a
 
 Long-run fantasy: keep building, expanding, optimizing. Not literally endless. Long enough that engineering, unlocks, neighbors, and layout still matter after the first landmark.
 
-Engineering in this IP is **recovery and finishing**: scarce blueprints, sealed tech, restoring what the old world already built. People engineer a find before it has value. A Civ-style tech screen or traditional build menu is not required — [technology.md](technology.md).
+Engineering in this IP is **recovery and finishing**: scarce blueprints, sealed tech, restoring what the old world already built. People engineer a find before it has value. A Civ-style tech screen or traditional build menu is not required — [blueprints.md](blueprints.md).
 
 ---
 
@@ -126,5 +126,5 @@ First-scenario win/lose (survive **N**, landmark, leader down, Food collapse) st
 - Win / lose and loop: [gameplay.md](gameplay.md)
 - Neighbors, late roster: [production.md](production.md)
 - Stacks, storage, carts: [logistics.md](logistics.md)
-- Blueprints, engineering, scarcity: [technology.md](technology.md)
+- Blueprints, engineering, scarcity: [blueprints.md](blueprints.md)
 - Story unlocks later: [cards/story.md](cards/story.md#2-in-run-unlocks)

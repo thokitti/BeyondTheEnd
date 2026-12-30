@@ -10,7 +10,13 @@ import {
   withCatalogLevel,
   type CatalogCard,
 } from "./cardCatalog";
-import { FRAME_FACE, FRAME_LAYOUT, FRAME_VISUAL_INSET } from "./cardFrame";
+import {
+  CARD_TYPE_TINT,
+  FRAME_FACE,
+  FRAME_LAYOUT,
+  FRAME_VISUAL_INSET,
+  type CardTypeId,
+} from "./cardFrame";
 import { hideCardZoom, showCardZoomCanvas } from "./cardZoom";
 import {
   catalogLevelHitUv,
@@ -44,6 +50,23 @@ import {
   showCharacterOpen,
   type CharacterKitSlotId,
 } from "./characterOpen";
+import {
+  bindProductionOpen,
+  hideProductionOpen,
+  isProductionOpen,
+  openProductionIdValue,
+  pointerOverProductionOpen,
+  showProductionOpen,
+} from "./productionOpen";
+import {
+  cycleProductionSeatMode,
+  defaultProductionSeatModes,
+  locationHasSeatConfig,
+  PRODUCTION_SEAT_FIELDS,
+  productionSeatModeAt,
+  type ResourceSeatMode,
+} from "./productionSeats";
+import { createSeatFlowFx, type SeatGapMark } from "./seatFlowFx";
 import { paintItemFace } from "./cards/paintItemFace";
 import {
   ammoPackFitsWeapon,
@@ -89,7 +112,10 @@ import {
   armorXpLayout,
   isArmorStatic,
 } from "./armorFrame";
-import { paintLocationFace } from "./cards/paintLocationFace";
+import {
+  locationOpenIconHit,
+  paintLocationFace,
+} from "./cards/paintLocationFace";
 import { paintTemplateFace } from "./cards/paintTemplateFace";
 import {
   mountDebugCardLevel,
@@ -109,10 +135,14 @@ import {
 import { locationJobLabel, type StarterLocation } from "./locationData";
 import {
   createProductionSim,
-  STAFFING_CAP,
   type BoardPiece,
   type ProductionSim,
 } from "./production";
+import {
+  createEngineeringSim,
+  type EngineeringSim,
+} from "./engineering";
+import { PAPER_FACE_LAYOUT } from "./cardLibrary";
 import {
   contribStyleLabel,
   createContribFx,
@@ -280,6 +310,7 @@ type BoardHandles = {
   debugHud: DebugHudHandles;
   debugCardLevel: DebugCardLevelHandles;
   contribFx: ReturnType<typeof createContribFx>;
+  seatFlowFx: ReturnType<typeof createSeatFlowFx>;
   onDebugLevelPointerDown: (e: PointerEvent) => void;
   cancelPendingStackFlip: () => void;
   settleKitMove: () => void;
@@ -592,6 +623,16 @@ export function startBoard(
     startMs: number;
   };
   let snapBack: SnapBackState | null = null;
+  const feedingCardIds = new Set<number>();
+  let blueprintFeed: {
+    blueprintId: number;
+    card: TableCard;
+    fromX: number;
+    fromZ: number;
+    fromY: number;
+    startMs: number;
+  } | null = null;
+  const BLUEPRINT_FEED_MS = 720;
   type KitMoveCard = SnapBackCard & {
     shrink: boolean;
     direct: boolean;
@@ -738,13 +779,16 @@ export function startBoard(
   }
 
   function layoutStack(stackId: number, preserveYaw = false): void {
-    const members = cardsInStack(stackId);
+    const members = cardsInStack(stackId).filter(
+      (card) => !feedingCardIds.has(card.instanceId),
+    );
     if (members.length === 0) return;
     const cycling = stackIsCycling(stackId);
     const keepYaw = cycling || preserveYaw;
     const baseX = members[0].stackX;
     const baseZ = members[0].stackZ;
     members.forEach((card, index) => {
+      if (feedingCardIds.has(card.instanceId)) return;
       card.stackIndex = index;
       card.stackX = baseX;
       card.stackZ = baseZ;
@@ -1542,6 +1586,19 @@ export function startBoard(
     return kitSlotsFor(character).map((slot) => slot.length > 0);
   }
 
+  function isSeatConfigLocation(card: TableCard): boolean {
+    const entry = catalogEntry(card);
+    return entry?.kind === "location" && locationHasSeatConfig(entry.location.id);
+  }
+
+  function seatModesFor(card: TableCard): ResourceSeatMode[] {
+    const existing = productionSeatModes.get(card.instanceId);
+    if (existing) return existing;
+    const created = defaultProductionSeatModes();
+    productionSeatModes.set(card.instanceId, created);
+    return created;
+  }
+
   function kitItemFromCard(card: TableCard | null): ItemCard | null {
     if (!card) return null;
     const entry = catalogEntry(card);
@@ -1748,6 +1805,19 @@ export function startBoard(
     });
   }
 
+  function paintLocationFront(card: TableCard): void {
+    const entry = catalogEntry(card);
+    if (!entry || entry.kind !== "location") return;
+    const serial = ++card.frontPaintSerial;
+    void paintLocationFace(entry.location, undefined, {
+      openIconHover: card.openIconHover,
+    }).then((painted) => {
+      if (generation !== boardGeneration) return;
+      if (card.frontPaintSerial !== serial) return;
+      applyCharacterFront(card, blitPaintedFront(card, painted), serial);
+    });
+  }
+
   function canvasFromCard(card: TableCard): HTMLCanvasElement | null {
     const image = card.frontMat.map?.image;
     return image instanceof HTMLCanvasElement ? image : null;
@@ -1813,6 +1883,10 @@ export function startBoard(
 
   function removeBoardCard(card: TableCard): void {
     const stackId = card.stackId;
+    if (isProductionOpen() && openProductionIdValue() === card.instanceId) {
+      closeProductionSeats();
+    }
+    productionSeatModes.delete(card.instanceId);
     stashCardFromBoard(card);
     disposeJobOverlay(card.jobOverlay);
     if (cardsInStack(stackId).length > 0) layoutStack(stackId);
@@ -1831,8 +1905,60 @@ export function startBoard(
     layoutStack(card.stackId);
   }
 
+  function refreshProductionOpen(): void {
+    const id = openProductionIdValue();
+    if (id === null) return;
+    const location = cards.find((card) => card.instanceId === id);
+    if (!location || !isSeatConfigLocation(location)) {
+      hideProductionOpen();
+      return;
+    }
+    const entry = catalogEntry(location);
+    if (!entry || entry.kind !== "location") {
+      hideProductionOpen();
+      return;
+    }
+    showProductionOpen(
+      location.instanceId,
+      entry.location.cardLabel,
+      entry.location.quality,
+      seatModesFor(location),
+      kitFaceCanvas(location),
+    );
+  }
+
+  function closeProductionSeats(): void {
+    hideProductionOpen();
+  }
+
+  function openProductionSeats(location: TableCard): void {
+    hideCardZoom();
+    if (isCharacterOpen()) closeCharacterKit();
+    const entry = catalogEntry(location);
+    if (!entry || entry.kind !== "location") return;
+    showProductionOpen(
+      location.instanceId,
+      entry.location.cardLabel,
+      entry.location.quality,
+      seatModesFor(location),
+      kitFaceCanvas(location),
+    );
+  }
+
+  function toggleProductionSeat(fieldIndex: number): void {
+    const id = openProductionIdValue();
+    if (id === null || fieldIndex === 4) return;
+    const location = cards.find((card) => card.instanceId === id);
+    if (!location) return;
+    const modes = seatModesFor(location);
+    const current = modes[fieldIndex] ?? "both";
+    modes[fieldIndex] = cycleProductionSeatMode(current);
+    refreshProductionOpen();
+  }
+
   function openCharacterKit(character: TableCard): void {
     hideCardZoom();
+    if (isProductionOpen()) closeProductionSeats();
     kitSlotsFor(character);
     const entry = catalogEntry(character);
     showCharacterOpen(
@@ -1856,20 +1982,33 @@ export function startBoard(
     scene.updateMatrixWorld(true);
     raycaster.setFromCamera(pointer, camera);
     const meshes = cards
-      .filter((card) => !card.flipActive && !cardShowsBack(card))
+      .filter(
+        (card) =>
+          !card.flipActive &&
+          !cardShowsBack(card) &&
+          !feedingCardIds.has(card.instanceId),
+      )
       .map((card) => card.frontMesh);
     const hits = raycaster.intersectObjects(meshes, false);
     const hit = hits[0];
     if (!hit?.uv) return null;
     const card = hit.object.userData.tableCard as TableCard | undefined;
-    if (!card || catalogEntry(card)?.kind !== "character") return null;
-    return characterOpenIconHit(hit.uv.x, hit.uv.y) ? card : null;
+    if (!card) return null;
+    const entry = catalogEntry(card);
+    if (entry?.kind === "character") {
+      return characterOpenIconHit(hit.uv.x, hit.uv.y) ? card : null;
+    }
+    if (entry?.kind === "location") {
+      return locationOpenIconHit(entry.location, hit.uv.x, hit.uv.y) ? card : null;
+    }
+    return null;
   }
 
   function paintOpenIconState(card: TableCard, hover: boolean): void {
     if (card.openIconHover === hover) return;
     card.openIconHover = hover;
-    paintCharacterFront(card);
+    if (catalogEntry(card)?.kind === "location") paintLocationFront(card);
+    else paintCharacterFront(card);
   }
 
   function setOpenIconHover(card: TableCard | null): void {
@@ -2822,6 +2961,10 @@ export function startBoard(
       return;
     }
     syncItemCompare(slice);
+    if (isProductionOpen() && pointerOverProductionOpen(lastClientX, lastClientY)) {
+      hideDropTarget();
+      return;
+    }
     if (isCharacterOpen() && pointerOverCharacterOpen(lastClientX, lastClientY)) {
       snapJoinByStack.clear();
       for (const mark of cellMarks) {
@@ -2974,7 +3117,12 @@ export function startBoard(
     scene.updateMatrixWorld(true);
     raycaster.setFromCamera(pointer, camera);
     const meshes = cards
-      .filter((card) => !card.flipActive && cardShowsBack(card))
+      .filter(
+        (card) =>
+          !card.flipActive &&
+          cardShowsBack(card) &&
+          !feedingCardIds.has(card.instanceId),
+      )
       .map((card) => card.backMesh);
     const hit = raycaster.intersectObjects(meshes, false)[0];
     if (!hit?.uv) return null;
@@ -2988,7 +3136,12 @@ export function startBoard(
     scene.updateMatrixWorld(true);
     raycaster.setFromCamera(pointer, camera);
     const meshes = cards
-      .filter((card) => !card.flipActive && !cardShowsBack(card))
+      .filter(
+        (card) =>
+          !card.flipActive &&
+          !cardShowsBack(card) &&
+          !feedingCardIds.has(card.instanceId),
+      )
       .map((card) => card.frontMesh);
     const hit = raycaster.intersectObjects(meshes, false)[0];
     if (!hit?.uv) return null;
@@ -3047,6 +3200,24 @@ export function startBoard(
           face.u,
           face.v,
         )
+      ) {
+        showCardTooltipAt(
+          lastClientX,
+          lastClientY,
+          view.blockTitle,
+          view.blockDetail,
+        );
+        return;
+      }
+    }
+    if (face && face.card === hoveredCard && entry?.kind === "blueprint") {
+      const view = engineering
+        .jobs()
+        .find((job) => job.blueprintInstanceId === face.card.instanceId);
+      if (
+        view?.visible &&
+        view.blocked &&
+        jobOverlayHitUv(PAPER_FACE_LAYOUT.art, face.u, face.v)
       ) {
         showCardTooltipAt(
           lastClientX,
@@ -3291,7 +3462,9 @@ export function startBoard(
         : entry.kind === "item"
           ? paintItemFace(entry.item)
           : entry.kind === "blueprint"
-            ? paintBlueprintFace(entry.blueprint)
+            ? paintBlueprintFace(entry.blueprint, undefined, {
+                goodsHave: blueprintGoodsHave(card.instanceId),
+              })
             : entry.kind === "character"
               ? paintCharacterFace(entry.character, undefined, {
                   kitFilled: kitFilledFor(card),
@@ -3317,6 +3490,7 @@ export function startBoard(
         card.faceSerial += 1;
         refreshContactShade(card);
         if (isCharacterOpen()) refreshCharacterOpen();
+        if (isProductionOpen()) refreshProductionOpen();
       })
       .catch((error: unknown) => {
         console.error(error);
@@ -3324,6 +3498,7 @@ export function startBoard(
   }
 
   const kitLoadouts = new Map<number, TableCard[][]>();
+  const productionSeatModes = new Map<number, ResourceSeatMode[]>();
   const characterVitals = new Map<number, CharacterVitals>();
   const characterReloads = new Map<number, CharacterReload>();
   let hungerHoursApplied = 0;
@@ -3736,7 +3911,10 @@ export function startBoard(
     const skip = new Set(ignore);
     const meshes = cards
       .filter(
-        (c) => (!skipFlipping || !c.flipActive) && !skip.has(c),
+        (c) =>
+          (!skipFlipping || !c.flipActive) &&
+          !skip.has(c) &&
+          !feedingCardIds.has(c.instanceId),
       )
       .flatMap((c) => [c.frontMesh, c.backMesh]);
     const hits = raycaster.intersectObjects(meshes, false);
@@ -4150,6 +4328,13 @@ export function startBoard(
         renderer.domElement.style.cursor = "grab";
         return;
       }
+      if (pointerOverProductionOpen(lastClientX, lastClientY)) {
+        hideHeldCardOverlay();
+        startSnapBack(slice);
+        hidePickupMarker();
+        renderer.domElement.style.cursor = "grab";
+        return;
+      }
       if (tryEquipHeldOnCharacter(slice)) {
         hidePickupMarker();
         renderer.domElement.style.cursor = "grab";
@@ -4195,6 +4380,10 @@ export function startBoard(
     layoutStack(lead.stackId, true);
     if (openFromIcon && catalogEntry(lead)?.kind === "character") {
       openCharacterKit(lead);
+      return;
+    }
+    if (openFromIcon && isSeatConfigLocation(lead)) {
+      openProductionSeats(lead);
       return;
     }
     const clickMs = performance.now();
@@ -4243,7 +4432,8 @@ export function startBoard(
         isSnapping(card) ||
         isKitMoving(card) ||
         openingDropActive ||
-        cardIsCycling(card)
+        cardIsCycling(card) ||
+        feedingCardIds.has(card.instanceId)
       ) {
         continue;
       }
@@ -4272,7 +4462,8 @@ export function startBoard(
         isSnapping(card) ||
         isKitMoving(card) ||
         openingDropActive ||
-        cardIsCycling(card);
+        cardIsCycling(card) ||
+        feedingCardIds.has(card.instanceId);
       card.frontMesh.castShadow = lift;
       card.backMesh.castShadow = lift;
     }
@@ -4286,6 +4477,7 @@ export function startBoard(
         isKitMoving(card) ||
         openingDropActive ||
         cardIsCycling(card) ||
+        feedingCardIds.has(card.instanceId) ||
         card.group.position.y > card.restY + 0.04;
       const buried = card.stackIndex > 0 && !isHeld(card) && !airborne;
       const shade = card.contactShade;
@@ -4439,6 +4631,50 @@ export function startBoard(
     return { card, painted };
   }
 
+  function spawnFinishedLocation(
+    locationId: string,
+    level: number,
+    nearX: number,
+    nearZ: number,
+  ): boolean {
+    const entry = catalogCardById(locationId);
+    if (!entry || entry.kind !== "location") return false;
+    const neighborDeltas: ReadonlyArray<readonly [number, number]> = [
+      [1, 0],
+      [-1, 0],
+      [0, 1],
+      [0, -1],
+      [1, 1],
+      [1, -1],
+      [-1, 1],
+      [-1, -1],
+    ];
+    let pos: { x: number; z: number } | null = null;
+    for (const [dx, dz] of neighborDeltas) {
+      const x = nearX + dx * GRID_CELL_X;
+      const z = nearZ + dz * GRID_CELL_Z;
+      if (cellAllowsDrop(x, z) && stackIdOnCell(x, z, null) === null) {
+        pos = { x, z };
+        break;
+      }
+    }
+    if (!pos) pos = nearestEmptyCell(gridCellAt(nearX, nearZ), null);
+    const card = createTableCard({
+      frontLabel: catalogCardLabel(entry),
+      frontBg: entry.location.faceBg,
+      frontFg: entry.location.faceFg,
+      backLabel: catalogBackLabel(entry),
+      x: pos.x,
+      z: pos.z,
+    });
+    const bound = bindCatalogCard(card, entry.id);
+    if (bound?.kind === "location") {
+      card.catalog = withCatalogLevel(bound, level);
+    }
+    void paintCatalogOntoCard(card);
+    return true;
+  }
+
   function dropSpawnedCard(
     cardId: string,
     clientX: number,
@@ -4446,10 +4682,16 @@ export function startBoard(
   ): void {
     const overUi = pointerOverBoardUi(clientX, clientY);
     const slotId = characterOpenSlotAt(clientX, clientY);
-    if (!slotId && overUi && !pointerOverCharacterOpen(clientX, clientY)) {
+    if (
+      !slotId &&
+      overUi &&
+      !pointerOverCharacterOpen(clientX, clientY) &&
+      !pointerOverProductionOpen(clientX, clientY)
+    ) {
       return;
     }
     if (!slotId && pointerOverCharacterOpen(clientX, clientY)) return;
+    if (pointerOverProductionOpen(clientX, clientY)) return;
     const spawned = spawnCatalogCard(cardId, clientX, clientY);
     if (!spawned || !slotId) return;
     void spawned.painted.then(() => {
@@ -4535,6 +4777,7 @@ export function startBoard(
     cardWidth,
     cardHeight,
   });
+  const seatFlowFx = createSeatFlowFx(scene, cardWidth, cardHeight);
 
   const debugHud = mountDebugHud({
     host: container,
@@ -4585,6 +4828,10 @@ export function startBoard(
     onClose: closeCharacterKit,
     onSlotPointerDown: onKitSlotPointerDown,
   });
+  bindProductionOpen({
+    onClose: closeProductionSeats,
+    onToggleSeat: toggleProductionSeat,
+  });
 
   function onResize(): void {
     camera.aspect = window.innerWidth / window.innerHeight;
@@ -4620,6 +4867,10 @@ export function startBoard(
       }
       if (isCharacterOpen()) {
         closeCharacterKit();
+        return;
+      }
+      if (isProductionOpen()) {
+        closeProductionSeats();
         return;
       }
       options.onRequestMenu?.();
@@ -4735,7 +4986,7 @@ export function startBoard(
         z: card.stackZ,
         stackId: card.stackId,
         stackIndex: card.stackIndex,
-        held: isHeld(card),
+        held: isHeld(card) || feedingCardIds.has(card.instanceId),
       };
     });
   }
@@ -4769,11 +5020,91 @@ export function startBoard(
       const card = cards.find((entry) => entry.instanceId === instanceId);
       if (card) removeBoardCard(card);
     },
+    workerReady: (instanceId) => !engineering.busyWorkers().includes(instanceId),
     workerSpeed: (instanceId) => {
       const vitals = characterVitals.get(instanceId);
       return vitals ? workSpeedFactor(vitals.hunger) : 1;
     },
+    seatMode: (instanceId, dx, dz) =>
+      productionSeatModeAt(
+        productionSeatModes.get(instanceId) ?? defaultProductionSeatModes(),
+        dx,
+        dz,
+      ),
   });
+
+  const engineering: EngineeringSim = createEngineeringSim({
+    pieces: productionPieces,
+    cellAllows: cellAllowsDrop,
+    removePiece: (instanceId) => {
+      const card = cards.find((entry) => entry.instanceId === instanceId);
+      if (card) removeBoardCard(card);
+    },
+    workerSpeed: (instanceId) => {
+      const vitals = characterVitals.get(instanceId);
+      return vitals ? workSpeedFactor(vitals.hunger) : 1;
+    },
+    blueprintFor: (instanceId) => {
+      const card = cards.find((entry) => entry.instanceId === instanceId);
+      const entry = card ? catalogEntry(card) : undefined;
+      return entry?.kind === "blueprint" ? entry.blueprint : null;
+    },
+    characterLevel: (instanceId) => {
+      const card = cards.find((entry) => entry.instanceId === instanceId);
+      const entry = card ? catalogEntry(card) : undefined;
+      return entry?.kind === "character" ? entry.character.level : 1;
+    },
+    itemLevel: (instanceId) => {
+      const card = cards.find((entry) => entry.instanceId === instanceId);
+      const entry = card ? catalogEntry(card) : undefined;
+      return entry?.kind === "item" ? entry.item.level : 1;
+    },
+    locationBusyWorkers: () => production.busyWorkers(),
+    setUsesLeft: (instanceId, usesLeft) => {
+      const card = cards.find((entry) => entry.instanceId === instanceId);
+      const live = card ? catalogEntry(card) : undefined;
+      if (!card || !live || live.kind !== "blueprint") return;
+      card.catalog = {
+        ...live,
+        blueprint: { ...live.blueprint, usesLeft },
+      };
+    },
+    spawnLocation: (locationId, level, nearX, nearZ) =>
+      spawnFinishedLocation(locationId, level, nearX, nearZ),
+    raiseStackCap: (amount) => {
+      stackCap = Math.min(STACK_CAP_MAX, stackCap + Math.max(0, amount));
+      debugHud.setStackCap(stackCap);
+    },
+  });
+
+  const blueprintGoodsKeys = new Map<number, string>();
+
+  function blueprintGoodsHave(instanceId: number): Record<string, number> {
+    const view = engineering
+      .jobs()
+      .find((job) => job.blueprintInstanceId === instanceId);
+    if (!view) return {};
+    return Object.fromEntries(view.goods.map((good) => [good.itemId, good.have]));
+  }
+
+  function syncBlueprintFaces(): void {
+    const live = new Set<number>();
+    for (const view of engineering.jobs()) {
+      live.add(view.blueprintInstanceId);
+      const key = view.goods
+        .map((good) => `${good.itemId}:${good.have}/${good.need}`)
+        .join("|");
+      if (blueprintGoodsKeys.get(view.blueprintInstanceId) === key) continue;
+      blueprintGoodsKeys.set(view.blueprintInstanceId, key);
+      const card = cards.find(
+        (entry) => entry.instanceId === view.blueprintInstanceId,
+      );
+      if (card) void paintCatalogOntoCard(card);
+    }
+    for (const id of [...blueprintGoodsKeys.keys()]) {
+      if (!live.has(id)) blueprintGoodsKeys.delete(id);
+    }
+  }
 
   const FOOD_ADJACENT: ReadonlyArray<readonly [number, number]> = [
     [1, 0],
@@ -4800,6 +5131,7 @@ export function startBoard(
       .filter(
         (card) =>
           !isHeld(card) &&
+          !feedingCardIds.has(card.instanceId) &&
           Math.round(card.stackX / GRID_CELL_X) === Math.round(x / GRID_CELL_X) &&
           Math.round(card.stackZ / GRID_CELL_Z) === Math.round(z / GRID_CELL_Z),
       )
@@ -5192,8 +5524,26 @@ export function startBoard(
         ).at(-1);
         if (top && catalogEntry(top)?.kind === "character") workers.push(top);
       }
-      for (const worker of workers.slice(0, STAFFING_CAP)) {
+      for (const worker of workers) {
         links.push({ fromId: worker.instanceId, toId: location.instanceId });
+      }
+    }
+
+    const engineerJobs = new Map(
+      engineering.jobs().map((job) => [job.blueprintInstanceId, job]),
+    );
+    for (const paper of cards) {
+      const job = engineerJobs.get(paper.instanceId);
+      if (!job?.visible || job.blocked || isHeld(paper)) continue;
+      if (catalogEntry(paper)?.kind !== "blueprint") continue;
+      for (const [dx, dz] of WORKER_SEATS) {
+        const top = cellCardsAt(
+          paper.stackX + dx * GRID_CELL_X,
+          paper.stackZ + dz * GRID_CELL_Z,
+        ).at(-1);
+        if (top && catalogEntry(top)?.kind === "character") {
+          links.push({ fromId: top.instanceId, toId: paper.instanceId });
+        }
       }
     }
 
@@ -5222,6 +5572,47 @@ export function startBoard(
     return links;
   }
 
+  function seatGapCard(): TableCard | null {
+    if (isProductionOpen()) {
+      const id = openProductionIdValue();
+      if (id === null) return null;
+      return cards.find((card) => card.instanceId === id) ?? null;
+    }
+    if (isCharacterOpen()) return null;
+    return hoveredCard;
+  }
+
+  function collectSeatGapMarks(): SeatGapMark[] {
+    const card = seatGapCard();
+    if (!card || !isSeatConfigLocation(card)) return [];
+    if (isHeld(card) || card.flipActive || cardShowsBack(card)) return [];
+    const modes = seatModesFor(card);
+    const marks: SeatGapMark[] = [];
+    for (const field of PRODUCTION_SEAT_FIELDS) {
+      if (field.center) continue;
+      marks.push({
+        buildingX: card.stackX,
+        buildingZ: card.stackZ,
+        seatX: card.stackX + field.dx * GRID_CELL_X,
+        seatZ: card.stackZ + field.dz * GRID_CELL_Z,
+        dx: field.dx,
+        dz: field.dz,
+        worker: field.dx === 0 || field.dz === 0,
+        mode: productionSeatModeAt(modes, field.dx, field.dz),
+      });
+    }
+    return marks;
+  }
+
+  function syncSeatFlowFx(now: number): void {
+    seatFlowFx.sync({
+      marks: collectSeatGapMarks(),
+      nowMs: now,
+      paused: simClock.isPaused(),
+      visible: !openingDropActive,
+    });
+  }
+
   function syncContribFx(now: number): void {
     contribFx.sync({
       cards: cards.map((card) => {
@@ -5229,6 +5620,11 @@ export function startBoard(
         const inset = entry
           ? FRAME_VISUAL_INSET[catalogQuality(entry)]
           : { left: 0, top: 0, right: 0, bottom: 0 };
+        const typeId: CardTypeId | null = !entry
+          ? null
+          : entry.kind === "template"
+            ? entry.template.typeId
+            : entry.kind;
         return {
           id: card.instanceId,
           group: card.group,
@@ -5236,6 +5632,7 @@ export function startBoard(
           inset,
           face: visibleFaceCanvas(card),
           faceSerial: card.faceSerial,
+          tint: typeId ? CARD_TYPE_TINT[typeId] : { r: 255, g: 184, b: 80 },
         };
       }),
       links: collectContribLinks(),
@@ -5248,6 +5645,9 @@ export function startBoard(
   function syncJobOverlays(): void {
     const views = new Map(
       production.jobs().map((job) => [job.locationInstanceId, job]),
+    );
+    const engineerJobs = new Map(
+      engineering.jobs().map((job) => [job.blueprintInstanceId, job]),
     );
     for (const card of cards) {
       const view = views.get(card.instanceId);
@@ -5273,7 +5673,13 @@ export function startBoard(
         entry?.kind === "character" &&
         !cardShowsBack(card) &&
         !openingDropActive;
-      const show = showLocation || showEat || showReload;
+      const engineerView = engineerJobs.get(card.instanceId);
+      const showEngineer =
+        Boolean(engineerView?.visible) &&
+        entry?.kind === "blueprint" &&
+        !cardShowsBack(card) &&
+        !openingDropActive;
+      const show = showLocation || showEat || showReload || showEngineer;
       card.jobOverlay.mesh.visible = show;
       if (!show) continue;
       if (showEat && vitals) {
@@ -5308,6 +5714,22 @@ export function startBoard(
         );
         continue;
       }
+      if (showEngineer && engineerView) {
+        layoutJobOverlay(
+          card.jobOverlay,
+          PAPER_FACE_LAYOUT.art,
+          cardWidth,
+          cardHeight,
+        );
+        paintJobOverlay(
+          card.jobOverlay,
+          engineerView.progress,
+          engineerView.remainingMs,
+          "Engineering",
+          engineerView.blocked ? "blocked" : "run",
+        );
+        continue;
+      }
       if (!view || entry?.kind !== "location") continue;
       layoutJobOverlay(
         card.jobOverlay,
@@ -5325,6 +5747,103 @@ export function startBoard(
     }
   }
 
+  function restoreFeedCard(card: TableCard): void {
+    feedingCardIds.delete(card.instanceId);
+    card.group.scale.set(1, 1, 1);
+    card.frontMat.opacity = 1;
+    card.backMat.opacity = 1;
+    card.group.position.set(card.stackX, card.restY, card.stackZ);
+    applyCardRestPose(card);
+    if (cardsInStack(card.stackId).length > 0) layoutStack(card.stackId);
+  }
+
+  function finishBlueprintFeed(): void {
+    const feed = blueprintFeed;
+    if (!feed) return;
+    blueprintFeed = null;
+    const card = feed.card;
+    feedingCardIds.delete(card.instanceId);
+    card.group.scale.set(1, 1, 1);
+    card.frontMat.opacity = 1;
+    card.backMat.opacity = 1;
+    if (!cards.includes(card)) {
+      engineering.abortFeed(feed.blueprintId);
+      return;
+    }
+    if (!engineering.commitFeed(feed.blueprintId, card.instanceId)) {
+      restoreFeedCard(card);
+      engineering.abortFeed(feed.blueprintId);
+    }
+  }
+
+  function startBlueprintFeed(now: number): void {
+    if (blueprintFeed || openingDropActive) return;
+    if (heldCards.length > 0 || snapBack || kitMove) return;
+    const next = engineering.nextFeed();
+    if (!next) return;
+    const card = cards.find((entry) => entry.instanceId === next.itemInstanceId);
+    const paper = cards.find(
+      (entry) => entry.instanceId === next.blueprintInstanceId,
+    );
+    if (!card || !paper || card.flipActive) return;
+    if (!engineering.beginFeed(next.blueprintInstanceId, next.itemInstanceId)) {
+      return;
+    }
+    try {
+      feedingCardIds.add(card.instanceId);
+      if (cardsInStack(card.stackId).length > 0) layoutStack(card.stackId);
+      bringToTop([card]);
+      blueprintFeed = {
+        blueprintId: next.blueprintInstanceId,
+        card,
+        fromX: card.group.position.x,
+        fromZ: card.group.position.z,
+        fromY: card.group.position.y,
+        startMs: now,
+      };
+    } catch (error) {
+      restoreFeedCard(card);
+      engineering.abortFeed(next.blueprintInstanceId);
+      throw error;
+    }
+  }
+
+  function updateBlueprintFeed(now: number): void {
+    if (openingDropActive) return;
+    if (!blueprintFeed) {
+      engineering.abortIdleFeeds();
+      startBlueprintFeed(now);
+      return;
+    }
+    const feed = blueprintFeed;
+    const card = feed.card;
+    const paper = cards.find((entry) => entry.instanceId === feed.blueprintId);
+    if (!cards.includes(card) || !paper) {
+      blueprintFeed = null;
+      engineering.abortFeed(feed.blueprintId);
+      if (cards.includes(card)) restoreFeedCard(card);
+      else feedingCardIds.delete(card.instanceId);
+      return;
+    }
+    const t = Math.min(1, (now - feed.startMs) / BLUEPRINT_FEED_MS);
+    const fly = easeInCubic(t);
+    const arc = Math.sin(Math.PI * t) * 0.42;
+    card.group.position.x = THREE.MathUtils.lerp(feed.fromX, paper.stackX, fly);
+    card.group.position.z = THREE.MathUtils.lerp(feed.fromZ, paper.stackZ, fly);
+    card.group.position.y =
+      THREE.MathUtils.lerp(feed.fromY, paper.restY + 0.06, fly) + arc;
+    const scale = THREE.MathUtils.lerp(1, 0.16, fly);
+    card.group.scale.set(scale, scale, scale);
+    setCardTransparent(card, true);
+    const opacity = 1 - THREE.MathUtils.smoothstep(t, 0.35, 1);
+    card.frontMat.opacity = opacity;
+    card.backMat.opacity = opacity;
+    card.yaw = 0;
+    applyCardRestPose(card);
+    setCardRenderOrder(card, 80);
+    if (t >= 1) finishBlueprintFeed();
+  }
+
   let animationId = 0;
   function frame(now: number): void {
     try {
@@ -5335,6 +5854,7 @@ export function startBoard(
       updateSnapBack(now);
       updateKitMove(now);
       updateStackCycles(now);
+      updateBlueprintFeed(now);
       updateCardLift();
       syncHeldCardOverlay();
       updateHoldFx(now);
@@ -5345,15 +5865,22 @@ export function startBoard(
       if (!openingDropActive) {
         if (!simClock.isPaused()) {
           production.tick(dt);
+          engineering.tick(dt);
           tickHunger(dt);
           tickReloads(dt);
+        } else {
+          production.tick(0);
+          engineering.tick(0);
         }
         syncJobOverlays();
+        syncBlueprintFaces();
         syncContribFx(now);
+        syncSeatFlowFx(now);
         syncClockHud();
       }
       if (openingDropActive) {
         syncContribFx(now);
+        syncSeatFlowFx(now);
       }
       renderer.render(scene, camera);
       debugHud.tick(now);
@@ -5386,6 +5913,7 @@ export function startBoard(
     debugHud,
     debugCardLevel,
     contribFx,
+    seatFlowFx,
     onDebugLevelPointerDown,
     cancelPendingStackFlip,
     cancelPressHold,
@@ -5411,6 +5939,7 @@ export function stopBoard(): void {
   active.debugHud.unmount();
   active.debugCardLevel.unmount();
   active.contribFx.unmount();
+  active.seatFlowFx.unmount();
   active.renderer.domElement.removeEventListener(
     "pointerdown",
     active.onPointerDown,
@@ -5440,6 +5969,7 @@ export function stopBoard(): void {
   active.unsubKeybinds();
   hideCardZoom();
   hideCharacterOpen();
+  hideProductionOpen();
   hideItemCompare();
 
   active.renderer.dispose();

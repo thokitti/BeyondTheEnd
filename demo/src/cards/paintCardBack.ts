@@ -6,7 +6,13 @@ import {
 } from "../cardFrame";
 import type { CatalogCard } from "../cardCatalog";
 import { catalogQuality } from "../cardCatalog";
-import { layoutForSeries, seriesById, templatePaperSrc } from "../cardLibrary";
+import {
+  layoutForSeries,
+  seriesById,
+  templatePaperSrc,
+  whitepaperCornerSrcs,
+  whitepaperPaperSrc,
+} from "../cardLibrary";
 import {
   ironManTypeFromSeries,
   seriesBackField,
@@ -55,7 +61,7 @@ function catalogBackFrameSrc(entry: CatalogCard): string {
   if (entry.kind === "template") return entry.template.frameSrc;
   if (entry.kind === "item") return frameSrc("item", entry.item.quality);
   if (entry.kind === "blueprint") {
-    return frameSrc("blueprint", entry.blueprint.quality);
+    return whitepaperPaperSrc();
   }
   if (entry.kind === "location") {
     return frameSrc("location", entry.location.quality);
@@ -71,6 +77,7 @@ function catalogBackLayout(entry: CatalogCard) {
 }
 
 function catalogBackUsesPaper(entry: CatalogCard): boolean {
+  if (entry.kind === "blueprint") return true;
   return entry.kind !== "template" || entry.template.compose === "standard";
 }
 
@@ -129,24 +136,45 @@ export async function paintCardBack(
 
   const quality = catalogQuality(entry);
   const ironType = catalogIronManType(entry);
+  const blueprintBack = entry.kind === "blueprint";
   const framePromise = loadImage(catalogBackFrameSrc(entry));
   const paperPromise = catalogBackUsesPaper(entry)
     ? loadImage(
-        ironType
-          ? seriesBackPaperSrc(ironType, quality)
-          : entry.kind === "template"
-            ? templatePaperSrc(seriesById(entry.template.seriesId), quality)
-            : paperSrc(quality),
+        blueprintBack
+          ? whitepaperPaperSrc()
+          : ironType
+            ? seriesBackPaperSrc(ironType, quality)
+            : entry.kind === "template"
+              ? templatePaperSrc(seriesById(entry.template.seriesId), quality)
+              : paperSrc(quality),
       )
     : Promise.resolve(null);
-  const [, frame, paper] = await Promise.all([
+  const cornerPromise = blueprintBack
+    ? Promise.all(whitepaperCornerSrcs(quality).map((src) => loadImage(src)))
+    : Promise.resolve([]);
+  const [, frame, paper, corners] = await Promise.all([
     ensureCardFonts(),
     framePromise,
     paperPromise,
+    cornerPromise,
   ]);
 
   ctx.clearRect(0, 0, FACE_W, FACE_H);
-  if (ironType && paper) {
+  if (blueprintBack && paper) {
+    const layout = layoutForSeries(seriesById("blueprint.whitepaper"), quality);
+    ctx.drawImage(paper, 0, 0, FACE_W, FACE_H);
+    for (const corner of corners) {
+      ctx.drawImage(corner, 0, 0, FACE_W, FACE_H);
+    }
+    paintCardTitle(
+      ctx,
+      label,
+      (layout.name.left + layout.name.right) / 2,
+      (layout.name.top + layout.name.bottom) / 2,
+      layout.name.right - layout.name.left,
+      cq(7.4),
+    );
+  } else if (ironType && paper) {
     const field = seriesBackField(ironType, quality);
     ctx.drawImage(paper, 0, 0, FACE_W, FACE_H);
     ctx.drawImage(frame, 0, 0, FACE_W, FACE_H);

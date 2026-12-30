@@ -573,6 +573,203 @@
         cursor: help;
         background: none;
       }
+      #production-open {
+        position: fixed;
+        inset: 0;
+        z-index: 55;
+        pointer-events: none;
+        display: none;
+      }
+      #production-open.is-on {
+        display: block;
+      }
+      .production-open-panel {
+        --kit-scale: 1;
+        --kit-slot-w: 138.666666px;
+        pointer-events: auto;
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: calc(560px * var(--kit-scale));
+        height: auto;
+        display: flex;
+        flex-direction: column;
+        padding:
+          calc(62px * var(--kit-scale))
+          calc(64px * var(--kit-scale))
+          calc(68px * var(--kit-scale));
+        background: transparent;
+        filter: drop-shadow(0 16px 22px rgba(0, 0, 0, 0.45));
+        color: var(--card-ink-title);
+        cursor: grab;
+        touch-action: none;
+        box-sizing: border-box;
+      }
+      .production-open-panel.is-dragging {
+        cursor: grabbing;
+      }
+      .production-open-frame {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 0;
+      }
+      .production-open-head {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: calc(12px * var(--kit-scale));
+        margin-bottom: calc(10px * var(--kit-scale));
+        flex: 0 0 auto;
+        cursor: grab;
+        touch-action: none;
+      }
+      .production-open-title {
+        font-family: var(--font-card-display);
+        font-size: calc(32px * var(--kit-scale));
+        letter-spacing: 0.04em;
+        font-weight: 400;
+        color: var(--card-ink-title);
+      }
+      .production-open-close {
+        border: 1px solid #6a5438;
+        background: linear-gradient(#efe4cc, #d2be96);
+        color: var(--card-ink-title);
+        padding: calc(5px * var(--kit-scale)) calc(10px * var(--kit-scale));
+        cursor: pointer;
+        font-family: var(--font-card-body);
+        font-size: calc(13px * var(--kit-scale));
+        font-weight: 700;
+        letter-spacing: 0.03em;
+      }
+      .production-open-flow {
+        --flow-slot: 104px;
+        position: relative;
+        z-index: 1;
+        display: grid;
+        grid-template-columns: repeat(3, calc(var(--flow-slot) * var(--kit-scale)));
+        grid-template-rows: repeat(3, calc(var(--flow-slot) * var(--kit-scale)));
+        gap: calc(8px * var(--kit-scale));
+        flex: 0 0 auto;
+        width: max-content;
+        margin: 0 auto;
+        min-height: 0;
+      }
+      .production-open-flow-slot,
+      .production-open-bay-slot {
+        position: relative;
+        border: 0;
+        border-radius: calc(9px * var(--kit-scale));
+        background: transparent;
+        color: #3d2a18;
+        padding: 0;
+        overflow: hidden;
+        touch-action: none;
+      }
+      .production-open-flow-slot {
+        width: calc(var(--flow-slot) * var(--kit-scale));
+        height: calc(var(--flow-slot) * var(--kit-scale));
+        cursor: pointer;
+      }
+      .production-open-flow-slot.is-building {
+        cursor: default;
+      }
+      .production-open-slot-face {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: contain;
+        pointer-events: none;
+      }
+      .production-open-flow-icons {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: calc(2px * var(--kit-scale));
+        pointer-events: none;
+      }
+      .production-open-arrow,
+      .production-open-none {
+        width: calc(34px * var(--kit-scale));
+        height: calc(34px * var(--kit-scale));
+        display: block;
+        fill: currentColor;
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+      .production-open-flow-slot.is-mode-both .production-open-arrow {
+        width: calc(26px * var(--kit-scale));
+        height: calc(26px * var(--kit-scale));
+      }
+      .production-open-arrow.is-in {
+        color: #8a5a12;
+      }
+      .production-open-arrow.is-out {
+        color: #2f6a22;
+      }
+      .production-open-none {
+        fill: none;
+        color: #6a5340;
+      }
+      .production-open-bay {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        grid-template-columns: repeat(3, calc(var(--kit-slot-w) * var(--kit-scale)));
+        gap: calc(8px * var(--kit-scale));
+        flex: 0 0 auto;
+        width: max-content;
+        margin: calc(12px * var(--kit-scale)) auto 0;
+      }
+      .production-open-bay-slot {
+        width: calc(var(--kit-slot-w) * var(--kit-scale));
+        aspect-ratio: 3 / 4;
+        height: auto;
+        cursor: default;
+      }
+      .production-open-flow-slot:disabled,
+      .production-open-bay-slot:disabled {
+        opacity: 1;
+      }
+      .production-open-hint {
+        position: relative;
+        z-index: 1;
+        margin: calc(10px * var(--kit-scale)) 0 0;
+        font-family: var(--font-card-body);
+        font-size: calc(12px * var(--kit-scale));
+        font-weight: 600;
+        color: #4a3420;
+      }
+      .loc-card-open-mark {
+        position: absolute;
+        z-index: 3;
+        pointer-events: none;
+        border-radius: 18%;
+        background: rgba(10, 12, 16, 0.5);
+        box-shadow: inset 0 0 0 1px rgba(220, 228, 236, 0.28);
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: repeat(3, 1fr);
+        padding: 18%;
+        box-sizing: border-box;
+      }
+      .loc-card-open-mark span {
+        display: block;
+        width: 38%;
+        height: 38%;
+        margin: auto;
+        border-radius: 50%;
+        background: rgba(244, 246, 250, 0.94);
+      }
       #hint {
         position: absolute;
         left: 16px;
@@ -1437,6 +1634,23 @@
           inset 3px 0 8px rgba(0, 0, 0, 0.2),
           inset -3px 0 8px rgba(0, 0, 0, 0.2);
       }
+      .loc-card-blueprint-art {
+        position: absolute;
+        z-index: 1;
+        overflow: hidden;
+        pointer-events: none;
+        -webkit-mask-image:
+          linear-gradient(to right, transparent, #000 7%, #000 93%, transparent),
+          linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent);
+        -webkit-mask-composite: source-in;
+        mask-image:
+          linear-gradient(to right, transparent, #000 7%, #000 93%, transparent),
+          linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent);
+        mask-composite: intersect;
+      }
+      .loc-card-blueprint-art[hidden] {
+        display: none;
+      }
       .loc-card-plate {
         position: absolute;
         inset: 0;
@@ -1479,7 +1693,8 @@
       .loc-card-xp-track[hidden] {
         display: none;
       }
-      .loc-card-frame {
+      .loc-card-frame,
+      .loc-card-corner {
         position: absolute;
         inset: 0;
         width: 100%;
@@ -1489,6 +1704,9 @@
         display: block;
         z-index: 2;
         background: transparent;
+      }
+      .loc-card-corner[hidden] {
+        display: none;
       }
       /* Name rail — separate box on the frame's title segment */
       .loc-card-nameplate {
@@ -1608,6 +1826,98 @@
       }
       .loc-card-level-well .loc-card-level.loc-card-level-wide {
         font-size: 8.85cqw;
+      }
+      .loc-card-blueprint-level {
+        background: none;
+        padding: 0 0 0.8cqw 0.32cqw;
+        border: 0.95cqw solid #2f6f8a;
+        border-radius: 50%;
+        font-size: 10.42cqw;
+        line-height: 1;
+        color: #2f6f8a;
+        text-shadow: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .loc-card-blueprint-level.loc-card-level-wide {
+        font-size: 8.85cqw;
+      }
+      .loc-card-blueprint-kind {
+        position: absolute;
+        z-index: 3;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+        font-family: var(--font-card-body);
+        font-size: 5.8cqw;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        color: #2f6f8a;
+        line-height: 1;
+      }
+      .loc-card-blueprint-flavour,
+      .loc-card-blueprint-uses {
+        position: absolute;
+        z-index: 3;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+        text-align: center;
+        font-family: var(--font-card-body);
+        font-weight: 700;
+        color: #4a3420;
+        line-height: 1.15;
+      }
+      .loc-card-blueprint-flavour {
+        font-size: 5.2cqw;
+      }
+      .loc-card-blueprint-uses {
+        font-size: 4.4cqw;
+      }
+      .loc-card-blueprint-flavour[hidden] {
+        display: none;
+      }
+      .loc-card-blueprint-goods {
+        position: absolute;
+        z-index: 3;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 7.2cqw;
+        pointer-events: none;
+        padding-top: 1.2cqw;
+        box-sizing: border-box;
+      }
+      .loc-card-blueprint-goods[hidden],
+      .loc-card-item-rules[hidden] {
+        display: none;
+      }
+      .loc-card-blueprint-good {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.2cqw;
+        min-width: 12.6cqw;
+      }
+      .loc-card-blueprint-good img {
+        width: 12.6cqw;
+        height: 12.6cqw;
+        object-fit: contain;
+      }
+      .loc-card-blueprint-good span {
+        font-family: var(--font-card-body);
+        font-size: 4.8cqw;
+        font-weight: 700;
+        color: #16110c;
+        line-height: 1;
+      }
+      .loc-card-blueprint-good.is-ready span {
+        color: #2f7a3a;
       }
       /* Flavour — fixed upper band (FRAME_THEME_BOX) */
       .loc-card-theme {
@@ -2168,7 +2478,7 @@
       </div>
 
       <div id="game">
-        <p id="hint">Scroll to zoom · Right-drag empty mat to pan · Mouse at window edge pans · Drag empty mat to select · Hold Shift and click to add cards · Drag a selection to move the group · Drop snaps to a cell · Drop on a stack to pile · Double-click a stack to cycle cards · Click a card to flip · Hold a card to lift, then drag · Click the kit mark by a character name to open · Drag a kit item out to the mat · Hold Alt and hover a card to inspect · Esc / Menu</p>
+        <p id="hint">Scroll to zoom · Right-drag empty mat to pan · Mouse at window edge pans · Drag empty mat to select · Hold Shift and click to add cards · Drag a selection to move the group · Drop snaps to a cell · Drop on a stack to pile · Double-click a stack to cycle cards · Click a card to flip · Hold a card to lift, then drag · Click the kit mark by a character name to open · Hover a production card to see worker seats and resource direction · Click the seat mark on a production card to set in and out fields · Drag a kit item out to the mat · Hold Alt and hover a card to inspect · Esc / Menu</p>
       </div>
       <div id="clock-hud" hidden>
         <button type="button" id="btn-pause">Pause</button>

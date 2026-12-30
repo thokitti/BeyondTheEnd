@@ -11,6 +11,7 @@ import {
   TEMPLATE_SERIES,
   defaultSeriesForType,
   templateFaceSrc,
+  whitepaperMetalForQuality,
   type TemplateSeriesId,
 } from "./cardLibrary";
 
@@ -27,13 +28,19 @@ export type TemplateCard = {
   quality: CardQuality;
   qualityLabel: string;
   frameSrc: string;
-  compose: "standard" | "paper-face";
+  compose: "standard" | "paper-face" | "paper-corners";
 };
 
 export { CARD_TYPE_STEPS, TEMPLATE_SERIES };
 
 function typeLabel(typeId: CardTypeId): string {
   return CARD_TYPE_STEPS.find((type) => type.id === typeId)?.label ?? typeId;
+}
+
+function whitepaperQualityLabel(quality: CardQuality): string {
+  const metal = whitepaperMetalForQuality(quality);
+  const base = qualityLabel(quality);
+  return metal ? `${base} · ${metal} corners` : `${base} · blank corners`;
 }
 
 function templateId(seriesId: TemplateSeriesId, quality: CardQuality): string {
@@ -55,7 +62,10 @@ export const TEMPLATE_CARDS: TemplateCard[] = TEMPLATE_SERIES.flatMap((series) =
     typeId: series.typeId,
     typeLabel: typeLabel(series.typeId),
     quality: step.id,
-    qualityLabel: qualityLabel(step.id),
+    qualityLabel:
+      series.id === "blueprint.whitepaper"
+        ? whitepaperQualityLabel(step.id)
+        : qualityLabel(step.id),
     frameSrc: templateFaceSrc(series, step.id),
     compose: series.compose,
   })),

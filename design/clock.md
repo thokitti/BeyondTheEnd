@@ -155,5 +155,5 @@ Reviewed against the current clock calls, Location work time, explore reset, com
 - Session loop and board verbs: [gameplay.md](gameplay.md)
 - Location work cycle: [cards/location.md](cards/location.md#work-time)
 - HUD: [gui.md](gui.md)
-- Engineering: [technology.md](technology.md)
+- Engineering: [blueprints.md](blueprints.md)
 - Hunger, rot, healing apply time: [gameplay.md](gameplay.md#hunger) · [cards/item.md](cards/item.md#10-food) · [cards/item.md](cards/item.md#11-healing)

@@ -205,4 +205,4 @@ Holds ammunition packs for the equipped ranged weapon. The slot stacks up to **3
 
 ### Related
 
-- [item.md](item.md) · [location.md](location.md) · [gameplay.md](../gameplay.md) · [technology.md](../technology.md) · [blueprints.md](../blueprints.md) · [gui.md](../gui.md)
+- [item.md](item.md) · [location.md](location.md) · [gameplay.md](../gameplay.md) · [blueprints.md](../blueprints.md) · [gui.md](../gui.md)

@@ -2,10 +2,18 @@
 
 import { WORK_CYCLE_MS } from "./clock";
 import { ALL_ITEM_CARDS } from "./itemData";
-import type { ResourceIconId, StarterLocation } from "./locationData";
+import {
+  locationHasRecipe,
+  locationLosesEffortWhenIdle,
+  type ResourceIconId,
+  type StarterLocation,
+} from "./locationData";
 import { PLAY_MAT_CELL_X, PLAY_MAT_CELL_Z } from "./playMat";
-
-export const STAFFING_CAP = 2;
+import {
+  seatAllowsInput,
+  seatAllowsOutput,
+  type ResourceSeatMode,
+} from "./productionSeats";
 
 const WORKER_DELTAS: ReadonlyArray<readonly [number, number]> = [
   [1, 0],
@@ -79,11 +87,12 @@ export type ProductionWorld = {
   removePiece: (instanceId: number) => void;
   workerReady?: (instanceId: number) => boolean;
   workerSpeed?: (instanceId: number) => number;
+  seatMode?: (instanceId: number, dx: number, dz: number) => ResourceSeatMode;
 };
 
 type LocationJob = {
-  elapsedMs: number;
-  cycleMs: number;
+  effortDoneMs: number;
+  effortCostMs: number;
   started: boolean;
   locked: boolean;
   pending: string[];
@@ -119,8 +128,8 @@ export function createProductionSim(world: ProductionWorld): ProductionSim {
     const existing = jobs.get(id);
     if (existing) return existing;
     const created: LocationJob = {
-      elapsedMs: 0,
-      cycleMs: WORK_CYCLE_MS,
+      effortDoneMs: 0,
+      effortCostMs: WORK_CYCLE_MS,
       started: false,
       locked: false,
       pending: [],
@@ -136,6 +145,13 @@ export function createProductionSim(world: ProductionWorld): ProductionSim {
   function locations(pieces: BoardPiece[]): BoardPiece[] {
     return grounded(pieces).filter(
       (piece) => piece.kind === "location" && piece.location && piece.stackIndex === 0,
+    );
+  }
+
+  /** Locations that run a work cycle of their own. */
+  function producers(pieces: BoardPiece[]): BoardPiece[] {
+    return locations(pieces).filter(
+      (piece) => piece.location && locationHasRecipe(piece.location),
     );
   }
 
@@ -168,24 +184,60 @@ export function createProductionSim(world: ProductionWorld): ProductionSim {
         workers.push(top);
       }
     }
-    return workers.slice(0, STAFFING_CAP);
+    return workers;
   }
 
   function staffCount(location: BoardPiece, pieces: BoardPiece[]): number {
     return staffWorkers(location, pieces).length;
   }
 
-  function cycleMsFor(location: BoardPiece, pieces: BoardPiece[]): number {
-    const workers = staffWorkers(location, pieces);
-    if (workers.length === 0) return WORK_CYCLE_MS;
-    const speed = Math.min(...workers.map((worker) => workerSpeed(worker.instanceId)));
-    return WORK_CYCLE_MS / speed;
+  function contributionFor(location: BoardPiece, pieces: BoardPiece[]): number {
+    return staffWorkers(location, pieces).reduce(
+      (sum, worker) => sum + workerSpeed(worker.instanceId),
+      0,
+    );
   }
 
-  function resourceSeats(location: BoardPiece): { x: number; z: number }[] {
-    return RESOURCE_DELTAS.map(([dx, dz]) =>
-      neighborCell(location.x, location.z, dx, dz),
-    ).filter((cell) => world.cellAllows(cell.x, cell.z));
+  function remainingMsFor(job: LocationJob, contribution: number): number {
+    const leftover = Math.max(0, job.effortCostMs - job.effortDoneMs);
+    if (contribution <= 0) return leftover;
+    return leftover / contribution;
+  }
+
+  function resetEffort(job: LocationJob): void {
+    job.effortDoneMs = 0;
+    job.effortCostMs = WORK_CYCLE_MS;
+    job.started = false;
+  }
+
+  function seatModeOf(
+    location: BoardPiece,
+    dx: number,
+    dz: number,
+  ): ResourceSeatMode {
+    return world.seatMode?.(location.instanceId, dx, dz) ?? "both";
+  }
+
+  function resourceNeighbors(
+    location: BoardPiece,
+  ): { x: number; z: number; dx: number; dz: number }[] {
+    return RESOURCE_DELTAS.flatMap(([dx, dz]) => {
+      const cell = neighborCell(location.x, location.z, dx, dz);
+      if (!world.cellAllows(cell.x, cell.z)) return [];
+      return [{ ...cell, dx, dz }];
+    });
+  }
+
+  function inputSeats(location: BoardPiece): { x: number; z: number }[] {
+    return resourceNeighbors(location).filter((seat) =>
+      seatAllowsInput(seatModeOf(location, seat.dx, seat.dz)),
+    );
+  }
+
+  function outputSeats(location: BoardPiece): { x: number; z: number }[] {
+    return resourceNeighbors(location).filter((seat) =>
+      seatAllowsOutput(seatModeOf(location, seat.dx, seat.dz)),
+    );
   }
 
   function iconItemId(icon: ResourceIconId): string | null {
@@ -201,7 +253,7 @@ export function createProductionSim(world: ProductionWorld): ProductionSim {
     const itemId = BULK_BY_ICON[icon];
     if (!itemId) return 0;
     let total = 0;
-    for (const seat of resourceSeats(location)) {
+    for (const seat of inputSeats(location)) {
       for (const piece of occupantAt(pieces, seat.x, seat.z)) {
         if (piece.kind === "item" && piece.catalogId === itemId) total += 1;
       }
@@ -229,7 +281,7 @@ export function createProductionSim(world: ProductionWorld): ProductionSim {
       if (have >= input.count) continue;
       const name = input.title.replace(/\s*×\s*\d+\s*$/, "");
       lines.push(
-        `Missing ${name}. Need ${input.count} on a resource seat; ${have} ${have === 1 ? "is" : "are"} in place.`,
+        `Missing ${name}. Need ${input.count} on an input seat; ${have} ${have === 1 ? "is" : "are"} in place.`,
       );
     }
     return lines;
@@ -245,14 +297,14 @@ export function createProductionSim(world: ProductionWorld): ProductionSim {
       return {
         title: "Production blocked",
         detail:
-          "Output is full. The finished goods have nowhere to land. Free a resource seat.",
+          "Output is full. The finished goods have nowhere to land. Free an output seat.",
       };
     }
     if (!staffed || job?.started) return null;
     const lines = missingInputLines(location, pieces);
     if (!hasOutputPath(location, pieces)) {
       lines.push(
-        "Output is full. Free a resource seat so this cycle's goods can land.",
+        "Output is full. Free an output seat so this cycle's goods can land.",
       );
     }
     if (lines.length === 0) return null;
@@ -267,7 +319,7 @@ export function createProductionSim(world: ProductionWorld): ProductionSim {
       const itemId = BULK_BY_ICON[input.icon];
       if (!itemId) continue;
       let left = input.count;
-      for (const seat of resourceSeats(location)) {
+      for (const seat of inputSeats(location)) {
         if (left <= 0) break;
         const stack = occupantAt(pieces, seat.x, seat.z).filter(
           (piece) => piece.kind === "item" && piece.catalogId === itemId,
@@ -309,7 +361,7 @@ export function createProductionSim(world: ProductionWorld): ProductionSim {
   ): boolean {
     const cap = world.stackCap();
     const virtual = new Map<string, { catalogId: string | null; size: number }>();
-    for (const seat of resourceSeats(location)) {
+    for (const seat of outputSeats(location)) {
       const stack = occupantAt(pieces, seat.x, seat.z);
       virtual.set(cellKey(seat.x, seat.z), {
         catalogId: stack[0]?.kind === "item" ? stack[0].catalogId : null,
@@ -318,7 +370,7 @@ export function createProductionSim(world: ProductionWorld): ProductionSim {
     }
     for (const itemId of itemIds) {
       let placed = false;
-      for (const seat of resourceSeats(location)) {
+      for (const seat of outputSeats(location)) {
         const key = cellKey(seat.x, seat.z);
         const slot = virtual.get(key);
         if (!slot) continue;
@@ -348,7 +400,7 @@ export function createProductionSim(world: ProductionWorld): ProductionSim {
       const pieces = world.pieces();
       const cap = world.stackCap();
       let placed = false;
-      for (const seat of resourceSeats(location)) {
+      for (const seat of outputSeats(location)) {
         const stack = occupantAt(pieces, seat.x, seat.z);
         if (stack.length === 0) {
           world.spawnItem(itemId, seat.x, seat.z, null);
@@ -380,19 +432,19 @@ export function createProductionSim(world: ProductionWorld): ProductionSim {
       if (!itemId) continue;
       for (let i = 0; i < always.count; i++) needed.push(itemId);
     }
-    if (needed.length === 0) return resourceSeats(location).length > 0;
+    if (needed.length === 0) return outputSeats(location).length > 0;
     return canPlaceAll(location, needed, pieces);
   }
 
   return {
     tick: (dtMs) => {
       const pieces = world.pieces();
-      const liveIds = new Set(locations(pieces).map((piece) => piece.instanceId));
+      const liveIds = new Set(producers(pieces).map((piece) => piece.instanceId));
       for (const id of [...jobs.keys()]) {
         if (!liveIds.has(id)) jobs.delete(id);
       }
 
-      for (const location of locations(pieces)) {
+      for (const location of producers(pieces)) {
         const job = jobFor(location.instanceId);
         const staffed = staffCount(location, world.pieces()) > 0;
 
@@ -400,13 +452,21 @@ export function createProductionSim(world: ProductionWorld): ProductionSim {
           if (deliver(location, job.pending)) {
             job.locked = false;
             job.pending = [];
-            job.elapsedMs = 0;
-            job.started = false;
+            resetEffort(job);
           }
           continue;
         }
 
-        if (!staffed) continue;
+        if (!staffed) {
+          if (
+            job.started &&
+            location.location &&
+            locationLosesEffortWhenIdle(location.location)
+          ) {
+            resetEffort(job);
+          }
+          continue;
+        }
 
         if (!job.started) {
           const nowPieces = world.pieces();
@@ -415,45 +475,47 @@ export function createProductionSim(world: ProductionWorld): ProductionSim {
           }
           consumeInputs(location);
           job.started = true;
-          job.elapsedMs = 0;
-          job.cycleMs = cycleMsFor(location, nowPieces);
-        } else {
-          job.cycleMs = cycleMsFor(location, world.pieces());
+          job.effortDoneMs = 0;
+          job.effortCostMs = WORK_CYCLE_MS;
         }
 
-        if (dtMs > 0) job.elapsedMs += dtMs;
-        if (job.elapsedMs < job.cycleMs) continue;
+        const contribution = contributionFor(location, world.pieces());
+        if (dtMs > 0 && contribution > 0) {
+          job.effortDoneMs += contribution * dtMs;
+        }
+        if (job.effortDoneMs < job.effortCostMs) continue;
 
         const pending = plannedOutputs(location);
         if (!deliver(location, pending)) {
           job.locked = true;
           job.pending = pending;
-          job.elapsedMs = job.cycleMs;
+          job.effortDoneMs = job.effortCostMs;
           continue;
         }
-        job.elapsedMs = 0;
-        job.started = false;
+        resetEffort(job);
       }
     },
     jobs: () => {
       const pieces = world.pieces();
-      return locations(pieces).map((location) => {
+      return producers(pieces).map((location) => {
         const job = jobs.get(location.instanceId);
         const staffed = staffCount(location, pieces) > 0;
-        const elapsed = job?.elapsedMs ?? 0;
         const started = Boolean(job?.started || job?.locked);
-        const cycleMs =
-          job?.started || job?.locked
-            ? (job?.cycleMs ?? WORK_CYCLE_MS)
-            : cycleMsFor(location, pieces);
+        const contribution = contributionFor(location, pieces);
+        const effortCostMs = job?.effortCostMs ?? WORK_CYCLE_MS;
+        const effortDoneMs = job?.effortDoneMs ?? 0;
         const block = blockRead(location, pieces, job, staffed);
         const remainingMs = job?.locked
           ? 0
-          : Math.max(0, cycleMs - elapsed);
+          : job
+            ? remainingMsFor(job, contribution)
+            : contribution > 0
+              ? WORK_CYCLE_MS / contribution
+              : WORK_CYCLE_MS;
         const progress = job?.locked
           ? 1
           : started
-            ? Math.min(1, elapsed / cycleMs)
+            ? Math.min(1, effortDoneMs / effortCostMs)
             : 0;
         return {
           locationInstanceId: location.instanceId,
@@ -496,6 +558,7 @@ export function createProductionSim(world: ProductionWorld): ProductionSim {
         for (const [dx, dz] of RESOURCE_DELTAS) {
           const cell = neighborCell(location.x, location.z, dx, dz);
           if (!world.cellAllows(cell.x, cell.z)) continue;
+          if (seatModeOf(location, dx, dz) === "none") continue;
           const key = `r:${cellKey(cell.x, cell.z)}`;
           if (seen.has(key)) continue;
           seen.add(key);
