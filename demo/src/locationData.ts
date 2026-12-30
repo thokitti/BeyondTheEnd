@@ -433,6 +433,26 @@ export const ALL_LOCATIONS: StarterLocation[] = [
   ...PRODUCTION_LOCATIONS,
 ];
 
+/** Live overlay caption for a staffed Location work cycle. */
+export function locationJobLabel(loc: StarterLocation): string {
+  switch (loc.id) {
+    case "location.external.rural":
+    case "location.external.suburbs":
+    case "location.external.city":
+      return "Scavenging";
+    case "location.external.forest":
+      return "Chopping lumber";
+    case "location.external.mine":
+      return "Mining";
+    case "location.building.smelter":
+      return "Smelting";
+    case "location.building.sawmill":
+      return "Cutting wood";
+    default:
+      return "Working";
+  }
+}
+
 export function plateSrc(loc: StarterLocation): string {
   return `/art/plates/${loc.plate}`;
 }

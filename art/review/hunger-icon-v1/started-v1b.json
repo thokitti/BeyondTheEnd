@@ -1,0 +1,32 @@
+[
+  {
+    "id": "drumstick-e-krea",
+    "workflowId": "wf_durable_workflow_dc1a8598-ef11-463b-b8b3-94e0c4023d41",
+    "model": "krea-2-turbo"
+  },
+  {
+    "id": "drumstick-f-krea",
+    "workflowId": "wf_durable_workflow_6e3c3dca-3125-44fd-89da-d4fbf20984ee",
+    "model": "krea-2-turbo"
+  },
+  {
+    "id": "drumstick-g-krea",
+    "workflowId": "wf_durable_workflow_de9134db-65a1-498c-ac3b-496755ae82f4",
+    "model": "krea-2-turbo"
+  },
+  {
+    "id": "drumstick-e-flux",
+    "workflowId": "wf_durable_workflow_bcd47047-5949-4424-9a1c-4942c5ff3f25",
+    "model": "flux-3-klein"
+  },
+  {
+    "id": "drumstick-f-flux",
+    "workflowId": "wf_durable_workflow_c4b1a68a-d7e4-473f-9fc1-2ffd370ed568",
+    "model": "flux-3-klein"
+  },
+  {
+    "id": "drumstick-c-retry",
+    "workflowId": "wf_durable_workflow_a652ca11-dfa6-47b2-86bb-0002b46d8fb5",
+    "model": "krea-2-turbo"
+  }
+]

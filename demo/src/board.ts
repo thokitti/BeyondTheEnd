@@ -46,12 +46,30 @@ import {
 } from "./characterOpen";
 import { paintItemFace } from "./cards/paintItemFace";
 import {
+  ammoPackFitsWeapon,
+  ammoRemaining,
   isAmmoItem,
+  spendAmmoRounds,
   type ItemCard,
 } from "./itemData";
 import {
+  canStartReload,
+  clearReloadJob,
+  createCharacterReload,
+  fillWeapon,
+  gunNeedsReload,
+  matchingAmmoReserve,
+  reloadDurationMs,
+  reloadInProgress,
+  roundsToLoad,
+  startReloadJob,
+  tickReload as tickReloadJob,
+  type CharacterReload,
+} from "./reload";
+import {
   EAT_MS,
   HUNGER_EAT_AT,
+  HUNGER_MAX,
   RATIONS_STACK_CAP,
   applyHungerHours,
   createCharacterVitals,
@@ -83,17 +101,23 @@ import { COLONY_HOUR_MS, createSimClock, type SimClock } from "./clock";
 import {
   createJobOverlay,
   disposeJobOverlay,
+  jobOverlayHitUv,
   layoutJobOverlay,
   paintJobOverlay,
   type JobOverlay,
 } from "./jobOverlay";
-import type { StarterLocation } from "./locationData";
+import { locationJobLabel, type StarterLocation } from "./locationData";
 import {
   createProductionSim,
+  STAFFING_CAP,
   type BoardPiece,
   type ProductionSim,
-  type SeatCell,
 } from "./production";
+import {
+  contribStyleLabel,
+  createContribFx,
+  type ContribLink,
+} from "./contribFx";
 import { seriesStaticLayout } from "./seriesFrame";
 import { loadSettings } from "./save";
 import {
@@ -230,6 +254,8 @@ type TableCard = {
   catalogId: string | null;
   catalog: CatalogCard | null;
   paintSerial: number;
+  /** Front-only refreshes (vitals, hover, food labels) must not cancel back paints. */
+  frontPaintSerial: number;
   faceSerial: number;
   frontCanvas: HTMLCanvasElement | null;
   openIconHover: boolean;
@@ -253,6 +279,7 @@ type BoardHandles = {
   unsubKeybinds: () => void;
   debugHud: DebugHudHandles;
   debugCardLevel: DebugCardLevelHandles;
+  contribFx: ReturnType<typeof createContribFx>;
   onDebugLevelPointerDown: (e: PointerEvent) => void;
   cancelPendingStackFlip: () => void;
   settleKitMove: () => void;
@@ -1525,12 +1552,22 @@ export function startBoard(
     return kitSlotsFor(character).map((slot) => kitItemFromCard(kitSlotTop(slot)));
   }
 
-  function kitAmmoPacksFor(character: TableCard): ItemCard[] {
+  function kitAmmoCardsFor(character: TableCard): TableCard[] {
     const ammoIndex = kitSlotIndex("ammo");
     if (ammoIndex < 0) return [];
-    return kitSlotsFor(character)[ammoIndex]!
+    return kitSlotsFor(character)[ammoIndex] ?? [];
+  }
+
+  function kitAmmoPacksFor(character: TableCard): ItemCard[] {
+    return kitAmmoCardsFor(character)
       .map((card) => kitItemFromCard(card))
       .filter((item): item is ItemCard => item !== null);
+  }
+
+  function kitRangedCardFor(character: TableCard): TableCard | null {
+    const rangedIndex = kitSlotIndex("ranged");
+    if (rangedIndex < 0) return null;
+    return kitSlotTop(kitSlotsFor(character)[rangedIndex] ?? []);
   }
 
   function kitRationsFor(character: TableCard): TableCard[] {
@@ -1560,6 +1597,7 @@ export function startBoard(
     const vitals = vitalsFor(character);
     return {
       health: vitals.health,
+      maxHealth: vitals.maxHealth,
       hunger: vitals.hunger,
       rationsFoodValue: kitRationsFoodValue(character),
     };
@@ -1661,15 +1699,33 @@ export function startBoard(
     return slice.length === 1 || slotId === "ammo" || slotId === "rations";
   }
 
+  function blitPaintedFront(
+    card: TableCard,
+    painted: HTMLCanvasElement,
+  ): HTMLCanvasElement {
+    const live = card.frontCanvas;
+    if (!live || live === painted) return painted;
+    if (live.width !== painted.width || live.height !== painted.height) {
+      live.width = painted.width;
+      live.height = painted.height;
+    }
+    const ctx = live.getContext("2d");
+    if (!ctx) return painted;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, live.width, live.height);
+    ctx.drawImage(painted, 0, 0);
+    return live;
+  }
+
   function applyCharacterFront(
     card: TableCard,
     canvas: HTMLCanvasElement,
     serial: number,
   ): void {
     if (generation !== boardGeneration) return;
-    if (card.paintSerial !== serial) return;
+    if (card.frontPaintSerial !== serial) return;
     card.frontCanvas = canvas;
-    if (card.frontMat.map) card.frontMat.map.needsUpdate = true;
+    if (card.frontMat.map?.image === canvas) card.frontMat.map.needsUpdate = true;
     else applyCanvasTexture(card.frontMat, canvas);
     card.faceSerial += 1;
     if (!cardShowsBack(card)) refreshContactShade(card);
@@ -1678,15 +1734,17 @@ export function startBoard(
   function paintCharacterFront(card: TableCard): void {
     const entry = catalogEntry(card);
     if (!entry || entry.kind !== "character") return;
-    const serial = ++card.paintSerial;
-    void paintCharacterFace(entry.character, card.frontCanvas ?? undefined, {
+    const serial = ++card.frontPaintSerial;
+    void paintCharacterFace(entry.character, undefined, {
       openIconHover: card.openIconHover,
       kitFilled: kitFilledFor(card),
       kitItems: kitItemsFor(card),
       kitAmmoPacks: kitAmmoPacksFor(card),
       vitals: faceVitalsFor(card),
-    }).then((canvas) => {
-      applyCharacterFront(card, canvas, serial);
+    }).then((painted) => {
+      if (generation !== boardGeneration) return;
+      if (card.frontPaintSerial !== serial) return;
+      applyCharacterFront(card, blitPaintedFront(card, painted), serial);
     });
   }
 
@@ -2977,6 +3035,28 @@ export function startBoard(
     }
     const face = hitFrontFace();
     const entry = face ? catalogEntry(face.card) : undefined;
+    if (face && face.card === hoveredCard && entry?.kind === "location") {
+      const view = production
+        .jobs()
+        .find((job) => job.locationInstanceId === face.card.instanceId);
+      if (
+        view?.visible &&
+        view.blocked &&
+        jobOverlayHitUv(
+          seriesStaticLayout("location", entry.location.quality).art,
+          face.u,
+          face.v,
+        )
+      ) {
+        showCardTooltipAt(
+          lastClientX,
+          lastClientY,
+          view.blockTitle,
+          view.blockDetail,
+        );
+        return;
+      }
+    }
     if (
       !face ||
       face.card !== hoveredCard ||
@@ -3181,6 +3261,7 @@ export function startBoard(
       catalogId: null,
       catalog: null,
       paintSerial: 0,
+      frontPaintSerial: 0,
       faceSerial: 0,
       frontCanvas: null,
       openIconHover: false,
@@ -3203,6 +3284,7 @@ export function startBoard(
     if (!entry) return Promise.resolve();
     applyAimRingFit(card);
     const serial = ++card.paintSerial;
+    const frontSerial = ++card.frontPaintSerial;
     const paint =
       entry.kind === "location"
         ? paintLocationFace(entry.location)
@@ -3226,10 +3308,12 @@ export function startBoard(
       .then(([canvas, backCanvas]) => {
         if (generation !== boardGeneration) return;
         if (card.paintSerial !== serial) return;
-        card.frontCanvas = canvas;
-        card.openIconHover = false;
-        applyCanvasTexture(card.frontMat, canvas);
         applyCanvasTexture(card.backMat, backCanvas);
+        if (card.frontPaintSerial === frontSerial) {
+          card.frontCanvas = canvas;
+          card.openIconHover = false;
+          applyCanvasTexture(card.frontMat, canvas);
+        }
         card.faceSerial += 1;
         refreshContactShade(card);
         if (isCharacterOpen()) refreshCharacterOpen();
@@ -3241,6 +3325,7 @@ export function startBoard(
 
   const kitLoadouts = new Map<number, TableCard[][]>();
   const characterVitals = new Map<number, CharacterVitals>();
+  const characterReloads = new Map<number, CharacterReload>();
   let hungerHoursApplied = 0;
 
   const loc = options.startingLocation;
@@ -4388,16 +4473,51 @@ export function startBoard(
     if (level == null || !range) return;
     hideCardZoom();
     hideCardTooltip(0);
+    const characterVitalsOpen = entry.kind === "character" ? vitalsFor(card) : null;
+    const characterHealth = characterVitalsOpen
+      ? {
+          value: characterVitalsOpen.health,
+          max: characterVitalsOpen.maxHealth,
+        }
+      : undefined;
+    const characterHunger = characterVitalsOpen
+      ? {
+          value: characterVitalsOpen.hunger,
+          max: HUNGER_MAX,
+        }
+      : undefined;
     debugCardLevel.open({
       clientX,
       clientY,
       name: catalogCardLabel(entry),
       level,
       range,
-      onApply: (nextLevel) => {
+      health: characterHealth,
+      hunger: characterHunger,
+      onApply: (nextLevel, nextHealth, nextHunger) => {
         const live = catalogEntry(card);
         if (!live) return;
         card.catalog = withCatalogLevel(live, nextLevel);
+        if (live.kind === "character" && (nextHealth != null || nextHunger != null)) {
+          const vitals = vitalsFor(card);
+          const health =
+            nextHealth != null
+              ? Math.min(vitals.maxHealth, Math.max(0, nextHealth))
+              : vitals.health;
+          if (health <= 0) {
+            killCharacter(card);
+            return;
+          }
+          const hunger =
+            nextHunger != null
+              ? Math.min(HUNGER_MAX, Math.max(0, Math.round(nextHunger)))
+              : vitals.hunger;
+          characterVitals.set(card.instanceId, { ...vitals, health, hunger });
+          characterFaceKey.set(
+            card.instanceId,
+            `${health}:${hunger}:${kitRationsFoodValue(card)}:${vitals.eatRemainingMs > 0}`,
+          );
+        }
         void paintCatalogOntoCard(card);
       },
     });
@@ -4410,6 +4530,11 @@ export function startBoard(
   }
 
   const simClock: SimClock = createSimClock();
+  const contribFx = createContribFx({
+    scene,
+    cardWidth,
+    cardHeight,
+  });
 
   const debugHud = mountDebugHud({
     host: container,
@@ -4427,6 +4552,10 @@ export function startBoard(
     },
     onCycleClockSpeed: () => {
       debugHud.setClockSpeed(simClock.cycleSpeed());
+    },
+    contribFx: contribStyleLabel(contribFx.style()),
+    onCycleContribFx: () => {
+      debugHud.setContribFx(contribStyleLabel(contribFx.cycleStyle()));
     },
     getStats: () => {
       let sceneObjects = 0;
@@ -4559,11 +4688,22 @@ export function startBoard(
   const clockHud = document.querySelector<HTMLElement>("#clock-hud");
   const btnPause = document.querySelector<HTMLButtonElement>("#btn-pause");
   const colonyClockEl = document.querySelector<HTMLElement>("#colony-clock");
+  const timeCradle = document.querySelector<HTMLElement>("#time-cradle");
   if (clockHud) clockHud.hidden = Boolean(options.openingDrop);
 
   function syncClockHud(): void {
-    if (btnPause) btnPause.textContent = simClock.isPaused() ? "Play" : "Pause";
+    const paused = simClock.isPaused();
+    if (btnPause) btnPause.textContent = paused ? "Play" : "Pause";
     if (colonyClockEl) colonyClockEl.textContent = simClock.colony().label;
+    if (timeCradle) {
+      timeCradle.classList.toggle("is-paused", paused);
+      timeCradle.classList.toggle("is-running", !paused);
+      timeCradle.title = paused ? "Time is paused" : "Time is running";
+      timeCradle.style.setProperty(
+        "--cradle-period",
+        `${1.15 / simClock.speed()}s`,
+      );
+    }
   }
 
   function toggleClockPause(): void {
@@ -4629,54 +4769,11 @@ export function startBoard(
       const card = cards.find((entry) => entry.instanceId === instanceId);
       if (card) removeBoardCard(card);
     },
-    workerReady: (instanceId) => {
-      const vitals = characterVitals.get(instanceId);
-      return !vitals || vitals.eatRemainingMs <= 0;
-    },
     workerSpeed: (instanceId) => {
       const vitals = characterVitals.get(instanceId);
       return vitals ? workSpeedFactor(vitals.hunger) : 1;
     },
   });
-
-  const seatMarkGeo = new THREE.PlaneGeometry(GRID_CELL_X * 0.92, GRID_CELL_Z * 0.92);
-  const seatMarks: THREE.Mesh[] = [];
-
-  function ensureSeatMark(index: number): THREE.Mesh {
-    const existing = seatMarks[index];
-    if (existing) return existing;
-    const mat = new THREE.MeshBasicMaterial({
-      color: 0xffffff,
-      transparent: true,
-      opacity: 0.18,
-      depthWrite: false,
-    });
-    const mesh = new THREE.Mesh(seatMarkGeo, mat);
-    mesh.rotation.x = -Math.PI / 2;
-    mesh.position.y = 0.014;
-    mesh.renderOrder = 2;
-    mesh.raycast = () => {};
-    mesh.visible = false;
-    scene.add(mesh);
-    seatMarks[index] = mesh;
-    return mesh;
-  }
-
-  function syncSeatMarks(seats: SeatCell[]): void {
-    seats.forEach((seat, index) => {
-      const mesh = ensureSeatMark(index);
-      mesh.visible = !openingDropActive;
-      mesh.position.x = seat.x;
-      mesh.position.z = seat.z;
-      const mat = mesh.material as THREE.MeshBasicMaterial;
-      mat.color.set(seat.kind === "worker" ? 0x8fbf7a : 0xc4a574);
-      mat.opacity = seat.kind === "worker" ? 0.2 : 0.12;
-    });
-    for (let i = seats.length; i < seatMarks.length; i++) {
-      const mesh = seatMarks[i];
-      if (mesh) mesh.visible = false;
-    }
-  }
 
   const FOOD_ADJACENT: ReadonlyArray<readonly [number, number]> = [
     [1, 0],
@@ -4689,6 +4786,8 @@ export function startBoard(
     [-1, -1],
   ];
   const mealFoodValue = new Map<number, number>();
+  const mealBoardFood = new Map<number, number>();
+  const reservedMealFood = new Set<number>();
   const foodFaceLabel = new Map<number, string>();
   const characterFaceKey = new Map<number, string>();
 
@@ -4716,21 +4815,194 @@ export function startBoard(
       for (let i = stack.length - 1; i >= 0; i -= 1) {
         const card = stack[i]!;
         const item = kitItemFromCard(card);
-        if (item && isEdibleItem(item) && foodDegradeMs(item) > 0) return card;
+        if (
+          item &&
+          isEdibleItem(item) &&
+          foodDegradeMs(item) > 0 &&
+          !reservedMealFood.has(card.instanceId)
+        ) {
+          return card;
+        }
       }
     }
     return null;
   }
 
+  function setItemOnCard(card: TableCard, item: ItemCard): void {
+    const entry = catalogEntry(card);
+    if (!entry || entry.kind !== "item") return;
+    card.catalog = { ...entry, item };
+  }
+
+  function adjacentAmmoCard(
+    character: TableCard,
+    weapon: ItemCard,
+  ): TableCard | null {
+    for (const [dx, dz] of FOOD_ADJACENT) {
+      const stack = cellCardsAt(
+        character.stackX + dx * GRID_CELL_X,
+        character.stackZ + dz * GRID_CELL_Z,
+      );
+      for (let i = stack.length - 1; i >= 0; i -= 1) {
+        const card = stack[i]!;
+        const item = kitItemFromCard(card);
+        if (item && ammoPackFitsWeapon(item, weapon) && ammoRemaining(item) > 0) {
+          return card;
+        }
+      }
+    }
+    return null;
+  }
+
+  function reloadAmmoCardsFor(
+    character: TableCard,
+    weapon: ItemCard,
+  ): TableCard[] {
+    const equipped = kitAmmoCardsFor(character).filter((card) => {
+      const item = kitItemFromCard(card);
+      return Boolean(
+        item && ammoPackFitsWeapon(item, weapon) && ammoRemaining(item) > 0,
+      );
+    });
+    if (equipped.length > 0) return equipped;
+    if (kitAmmoCardsFor(character).length > 0) return [];
+    const adjacent = adjacentAmmoCard(character, weapon);
+    return adjacent ? [adjacent] : [];
+  }
+
+  function reloadAmmoPacksFor(
+    character: TableCard,
+    weapon: ItemCard,
+  ): ItemCard[] {
+    return reloadAmmoCardsFor(character, weapon)
+      .map((card) => kitItemFromCard(card))
+      .filter((item): item is ItemCard => item !== null);
+  }
+
+  function canCharacterReload(character: TableCard): boolean {
+    const gunCard = kitRangedCardFor(character);
+    const weapon = kitItemFromCard(gunCard);
+    if (!weapon) return false;
+    return canStartReload(weapon, reloadAmmoPacksFor(character, weapon));
+  }
+
+  function destroyAmmoCard(card: TableCard, character?: TableCard): void {
+    if (character) {
+      const ammo = kitAmmoCardsFor(character);
+      const index = ammo.indexOf(card);
+      if (index >= 0) ammo.splice(index, 1);
+    }
+    if (cards.includes(card)) removeBoardCard(card);
+    else {
+      disposeJobOverlay(card.jobOverlay);
+    }
+    if (character) {
+      paintCharacterFront(character);
+      if (isCharacterOpen() && openCharacterIdValue() === character.instanceId) {
+        refreshCharacterOpen();
+      }
+    }
+  }
+
+  function spendReloadRounds(
+    character: TableCard,
+    weapon: ItemCard,
+    rounds: number,
+  ): number {
+    let left = Math.max(0, Math.floor(rounds));
+    const packs = reloadAmmoCardsFor(character, weapon);
+    for (let i = packs.length - 1; i >= 0 && left > 0; i -= 1) {
+      const card = packs[i]!;
+      const item = kitItemFromCard(card);
+      if (!item || !ammoPackFitsWeapon(item, weapon)) continue;
+      const take = Math.min(ammoRemaining(item), left);
+      if (take <= 0) continue;
+      const next = spendAmmoRounds(item, take);
+      setItemOnCard(card, next);
+      left -= take;
+      if (ammoRemaining(next) <= 0) {
+        destroyAmmoCard(card, kitAmmoCardsFor(character).includes(card) ? character : undefined);
+      } else {
+        paintItemCard(card);
+      }
+    }
+    return rounds - left;
+  }
+
+  function cancelReload(character: TableCard): void {
+    characterReloads.set(character.instanceId, clearReloadJob());
+  }
+
+  function finishReload(character: TableCard): void {
+    const gunCard = kitRangedCardFor(character);
+    const weapon = kitItemFromCard(gunCard);
+    cancelReload(character);
+    if (!gunCard || !weapon || !gunNeedsReload(weapon)) return;
+    const reserve = matchingAmmoReserve(
+      weapon,
+      reloadAmmoPacksFor(character, weapon),
+    );
+    const load = roundsToLoad(weapon, reserve);
+    if (load <= 0) return;
+    const spent = spendReloadRounds(character, weapon, load);
+    if (spent <= 0) return;
+    setItemOnCard(gunCard, fillWeapon(weapon, spent));
+    paintItemCard(gunCard);
+    paintCharacterFront(character);
+    if (isCharacterOpen() && openCharacterIdValue() === character.instanceId) {
+      refreshCharacterOpen();
+    }
+  }
+
+  function startReload(character: TableCard): void {
+    if (reloadInProgress(characterReloads.get(character.instanceId))) return;
+    const vitals = vitalsFor(character);
+    if (vitals.eatRemainingMs > 0) return;
+    const weapon = kitItemFromCard(kitRangedCardFor(character));
+    if (!weapon) return;
+    const duration = reloadDurationMs(weapon);
+    if (duration == null) return;
+    if (!canStartReload(weapon, reloadAmmoPacksFor(character, weapon))) return;
+    if (duration <= 0) {
+      finishReload(character);
+      return;
+    }
+    characterReloads.set(character.instanceId, startReloadJob(duration));
+  }
+
+  function tickReloads(dtMs: number): void {
+    for (const character of [...boardCharacters()]) {
+      const vitals = vitalsFor(character);
+      let job = characterReloads.get(character.instanceId) ?? createCharacterReload();
+      if (job.remainingMs > 0) {
+        if (!canCharacterReload(character)) {
+          cancelReload(character);
+          continue;
+        }
+        job = tickReloadJob(job, dtMs);
+        if (job.remainingMs <= 0) {
+          finishReload(character);
+        } else {
+          characterReloads.set(character.instanceId, job);
+        }
+        continue;
+      }
+      if (vitals.eatRemainingMs <= 0) {
+        startReload(character);
+      }
+    }
+  }
+
   function paintItemCard(card: TableCard): void {
     const entry = catalogEntry(card);
     if (!entry || entry.kind !== "item") return;
-    const serial = ++card.paintSerial;
-    void paintItemFace(entry.item, card.frontCanvas ?? undefined).then((canvas) => {
+    const serial = ++card.frontPaintSerial;
+    void paintItemFace(entry.item).then((painted) => {
       if (generation !== boardGeneration) return;
-      if (card.paintSerial !== serial) return;
+      if (card.frontPaintSerial !== serial) return;
+      const canvas = blitPaintedFront(card, painted);
       card.frontCanvas = canvas;
-      if (card.frontMat.map) card.frontMat.map.needsUpdate = true;
+      if (card.frontMat.map?.image === canvas) card.frontMat.map.needsUpdate = true;
       else applyCanvasTexture(card.frontMat, canvas);
       card.faceSerial += 1;
     });
@@ -4766,15 +5038,29 @@ export function startBoard(
       }
     }
     mealFoodValue.delete(character.instanceId);
+    const reservedFoodId = mealBoardFood.get(character.instanceId);
+    if (reservedFoodId != null) {
+      reservedMealFood.delete(reservedFoodId);
+      mealBoardFood.delete(character.instanceId);
+      const reserved = cards.find((card) => card.instanceId === reservedFoodId);
+      if (reserved) destroyFoodCard(reserved);
+    }
     characterFaceKey.delete(character.instanceId);
     characterVitals.delete(character.instanceId);
+    characterReloads.delete(character.instanceId);
     kitLoadouts.delete(character.instanceId);
     removeBoardCard(character);
   }
 
   function startMeal(character: TableCard): void {
     const vitals = vitalsFor(character);
-    if (vitals.eatRemainingMs > 0 || vitals.hunger < HUNGER_EAT_AT) return;
+    if (
+      vitals.eatRemainingMs > 0 ||
+      vitals.hunger < HUNGER_EAT_AT ||
+      reloadInProgress(characterReloads.get(character.instanceId))
+    ) {
+      return;
+    }
     const rations = kitRationsFor(character);
     let foodCard: TableCard | null = null;
     for (let i = rations.length - 1; i >= 0; i -= 1) {
@@ -4790,7 +5076,12 @@ export function startBoard(
     const item = kitItemFromCard(foodCard);
     if (!item) return;
     mealFoodValue.set(character.instanceId, foodValueOf(item));
-    destroyFoodCard(foodCard, rations.includes(foodCard) ? character : undefined);
+    if (rations.includes(foodCard)) {
+      destroyFoodCard(foodCard, character);
+    } else {
+      mealBoardFood.set(character.instanceId, foodCard.instanceId);
+      reservedMealFood.add(foodCard.instanceId);
+    }
     characterVitals.set(character.instanceId, {
       ...vitalsFor(character),
       eatRemainingMs: EAT_MS,
@@ -4803,7 +5094,6 @@ export function startBoard(
     const hours = Math.floor(simClock.elapsedMs() / COLONY_HOUR_MS);
     const hourDelta = Math.max(0, hours - hungerHoursApplied);
     hungerHoursApplied = hours;
-    const busy = new Set(production.busyWorkers());
 
     for (const character of [...boardCharacters()]) {
       let vitals = vitalsFor(character);
@@ -4841,11 +5131,21 @@ export function startBoard(
         if (vitals.eatRemainingMs <= 0) {
           vitals = finishMeal(vitals, mealFoodValue.get(character.instanceId) ?? 0);
           mealFoodValue.delete(character.instanceId);
+          const reservedFoodId = mealBoardFood.get(character.instanceId);
+          if (reservedFoodId != null) {
+            mealBoardFood.delete(character.instanceId);
+            reservedMealFood.delete(reservedFoodId);
+            const reserved = cards.find((card) => card.instanceId === reservedFoodId);
+            if (reserved) destroyFoodCard(reserved);
+          }
         }
       }
       characterVitals.set(character.instanceId, vitals);
 
-      if (vitals.eatRemainingMs <= 0 && !busy.has(character.instanceId)) {
+      if (
+        vitals.eatRemainingMs <= 0 &&
+        !reloadInProgress(characterReloads.get(character.instanceId))
+      ) {
         startMeal(character);
       }
 
@@ -4868,6 +5168,83 @@ export function startBoard(
     return FRAME_LAYOUT.art;
   }
 
+  const WORKER_SEATS: ReadonlyArray<readonly [number, number]> = [
+    [1, 0],
+    [-1, 0],
+    [0, 1],
+    [0, -1],
+  ];
+
+  function collectContribLinks(): ContribLink[] {
+    const links: ContribLink[] = [];
+    const jobs = new Map(
+      production.jobs().map((job) => [job.locationInstanceId, job]),
+    );
+    for (const location of cards) {
+      const job = jobs.get(location.instanceId);
+      if (!job?.visible || isHeld(location)) continue;
+      if (catalogEntry(location)?.kind !== "location") continue;
+      const workers: TableCard[] = [];
+      for (const [dx, dz] of WORKER_SEATS) {
+        const top = cellCardsAt(
+          location.stackX + dx * GRID_CELL_X,
+          location.stackZ + dz * GRID_CELL_Z,
+        ).at(-1);
+        if (top && catalogEntry(top)?.kind === "character") workers.push(top);
+      }
+      for (const worker of workers.slice(0, STAFFING_CAP)) {
+        links.push({ fromId: worker.instanceId, toId: location.instanceId });
+      }
+    }
+
+    for (const character of boardCharacters()) {
+      if (isHeld(character)) continue;
+      const vitals = characterVitals.get(character.instanceId);
+      if (vitals && vitals.eatRemainingMs > 0) {
+        const foodId = mealBoardFood.get(character.instanceId);
+        const food = foodId
+          ? cards.find((card) => card.instanceId === foodId)
+          : undefined;
+        if (food && !isHeld(food)) {
+          links.push({ fromId: food.instanceId, toId: character.instanceId });
+        }
+      }
+      if (reloadInProgress(characterReloads.get(character.instanceId))) {
+        if (kitAmmoCardsFor(character).length === 0) {
+          const weapon = kitItemFromCard(kitRangedCardFor(character));
+          const ammo = weapon ? adjacentAmmoCard(character, weapon) : null;
+          if (ammo && !isHeld(ammo)) {
+            links.push({ fromId: ammo.instanceId, toId: character.instanceId });
+          }
+        }
+      }
+    }
+    return links;
+  }
+
+  function syncContribFx(now: number): void {
+    contribFx.sync({
+      cards: cards.map((card) => {
+        const entry = catalogEntry(card);
+        const inset = entry
+          ? FRAME_VISUAL_INSET[catalogQuality(entry)]
+          : { left: 0, top: 0, right: 0, bottom: 0 };
+        return {
+          id: card.instanceId,
+          group: card.group,
+          held: isHeld(card),
+          inset,
+          face: visibleFaceCanvas(card),
+          faceSerial: card.faceSerial,
+        };
+      }),
+      links: collectContribLinks(),
+      nowMs: now,
+      paused: simClock.isPaused(),
+      visible: !openingDropActive,
+    });
+  }
+
   function syncJobOverlays(): void {
     const views = new Map(
       production.jobs().map((job) => [job.locationInstanceId, job]),
@@ -4878,6 +5255,11 @@ export function startBoard(
       const vitals =
         entry?.kind === "character" ? characterVitals.get(card.instanceId) : undefined;
       const eating = Boolean(vitals && vitals.eatRemainingMs > 0);
+      const reloadJob =
+        entry?.kind === "character"
+          ? characterReloads.get(card.instanceId)
+          : undefined;
+      const reloading = reloadInProgress(reloadJob);
       const showLocation =
         Boolean(view?.visible) &&
         entry?.kind === "location" &&
@@ -4885,7 +5267,13 @@ export function startBoard(
         !openingDropActive;
       const showEat =
         eating && entry?.kind === "character" && !cardShowsBack(card) && !openingDropActive;
-      const show = showLocation || showEat;
+      const showReload =
+        reloading &&
+        !eating &&
+        entry?.kind === "character" &&
+        !cardShowsBack(card) &&
+        !openingDropActive;
+      const show = showLocation || showEat || showReload;
       card.jobOverlay.mesh.visible = show;
       if (!show) continue;
       if (showEat && vitals) {
@@ -4896,7 +5284,28 @@ export function startBoard(
           vitals.eatTotalMs > 0
             ? 1 - vitals.eatRemainingMs / vitals.eatTotalMs
             : 1;
-        paintJobOverlay(card.jobOverlay, progress, vitals.eatRemainingMs);
+        paintJobOverlay(
+          card.jobOverlay,
+          progress,
+          vitals.eatRemainingMs,
+          "Eating",
+        );
+        continue;
+      }
+      if (showReload && reloadJob) {
+        const art = characterOverlayArt(card);
+        if (!art) continue;
+        layoutJobOverlay(card.jobOverlay, art, cardWidth, cardHeight);
+        const progress =
+          reloadJob.totalMs > 0
+            ? 1 - reloadJob.remainingMs / reloadJob.totalMs
+            : 1;
+        paintJobOverlay(
+          card.jobOverlay,
+          progress,
+          reloadJob.remainingMs,
+          "Reloading",
+        );
         continue;
       }
       if (!view || entry?.kind !== "location") continue;
@@ -4906,7 +5315,13 @@ export function startBoard(
         cardWidth,
         cardHeight,
       );
-      paintJobOverlay(card.jobOverlay, view.progress, view.remainingMs);
+      paintJobOverlay(
+        card.jobOverlay,
+        view.progress,
+        view.remainingMs,
+        locationJobLabel(entry.location),
+        view.blocked ? "blocked" : "run",
+      );
     }
   }
 
@@ -4931,10 +5346,14 @@ export function startBoard(
         if (!simClock.isPaused()) {
           production.tick(dt);
           tickHunger(dt);
+          tickReloads(dt);
         }
-        syncSeatMarks(production.seats());
         syncJobOverlays();
+        syncContribFx(now);
         syncClockHud();
+      }
+      if (openingDropActive) {
+        syncContribFx(now);
       }
       renderer.render(scene, camera);
       debugHud.tick(now);
@@ -4966,6 +5385,7 @@ export function startBoard(
     unsubKeybinds,
     debugHud,
     debugCardLevel,
+    contribFx,
     onDebugLevelPointerDown,
     cancelPendingStackFlip,
     cancelPressHold,
@@ -4990,6 +5410,7 @@ export function stopBoard(): void {
   cancelAnimationFrame(active.animationId);
   active.debugHud.unmount();
   active.debugCardLevel.unmount();
+  active.contribFx.unmount();
   active.renderer.domElement.removeEventListener(
     "pointerdown",
     active.onPointerDown,

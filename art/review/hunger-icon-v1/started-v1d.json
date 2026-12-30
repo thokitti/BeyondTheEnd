@@ -1,0 +1,22 @@
+[
+  {
+    "id": "edit-i-bite-qwen",
+    "workflowId": "wf_durable_workflow_7a8ab229-496f-4155-b4d7-b6a70b70ccaa",
+    "model": "qwen_image_edit_2511_fp8_lightning"
+  },
+  {
+    "id": "edit-i-bite-krea",
+    "workflowId": "wf_durable_workflow_1360f509-b3c9-47cc-a09a-f093a58600c1",
+    "model": "krea-general-edit"
+  },
+  {
+    "id": "edit-f-stamp-qwen",
+    "workflowId": "wf_durable_workflow_2b28631d-bdb3-4587-81b5-f82a0c215741",
+    "model": "qwen_image_edit_2511_fp8_lightning"
+  },
+  {
+    "id": "edit-fflux-stamp-qwen",
+    "workflowId": "wf_durable_workflow_541dbf63-3589-4fd6-9617-91dc0f2ff028",
+    "model": "qwen_image_edit_2511_fp8_lightning"
+  }
+]

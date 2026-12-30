@@ -16,7 +16,7 @@ Play stays **realtime**. The mat keeps running while you place, open cards, and 
 | **HUD play / pause** | Same toggle |
 
 - Play and pause are the only clock speeds. The run uses one running speed.
-- **Pause** stops the clock. Work cycles, explore timers, hunger drain, rot, healing apply time, recovery, carts, combat timers, engineering, and world pressure all hold.
+- **Pause** stops the clock. Work cycles, explore timers, hunger drain, eating, reload, rot, healing apply time, recovery, carts, combat timers, engineering, and world pressure all hold.
 - **Resume** continues from the same remaining times.
 - The mat stays playable while paused. You can read cards, open a character, and move cards.
 - **Menu** leaves the run. Pause holds the run.
@@ -68,7 +68,7 @@ A stalled work cycle **keeps** remaining time. Explore already **resets** on lea
 
 ## Timed-job overlay
 
-Every timed job uses one overlay: a radial circle on the card picture, remaining time in the middle.
+Every timed job uses one overlay: a radial circle on the card picture, remaining time in the middle, and a white caption under the ring naming the job.
 
 - The ring is **white**, **50%** transparent.
 - The ring fills **clockwise**.
@@ -76,8 +76,10 @@ Every timed job uses one overlay: a radial circle on the card picture, remaining
 - Remaining time counts **down** in the middle.
 - Digits show only the parts they need: **`1m 12 s`**, **`1m`**, **`12 s`**.
 - Jobs under **1 s** use decimals: **`0.5 s`**, **`0.25 s`**.
+- White text under the ring, inside the picture, says what the card is doing, such as **Eating**, **Reloading**, **Scavenging**, **Chopping lumber**, **Mining**, **Smelting**, or **Cutting wood**. The caption has no filled background.
 - **Idle hides the ring.** A card with no running job shows a clean picture.
-- **Pause keeps the ring.** Same number, same fill, no tick.
+- **Pause keeps the ring.** Same number, same fill, same caption, no tick.
+- **Blocked production keeps the ring.** If a staffed Location cannot run because inputs are missing or no output seat is free, the ring stays on the picture, turns **red**, and the remaining time stands still. Hovering the ring names the problem.
 - One card, one running job, one ring.
 
 The timer is a live overlay on the painted picture. It stays glued to the card through pan, zoom, lift, and flip, and reads on the face.
@@ -88,9 +90,11 @@ The timer is a live overlay on the painted picture. It stays glued to the card t
 |------|---------------------|
 | **Location / Event** | Production, exploration, and other site work |
 | **Blueprint** | Engineering, while the plan is on the mat |
-| **Character** | Attack, reload, healing apply time, rest recovery, and other personal timed jobs |
+| **Character** | Attack, eating, reload, healing apply time, rest recovery, and other personal timed jobs |
 
-A producing Location starts at a **1 minute** work cycle — [cards/location.md](cards/location.md#work-time). Inputs are consumed at cycle start. When the circle completes, Always output lands, then each chance rolls. If a fit worker is still on a seat and free to work, the next cycle starts. If no output position is free, production locks and resumes immediately when an output position is available.
+A character self-action ring and a neighboring Location production ring can run at the same time.
+
+A producing Location starts at a **1 minute** work cycle — [cards/location.md](cards/location.md#work-time). Inputs are consumed at cycle start. When the circle completes, Always output lands, then each chance rolls. If a fit worker is still on a seat and free to work, the next cycle starts. If no output position is free, or the recipe still lacks inputs, production is blocked: the ring stays, turns red, and time holds until the block clears. Hovering that ring tells what is missing.
 
 Field and Pasture use the Location ring. Nested crop and animal cards stay inside.
 
@@ -106,9 +110,10 @@ Explore still resets if the person leaves. A stalled work cycle keeps its remain
 
 1. Space, or the HUD toggle, holds or runs the clock.
 2. The HUD clock shows the colony day and hour, on a 24-hour day.
-3. A running job shows a clockwise white ring and a counting-down time on that card’s picture.
+3. A running job shows a clockwise white ring, a counting-down time, and a white caption for the job on that card’s picture.
 4. An idle card shows no ring.
-5. Pause freezes the rings and the colony clock. Cards can still move.
+5. A staffed Location that cannot produce keeps a red ring with frozen time. Hovering the ring names the missing input or the full output.
+6. Pause freezes the rings and the colony clock. Cards can still move.
 
 ---
 
@@ -123,10 +128,12 @@ Reviewed against the current clock calls, Location work time, explore reset, com
 - Raids and alerts leave the clock running.
 - 24-hour colony day. 1 real minute = 1 colony hour. Day / night later.
 - Stalled work keeps remaining time. Explore resets on leave.
-- One white 50% clockwise overlay. Idle hides it. Pause keeps it.
+- One white 50% clockwise overlay. Idle hides it. Pause keeps it. White caption under the ring names the running job.
+- Blocked production keeps the ring, turns it red, and holds the remaining time. Hover names the problem.
+- Character self-action rings and neighboring Location production rings can run at the same time.
 - Digits show only the parts they need. Jobs under 1 s use decimals.
 - New run opens running.
-- Inputs consume at cycle start. A full output seat locks production until a seat is free.
+- Inputs consume at cycle start. Missing inputs or a full output seat block production until the seat or input is fixed.
 
 **Watch**
 

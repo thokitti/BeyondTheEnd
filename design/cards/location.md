@@ -177,8 +177,8 @@ Every producing or harvesting Location starts at **1 minute** per work cycle.
 - **Pause** stops the cycle. **Space** toggles pause — [clock.md](../clock.md).
 - Inputs are consumed at cycle start. Pulling an input mid-cycle does not affect the current cycle. The next cycle needs the input.
 - A stalled cycle **keeps** remaining time. A fit worker back on a seat continues from that remainder.
-- If no output position is free, production locks. It resumes immediately when an output position is available.
-- A running cycle shows the shared radial overlay on the Location picture. Idle hides the ring. Pause keeps the ring frozen — [clock.md](../clock.md#timed-job-overlay).
+- If no output position is free, or required inputs are missing, production is blocked. It resumes immediately when a seat and the inputs are available.
+- A running cycle shows the shared radial overlay on the Location picture. Idle hides the ring. Pause keeps the ring frozen. A blocked staffed Location keeps a red ring with frozen time; hover names the problem — [clock.md](../clock.md#timed-job-overlay).
 - When the minute completes, Always output lands, then each chance rolls.
 - Skill, extra workers, tools, or later card identity can shorten or lengthen a cycle. The start value stays **1 minute**.
 - Storage holds cards and does not run this cycle. Cart haul time stays open. Explore of an unknown site is a separate timer.

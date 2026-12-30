@@ -610,6 +610,31 @@ function opaqueBounds(
   };
 }
 
+/** Same alternating yaw as a mat pile, so inventory stacks read as more than one card. */
+const KIT_STACK_FAN_STEP_DEG = 3.2;
+
+function kitStackFanDeg(index: number, count: number): number {
+  if (count <= 1 || index === 0) return 0;
+  const sign = index % 2 === 1 ? 1 : -1;
+  return sign * Math.ceil(index / 2) * KIT_STACK_FAN_STEP_DEG;
+}
+
+function applySlotFacePose(
+  layer: HTMLElement,
+  width: number,
+  height: number,
+  left: number,
+  top: number,
+  fanDeg: number,
+): void {
+  layer.style.width = `${width}px`;
+  layer.style.height = `${height}px`;
+  layer.style.left = `${left}px`;
+  layer.style.top = `${top}px`;
+  layer.style.transformOrigin = "center center";
+  layer.style.transform = fanDeg === 0 ? "none" : `rotate(${fanDeg}deg)`;
+}
+
 function fitFilledSlotFaces(): void {
   if (!gridEl) return;
   for (const slot of gridEl.querySelectorAll<HTMLElement>(
@@ -634,17 +659,25 @@ function fitFilledSlotFaces(): void {
     const peek = Math.max(4, slotH * 0.045);
     faces.forEach((layer, index) => {
       const under = faces.length - 1 - index;
-      layer.style.width = `${width}px`;
-      layer.style.height = `${height}px`;
-      layer.style.left = `${left}px`;
-      layer.style.top = `${top + under * peek}px`;
+      applySlotFacePose(
+        layer,
+        width,
+        height,
+        left,
+        top + under * peek,
+        kitStackFanDeg(index, faces.length),
+      );
     });
     const type = slot.querySelector<HTMLElement>(".character-open-slot-type");
     if (!type) continue;
-    type.style.width = `${width}px`;
-    type.style.height = `${height}px`;
-    type.style.left = `${left}px`;
-    type.style.top = `${top}px`;
+    applySlotFacePose(
+      type,
+      width,
+      height,
+      left,
+      top,
+      kitStackFanDeg(faces.length - 1, faces.length),
+    );
   }
 }
 

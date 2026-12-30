@@ -34,7 +34,7 @@ Tech demo reference: [`demo/`](../demo/) — 3D mat, pick/drop, flip FX (not fin
 | **Hand / staging** | Unplaced cards (cap ~3–5) | Scarce blueprints, new characters, spare Items, finished Locations — [gameplay.md](gameplay.md#hand--staging-working) |
 | **Clock / pause** | Play / pause; **Day 1 Hour 1** on a 24-hour day; **Space** toggles | Make jobs, wounds, and stalled chains readable while time runs. 1 real minute = 1 colony hour. Timed jobs carry the shared radial overlay on the card picture — [clock.md](clock.md) |
 | **Leader capacity** | How much board you can run | Tied to leader [character](cards/character.md) |
-| **Alerts** | Blocked recipes, full output stack, full storage, starved chain, fridge unpowered, low hunger | Prefer spatial cues on board + light HUD toast |
+| **Alerts** | Blocked recipes, full output stack, full storage, starved chain, fridge unpowered, low hunger | Prefer spatial cues on board + light HUD toast. A blocked Location work ring stays on the picture, turns red, holds time, and names the problem on hover — [clock.md](clock.md#timed-job-overlay) |
 
 **Not in HUD:** Local goods (e.g. Raw Power) — shown on/between adjacent cards, not as a global counter.  
 **Board seats:** show **4** worker seats and **8** resource seats on producing Locations. Stacks of **1–6** must be countable. Open storage like an open character. Open **Field** and **Pasture** to see up to **9** nested crop or animal cards — [cards/location.md](cards/location.md#nested).

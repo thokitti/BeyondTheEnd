@@ -546,6 +546,7 @@
         width: 100%;
         height: 100%;
         object-fit: fill;
+        transform-origin: center center;
       }
       .character-open-slot-face.is-stack-under {
         z-index: 0;
@@ -562,6 +563,7 @@
         height: 100%;
         pointer-events: none;
         z-index: 2;
+        transform-origin: center center;
       }
       .character-open-slot-type-level {
         position: absolute;
@@ -642,6 +644,91 @@
         min-width: 7.4rem;
         text-align: center;
       }
+      #time-cradle {
+        --cradle-period: 1.15s;
+        position: relative;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 1px;
+        width: 58px;
+        height: 34px;
+        padding: 4px 6px 0;
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        background: rgba(255, 255, 255, 0.08);
+        box-sizing: border-box;
+      }
+      #time-cradle.is-paused {
+        opacity: 0.72;
+      }
+      .cradle-bar {
+        position: absolute;
+        top: 4px;
+        left: 7px;
+        right: 7px;
+        height: 2px;
+        background: rgba(255, 255, 255, 0.72);
+      }
+      .cradle-unit {
+        position: relative;
+        width: 8px;
+        height: 26px;
+        transform-origin: 50% 0;
+      }
+      .cradle-string {
+        display: block;
+        width: 1px;
+        height: 16px;
+        margin: 0 auto;
+        background: rgba(255, 255, 255, 0.55);
+      }
+      .cradle-orb {
+        display: block;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.55) 62%, rgba(255, 255, 255, 0.28));
+        box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35);
+      }
+      .cradle-unit-left {
+        animation: cradle-left var(--cradle-period) ease-in-out infinite;
+      }
+      .cradle-unit-right {
+        animation: cradle-right var(--cradle-period) ease-in-out infinite;
+      }
+      #time-cradle.is-paused .cradle-unit-left,
+      #time-cradle.is-paused .cradle-unit-right {
+        animation-play-state: paused;
+      }
+      @keyframes cradle-left {
+        0%,
+        50%,
+        100% {
+          transform: rotate(0deg);
+        }
+        25% {
+          transform: rotate(-38deg);
+        }
+      }
+      @keyframes cradle-right {
+        0%,
+        50%,
+        100% {
+          transform: rotate(0deg);
+        }
+        75% {
+          transform: rotate(38deg);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .cradle-unit-left,
+        .cradle-unit-right {
+          animation: none;
+        }
+        #time-cradle.is-running .cradle-orb {
+          box-shadow: 0 0 6px rgba(255, 255, 255, 0.55);
+        }
+      }
       #debug-hud {
         position: absolute;
         top: 12px;
@@ -652,7 +739,7 @@
         align-items: flex-start;
         gap: 8px;
         width: fit-content;
-        max-width: calc(100vw - 160px);
+        max-width: calc(100vw - 380px);
         pointer-events: none;
         user-select: none;
       }
@@ -660,6 +747,7 @@
       #btn-ground-cycle,
       #btn-stack-cap,
       #btn-clock-speed,
+      #btn-contrib-fx,
       #btn-debug-stats {
         pointer-events: auto;
       }
@@ -705,6 +793,7 @@
       #btn-ground-cycle,
       #btn-stack-cap,
       #btn-clock-speed,
+      #btn-contrib-fx,
       #btn-debug-stats {
         appearance: none;
         border: 1px solid var(--border);
@@ -727,6 +816,8 @@
       #btn-stack-cap:focus-visible,
       #btn-clock-speed:hover,
       #btn-clock-speed:focus-visible,
+      #btn-contrib-fx:hover,
+      #btn-contrib-fx:focus-visible,
       #btn-debug-stats:hover,
       #btn-debug-stats:focus-visible,
       #btn-debug-stats.is-on,
@@ -938,7 +1029,7 @@
       #debug-card-level {
         position: fixed;
         z-index: 20;
-        width: 196px;
+        width: 208px;
         padding: 0.55rem 0.6rem 0.65rem;
         border: 1px solid var(--border);
         background: rgba(20, 24, 22, 0.96);
@@ -1012,6 +1103,16 @@
         font-size: 0.72rem;
       }
       .debug-card-level-note[hidden] {
+        display: none !important;
+      }
+      .debug-card-health,
+      .debug-card-hunger {
+        margin: 0.15rem 0 0.15rem;
+        padding-top: 0.4rem;
+        border-top: 1px solid var(--border);
+      }
+      .debug-card-health[hidden],
+      .debug-card-hunger[hidden] {
         display: none !important;
       }
       .debug-card-level-ok {
@@ -1428,7 +1529,7 @@
         flex-direction: row;
         align-items: flex-start;
         justify-content: center;
-        gap: 4.8cqw;
+        gap: 6.8cqw;
         min-width: 0;
       }
       .loc-card-weapon-stat {
@@ -1456,7 +1557,7 @@
         color: #b42318;
       }
       .loc-card-item-rules.is-weapon:not(:has(.loc-card-weapon-stat:nth-child(3))) .loc-card-weapon-stats {
-        gap: 9.4cqw;
+        gap: 12.2cqw;
       }
       .loc-card-name {
         margin: 0;
@@ -2071,6 +2172,29 @@
       </div>
       <div id="clock-hud" hidden>
         <button type="button" id="btn-pause">Pause</button>
+        <div id="time-cradle" class="is-running" title="Time is running" aria-hidden="true">
+          <span class="cradle-bar"></span>
+          <span class="cradle-unit cradle-unit-left">
+            <span class="cradle-string"></span>
+            <span class="cradle-orb"></span>
+          </span>
+          <span class="cradle-unit">
+            <span class="cradle-string"></span>
+            <span class="cradle-orb"></span>
+          </span>
+          <span class="cradle-unit">
+            <span class="cradle-string"></span>
+            <span class="cradle-orb"></span>
+          </span>
+          <span class="cradle-unit">
+            <span class="cradle-string"></span>
+            <span class="cradle-orb"></span>
+          </span>
+          <span class="cradle-unit cradle-unit-right">
+            <span class="cradle-string"></span>
+            <span class="cradle-orb"></span>
+          </span>
+        </div>
         <span id="colony-clock">Day 1 Hour 1</span>
       </div>
       <button type="button" id="btn-menu">Menu</button>

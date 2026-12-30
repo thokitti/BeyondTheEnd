@@ -80,8 +80,8 @@ Demo HP for scale: Maya and Rhee are **75 HP**, Jonah is **62.5 HP**. After hung
 
 Eating is a **self-initiated action**. The earliest trigger is hunger **25**.
 
-- The character finishes the current task first. A smith finishes the iron ingot, then eats, then starts the next cycle, when hunger is **25** or higher and food is available.
 - Eating takes **15 seconds**.
+- The timer ring sits on the **character**. Production stays on the neighboring Location card, so a worker can eat and keep producing at the same time.
 - A meal spends **one usage** of the food card. The card is **consumed**. Leftover food value is lost.
 - Hunger then drops by that card’s **food value**, floor **0**.
 
@@ -90,9 +90,9 @@ Food source, in order:
 1. Equipped **Rations**, if the slot holds food.
 2. If **Rations** is empty and edible food is **adjacent**, the character consumes that adjacent food.
 
-The same empty-slot and adjacent-resource take also applies to **ammunition**.
+The same empty-slot and adjacent-resource take also applies to **ammunition**. A reload uses equipped Ammo packs first, then matching adjacent packs if the Ammo slot is empty — [cards/item.md](cards/item.md#12-ammunition).
 
-A character does **not** eat in the middle of work, a fight, explore, or while downed. Eating waits until that task is complete. A downed character does not eat.
+A character can eat while working a neighboring Location. A fight, explore, or downed state still holds the meal until that job is done. A downed character does not eat.
 
 If hunger is **25** or higher and no food is in Rations or adjacent, the character keeps going. Hunger continues to rise.
 

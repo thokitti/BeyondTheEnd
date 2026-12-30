@@ -184,7 +184,7 @@ Farther targets over multiple fields. Named ranged cards fit this slot — [item
 
 ### 4.9 Ammo
 
-Holds ammunition packs for the equipped ranged weapon. The slot stacks up to **3** packs of the same caliber. Dropping a matching pack onto 1 or 2 of that caliber stacks it instead of swapping. A different caliber still swaps the packs already in the slot. A reload fills the gun from those packs over the gun’s Reload time. The gun itself holds up to its Capacity in loaded shots and starts empty until that reload — [item.md](item.md#ranged), [item.md](item.md#tables-ranged), [item.md](item.md#12-ammunition).
+Holds ammunition packs for the equipped ranged weapon. The slot stacks up to **3** packs of the same caliber. Dropping a matching pack onto 1 or 2 of that caliber stacks it instead of swapping. A different caliber still swaps the packs already in the slot. If a ranged weapon and matching ammo are equipped, the character starts a reload when the character ring is free. The reload ring sits on the character, so neighboring production can keep running. The reload fills the gun from those packs over the gun’s Reload time. If the Ammo slot is empty, matching adjacent packs can supply that reload. The gun itself holds up to its Capacity in loaded shots and starts empty until that reload — [item.md](item.md#ranged), [item.md](item.md#tables-ranged), [item.md](item.md#12-ammunition).
 
 ---
 

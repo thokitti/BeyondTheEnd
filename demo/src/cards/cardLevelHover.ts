@@ -107,13 +107,14 @@ export function characterLevelTooltip(
 ): CardLevelTip {
   const xp = Math.round(Math.max(0, Math.min(1, card.xpProgress)) * 100);
   const stats = characterFaceStats(card, kit, ammoPacks, vitals);
-  const health = vitals?.health ?? characterMaxHealth(card);
+  const maxHealth = vitals?.maxHealth ?? characterMaxHealth(card);
+  const health = vitals?.health ?? maxHealth;
   const rows = [
     `Level: ${card.level}`,
     "Type: Character",
     `Quality: ${qualityName(card.quality)}`,
     `XP: ${xp}%`,
-    `Health: ${formatCharacterHealth(health)}`,
+    `Health: ${formatCharacterHealth(health)} / ${formatCharacterHealth(maxHealth)}`,
     `Armor: ${characterArmorTotal(kit)}`,
     ...stats
       .filter((stat) => stat.key !== "health" && stat.key !== "armor")

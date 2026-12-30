@@ -82,6 +82,7 @@ export async function paintItemFace(
     loadImage(item.plateSrc),
   ]);
 
+  ctx.setTransform(FACE_PAINT_SCALE, 0, 0, FACE_PAINT_SCALE, 0, 0);
   ctx.clearRect(0, 0, FACE_W, FACE_H);
   ctx.drawImage(paper, 0, 0, FACE_W, FACE_H);
 
@@ -170,7 +171,7 @@ async function paintWeaponRules(
   const rulesMax = rules.right - rules.left;
   const captionLines = wrapCardContent(ctx, caption, rulesMax, contentSize);
   const iconGap = cq(0.5);
-  const groupGap = cq(stats.length > 2 ? 4.8 : 9.4);
+  let groupGap = cq(stats.length > 2 ? 6.8 : 12.2);
   let iconSize = cq(11.4);
   let numSize = contentSize * 1.18;
 
@@ -194,7 +195,9 @@ async function paintWeaponRules(
   const blockGap = cq(2.4);
   const availableH = rulesH - pad * 2 - captionH - blockGap;
   while (row.total > rulesMax || iconSize + iconGap + numSize > availableH) {
-    if (iconSize > cq(8)) {
+    if (row.total > rulesMax && groupGap > cq(stats.length > 2 ? 3.2 : 6)) {
+      groupGap -= cq(0.4);
+    } else if (iconSize > cq(8)) {
       iconSize -= cq(0.4);
     } else if (numSize > contentSize * 0.72) {
       numSize = Math.max(contentSize * 0.72, numSize - contentSize * 0.04);

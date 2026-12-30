@@ -20,7 +20,7 @@ import { formatCombatNumber } from "./itemLevel";
 export const CHARACTER_STAT_ICON_SRC = {
   health: "/art/icons/character-health.png?v=1",
   armor: "/art/icons/character-armor.png?v=1",
-  hunger: "/art/characters/glyphs/rations.png",
+  hunger: "/art/icons/character-hunger.png?v=2",
   melee: WEAPON_STAT_ICON_SRC.damage,
   ranged: WEAPON_RANGED_DAMAGE_ICON_SRC,
   ammo: WEAPON_STAT_ICON_SRC.ammo,
@@ -40,6 +40,7 @@ export type CharacterFaceStat = {
 
 export type CharacterFaceVitals = {
   health: number;
+  maxHealth?: number;
   hunger: number;
   rationsFoodValue: number;
 };
@@ -51,6 +52,15 @@ export function characterMaxHealth(card: CharacterCard): number {
 
 export function formatCharacterHealth(value: number): string {
   return Number.isInteger(value) ? String(value) : String(value);
+}
+
+/** Full pool prints max. Damaged prints current, then max in parentheses. */
+export function formatCharacterHealthFace(
+  health: number,
+  maxHealth: number,
+): string {
+  if (health >= maxHealth) return formatCharacterHealth(maxHealth);
+  return `${formatCharacterHealth(health)} (${formatCharacterHealth(maxHealth)})`;
 }
 
 function kitItem(
@@ -111,14 +121,15 @@ export function characterFaceStats(
   const rangedGun = ranged && isRangedWeapon(ranged) ? ranged : null;
   const loaded = rangedGun ? weaponLoaded(rangedGun) : 0;
   const reserve = characterAmmoReserve(rangedGun, pack);
-  const health = vitals?.health ?? characterMaxHealth(card);
+  const maxHealth = vitals?.maxHealth ?? characterMaxHealth(card);
+  const health = vitals?.health ?? maxHealth;
   const hunger = vitals?.hunger ?? 0;
   const rationsFoodValue = vitals?.rationsFoodValue ?? 0;
   const stats: CharacterFaceStat[] = [
     {
       key: "health",
       label: "Health",
-      value: formatCharacterHealth(health),
+      value: formatCharacterHealthFace(health, maxHealth),
       iconSrc: CHARACTER_STAT_ICON_SRC.health,
     },
     {

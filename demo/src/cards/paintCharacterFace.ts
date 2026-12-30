@@ -31,7 +31,9 @@ import {
 } from "../characterData";
 import {
   CHARACTER_FACE_STAT_ROWS,
+  CHARACTER_STAT_ICON_SRC,
   characterFaceStats,
+  characterMaxHealth,
   type CharacterFaceStat,
   type CharacterFaceVitals,
 } from "../characterFace";
@@ -350,6 +352,111 @@ function paintOpenDot(
   ctx.beginPath();
   ctx.arc(cx, cy, radius, 0, Math.PI * 2);
   ctx.fill();
+}
+
+function paintTintedGlyph(
+  ctx: CanvasRenderingContext2D,
+  img: HTMLImageElement,
+  x: number,
+  y: number,
+  size: number,
+  color: string,
+): void {
+  const scale = Math.min(size / img.naturalWidth, size / img.naturalHeight);
+  const w = img.naturalWidth * scale;
+  const h = img.naturalHeight * scale;
+  const dx = x + (size - w) / 2;
+  const dy = y + (size - h) / 2;
+  const off = document.createElement("canvas");
+  off.width = Math.max(1, Math.ceil(w * FACE_PAINT_SCALE));
+  off.height = Math.max(1, Math.ceil(h * FACE_PAINT_SCALE));
+  const octx = off.getContext("2d");
+  if (!octx) return;
+  octx.drawImage(img, 0, 0, off.width, off.height);
+  octx.globalCompositeOperation = "source-in";
+  octx.fillStyle = color;
+  octx.fillRect(0, 0, off.width, off.height);
+  ctx.save();
+  ctx.shadowColor = "rgba(8, 6, 4, 0.72)";
+  ctx.shadowBlur = 7;
+  ctx.shadowOffsetY = 1;
+  ctx.drawImage(off, dx, dy, w, h);
+  ctx.restore();
+}
+
+const HEALTH_BAR_SEGMENTS = 10;
+
+function healthBarColor(ratio: number): string {
+  const pct = Math.round(ratio * 100);
+  if (pct > 50) return "#6fca45";
+  if (pct > 25) return "#e0b433";
+  return "#d4452a";
+}
+
+function paintHealthBar(
+  ctx: CanvasRenderingContext2D,
+  artBox: { left: number; top: number; right: number; bottom: number },
+  heart: HTMLImageElement | undefined,
+  health: number,
+  maxHealth: number,
+): void {
+  const ratio =
+    maxHealth <= 0 ? 0 : Math.max(0, Math.min(1, health / maxHealth));
+  const heartSize = 42;
+  const barW = 22;
+  const insetX = 22;
+  const insetTop = 10;
+  const insetBottom = 12;
+  const heartX = artBox.left + insetX;
+  const heartY = artBox.top + insetTop;
+  const barX = heartX + (heartSize - barW) / 2;
+  const barTop = heartY + heartSize + 7;
+  const barBottom = artBox.bottom - insetBottom;
+  const barH = Math.max(80, barBottom - barTop);
+  const gap = 3.2;
+  const segH = (barH - gap * (HEALTH_BAR_SEGMENTS - 1)) / HEALTH_BAR_SEGMENTS;
+  const fillTop = barTop + barH * (1 - ratio);
+  const color = healthBarColor(ratio);
+
+  ctx.save();
+  ctx.globalAlpha = 0.78;
+
+  if (heart) {
+    paintTintedGlyph(ctx, heart, heartX, heartY, heartSize, "#f4ead4");
+  }
+
+  for (let i = 0; i < HEALTH_BAR_SEGMENTS; i++) {
+    const y = barTop + i * (segH + gap);
+    roundRectPath(ctx, barX, y, barW, segH, 2.4);
+    ctx.fillStyle = "rgba(255, 255, 255, 0.16)";
+    ctx.fill();
+  }
+
+  if (ratio > 0) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(barX - 1, fillTop, barW + 2, barTop + barH - fillTop + 1);
+    ctx.clip();
+    for (let i = 0; i < HEALTH_BAR_SEGMENTS; i++) {
+      const y = barTop + i * (segH + gap);
+      const glow = ctx.createLinearGradient(barX, y, barX + barW, y);
+      glow.addColorStop(0, color);
+      glow.addColorStop(0.45, color);
+      glow.addColorStop(1, "rgba(255, 244, 210, 0.45)");
+      roundRectPath(ctx, barX, y, barW, segH, 2.4);
+      ctx.fillStyle = glow;
+      ctx.shadowColor = color;
+      ctx.shadowBlur = 5;
+      ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = "rgba(255, 248, 230, 0.28)";
+      roundRectPath(ctx, barX + 2, y + 1.4, barW - 4, Math.max(2, segH * 0.28), 1.4);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  ctx.restore();
 }
 
 function paintOpenMark(
@@ -722,6 +829,7 @@ async function prepareFace(
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = "high";
   await ensureCardFonts();
+  ctx.setTransform(FACE_PAINT_SCALE, 0, 0, FACE_PAINT_SCALE, 0, 0);
   return { canvas: c, ctx };
 }
 
@@ -821,6 +929,7 @@ export async function paintCharacterFace(
   );
   const { frame, paper, portrait, person, icons, levelArt, crudeXp, armorXp, armorStatic } =
     await loadCharacterArt(card, stats);
+  ctx.setTransform(FACE_PAINT_SCALE, 0, 0, FACE_PAINT_SCALE, 0, 0);
   const armorLayout = armorStatic
     ? armorStaticLayout(armorStatic.quality)
     : armorXp
@@ -852,6 +961,15 @@ export async function paintCharacterFace(
     ctx,
     Boolean(opts?.openIconHover),
     opts?.kitFilled ?? opts?.kitItems?.map((item) => item !== null),
+  );
+  const maxHealth = opts?.vitals?.maxHealth ?? characterMaxHealth(card);
+  const health = opts?.vitals?.health ?? maxHealth;
+  paintHealthBar(
+    ctx,
+    artBox,
+    icons.get(CHARACTER_STAT_ICON_SRC.health),
+    health,
+    maxHealth,
   );
   if (crudeXp) {
     paintCrudeXpLevel(ctx, card.level);
@@ -888,6 +1006,7 @@ export async function paintCharacterBack(
     loadImage(useArmor ? armorBackPaperSrc(card.quality) : paperSrc(card.quality)),
   ]);
 
+  ctx.setTransform(FACE_PAINT_SCALE, 0, 0, FACE_PAINT_SCALE, 0, 0);
   ctx.clearRect(0, 0, FACE_W, FACE_H);
   if (useArmor) {
     ctx.drawImage(paper, 0, 0, FACE_W, FACE_H);

@@ -1,0 +1,22 @@
+[
+  {
+    "id": "drumstick-a",
+    "workflowId": "wf_durable_workflow_56934dd0-d3b4-419f-a491-738969749ad5",
+    "model": "krea-2-turbo"
+  },
+  {
+    "id": "drumstick-b",
+    "workflowId": "wf_durable_workflow_74c02817-bdc3-46de-8c40-3a6d4dda884e",
+    "model": "krea-2-turbo"
+  },
+  {
+    "id": "drumstick-c",
+    "workflowId": "wf_durable_workflow_dbcc481e-c455-4a8f-a55d-ca622d20de72",
+    "model": "krea-2-turbo"
+  },
+  {
+    "id": "drumstick-d",
+    "workflowId": "wf_durable_workflow_dc2833ec-af68-44c4-9ab7-ae4ea533ecd4",
+    "model": "krea-2-turbo"
+  }
+]

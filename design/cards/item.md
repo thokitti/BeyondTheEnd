@@ -160,7 +160,7 @@ Modifier stays on the card at every level, from **-5 to +5**. Time is fixed. Dam
 | 5.17 | [Makeshift Bow](#makeshift-bow) | Makeshift bow | 1–60 | TBD | Arrows | 1 | 5 | 0 | 1.00 | 10 | 10 | Named |
 | 5.18 | [Nyx Compound Bow](#nyx-compound-bow) | Modern compound bow | 1–60 | TBD | Arrows | 1 | 5 | 0 | 1.00 | 10 | 10 | Named |
 
-**Ammo** is the pack type. **Capacity** is how many of those shots the weapon holds before it needs a reload. A new gun starts empty, with **0** loaded shots. The face paints that empty **0** in red. **Reload** is seconds to fill the gun from ammo packs, up to Capacity. Capacity and Reload stay the same at every level. Modifier stays on the card at every level, from **-5 to +5**. Time is fixed. Damage and DPS are values at the weapon’s first available level, after the modifier. Combat fractions round up. Level stays on the **1–60** ladder. Working placeholder for every ranged gun: Time `1.00`, modifier `0`, so level 1 Damage **10** and DPS **10** — [4.1 Level curve](#level-curve). Capacity and Reload for **5.10–5.15** stay TBD.
+**Ammo** is the pack type. The face shows that type above the stats. **Capacity** is how many of those shots the weapon holds before it needs a reload. A new gun starts empty, with **0** loaded shots. The face paints that empty **0** in red. **Reload** is seconds to fill the gun from ammo packs, up to Capacity. Capacity and Reload stay the same at every level. Modifier stays on the card at every level, from **-5 to +5**. Time is fixed. Damage and DPS are values at the weapon’s first available level, after the modifier. Combat fractions round up. Level stays on the **1–60** ladder. Working placeholder for every ranged gun: Time `1.00`, modifier `0`, so level 1 Damage **10** and DPS **10** — [4.1 Level curve](#level-curve). Capacity and Reload for **5.10–5.15** stay TBD.
 
 <a id="inventory-unassigned"></a>
 <a id="tables-unassigned"></a>
@@ -633,7 +633,7 @@ With modifier 0, 31 → 4960 and 41 → 8610. A ±5 level window is already a wi
 
 Farther targets over multiple fields. Exact reach TBD. Capacity and Reload are written for **5.2–5.9** and **5.16–5.18**. Working combat numbers for every ranged gun: Time `1.00`, modifier `0`, level 1 Damage **10** and DPS **10**. Later levels follow the [4.1 Level curve](#level-curve). Capacity and Reload for **5.10–5.15** stay TBD.
 
-Each ranged weapon has an **Ammo** type, a **Capacity**, and a **Reload**. Capacity is how many shots the weapon can hold. A new gun starts empty, with **0** loaded shots. The face paints that empty **0** in red. After the loaded shots are spent, the weapon needs a reload from the character’s ammo supply — [9. Ammunition](#ammunition). Reload is the seconds that fill takes, up to Capacity. Capacity and Reload stay the same at every level.
+Each ranged weapon has an **Ammo** type, a **Capacity**, and a **Reload**. The face names that ammo type above the stats and leaves the Ranged label off. Capacity is how many shots the weapon can hold. A new gun starts empty, with **0** loaded shots. The face paints that empty **0** in red. After the loaded shots are spent, the weapon needs a reload from the character’s ammo supply — [9. Ammunition](#ammunition). A character with that gun and matching ammo starts the reload when the character ring is free. The reload ring sits on the character, so production on the neighboring Location can keep running. Reload is the seconds that fill takes, up to Capacity. Capacity and Reload stay the same at every level.
 
 Weapon numbers follow the [4.1 Level curve](#level-curve), [4.3 Weapon config](#weapon-config), [4.2 Hit resolve](#hit-resolve), [4.7 Quality and condition](#quality-and-condition), [4.8 Rarity](#rarity), and [4.9 Drops](#drops) in [4. Melee](#melee).
 
@@ -1013,6 +1013,7 @@ Every healing card carries at least:
 
 - Healing cards have **no rot timer**. They stay usable until spent.
 - Apply time runs on the realtime clock. **Pause** stops it.
+- Healing is a **self-initiated action**. The timer ring sits on the **character**. Production stays on the neighboring Location card, so a worker can heal and keep producing at the same time.
 - A finished treatment restores HP by that card’s **heal value** — [character.md](character.md#31-hp), [gameplay.md](../gameplay.md#combat).
 - Heal value and apply time sit on top of the shared quality scale.
 - A traveling pack can carry extra medkits / healing — [12. Backpack](#backpack).
@@ -1051,6 +1052,10 @@ Whether ammunition level is the shared Crude–Pristine quality scale, or its ow
 - The gun holds up to its **Capacity** in loaded shots. A new gun starts at **0** loaded shots. The face paints that empty **0** in red. A shot spends one loaded round, unless a later gun rule spends more.
 - A reload fills the gun from the character’s ammo packs, up to Capacity.
 - Reload takes the gun’s **Reload** seconds — [3.2 Ranged](#tables-ranged).
+- Reload is a **self-initiated action**. If a character has a ranged weapon equipped and matching ammo, the character starts that reload when the character ring is free.
+- The timer ring sits on the **character**. Production stays on the neighboring Location card, so a worker can reload and keep producing at the same time.
+- A meal waits ahead of a reload when both can start. A reload in progress finishes before a meal starts.
+- Ammo source, in order: equipped **Ammo** packs of the gun’s caliber; if that slot is empty and matching ammo is **adjacent**, the character takes rounds from that adjacent pack — [hunger.md](../hunger.md#meal).
 - A pack with Count 0 is spent and gone.
 - Wrong type, an empty weapon, or an empty ammo supply means that gun cannot fire that shot. Exact fail text stays open.
 - Level bonuses apply on top of the gun’s own damage and the character’s **Ranged** — [character.md](character.md#48-ranged).
@@ -1436,7 +1441,7 @@ Whether extra tools are spare swaps, extra live tools, or a crew bag stays open.
 - Whether two food cards stack only when name, quality, and remaining rot all match.
 - First healing cards; heal values; apply times; who applies a healing card.
 - Whether a meal spends Rations, colony stock, or both.
-- Healing beside rest recovery; whether apply occupies the person.
+- Healing beside rest recovery.
 - Further ammo types beyond the starter list, Energy cartridges, .50 BMG, and .44 Magnum.
 - Whether ammo level is shared quality or a separate ammo level.
 - Exact damage, penetration, and skill-check numbers per ammo level.

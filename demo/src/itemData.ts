@@ -138,8 +138,8 @@ export function formatWeaponSeconds(value: number): string {
 }
 
 export function weaponCaption(item: ItemCard): string {
-  const slot = item.slotLabel.split("·")[0]?.trim() || item.slotLabel;
-  return item.ammoType ? `${slot} · ${item.ammoType}` : slot;
+  if (isRangedWeapon(item)) return item.ammoType ?? "";
+  return item.slotLabel.split("·")[0]?.trim() || item.slotLabel;
 }
 
 export function weaponFaceStats(item: ItemCard): WeaponFaceStat[] {

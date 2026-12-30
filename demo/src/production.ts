@@ -61,6 +61,9 @@ export type LocationJobView = {
   remainingMs: number;
   progress: number;
   visible: boolean;
+  blocked: boolean;
+  blockTitle: string;
+  blockDetail: string;
 };
 
 export type ProductionWorld = {
@@ -212,6 +215,48 @@ export function createProductionSim(world: ProductionWorld): ProductionSim {
     return recipe.inputs.every(
       (input) => countIcon(location, pieces, input.icon) >= input.count,
     );
+  }
+
+  function missingInputLines(
+    location: BoardPiece,
+    pieces: BoardPiece[],
+  ): string[] {
+    const recipe = location.location;
+    if (!recipe) return [];
+    const lines: string[] = [];
+    for (const input of recipe.inputs) {
+      const have = countIcon(location, pieces, input.icon);
+      if (have >= input.count) continue;
+      const name = input.title.replace(/\s*×\s*\d+\s*$/, "");
+      lines.push(
+        `Missing ${name}. Need ${input.count} on a resource seat; ${have} ${have === 1 ? "is" : "are"} in place.`,
+      );
+    }
+    return lines;
+  }
+
+  function blockRead(
+    location: BoardPiece,
+    pieces: BoardPiece[],
+    job: LocationJob | undefined,
+    staffed: boolean,
+  ): { title: string; detail: string } | null {
+    if (job?.locked) {
+      return {
+        title: "Production blocked",
+        detail:
+          "Output is full. The finished goods have nowhere to land. Free a resource seat.",
+      };
+    }
+    if (!staffed || job?.started) return null;
+    const lines = missingInputLines(location, pieces);
+    if (!hasOutputPath(location, pieces)) {
+      lines.push(
+        "Output is full. Free a resource seat so this cycle's goods can land.",
+      );
+    }
+    if (lines.length === 0) return null;
+    return { title: "Production blocked", detail: lines.join("\n") };
   }
 
   function consumeInputs(location: BoardPiece): void {
@@ -397,18 +442,29 @@ export function createProductionSim(world: ProductionWorld): ProductionSim {
         const staffed = staffCount(location, pieces) > 0;
         const elapsed = job?.elapsedMs ?? 0;
         const started = Boolean(job?.started || job?.locked);
-        const cycleMs = job?.cycleMs ?? WORK_CYCLE_MS;
+        const cycleMs =
+          job?.started || job?.locked
+            ? (job?.cycleMs ?? WORK_CYCLE_MS)
+            : cycleMsFor(location, pieces);
+        const block = blockRead(location, pieces, job, staffed);
         const remainingMs = job?.locked
           ? 0
           : Math.max(0, cycleMs - elapsed);
         const progress = job?.locked
           ? 1
-          : Math.min(1, elapsed / cycleMs);
+          : started
+            ? Math.min(1, elapsed / cycleMs)
+            : 0;
         return {
           locationInstanceId: location.instanceId,
           remainingMs,
           progress,
-          visible: Boolean(started && (staffed || job?.locked)),
+          visible: Boolean(
+            (started && (staffed || job?.locked)) || block,
+          ),
+          blocked: Boolean(block),
+          blockTitle: block?.title ?? "",
+          blockDetail: block?.detail ?? "",
         };
       });
     },

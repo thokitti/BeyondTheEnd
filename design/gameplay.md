@@ -55,6 +55,8 @@ Crafting and production are the same spatial act: stand next to the building, pr
 
 A person holds **one job** at a time: work, fight, explore, or engineer a plan. Moving them is the assignment.
 
+Self-actions such as eating, healing, and reloading put their timer ring on the **character**. Production puts its ring on the neighboring Location. Those two rings can run at the same time.
+
 Explore stays **on the grid**. The destination is a Location or Event card. A character stands adjacent until the timer hits zero, then the reward lands.
 
 ---
@@ -179,7 +181,7 @@ No Local relay hop for MVP. Full goods rules: [production.md](production.md). Se
 
 - **Commit (player):** order a character to attack; choose target on the board. After a strike, that fighter waits a **cooldown** before the next hit. Cooldown length is open.
 - **Resolve (auto):** light randomness on Melee/Ranged/Defence + gear — no aiming minigame.
-- **Weapon used:** from loadout by range — adjacent/close → **melee slot**; farther, over multiple fields → **ranged slot** ([cards/character.md](cards/character.md#47-melee)). Ranged shots spend one matching round from an ammo **pack**. The gun holds up to its **Capacity** in loaded shots and starts empty, then needs a reload from the ammo slot over the gun’s **Reload** time — [cards/item.md](cards/item.md#ranged), [cards/item.md](cards/item.md#tables-ranged), [cards/item.md](cards/item.md#12-ammunition). Exact ranged reach still open; lean limited fields, not automatically the whole mat.
+- **Weapon used:** from loadout by range — adjacent/close → **melee slot**; farther, over multiple fields → **ranged slot** ([cards/character.md](cards/character.md#47-melee)). Ranged shots spend one matching round from an ammo **pack**. The gun holds up to its **Capacity** in loaded shots and starts empty. If a character has a ranged weapon and matching ammo, the character starts a reload when the character ring is free, over the gun’s **Reload** time. The reload ring sits on the character, so neighboring production can keep running — [cards/item.md](cards/item.md#ranged), [cards/item.md](cards/item.md#tables-ranged), [cards/item.md](cards/item.md#12-ammunition). Exact ranged reach still open; lean limited fields, not automatically the whole mat.
 - Defence passive when hit; wounds/downs apply **as they land** and immediately cut production.
 - Combat numbers are whole numbers. After the formula, any fraction rounds up — [cards/item.md](cards/item.md#combat-rounding).
 - Recovery (MVP): wounded recovers after a **short rest duration** if still on board and not downed. Exact time open.

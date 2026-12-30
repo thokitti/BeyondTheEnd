@@ -11,6 +11,7 @@ export type DebugHudHandles = {
   setGroundKind: (kind: string) => void;
   setStackCap: (cap: number) => void;
   setClockSpeed: (speed: number) => void;
+  setContribFx: (style: string) => void;
   tick: (now: number) => void;
   isOpen: () => boolean;
   close: () => void;
@@ -23,6 +24,8 @@ export function mountDebugHud(options: {
   onCycleGround: () => void;
   onCycleStackCap: () => void;
   onCycleClockSpeed: () => void;
+  onCycleContribFx: () => void;
+  contribFx: string;
   getStats: () => DebugStatsSnapshot;
   camHeight: number;
   defaultHeight: number;
@@ -69,6 +72,19 @@ export function mountDebugHud(options: {
   const clockSpeedEl = speedBtn.querySelector<HTMLElement>("#debug-clock-speed");
   if (!clockSpeedEl) {
     throw new Error("debug clock speed markup incomplete");
+  }
+
+  const contribBtn = document.createElement("button");
+  contribBtn.type = "button";
+  contribBtn.id = "btn-contrib-fx";
+  contribBtn.title = "Debug: cycle contribution animation styles";
+  contribBtn.innerHTML = `
+    Contrib: <span id="debug-contrib-fx">${options.contribFx}</span>
+    <span class="debug-spawn-tag">Debug</span>
+  `;
+  const contribFxEl = contribBtn.querySelector<HTMLElement>("#debug-contrib-fx");
+  if (!contribFxEl) {
+    throw new Error("debug contrib markup incomplete");
   }
 
   const statsBtn = document.createElement("button");
@@ -122,6 +138,10 @@ export function mountDebugHud(options: {
     clockSpeedEl.textContent = `${speed}x`;
   };
 
+  const setContribFx = (style: string) => {
+    contribFxEl.textContent = style;
+  };
+
   groundBtn.addEventListener("click", (event) => {
     event.preventDefault();
     options.onCycleGround();
@@ -137,6 +157,11 @@ export function mountDebugHud(options: {
     options.onCycleClockSpeed();
   });
 
+  contribBtn.addEventListener("click", (event) => {
+    event.preventDefault();
+    options.onCycleContribFx();
+  });
+
   options.host.appendChild(root);
   const spawn: DebugSpawnHandles = mountDebugSpawn({
     host: root,
@@ -146,6 +171,7 @@ export function mountDebugHud(options: {
   root.appendChild(groundBtn);
   root.appendChild(stackBtn);
   root.appendChild(speedBtn);
+  root.appendChild(contribBtn);
   root.appendChild(statsBtn);
   root.appendChild(zoom);
   const stats = mountDebugStats({ host: options.host });
@@ -173,6 +199,7 @@ export function mountDebugHud(options: {
     setGroundKind,
     setStackCap,
     setClockSpeed,
+    setContribFx,
     tick: (now) => {
       stats.tick(now, options.getStats);
     },

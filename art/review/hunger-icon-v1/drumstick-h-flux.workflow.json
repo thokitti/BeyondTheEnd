@@ -1,0 +1,1277 @@
+{
+  "status": "success",
+  "data": {
+    "workflow": {
+      "workflowId": "wf_durable_workflow_962339d9-bb90-438c-8088-39fec816ea3f",
+      "title": "BTE hunger drumstick icon drumstick-h-flux v1c",
+      "ownerAddressSID": 304839,
+      "ownerWalletAddress": "0x67DaafeDe4d0b92fc01302Ba9B20fe8Aa9BbeA62",
+      "idempotencyKey": "cdc2e4bb-36f4-434c-aef3-c4919f2aa18c",
+      "appSource": "beyond-the-end-art-pipe",
+      "safeContentFilter": true,
+      "billingMode": "subscription",
+      "agentTelemetry": {
+        "appSource": "unknown",
+        "interactionKind": "unknown",
+        "workloadKind": "unknown",
+        "agentFramework": "unknown",
+        "agentSurface": "unknown",
+        "executionMode": "unknown",
+        "operationScope": "top_level",
+        "operationId": "wf_durable_workflow_962339d9-bb90-438c-8088-39fec816ea3f",
+        "rootOperationId": "wf_durable_workflow_962339d9-bb90-438c-8088-39fec816ea3f",
+        "costOwnership": "derived"
+      },
+      "llmAttribution": {
+        "authMethod": "api_key",
+        "apiKeyFingerprint": "75a8d0ca29befeac",
+        "apiKeyId": "82cd42be-d31e-4be6-88c2-a270f07e09b2"
+      },
+      "status": "completed",
+      "input": {
+        "title": "BTE hunger drumstick icon drumstick-h-flux v1c",
+        "steps": [
+          {
+            "id": "drumstick-h-flux",
+            "toolName": "generate_image",
+            "arguments": {
+              "model": "flux-3-klein",
+              "width": 1024,
+              "height": 1024,
+              "prompt": "A single isolated chicken drumstick, diagonal, centered, dark metal game stamp with a slight carved bevel like crossed swords. Meaty oval, short bone with two knobs. A large bite is missing from the meat, a clear crescent notch in the silhouette, so green background shows through the bite. The object is the only thing in the image. Nothing else. Background is empty flat chroma green #00FF00 all the way to the edges. No app icon, no rounded square, no tile, no badge, no button, no plaque, no frame, no plate, no circle. Dark umber brown and charcoal gray only. Darker than parchment. Minimal detail. No thick cartoon outline, no comic ink, no color, no beige, no tan, no gold. No photoreal cooked meat, no grain texture, no rust speckles. No text, no numbers, no labels, no hands, no scenery, no crumbs."
+            }
+          }
+        ],
+        "assetManifest": {
+          "assets": [],
+          "next_index": 1,
+          "updated_at": "2026-12-30T00:00:58.508Z"
+        }
+      },
+      "plan": {
+        "workflowId": "wf_durable_workflow_962339d9-bb90-438c-8088-39fec816ea3f",
+        "status": "completed",
+        "backbone": {
+          "schemaVersion": "2026-07-18.1",
+          "modelKnowledgeVersion": "2026-07-18.1",
+          "routingPolicyVersion": "2026-04-27.1"
+        },
+        "title": "BTE hunger drumstick icon drumstick-h-flux v1c",
+        "input": {
+          "title": "BTE hunger drumstick icon drumstick-h-flux v1c",
+          "steps": [
+            {
+              "id": "drumstick-h-flux",
+              "toolName": "generate_image",
+              "arguments": {
+                "model": "flux-3-klein",
+                "width": 1024,
+                "height": 1024,
+                "prompt": "A single isolated chicken drumstick, diagonal, centered, dark metal game stamp with a slight carved bevel like crossed swords. Meaty oval, short bone with two knobs. A large bite is missing from the meat, a clear crescent notch in the silhouette, so green background shows through the bite. The object is the only thing in the image. Nothing else. Background is empty flat chroma green #00FF00 all the way to the edges. No app icon, no rounded square, no tile, no badge, no button, no plaque, no frame, no plate, no circle. Dark umber brown and charcoal gray only. Darker than parchment. Minimal detail. No thick cartoon outline, no comic ink, no color, no beige, no tan, no gold. No photoreal cooked meat, no grain texture, no rust speckles. No text, no numbers, no labels, no hands, no scenery, no crumbs."
+              }
+            }
+          ],
+          "assetManifest": {
+            "assets": [],
+            "next_index": 1,
+            "updated_at": "2026-12-30T00:00:58.508Z"
+          }
+        },
+        "steps": [
+          {
+            "id": "drumstick-h-flux",
+            "sequence": 0,
+            "toolName": "generate_image",
+            "arguments": {
+              "model": "flux-3-klein",
+              "width": 1024,
+              "height": 1024,
+              "prompt": "A single isolated chicken drumstick, diagonal, centered, dark metal game stamp with a slight carved bevel like crossed swords. Meaty oval, short bone with two knobs. A large bite is missing from the meat, a clear crescent notch in the silhouette, so green background shows through the bite. The object is the only thing in the image. Nothing else. Background is empty flat chroma green #00FF00 all the way to the edges. No app icon, no rounded square, no tile, no badge, no button, no plaque, no frame, no plate, no circle. Dark umber brown and charcoal gray only. Darker than parchment. Minimal detail. No thick cartoon outline, no comic ink, no color, no beige, no tan, no gold. No photoreal cooked meat, no grain texture, no rust speckles. No text, no numbers, no labels, no hands, no scenery, no crumbs."
+            }
+          }
+        ],
+        "events": [
+          {
+            "id": "evt_drumstick-h-flux_started",
+            "workflowId": "wf_durable_workflow_962339d9-bb90-438c-8088-39fec816ea3f",
+            "sequence": 0,
+            "timestamp": "2026-12-30T00:01:14.519Z",
+            "type": "step_started",
+            "status": "running",
+            "message": "Executing generate_image",
+            "data": {
+              "stepId": "drumstick-h-flux",
+              "toolName": "generate_image"
+            }
+          },
+          {
+            "id": "evt_drumstick-h-flux_completed",
+            "workflowId": "wf_durable_workflow_962339d9-bb90-438c-8088-39fec816ea3f",
+            "sequence": 1,
+            "timestamp": "2026-12-30T00:01:14.519Z",
+            "type": "step_completed",
+            "status": "completed",
+            "message": "Completed generate_image",
+            "data": {
+              "stepId": "drumstick-h-flux",
+              "toolName": "generate_image",
+              "artifactIds": [
+                "art_wf_durable_workflow_962339d9-bb90-438c-8088-39fec816ea3f_drumstick-h-flux_1"
+              ],
+              "billingPreview": {
+                "authority": "sogni-api",
+                "status": "available",
+                "source": "sdk-estimate-cost",
+                "requested": {
+                  "model": "flux3_image_klein_sd_int8_convrot",
+                  "imageCount": 1,
+                  "stepCount": 16,
+                  "previewCount": 0,
+                  "cnEnabled": false,
+                  "tokenType": "spark",
+                  "network": "fast",
+                  "guidance": 1,
+                  "contextImages": 0,
+                  "width": 1024,
+                  "height": 1024
+                },
+                "quote": {
+                  "token": "1.7960602549246814",
+                  "usd": "0.008980301274623325"
+                }
+              },
+              "billingActual": {
+                "authority": "sogni-api",
+                "status": "available",
+                "projectId": "63329EA4-971D-48CB-9AED-AF052E248921",
+                "project": {
+                  "source": "sogni-project",
+                  "projectId": "63329EA4-971D-48CB-9AED-AF052E248921",
+                  "projectSID": 44604761,
+                  "status": "completed",
+                  "reason": "allJobsCompleted",
+                  "network": "fast",
+                  "tokenType": "spark",
+                  "costEstimate": {
+                    "rate": {
+                      "costPerBaseHQRenderInUSD": "0.005",
+                      "marketUSDPriceSogni": "0.005743",
+                      "costPerRenderSecUSD": "0.000057937427578215",
+                      "costPerRenderSecToken": "0.011587485515643105",
+                      "costPerRenderSecSpark": "0.011587485515643105",
+                      "costPerRenderSecSogni": "0.010088355838101258",
+                      "network": "fast",
+                      "networkCostMultiplier": "1"
+                    },
+                    "quote": {
+                      "model": {
+                        "weight": "1.796060254924681344",
+                        "secPerStep": "6.5",
+                        "secPerPreview": "0",
+                        "secForCN": "0"
+                      },
+                      "job": {
+                        "costInRenderSec": "155",
+                        "costInUSD": "0.008980301274623325",
+                        "costInToken": "1.796060254924681275",
+                        "costInSpark": "1.796060254924681275",
+                        "costInSogni": "1.56369515490569499",
+                        "calculatedStepCount": 16
+                      },
+                      "project": {
+                        "costInRenderSec": "155",
+                        "costInUSD": "0.008980301274623325",
+                        "costInToken": "1.796060254924681275",
+                        "costInSpark": "1.796060254924681275",
+                        "costInSogni": "1.56369515490569499"
+                      }
+                    }
+                  },
+                  "costActual": {
+                    "costInRenderSec": "155",
+                    "costInUSD": "0.008980301274623325",
+                    "costInToken": "1.796060254924681275",
+                    "costInSpark": "1.796060254924681275",
+                    "costInSogni": "1.56369515490569499"
+                  },
+                  "completedWorkerJobs": [
+                    {
+                      "id": "63329EA4-971D-48CB-9AED-AF052E248921-0",
+                      "SID": "44604761-1",
+                      "network": "fast",
+                      "costActual": {
+                        "costInRenderSec": "155",
+                        "costInUSD": "0.008980301274623325",
+                        "costInToken": "1.796060254924681275",
+                        "costInSpark": "1.796060254924681275",
+                        "costInSogni": "1.56369515490569499"
+                      }
+                    }
+                  ]
+                },
+                "settlement": {
+                  "status": "project-cost-actual-available",
+                  "source": "sogni-project",
+                  "tokenType": "spark"
+                }
+              }
+            }
+          }
+        ],
+        "artifacts": [
+          {
+            "id": "art_wf_durable_workflow_962339d9-bb90-438c-8088-39fec816ea3f_drumstick-h-flux_1",
+            "kind": "image",
+            "url": "https://media.sogni.ai/2026-12-30/63329EA4-971D-48CB-9AED-AF052E248921/complete-939A11DF-FFC2-4C37-96B6-9F633A311C8D.png?verify=1798588800-FkBkmCWq3xpEpjBZO6r6L0EYCJycVu9D1AsATfnrAi4",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "toolName": "generate_image",
+            "stepId": "drumstick-h-flux",
+            "metadata": {
+              "modelId": "flux3_image_klein_sd_int8_convrot",
+              "projectId": "63329EA4-971D-48CB-9AED-AF052E248921"
+            }
+          }
+        ],
+        "timestamps": {
+          "createdAt": "2026-12-30T00:00:58.501Z",
+          "updatedAt": "2026-12-30T00:01:14.566Z",
+          "completedAt": "2026-12-30T00:01:14.546Z"
+        },
+        "quality": {
+          "postflightAudits": [
+            {
+              "id": "audit_wf_durable_workflow_962339d9-bb90-438c-8088-39fec816ea3f_drumstick-h-flux_0",
+              "workflowId": "wf_durable_workflow_962339d9-bb90-438c-8088-39fec816ea3f",
+              "stepId": "drumstick-h-flux",
+              "timestamp": "2026-12-30T00:01:14.533Z",
+              "ok": true,
+              "expectedCount": 1,
+              "producedCount": 1,
+              "fatalIssues": [],
+              "minorIssues": [],
+              "warnings": [
+                "audit_rules_applied:1/1"
+              ]
+            }
+          ]
+        }
+      },
+      "steps": [
+        {
+          "id": "drumstick-h-flux",
+          "workflowId": "wf_durable_workflow_962339d9-bb90-438c-8088-39fec816ea3f",
+          "sequence": 0,
+          "status": "completed",
+          "backbone": {
+            "schemaVersion": "2026-07-18.1",
+            "modelKnowledgeVersion": "2026-07-18.1",
+            "routingPolicyVersion": "2026-04-27.1"
+          },
+          "implementation": {
+            "runtime": "sogni-api",
+            "version": "209f8d59dde3-20261229T195530Z"
+          },
+          "tool": {
+            "name": "generate_image",
+            "schemaVersion": "2026-07-18.1"
+          },
+          "input": {
+            "arguments": {
+              "model": "flux-3-klein",
+              "width": 1024,
+              "height": 1024,
+              "prompt": "A single isolated chicken drumstick, diagonal, centered, dark metal game stamp with a slight carved bevel like crossed swords. Meaty oval, short bone with two knobs. A large bite is missing from the meat, a clear crescent notch in the silhouette, so green background shows through the bite. The object is the only thing in the image. Nothing else. Background is empty flat chroma green #00FF00 all the way to the edges. No app icon, no rounded square, no tile, no badge, no button, no plaque, no frame, no plate, no circle. Dark umber brown and charcoal gray only. Darker than parchment. Minimal detail. No thick cartoon outline, no comic ink, no color, no beige, no tan, no gold. No photoreal cooked meat, no grain texture, no rust speckles. No text, no numbers, no labels, no hands, no scenery, no crumbs."
+            },
+            "normalizedArguments": {
+              "model": "flux3_image_klein_sd_int8_convrot",
+              "width": 1024,
+              "height": 1024,
+              "prompt": "A single isolated chicken drumstick, diagonal, centered, dark metal game stamp with a slight carved bevel like crossed swords. Meaty oval, short bone with two knobs. A large bite is missing from the meat, a clear crescent notch in the silhouette, so green background shows through the bite. The object is the only thing in the image. Nothing else. Background is empty flat chroma green #00FF00 all the way to the edges. No app icon, no rounded square, no tile, no badge, no button, no plaque, no frame, no plate, no circle. Dark umber brown and charcoal gray only. Darker than parchment. Minimal detail. No thick cartoon outline, no comic ink, no color, no beige, no tan, no gold. No photoreal cooked meat, no grain texture, no rust speckles. No text, no numbers, no labels, no hands, no scenery, no crumbs.",
+              "numberOfMedia": 1
+            }
+          },
+          "generation": {
+            "selectedModel": "flux3_image_klein_sd_int8_convrot",
+            "params": {
+              "type": "image",
+              "modelId": "flux3_image_klein_sd_int8_convrot",
+              "positivePrompt": "A single isolated chicken drumstick, diagonal, centered, dark metal game stamp with a slight carved bevel like crossed swords. Meaty oval, short bone with two knobs. A large bite is missing from the meat, a clear crescent notch in the silhouette, so green background shows through the bite. The object is the only thing in the image. Nothing else. Background is empty flat chroma green #00FF00 all the way to the edges. No app icon, no rounded square, no tile, no badge, no button, no plaque, no frame, no plate, no circle. Dark umber brown and charcoal gray only. Darker than parchment. Minimal detail. No thick cartoon outline, no comic ink, no color, no beige, no tan, no gold. No photoreal cooked meat, no grain texture, no rust speckles. No text, no numbers, no labels, no hands, no scenery, no crumbs.",
+              "numberOfMedia": 1,
+              "width": 1024,
+              "height": 1024
+            }
+          },
+          "routing": {
+            "selectedBy": "requested-or-fallback",
+            "reasons": [
+              "requested model \"flux-3-klein\" resolved to \"flux3_image_klein_sd_int8_convrot\""
+            ],
+            "alternatives": [
+              {
+                "modelId": "flux3_image_klein_sd_int8_convrot",
+                "available": true,
+                "reason": "executed model"
+              }
+            ]
+          },
+          "cost": {
+            "estimate": {
+              "costClass": "image.standard",
+              "unit": "image",
+              "quantity": 1
+            },
+            "actual": {
+              "authority": "sogni-api",
+              "status": "available",
+              "projectId": "63329EA4-971D-48CB-9AED-AF052E248921",
+              "project": {
+                "source": "sogni-project",
+                "projectId": "63329EA4-971D-48CB-9AED-AF052E248921",
+                "projectSID": 44604761,
+                "status": "completed",
+                "reason": "allJobsCompleted",
+                "network": "fast",
+                "tokenType": "spark",
+                "costEstimate": {
+                  "rate": {
+                    "costPerBaseHQRenderInUSD": "0.005",
+                    "marketUSDPriceSogni": "0.005743",
+                    "costPerRenderSecUSD": "0.000057937427578215",
+                    "costPerRenderSecToken": "0.011587485515643105",
+                    "costPerRenderSecSpark": "0.011587485515643105",
+                    "costPerRenderSecSogni": "0.010088355838101258",
+                    "network": "fast",
+                    "networkCostMultiplier": "1"
+                  },
+                  "quote": {
+                    "model": {
+                      "weight": "1.796060254924681344",
+                      "secPerStep": "6.5",
+                      "secPerPreview": "0",
+                      "secForCN": "0"
+                    },
+                    "job": {
+                      "costInRenderSec": "155",
+                      "costInUSD": "0.008980301274623325",
+                      "costInToken": "1.796060254924681275",
+                      "costInSpark": "1.796060254924681275",
+                      "costInSogni": "1.56369515490569499",
+                      "calculatedStepCount": 16
+                    },
+                    "project": {
+                      "costInRenderSec": "155",
+                      "costInUSD": "0.008980301274623325",
+                      "costInToken": "1.796060254924681275",
+                      "costInSpark": "1.796060254924681275",
+                      "costInSogni": "1.56369515490569499"
+                    }
+                  }
+                },
+                "costActual": {
+                  "costInRenderSec": "155",
+                  "costInUSD": "0.008980301274623325",
+                  "costInToken": "1.796060254924681275",
+                  "costInSpark": "1.796060254924681275",
+                  "costInSogni": "1.56369515490569499"
+                },
+                "completedWorkerJobs": [
+                  {
+                    "id": "63329EA4-971D-48CB-9AED-AF052E248921-0",
+                    "SID": "44604761-1",
+                    "network": "fast",
+                    "costActual": {
+                      "costInRenderSec": "155",
+                      "costInUSD": "0.008980301274623325",
+                      "costInToken": "1.796060254924681275",
+                      "costInSpark": "1.796060254924681275",
+                      "costInSogni": "1.56369515490569499"
+                    }
+                  }
+                ]
+              },
+              "settlement": {
+                "status": "project-cost-actual-available",
+                "source": "sogni-project",
+                "tokenType": "spark"
+              }
+            }
+          },
+          "artifacts": [
+            {
+              "id": "art_wf_durable_workflow_962339d9-bb90-438c-8088-39fec816ea3f_drumstick-h-flux_1",
+              "kind": "image",
+              "url": "https://media.sogni.ai/2026-12-30/63329EA4-971D-48CB-9AED-AF052E248921/complete-939A11DF-FFC2-4C37-96B6-9F633A311C8D.png?verify=1798588800-FkBkmCWq3xpEpjBZO6r6L0EYCJycVu9D1AsATfnrAi4",
+              "mimeType": "image/png",
+              "width": 1024,
+              "height": 1024,
+              "toolName": "generate_image",
+              "stepId": "drumstick-h-flux",
+              "metadata": {
+                "modelId": "flux3_image_klein_sd_int8_convrot",
+                "projectId": "63329EA4-971D-48CB-9AED-AF052E248921"
+              }
+            }
+          ],
+          "idempotencyKey": "wf_durable_workflow_962339d9-bb90-438c-8088-39fec816ea3f:drumstick-h-flux:v1",
+          "retry": {
+            "count": 0,
+            "classification": "none"
+          },
+          "timestamps": {
+            "createdAt": "2026-12-30T00:01:14.519Z",
+            "updatedAt": "2026-12-30T00:01:14.519Z",
+            "completedAt": "2026-12-30T00:01:14.519Z"
+          }
+        }
+      ],
+      "events": [
+        {
+          "id": "evt_wf_durable_workflow_962339d9-bb90-438c-8088-39fec816ea3f_lease_lease_wf_durable_workflow_962339d9-bb90-438c-8088-39fec816ea3f_949bc238-e9f0-4554-94d5-7d5944dba8af",
+          "workflowId": "wf_durable_workflow_962339d9-bb90-438c-8088-39fec816ea3f",
+          "sequence": 0,
+          "timestamp": "2026-12-30T00:00:58.510Z",
+          "type": "workflow_progress",
+          "status": "running",
+          "message": "Workflow lease acquired by executor",
+          "data": {
+            "leaseId": "lease_wf_durable_workflow_962339d9-bb90-438c-8088-39fec816ea3f_949bc238-e9f0-4554-94d5-7d5944dba8af",
+            "ownerId": "sogni-api:local:3025495",
+            "expiresAt": "2026-12-30T00:02:58.510Z",
+            "recovering": false
+          }
+        },
+        {
+          "id": "evt_drumstick-h-flux_started",
+          "workflowId": "wf_durable_workflow_962339d9-bb90-438c-8088-39fec816ea3f",
+          "sequence": 0,
+          "timestamp": "2026-12-30T00:01:14.519Z",
+          "type": "step_started",
+          "status": "running",
+          "message": "Executing generate_image",
+          "data": {
+            "stepId": "drumstick-h-flux",
+            "toolName": "generate_image"
+          }
+        },
+        {
+          "id": "evt_drumstick-h-flux_completed",
+          "workflowId": "wf_durable_workflow_962339d9-bb90-438c-8088-39fec816ea3f",
+          "sequence": 1,
+          "timestamp": "2026-12-30T00:01:14.519Z",
+          "type": "step_completed",
+          "status": "completed",
+          "message": "Completed generate_image",
+          "data": {
+            "stepId": "drumstick-h-flux",
+            "toolName": "generate_image",
+            "artifactIds": [
+              "art_wf_durable_workflow_962339d9-bb90-438c-8088-39fec816ea3f_drumstick-h-flux_1"
+            ],
+            "billingPreview": {
+              "authority": "sogni-api",
+              "status": "available",
+              "source": "sdk-estimate-cost",
+              "requested": {
+                "model": "flux3_image_klein_sd_int8_convrot",
+                "imageCount": 1,
+                "stepCount": 16,
+                "previewCount": 0,
+                "cnEnabled": false,
+                "startingImageStrength": null,
+                "tokenType": "spark",
+                "network": "fast",
+                "guidance": 1,
+                "contextImages": 0,
+                "width": 1024,
+                "height": 1024
+              },
+              "quote": {
+                "token": "1.7960602549246814",
+                "usd": "0.008980301274623325"
+              }
+            },
+            "billingActual": {
+              "authority": "sogni-api",
+              "status": "available",
+              "projectId": "63329EA4-971D-48CB-9AED-AF052E248921",
+              "project": {
+                "source": "sogni-project",
+                "projectId": "63329EA4-971D-48CB-9AED-AF052E248921",
+                "projectSID": 44604761,
+                "status": "completed",
+                "reason": "allJobsCompleted",
+                "network": "fast",
+                "tokenType": "spark",
+                "costEstimate": {
+                  "rate": {
+                    "costPerBaseHQRenderInUSD": "0.005",
+                    "marketUSDPriceSogni": "0.005743",
+                    "costPerRenderSecUSD": "0.000057937427578215",
+                    "costPerRenderSecToken": "0.011587485515643105",
+                    "costPerRenderSecSpark": "0.011587485515643105",
+                    "costPerRenderSecSogni": "0.010088355838101258",
+                    "network": "fast",
+                    "networkCostMultiplier": "1"
+                  },
+                  "quote": {
+                    "model": {
+                      "weight": "1.796060254924681344",
+                      "secPerStep": "6.5",
+                      "secPerPreview": "0",
+                      "secForCN": "0"
+                    },
+                    "job": {
+                      "costInRenderSec": "155",
+                      "costInUSD": "0.008980301274623325",
+                      "costInToken": "1.796060254924681275",
+                      "costInSpark": "1.796060254924681275",
+                      "costInSogni": "1.56369515490569499",
+                      "calculatedStepCount": 16
+                    },
+                    "project": {
+                      "costInRenderSec": "155",
+                      "costInUSD": "0.008980301274623325",
+                      "costInToken": "1.796060254924681275",
+                      "costInSpark": "1.796060254924681275",
+                      "costInSogni": "1.56369515490569499"
+                    }
+                  }
+                },
+                "costActual": {
+                  "costInRenderSec": "155",
+                  "costInUSD": "0.008980301274623325",
+                  "costInToken": "1.796060254924681275",
+                  "costInSpark": "1.796060254924681275",
+                  "costInSogni": "1.56369515490569499"
+                },
+                "completedWorkerJobs": [
+                  {
+                    "id": "63329EA4-971D-48CB-9AED-AF052E248921-0",
+                    "SID": "44604761-1",
+                    "network": "fast",
+                    "costActual": {
+                      "costInRenderSec": "155",
+                      "costInUSD": "0.008980301274623325",
+                      "costInToken": "1.796060254924681275",
+                      "costInSpark": "1.796060254924681275",
+                      "costInSogni": "1.56369515490569499"
+                    }
+                  }
+                ]
+              },
+              "settlement": {
+                "status": "project-cost-actual-available",
+                "source": "sogni-project",
+                "tokenType": "spark"
+              }
+            }
+          }
+        }
+      ],
+      "artifacts": [
+        {
+          "id": "art_wf_durable_workflow_962339d9-bb90-438c-8088-39fec816ea3f_drumstick-h-flux_1",
+          "kind": "image",
+          "url": "https://media.sogni.ai/2026-12-30/63329EA4-971D-48CB-9AED-AF052E248921/complete-939A11DF-FFC2-4C37-96B6-9F633A311C8D.png?verify=1798588800-FkBkmCWq3xpEpjBZO6r6L0EYCJycVu9D1AsATfnrAi4",
+          "mimeType": "image/png",
+          "width": 1024,
+          "height": 1024,
+          "toolName": "generate_image",
+          "stepId": "drumstick-h-flux",
+          "metadata": {
+            "modelId": "flux3_image_klein_sd_int8_convrot",
+            "projectId": "63329EA4-971D-48CB-9AED-AF052E248921"
+          }
+        }
+      ],
+      "billingPreviews": [
+        {
+          "id": "drumstick-h-flux",
+          "authority": "sogni-api",
+          "estimate": {
+            "costClass": "image.standard",
+            "unit": "image",
+            "quantity": 1
+          },
+          "preview": {
+            "authority": "sogni-api",
+            "status": "available",
+            "source": "sdk-estimate-cost",
+            "requested": {
+              "model": "flux3_image_klein_sd_int8_convrot",
+              "imageCount": 1,
+              "stepCount": 16,
+              "previewCount": 0,
+              "cnEnabled": false,
+              "startingImageStrength": null,
+              "tokenType": "spark",
+              "network": "fast",
+              "guidance": 1,
+              "contextImages": 0,
+              "width": 1024,
+              "height": 1024
+            },
+            "quote": {
+              "token": "1.7960602549246814",
+              "usd": "0.008980301274623325"
+            }
+          },
+          "actual": {
+            "authority": "sogni-api",
+            "status": "available",
+            "projectId": "63329EA4-971D-48CB-9AED-AF052E248921",
+            "project": {
+              "source": "sogni-project",
+              "projectId": "63329EA4-971D-48CB-9AED-AF052E248921",
+              "projectSID": 44604761,
+              "status": "completed",
+              "reason": "allJobsCompleted",
+              "network": "fast",
+              "tokenType": "spark",
+              "costEstimate": {
+                "rate": {
+                  "costPerBaseHQRenderInUSD": "0.005",
+                  "marketUSDPriceSogni": "0.005743",
+                  "costPerRenderSecUSD": "0.000057937427578215",
+                  "costPerRenderSecToken": "0.011587485515643105",
+                  "costPerRenderSecSpark": "0.011587485515643105",
+                  "costPerRenderSecSogni": "0.010088355838101258",
+                  "network": "fast",
+                  "networkCostMultiplier": "1"
+                },
+                "quote": {
+                  "model": {
+                    "weight": "1.796060254924681344",
+                    "secPerStep": "6.5",
+                    "secPerPreview": "0",
+                    "secForCN": "0"
+                  },
+                  "job": {
+                    "costInRenderSec": "155",
+                    "costInUSD": "0.008980301274623325",
+                    "costInToken": "1.796060254924681275",
+                    "costInSpark": "1.796060254924681275",
+                    "costInSogni": "1.56369515490569499",
+                    "calculatedStepCount": 16
+                  },
+                  "project": {
+                    "costInRenderSec": "155",
+                    "costInUSD": "0.008980301274623325",
+                    "costInToken": "1.796060254924681275",
+                    "costInSpark": "1.796060254924681275",
+                    "costInSogni": "1.56369515490569499"
+                  }
+                }
+              },
+              "costActual": {
+                "costInRenderSec": "155",
+                "costInUSD": "0.008980301274623325",
+                "costInToken": "1.796060254924681275",
+                "costInSpark": "1.796060254924681275",
+                "costInSogni": "1.56369515490569499"
+              },
+              "completedWorkerJobs": [
+                {
+                  "id": "63329EA4-971D-48CB-9AED-AF052E248921-0",
+                  "SID": "44604761-1",
+                  "network": "fast",
+                  "costActual": {
+                    "costInRenderSec": "155",
+                    "costInUSD": "0.008980301274623325",
+                    "costInToken": "1.796060254924681275",
+                    "costInSpark": "1.796060254924681275",
+                    "costInSogni": "1.56369515490569499"
+                  }
+                }
+              ]
+            },
+            "settlement": {
+              "status": "project-cost-actual-available",
+              "source": "sogni-project",
+              "tokenType": "spark"
+            }
+          }
+        }
+      ],
+      "dispatchLedgerVersion": 1,
+      "createTime": 1798588858502,
+      "updateTime": 1798588874566,
+      "dispatchLedger": [
+        {
+          "entryId": "drumstick-h-flux:1:fc12f3ee-1a08-40da-8e90-152fcb66bf8e",
+          "toolCallId": "wf_durable_workflow_962339d9-bb90-438c-8088-39fec816ea3f_drumstick-h-flux",
+          "toolName": "generate_image",
+          "stepId": "drumstick-h-flux",
+          "attempt": 1,
+          "state": "resolved",
+          "projectIds": [
+            "63329EA4-971D-48CB-9AED-AF052E248921"
+          ],
+          "appSource": "beyond-the-end-art-pipe",
+          "createdAt": 1798588858523,
+          "updatedAt": 1798588874529,
+          "createStartedAt": 1798588858532,
+          "result": {
+            "content": "{\"success\":true,\"message\":\"Successfully generated 1 image using flux3_image_klein_sd_int8_convrot. The result is already displayed to the user. Do NOT include any URLs or links in your response.\",\"mediaType\":\"image\",\"resultCount\":1,\"startIndex\":0,\"indices\":[0]}",
+            "mediaUrls": [
+              {
+                "url": "https://media.sogni.ai/2026-12-30/63329EA4-971D-48CB-9AED-AF052E248921/complete-939A11DF-FFC2-4C37-96B6-9F633A311C8D.png?verify=1798588800-FkBkmCWq3xpEpjBZO6r6L0EYCJycVu9D1AsATfnrAi4",
+                "mediaType": "image",
+                "width": 1024,
+                "height": 1024,
+                "modelKey": "flux-3-klein",
+                "modelDisplayName": "FLUX 3 Image Klein",
+                "toolName": "generate_image"
+              }
+            ],
+            "creativeAgent": {
+              "workflowId": "wf_durable_workflow_962339d9-bb90-438c-8088-39fec816ea3f",
+              "status": "completed",
+              "step": {
+                "id": "drumstick-h-flux",
+                "workflowId": "wf_durable_workflow_962339d9-bb90-438c-8088-39fec816ea3f",
+                "sequence": 0,
+                "status": "completed",
+                "backbone": {
+                  "schemaVersion": "2026-07-18.1",
+                  "modelKnowledgeVersion": "2026-07-18.1",
+                  "routingPolicyVersion": "2026-04-27.1"
+                },
+                "implementation": {
+                  "runtime": "sogni-api",
+                  "version": "209f8d59dde3-20261229T195530Z"
+                },
+                "tool": {
+                  "name": "generate_image",
+                  "schemaVersion": "2026-07-18.1"
+                },
+                "input": {
+                  "arguments": {
+                    "model": "flux-3-klein",
+                    "width": 1024,
+                    "height": 1024,
+                    "prompt": "A single isolated chicken drumstick, diagonal, centered, dark metal game stamp with a slight carved bevel like crossed swords. Meaty oval, short bone with two knobs. A large bite is missing from the meat, a clear crescent notch in the silhouette, so green background shows through the bite. The object is the only thing in the image. Nothing else. Background is empty flat chroma green #00FF00 all the way to the edges. No app icon, no rounded square, no tile, no badge, no button, no plaque, no frame, no plate, no circle. Dark umber brown and charcoal gray only. Darker than parchment. Minimal detail. No thick cartoon outline, no comic ink, no color, no beige, no tan, no gold. No photoreal cooked meat, no grain texture, no rust speckles. No text, no numbers, no labels, no hands, no scenery, no crumbs."
+                  },
+                  "normalizedArguments": {
+                    "model": "flux3_image_klein_sd_int8_convrot",
+                    "width": 1024,
+                    "height": 1024,
+                    "prompt": "A single isolated chicken drumstick, diagonal, centered, dark metal game stamp with a slight carved bevel like crossed swords. Meaty oval, short bone with two knobs. A large bite is missing from the meat, a clear crescent notch in the silhouette, so green background shows through the bite. The object is the only thing in the image. Nothing else. Background is empty flat chroma green #00FF00 all the way to the edges. No app icon, no rounded square, no tile, no badge, no button, no plaque, no frame, no plate, no circle. Dark umber brown and charcoal gray only. Darker than parchment. Minimal detail. No thick cartoon outline, no comic ink, no color, no beige, no tan, no gold. No photoreal cooked meat, no grain texture, no rust speckles. No text, no numbers, no labels, no hands, no scenery, no crumbs.",
+                    "numberOfMedia": 1
+                  }
+                },
+                "generation": {
+                  "selectedModel": "flux3_image_klein_sd_int8_convrot",
+                  "params": {
+                    "type": "image",
+                    "modelId": "flux3_image_klein_sd_int8_convrot",
+                    "positivePrompt": "A single isolated chicken drumstick, diagonal, centered, dark metal game stamp with a slight carved bevel like crossed swords. Meaty oval, short bone with two knobs. A large bite is missing from the meat, a clear crescent notch in the silhouette, so green background shows through the bite. The object is the only thing in the image. Nothing else. Background is empty flat chroma green #00FF00 all the way to the edges. No app icon, no rounded square, no tile, no badge, no button, no plaque, no frame, no plate, no circle. Dark umber brown and charcoal gray only. Darker than parchment. Minimal detail. No thick cartoon outline, no comic ink, no color, no beige, no tan, no gold. No photoreal cooked meat, no grain texture, no rust speckles. No text, no numbers, no labels, no hands, no scenery, no crumbs.",
+                    "numberOfMedia": 1,
+                    "width": 1024,
+                    "height": 1024
+                  }
+                },
+                "routing": {
+                  "selectedBy": "requested-or-fallback",
+                  "reasons": [
+                    "requested model \"flux-3-klein\" resolved to \"flux3_image_klein_sd_int8_convrot\""
+                  ],
+                  "alternatives": [
+                    {
+                      "modelId": "flux3_image_klein_sd_int8_convrot",
+                      "available": true,
+                      "reason": "executed model"
+                    }
+                  ]
+                },
+                "cost": {
+                  "estimate": {
+                    "costClass": "image.standard",
+                    "unit": "image",
+                    "quantity": 1
+                  },
+                  "actual": {
+                    "authority": "sogni-api",
+                    "status": "available",
+                    "projectId": "63329EA4-971D-48CB-9AED-AF052E248921",
+                    "project": {
+                      "source": "sogni-project",
+                      "projectId": "63329EA4-971D-48CB-9AED-AF052E248921",
+                      "projectSID": 44604761,
+                      "status": "completed",
+                      "reason": "allJobsCompleted",
+                      "network": "fast",
+                      "tokenType": "spark",
+                      "costEstimate": {
+                        "rate": {
+                          "costPerBaseHQRenderInUSD": "0.005",
+                          "marketUSDPriceSogni": "0.005743",
+                          "costPerRenderSecUSD": "0.000057937427578215",
+                          "costPerRenderSecToken": "0.011587485515643105",
+                          "costPerRenderSecSpark": "0.011587485515643105",
+                          "costPerRenderSecSogni": "0.010088355838101258",
+                          "network": "fast",
+                          "networkCostMultiplier": "1"
+                        },
+                        "quote": {
+                          "model": {
+                            "weight": "1.796060254924681344",
+                            "secPerStep": "6.5",
+                            "secPerPreview": "0",
+                            "secForCN": "0"
+                          },
+                          "job": {
+                            "costInRenderSec": "155",
+                            "costInUSD": "0.008980301274623325",
+                            "costInToken": "1.796060254924681275",
+                            "costInSpark": "1.796060254924681275",
+                            "costInSogni": "1.56369515490569499",
+                            "calculatedStepCount": 16
+                          },
+                          "project": {
+                            "costInRenderSec": "155",
+                            "costInUSD": "0.008980301274623325",
+                            "costInToken": "1.796060254924681275",
+                            "costInSpark": "1.796060254924681275",
+                            "costInSogni": "1.56369515490569499"
+                          }
+                        }
+                      },
+                      "costActual": {
+                        "costInRenderSec": "155",
+                        "costInUSD": "0.008980301274623325",
+                        "costInToken": "1.796060254924681275",
+                        "costInSpark": "1.796060254924681275",
+                        "costInSogni": "1.56369515490569499"
+                      },
+                      "completedWorkerJobs": [
+                        {
+                          "id": "63329EA4-971D-48CB-9AED-AF052E248921-0",
+                          "SID": "44604761-1",
+                          "network": "fast",
+                          "costActual": {
+                            "costInRenderSec": "155",
+                            "costInUSD": "0.008980301274623325",
+                            "costInToken": "1.796060254924681275",
+                            "costInSpark": "1.796060254924681275",
+                            "costInSogni": "1.56369515490569499"
+                          }
+                        }
+                      ]
+                    },
+                    "settlement": {
+                      "status": "project-cost-actual-available",
+                      "source": "sogni-project",
+                      "tokenType": "spark"
+                    }
+                  }
+                },
+                "artifacts": [
+                  {
+                    "id": "art_wf_durable_workflow_962339d9-bb90-438c-8088-39fec816ea3f_drumstick-h-flux_1",
+                    "kind": "image",
+                    "url": "https://media.sogni.ai/2026-12-30/63329EA4-971D-48CB-9AED-AF052E248921/complete-939A11DF-FFC2-4C37-96B6-9F633A311C8D.png?verify=1798588800-FkBkmCWq3xpEpjBZO6r6L0EYCJycVu9D1AsATfnrAi4",
+                    "mimeType": "image/png",
+                    "width": 1024,
+                    "height": 1024,
+                    "toolName": "generate_image",
+                    "stepId": "drumstick-h-flux",
+                    "metadata": {
+                      "modelId": "flux3_image_klein_sd_int8_convrot",
+                      "projectId": "63329EA4-971D-48CB-9AED-AF052E248921"
+                    }
+                  }
+                ],
+                "idempotencyKey": "wf_durable_workflow_962339d9-bb90-438c-8088-39fec816ea3f:drumstick-h-flux:v1",
+                "retry": {
+                  "count": 0,
+                  "classification": "none"
+                },
+                "timestamps": {
+                  "createdAt": "2026-12-30T00:01:14.519Z",
+                  "updatedAt": "2026-12-30T00:01:14.519Z",
+                  "completedAt": "2026-12-30T00:01:14.519Z"
+                }
+              },
+              "events": [
+                {
+                  "id": "evt_drumstick-h-flux_started",
+                  "workflowId": "wf_durable_workflow_962339d9-bb90-438c-8088-39fec816ea3f",
+                  "sequence": 0,
+                  "timestamp": "2026-12-30T00:01:14.519Z",
+                  "type": "step_started",
+                  "status": "running",
+                  "message": "Executing generate_image",
+                  "data": {
+                    "stepId": "drumstick-h-flux",
+                    "toolName": "generate_image"
+                  }
+                },
+                {
+                  "id": "evt_drumstick-h-flux_completed",
+                  "workflowId": "wf_durable_workflow_962339d9-bb90-438c-8088-39fec816ea3f",
+                  "sequence": 1,
+                  "timestamp": "2026-12-30T00:01:14.519Z",
+                  "type": "step_completed",
+                  "status": "completed",
+                  "message": "Completed generate_image",
+                  "data": {
+                    "stepId": "drumstick-h-flux",
+                    "toolName": "generate_image",
+                    "artifactIds": [
+                      "art_wf_durable_workflow_962339d9-bb90-438c-8088-39fec816ea3f_drumstick-h-flux_1"
+                    ],
+                    "billingPreview": {
+                      "authority": "sogni-api",
+                      "status": "available",
+                      "source": "sdk-estimate-cost",
+                      "requested": {
+                        "model": "flux3_image_klein_sd_int8_convrot",
+                        "imageCount": 1,
+                        "stepCount": 16,
+                        "previewCount": 0,
+                        "cnEnabled": false,
+                        "tokenType": "spark",
+                        "network": "fast",
+                        "guidance": 1,
+                        "contextImages": 0,
+                        "width": 1024,
+                        "height": 1024
+                      },
+                      "quote": {
+                        "token": "1.7960602549246814",
+                        "usd": "0.008980301274623325"
+                      }
+                    },
+                    "billingActual": {
+                      "authority": "sogni-api",
+                      "status": "available",
+                      "projectId": "63329EA4-971D-48CB-9AED-AF052E248921",
+                      "project": {
+                        "source": "sogni-project",
+                        "projectId": "63329EA4-971D-48CB-9AED-AF052E248921",
+                        "projectSID": 44604761,
+                        "status": "completed",
+                        "reason": "allJobsCompleted",
+                        "network": "fast",
+                        "tokenType": "spark",
+                        "costEstimate": {
+                          "rate": {
+                            "costPerBaseHQRenderInUSD": "0.005",
+                            "marketUSDPriceSogni": "0.005743",
+                            "costPerRenderSecUSD": "0.000057937427578215",
+                            "costPerRenderSecToken": "0.011587485515643105",
+                            "costPerRenderSecSpark": "0.011587485515643105",
+                            "costPerRenderSecSogni": "0.010088355838101258",
+                            "network": "fast",
+                            "networkCostMultiplier": "1"
+                          },
+                          "quote": {
+                            "model": {
+                              "weight": "1.796060254924681344",
+                              "secPerStep": "6.5",
+                              "secPerPreview": "0",
+                              "secForCN": "0"
+                            },
+                            "job": {
+                              "costInRenderSec": "155",
+                              "costInUSD": "0.008980301274623325",
+                              "costInToken": "1.796060254924681275",
+                              "costInSpark": "1.796060254924681275",
+                              "costInSogni": "1.56369515490569499",
+                              "calculatedStepCount": 16
+                            },
+                            "project": {
+                              "costInRenderSec": "155",
+                              "costInUSD": "0.008980301274623325",
+                              "costInToken": "1.796060254924681275",
+                              "costInSpark": "1.796060254924681275",
+                              "costInSogni": "1.56369515490569499"
+                            }
+                          }
+                        },
+                        "costActual": {
+                          "costInRenderSec": "155",
+                          "costInUSD": "0.008980301274623325",
+                          "costInToken": "1.796060254924681275",
+                          "costInSpark": "1.796060254924681275",
+                          "costInSogni": "1.56369515490569499"
+                        },
+                        "completedWorkerJobs": [
+                          {
+                            "id": "63329EA4-971D-48CB-9AED-AF052E248921-0",
+                            "SID": "44604761-1",
+                            "network": "fast",
+                            "costActual": {
+                              "costInRenderSec": "155",
+                              "costInUSD": "0.008980301274623325",
+                              "costInToken": "1.796060254924681275",
+                              "costInSpark": "1.796060254924681275",
+                              "costInSogni": "1.56369515490569499"
+                            }
+                          }
+                        ]
+                      },
+                      "settlement": {
+                        "status": "project-cost-actual-available",
+                        "source": "sogni-project",
+                        "tokenType": "spark"
+                      }
+                    }
+                  }
+                }
+              ],
+              "artifacts": [
+                {
+                  "id": "art_wf_durable_workflow_962339d9-bb90-438c-8088-39fec816ea3f_drumstick-h-flux_1",
+                  "kind": "image",
+                  "url": "https://media.sogni.ai/2026-12-30/63329EA4-971D-48CB-9AED-AF052E248921/complete-939A11DF-FFC2-4C37-96B6-9F633A311C8D.png?verify=1798588800-FkBkmCWq3xpEpjBZO6r6L0EYCJycVu9D1AsATfnrAi4",
+                  "mimeType": "image/png",
+                  "width": 1024,
+                  "height": 1024,
+                  "toolName": "generate_image",
+                  "stepId": "drumstick-h-flux",
+                  "metadata": {
+                    "modelId": "flux3_image_klein_sd_int8_convrot",
+                    "projectId": "63329EA4-971D-48CB-9AED-AF052E248921"
+                  }
+                }
+              ],
+              "billingPreview": {
+                "authority": "sogni-api",
+                "estimate": {
+                  "costClass": "image.standard",
+                  "unit": "image",
+                  "quantity": 1
+                },
+                "preview": {
+                  "authority": "sogni-api",
+                  "status": "available",
+                  "source": "sdk-estimate-cost",
+                  "requested": {
+                    "model": "flux3_image_klein_sd_int8_convrot",
+                    "imageCount": 1,
+                    "stepCount": 16,
+                    "previewCount": 0,
+                    "cnEnabled": false,
+                    "tokenType": "spark",
+                    "network": "fast",
+                    "guidance": 1,
+                    "contextImages": 0,
+                    "width": 1024,
+                    "height": 1024
+                  },
+                  "quote": {
+                    "token": "1.7960602549246814",
+                    "usd": "0.008980301274623325"
+                  }
+                },
+                "actual": {
+                  "authority": "sogni-api",
+                  "status": "available",
+                  "projectId": "63329EA4-971D-48CB-9AED-AF052E248921",
+                  "project": {
+                    "source": "sogni-project",
+                    "projectId": "63329EA4-971D-48CB-9AED-AF052E248921",
+                    "projectSID": 44604761,
+                    "status": "completed",
+                    "reason": "allJobsCompleted",
+                    "network": "fast",
+                    "tokenType": "spark",
+                    "costEstimate": {
+                      "rate": {
+                        "costPerBaseHQRenderInUSD": "0.005",
+                        "marketUSDPriceSogni": "0.005743",
+                        "costPerRenderSecUSD": "0.000057937427578215",
+                        "costPerRenderSecToken": "0.011587485515643105",
+                        "costPerRenderSecSpark": "0.011587485515643105",
+                        "costPerRenderSecSogni": "0.010088355838101258",
+                        "network": "fast",
+                        "networkCostMultiplier": "1"
+                      },
+                      "quote": {
+                        "model": {
+                          "weight": "1.796060254924681344",
+                          "secPerStep": "6.5",
+                          "secPerPreview": "0",
+                          "secForCN": "0"
+                        },
+                        "job": {
+                          "costInRenderSec": "155",
+                          "costInUSD": "0.008980301274623325",
+                          "costInToken": "1.796060254924681275",
+                          "costInSpark": "1.796060254924681275",
+                          "costInSogni": "1.56369515490569499",
+                          "calculatedStepCount": 16
+                        },
+                        "project": {
+                          "costInRenderSec": "155",
+                          "costInUSD": "0.008980301274623325",
+                          "costInToken": "1.796060254924681275",
+                          "costInSpark": "1.796060254924681275",
+                          "costInSogni": "1.56369515490569499"
+                        }
+                      }
+                    },
+                    "costActual": {
+                      "costInRenderSec": "155",
+                      "costInUSD": "0.008980301274623325",
+                      "costInToken": "1.796060254924681275",
+                      "costInSpark": "1.796060254924681275",
+                      "costInSogni": "1.56369515490569499"
+                    },
+                    "completedWorkerJobs": [
+                      {
+                        "id": "63329EA4-971D-48CB-9AED-AF052E248921-0",
+                        "SID": "44604761-1",
+                        "network": "fast",
+                        "costActual": {
+                          "costInRenderSec": "155",
+                          "costInUSD": "0.008980301274623325",
+                          "costInToken": "1.796060254924681275",
+                          "costInSpark": "1.796060254924681275",
+                          "costInSogni": "1.56369515490569499"
+                        }
+                      }
+                    ]
+                  },
+                  "settlement": {
+                    "status": "project-cost-actual-available",
+                    "source": "sogni-project",
+                    "tokenType": "spark"
+                  }
+                }
+              }
+            }
+          },
+          "checkpointed": true
+        }
+      ],
+      "billingPreview": {
+        "authority": "sogni-api",
+        "estimate": {
+          "costClass": "image.standard",
+          "unit": "image",
+          "quantity": 1
+        },
+        "preview": {
+          "authority": "sogni-api",
+          "status": "available",
+          "source": "sdk-estimate-cost",
+          "requested": {
+            "model": "flux3_image_klein_sd_int8_convrot",
+            "imageCount": 1,
+            "stepCount": 16,
+            "previewCount": 0,
+            "cnEnabled": false,
+            "tokenType": "spark",
+            "network": "fast",
+            "guidance": 1,
+            "contextImages": 0,
+            "width": 1024,
+            "height": 1024
+          },
+          "quote": {
+            "token": "1.7960602549246814",
+            "usd": "0.008980301274623325"
+          }
+        },
+        "actual": {
+          "authority": "sogni-api",
+          "status": "available",
+          "projectId": "63329EA4-971D-48CB-9AED-AF052E248921",
+          "project": {
+            "source": "sogni-project",
+            "projectId": "63329EA4-971D-48CB-9AED-AF052E248921",
+            "projectSID": 44604761,
+            "status": "completed",
+            "reason": "allJobsCompleted",
+            "network": "fast",
+            "tokenType": "spark",
+            "costEstimate": {
+              "rate": {
+                "costPerBaseHQRenderInUSD": "0.005",
+                "marketUSDPriceSogni": "0.005743",
+                "costPerRenderSecUSD": "0.000057937427578215",
+                "costPerRenderSecToken": "0.011587485515643105",
+                "costPerRenderSecSpark": "0.011587485515643105",
+                "costPerRenderSecSogni": "0.010088355838101258",
+                "network": "fast",
+                "networkCostMultiplier": "1"
+              },
+              "quote": {
+                "model": {
+                  "weight": "1.796060254924681344",
+                  "secPerStep": "6.5",
+                  "secPerPreview": "0",
+                  "secForCN": "0"
+                },
+                "job": {
+                  "costInRenderSec": "155",
+                  "costInUSD": "0.008980301274623325",
+                  "costInToken": "1.796060254924681275",
+                  "costInSpark": "1.796060254924681275",
+                  "costInSogni": "1.56369515490569499",
+                  "calculatedStepCount": 16
+                },
+                "project": {
+                  "costInRenderSec": "155",
+                  "costInUSD": "0.008980301274623325",
+                  "costInToken": "1.796060254924681275",
+                  "costInSpark": "1.796060254924681275",
+                  "costInSogni": "1.56369515490569499"
+                }
+              }
+            },
+            "costActual": {
+              "costInRenderSec": "155",
+              "costInUSD": "0.008980301274623325",
+              "costInToken": "1.796060254924681275",
+              "costInSpark": "1.796060254924681275",
+              "costInSogni": "1.56369515490569499"
+            },
+            "completedWorkerJobs": [
+              {
+                "id": "63329EA4-971D-48CB-9AED-AF052E248921-0",
+                "SID": "44604761-1",
+                "network": "fast",
+                "costActual": {
+                  "costInRenderSec": "155",
+                  "costInUSD": "0.008980301274623325",
+                  "costInToken": "1.796060254924681275",
+                  "costInSpark": "1.796060254924681275",
+                  "costInSogni": "1.56369515490569499"
+                }
+              }
+            ]
+          },
+          "settlement": {
+            "status": "project-cost-actual-available",
+            "source": "sogni-project",
+            "tokenType": "spark"
+          }
+        }
+      },
+      "quality": {
+        "postflightAudits": [
+          {
+            "id": "audit_wf_durable_workflow_962339d9-bb90-438c-8088-39fec816ea3f_drumstick-h-flux_0",
+            "workflowId": "wf_durable_workflow_962339d9-bb90-438c-8088-39fec816ea3f",
+            "stepId": "drumstick-h-flux",
+            "timestamp": "2026-12-30T00:01:14.533Z",
+            "ok": true,
+            "expectedCount": 1,
+            "producedCount": 1,
+            "fatalIssues": [],
+            "minorIssues": [],
+            "warnings": [
+              "audit_rules_applied:1/1"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}
