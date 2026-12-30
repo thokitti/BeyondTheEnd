@@ -158,13 +158,13 @@ export async function paintItemFace(
   return c;
 }
 
-async function paintWeaponRules(
+/** Caption and icon-column positions in the rules band. Shared by paint and hover. */
+export function weaponRulesLayout(
   ctx: CanvasRenderingContext2D,
   item: ItemCard,
   rules: { left: number; top: number; right: number; bottom: number },
-): Promise<void> {
+) {
   const stats = weaponFaceStats(item);
-  const icons = await Promise.all(stats.map((stat) => loadImage(stat.iconSrc)));
   const caption = weaponCaption(item);
   const contentSize = cardContentSize(FACE_W);
   const rulesCx = (rules.left + rules.right) / 2;
@@ -209,20 +209,59 @@ async function paintWeaponRules(
 
   const rowH = iconSize + iconGap + numSize;
   const blockH = captionH + blockGap + rowH;
-  let y =
+  const captionTop =
     rules.top +
     pad +
     Math.max(0, (rulesH - pad * 2 - blockH) / 2);
+  const rowTop = captionTop + captionH + blockGap;
+  let x = rulesCx - row.total / 2;
+  const columns = stats.map((stat, i) => {
+    const left = x;
+    const right = left + row.widths[i]!;
+    x = right + groupGap;
+    return { stat, box: { left, top: rowTop, right, bottom: rowTop + rowH } };
+  });
+  return {
+    captionLines,
+    captionTop,
+    contentSize,
+    rulesCx,
+    iconSize,
+    iconGap,
+    numSize,
+    columns,
+  };
+}
 
+async function paintWeaponRules(
+  ctx: CanvasRenderingContext2D,
+  item: ItemCard,
+  rules: { left: number; top: number; right: number; bottom: number },
+): Promise<void> {
+  const {
+    captionLines,
+    captionTop,
+    contentSize,
+    rulesCx,
+    iconSize,
+    iconGap,
+    numSize,
+    columns,
+  } = weaponRulesLayout(ctx, item, rules);
+  const icons = await Promise.all(
+    columns.map(({ stat }) => loadImage(stat.iconSrc)),
+  );
+
+  let y = captionTop;
   for (const line of captionLines) {
     paintCardContent(ctx, line, rulesCx, y, contentSize, "center");
     y += contentSize;
   }
-  y += blockGap;
 
-  let x = rulesCx - row.total / 2;
-  stats.forEach((stat, i) => {
-    const colW = row.widths[i]!;
+  columns.forEach(({ stat, box }, i) => {
+    const x = box.left;
+    const y = box.top;
+    const colW = box.right - box.left;
     const icon = icons[i];
     if (icon) {
       const scale = Math.min(iconSize / icon.naturalWidth, iconSize / icon.naturalHeight);
@@ -243,7 +282,6 @@ async function paintWeaponRules(
       y + iconSize + iconGap + numSize / 2,
       numSize,
     );
-    x += colW + groupGap;
   });
 }
 

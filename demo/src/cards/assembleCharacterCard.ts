@@ -8,6 +8,7 @@ import {
   paintCharacterBack,
   paintCharacterFace,
 } from "./paintCharacterFace";
+import { characterIconZones, iconTipAt } from "./cardIconHover";
 import {
   canvasFacePoint,
   characterLevelHitFace,
@@ -29,22 +30,26 @@ function makeFaceCard(
   const paint = face === "back" ? paintCharacterBack : paintCharacterFace;
   void paint(card, canvas);
   if (face === "back") bindBackSkillTips(root, canvas, card);
-  else bindFrontLevelTips(root, canvas, card);
+  else bindFrontTips(root, canvas, card);
   return root;
 }
 
-function bindFrontLevelTips(
+function bindFrontTips(
   root: HTMLElement,
   canvas: HTMLCanvasElement,
   card: CharacterCard,
 ): void {
   const sync = (event: PointerEvent) => {
     const point = canvasFacePoint(canvas, event.clientX, event.clientY);
-    if (!point || !characterLevelHitFace(point.x, point.y, card)) {
+    const tip = !point
+      ? null
+      : characterLevelHitFace(point.x, point.y, card)
+        ? characterLevelTooltip(card)
+        : iconTipAt(characterIconZones(card), point.x, point.y);
+    if (!tip) {
       hideCardTooltip();
       return;
     }
-    const tip = characterLevelTooltip(card);
     showCardTooltipAt(event.clientX, event.clientY, tip.title, tip.detail);
   };
   root.addEventListener("pointermove", sync);

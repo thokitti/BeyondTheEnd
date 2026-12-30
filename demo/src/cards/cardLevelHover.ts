@@ -256,14 +256,11 @@ export function canvasFacePoint(
   };
 }
 
-export function pointerOverLevelHotZone(
+/** DOM hot zones show their own tooltip, so the board leaves them alone. */
+export function pointerOverDomHotZone(
   clientX: number,
   clientY: number,
 ): boolean {
   const el = document.elementFromPoint(clientX, clientY);
-  return Boolean(
-    el?.closest(
-      ".loc-card-level, .character-open-slot-type-level, .loc-icon-chip.hotzone",
-    ),
-  );
+  return Boolean(el?.closest(".hotzone"));
 }

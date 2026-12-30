@@ -89,8 +89,8 @@ export const BLUEPRINT_USES_BOX = {
   bottom: 944,
 } as const;
 
-/** Shared rules-icon size, matching the character face. */
-export const CARD_RULE_ICON_CQW = 12.6;
+/** Goods icon size, matching the drawn icon on a location face. Keep in step with .loc-card-blueprint-good. */
+export const BLUEPRINT_GOODS_ICON_CQW = 17.6;
 
 export function blueprintUsesText(card: BlueprintCard): string {
   const uses = Math.max(0, card.usesLeft);

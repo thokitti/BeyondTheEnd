@@ -18,6 +18,7 @@ import {
 } from "../itemData";
 import { ammoPackRuns, fillAmmoRuns, weaponAmmoRuns } from "./ammoEmptyInk";
 import { CARD_FONTS } from "../locationData";
+import { weaponStatTip } from "./cardIconTips";
 import { itemLevelTooltip } from "./cardLevelHover";
 import { bindHotZone } from "./tooltip";
 
@@ -118,7 +119,10 @@ export function assembleItemCard(item: ItemCard): HTMLElement {
     for (const stat of weaponFaceStats(item)) {
       const group = document.createElement("span");
       group.className = "loc-card-weapon-stat";
-      group.title = `${stat.label} ${stat.value}`;
+      group.classList.add("hotzone");
+      group.tabIndex = 0;
+      const statTip = weaponStatTip(item, stat);
+      bindHotZone(group, statTip.title, statTip.detail);
       const icon = document.createElement("img");
       icon.src = stat.iconSrc;
       icon.alt = "";

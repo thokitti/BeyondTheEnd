@@ -275,17 +275,49 @@ export function bleedTransparentRgb(
   ctx.putImageData(img, 0, 0);
 }
 
+/** Recipe chip positions in the icon band. Shared by paint and hover. */
+export function locationChipLayout(
+  loc: StarterLocation,
+  io: { left: number; top: number; right: number; bottom: number },
+) {
+  const chip = cq(20);
+  const chipGap = cq(1.5);
+  const arrowGap = cq(2.8);
+  const ioMid = (io.left + io.right) / 2;
+  const y = io.top + (io.bottom - io.top - chip) / 2;
+  const { inputs, emptyIn, outs } = faceRecipeSlots(loc);
+  const rowWidth = (count: number) => count * chip + (count - 1) * chipGap;
+  const outW = rowWidth(Math.max(outs.length, 1));
+  // Free work: centered outputs only
+  const inW = emptyIn ? 0 : rowWidth(inputs.length);
+  const inOriginX = ioMid - (emptyIn ? outW : inW + arrowGap + outW) / 2;
+  const outOriginX = emptyIn ? inOriginX : inOriginX + inW + arrowGap;
+  return {
+    chip,
+    inputs: inputs.map((input, i) => ({
+      input,
+      x: inOriginX + i * (chip + chipGap),
+      y,
+    })),
+    outs: outs.map((slot, i) => ({
+      slot,
+      x: outOriginX + i * (chip + chipGap),
+      y,
+    })),
+    arrow: emptyIn
+      ? null
+      : { x: inOriginX + inW + arrowGap / 2, y: y + chip / 2 },
+  };
+}
+
 function paintRules(
   ctx: CanvasRenderingContext2D,
   loc: StarterLocation,
   icons: Record<ResourceIconId, HTMLImageElement>,
   layout: ReturnType<typeof seriesStaticLayout>,
 ): void {
-  const chip = cq(20);
-  const chipGap = cq(1.5);
   const themeSize = cardContentSize(FACE_W);
   const arrowSize = cq(6.5);
-  const arrowGap = cq(2.8);
 
   // Theme — fixed upper band
   const themeLeft = layout.theme.left;
@@ -305,49 +337,26 @@ function paintRules(
   }
 
   // Icons — fixed lower band (same Y on every card)
-  const ioMid = (layout.io.left + layout.io.right) / 2;
-  const gridY =
-    layout.io.top +
-    (layout.io.bottom - layout.io.top - chip) / 2;
-
-  const { inputs, emptyIn, outs } = faceRecipeSlots(loc);
-  const nOut = Math.max(outs.length, 1);
-  const outW = nOut * chip + (nOut - 1) * chipGap;
-
-  let outOriginX: number;
-  if (emptyIn) {
-    // Free work: centered outputs only
-    outOriginX = ioMid - outW / 2;
-  } else {
-    const nIn = inputs.length;
-    const inW = nIn * chip + (nIn - 1) * chipGap;
-    const clusterW = inW + arrowGap + outW;
-    const inOriginX = ioMid - clusterW / 2;
-    outOriginX = inOriginX + inW + arrowGap;
-
-    inputs.forEach((inp, i) => {
-      const ox = inOriginX + i * (chip + chipGap);
-      paintChipSlot(ctx, ox, gridY, chip, { kind: "always", out: inp }, icons);
-    });
-
-    const ax = inOriginX + inW + arrowGap / 2;
-    const ay = gridY + chip / 2;
+  const { chip, inputs, outs, arrow } = locationChipLayout(loc, layout.io);
+  for (const { input, x, y: chipY } of inputs) {
+    paintChipSlot(ctx, x, chipY, chip, { kind: "always", out: input }, icons);
+  }
+  if (arrow) {
     ctx.font = `900 ${arrowSize}px ${FONT_BODY}`;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     ctx.lineWidth = Math.max(2, arrowSize * 0.06);
     ctx.strokeStyle = "rgba(40,28,16,0.22)";
-    ctx.strokeText("➜", ax, ay);
+    ctx.strokeText("➜", arrow.x, arrow.y);
     ctx.fillStyle = CARD_INK.arrow;
-    ctx.fillText("➜", ax, ay);
+    ctx.fillText("➜", arrow.x, arrow.y);
     ctx.textAlign = "left";
     ctx.textBaseline = "top";
   }
 
-  outs.forEach((entry, i) => {
-    const ox = outOriginX + i * (chip + chipGap);
-    paintChipSlot(ctx, ox, gridY, chip, entry, icons);
-  });
+  for (const { slot, x, y: chipY } of outs) {
+    paintChipSlot(ctx, x, chipY, chip, slot, icons);
+  }
 }
 
 function paintChipSlot(

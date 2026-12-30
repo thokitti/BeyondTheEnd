@@ -565,6 +565,7 @@
         z-index: 2;
         transform-origin: center center;
       }
+      .character-open-slot-type-icon,
       .character-open-slot-type-level {
         position: absolute;
         box-sizing: border-box;
@@ -1816,6 +1817,10 @@
         text-shadow: 0 0.08em 0 rgba(18, 14, 10, 0.55);
         line-height: 1;
       }
+      .loc-card .hotzone {
+        pointer-events: auto;
+        cursor: help;
+      }
       .loc-card-level[hidden] {
         display: none;
       }
@@ -1902,11 +1907,11 @@
         flex-direction: column;
         align-items: center;
         gap: 1.2cqw;
-        min-width: 12.6cqw;
+        min-width: 17.6cqw;
       }
       .loc-card-blueprint-good img {
-        width: 12.6cqw;
-        height: 12.6cqw;
+        width: 17.6cqw;
+        height: 17.6cqw;
         object-fit: contain;
       }
       .loc-card-blueprint-good span {

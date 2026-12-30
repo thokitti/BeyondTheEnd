@@ -9,7 +9,7 @@ import {
   BLUEPRINT_LEVEL_WELL,
   BLUEPRINT_NAME_BOX,
   BLUEPRINT_USES_BOX,
-  CARD_RULE_ICON_CQW,
+  BLUEPRINT_GOODS_ICON_CQW,
   blueprintGoodIconSrc,
   blueprintPlateBox,
   blueprintUsesText,
@@ -135,14 +135,14 @@ function paintCenteredLines(
   }
 }
 
-function paintGoodsRow(
+/** Goods icon-column positions. Shared by paint and hover. */
+export function blueprintGoodsLayout(
   ctx: CanvasRenderingContext2D,
   card: BlueprintCard,
-  icons: Map<string, HTMLImageElement>,
   goodsHave: Readonly<Record<string, number>>,
-): void {
+) {
   const cx = (BLUEPRINT_GOODS_BOX.left + BLUEPRINT_GOODS_BOX.right) / 2;
-  const iconSize = cq(CARD_RULE_ICON_CQW);
+  const iconSize = cq(BLUEPRINT_GOODS_ICON_CQW);
   const numSize = cq(4.8);
   const gap = cq(7.2);
   const labels = card.goods.map((good) => {
@@ -156,9 +156,37 @@ function paintGoodsRow(
   const total =
     widths.reduce((sum, width) => sum + width, 0) + gap * (card.goods.length - 1);
   let x = cx - total / 2;
-  const iconTop = BLUEPRINT_GOODS_BOX.top + cq(1.2);
-  card.goods.forEach((good, index) => {
-    const width = widths[index]!;
+  const top = BLUEPRINT_GOODS_BOX.top + cq(1.2);
+  const labelY = top + iconSize + cq(3.6);
+  const columns = card.goods.map((good, index) => {
+    const left = x;
+    const right = left + widths[index]!;
+    x = right + gap;
+    return {
+      good,
+      have: goodsHave[good.itemId] ?? 0,
+      label: labels[index]!,
+      box: { left, top, right, bottom: labelY + numSize / 2 },
+    };
+  });
+  return { iconSize, numSize, labelY, columns };
+}
+
+function paintGoodsRow(
+  ctx: CanvasRenderingContext2D,
+  card: BlueprintCard,
+  icons: Map<string, HTMLImageElement>,
+  goodsHave: Readonly<Record<string, number>>,
+): void {
+  const { iconSize, numSize, labelY, columns } = blueprintGoodsLayout(
+    ctx,
+    card,
+    goodsHave,
+  );
+  for (const { good, have, label, box } of columns) {
+    const x = box.left;
+    const iconTop = box.top;
+    const width = box.right - box.left;
     const icon = icons.get(good.itemId);
     if (icon) {
       const scale = Math.min(
@@ -175,24 +203,65 @@ function paintGoodsRow(
         h,
       );
     }
-    const have = goodsHave[good.itemId] ?? 0;
     const ready = have >= good.count;
     ctx.fillStyle = ready ? GOODS_READY : CARD_INK.theme;
     ctx.font = `700 ${numSize}px ${FONT_BODY}`;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.fillText(labels[index]!, x + width / 2, iconTop + iconSize + cq(3.6));
-    x += width + gap;
-  });
+    ctx.fillText(label, x + width / 2, labelY);
+  }
 }
 
-/** Paint a Blueprint face: whitepaper sheet, quality corners, name, plan rules. */
+const BASE_CACHE_MAX = 2;
+/** Finished sheets without the goods row, newest last. */
+const baseCache = new Map<string, HTMLCanvasElement>();
+
+/**
+ * Paint a Blueprint face: whitepaper sheet, quality corners, name, plan rules.
+ * Only the goods row changes as cards are fed in, so the slow sheet is reused.
+ */
 export async function paintBlueprintFace(
   card: BlueprintCard,
   canvas?: HTMLCanvasElement,
   opts?: BlueprintFacePaintOpts,
 ): Promise<HTMLCanvasElement> {
+  const key = JSON.stringify(card);
+  const base = baseCache.get(key) ?? (await paintBlueprintBase(card));
+  baseCache.delete(key);
+  baseCache.set(key, base);
+  for (const old of baseCache.keys()) {
+    if (baseCache.size <= BASE_CACHE_MAX) break;
+    baseCache.delete(old);
+  }
+  const icons = new Map(
+    await Promise.all(
+      card.goods.map(
+        async (good) =>
+          [good.itemId, await loadImage(blueprintGoodIconSrc(good))] as const,
+      ),
+    ),
+  );
+
   const c = canvas ?? document.createElement("canvas");
+  c.width = base.width;
+  c.height = base.height;
+  const ctx = c.getContext("2d");
+  if (!ctx) throw new Error("2D canvas context unavailable");
+  ctx.drawImage(base, 0, 0);
+  if (card.goods.length > 0) {
+    ctx.setTransform(FACE_PAINT_SCALE, 0, 0, FACE_PAINT_SCALE, 0, 0);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
+    paintGoodsRow(ctx, card, icons, opts?.goodsHave ?? {});
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+  }
+  return c;
+}
+
+async function paintBlueprintBase(
+  card: BlueprintCard,
+): Promise<HTMLCanvasElement> {
+  const c = document.createElement("canvas");
   c.width = FACE_W * FACE_PAINT_SCALE;
   c.height = FACE_H * FACE_PAINT_SCALE;
   const ctx = c.getContext("2d");
@@ -202,21 +271,12 @@ export async function paintBlueprintFace(
   ctx.imageSmoothingQuality = "high";
 
   const cornerSrcs = whitepaperCornerSrcs(card.quality);
-  const iconSrcs = card.goods.map((good) => blueprintGoodIconSrc(good));
-  const [, paper, plate, ...rest] = await Promise.all([
+  const [, paper, plate, ...corners] = await Promise.all([
     ensureCardFonts(),
     loadImage(whitepaperPaperSrc()),
     card.plateSrc ? loadImage(card.plateSrc) : Promise.resolve(null),
     ...cornerSrcs.map((src) => loadImage(src)),
-    ...iconSrcs.map((src) => loadImage(src)),
   ]);
-  const corners = rest.slice(0, cornerSrcs.length);
-  const icons = new Map(
-    card.goods.map((good, index) => [
-      good.itemId,
-      rest[cornerSrcs.length + index]!,
-    ]),
-  );
 
   ctx.clearRect(0, 0, FACE_W, FACE_H);
   ctx.drawImage(paper, 0, 0, FACE_W, FACE_H);
@@ -247,9 +307,7 @@ export async function paintBlueprintFace(
     paintCenteredLines(ctx, card.flavour, BLUEPRINT_FLAVOUR_BOX, cq(5.2));
   }
 
-  if (card.goods.length > 0) {
-    paintGoodsRow(ctx, card, icons, opts?.goodsHave ?? {});
-  } else {
+  if (card.goods.length === 0) {
     ctx.fillStyle = CARD_INK.theme;
     paintCenteredLines(ctx, card.rules, BLUEPRINT_GOODS_BOX, cq(4.8));
   }

@@ -88,6 +88,26 @@ export type CharacterFacePaintOpts = {
   vitals?: CharacterFaceVitals;
 };
 
+type FaceBox = { left: number; top: number; right: number; bottom: number };
+
+/** Portrait, name, and stat-row boxes for this card's frame. Shared by paint and hover. */
+export function characterFaceBoxes(card: CharacterCard): {
+  art: FaceBox;
+  name: FaceBox;
+  rules: FaceBox;
+} {
+  if (card.frameSeries === "character.armor") {
+    return isArmorStatic(card.armorHardware)
+      ? armorStaticLayout(card.quality)
+      : armorXpLayout(card.quality);
+  }
+  return {
+    art: FRAME_LAYOUT.art,
+    name: card.quality === "crude" ? CRUDE_XP_NAME_BOX : FRAME_LAYOUT.name,
+    rules: FRAME_LAYOUT.rules,
+  };
+}
+
 export function characterOpenIconHit(u: number, v: number): boolean {
   const x = u * FACE_W;
   const y = (1 - v) * FACE_H;
@@ -393,6 +413,32 @@ function healthBarColor(ratio: number): string {
   return "#d4452a";
 }
 
+/** Heart and bar positions on the portrait. Shared by paint and hover. */
+export function healthBarLayout(artBox: FaceBox) {
+  const heartSize = 42;
+  const barW = 22;
+  const heartX = artBox.left + 22;
+  const heartY = artBox.top + 10;
+  const barX = heartX + (heartSize - barW) / 2;
+  const barTop = heartY + heartSize + 7;
+  const barH = Math.max(80, artBox.bottom - 12 - barTop);
+  return {
+    heartSize,
+    barW,
+    heartX,
+    heartY,
+    barX,
+    barTop,
+    barH,
+    box: {
+      left: heartX,
+      top: heartY,
+      right: heartX + heartSize,
+      bottom: barTop + barH,
+    },
+  };
+}
+
 function paintHealthBar(
   ctx: CanvasRenderingContext2D,
   artBox: { left: number; top: number; right: number; bottom: number },
@@ -402,17 +448,8 @@ function paintHealthBar(
 ): void {
   const ratio =
     maxHealth <= 0 ? 0 : Math.max(0, Math.min(1, health / maxHealth));
-  const heartSize = 42;
-  const barW = 22;
-  const insetX = 22;
-  const insetTop = 10;
-  const insetBottom = 12;
-  const heartX = artBox.left + insetX;
-  const heartY = artBox.top + insetTop;
-  const barX = heartX + (heartSize - barW) / 2;
-  const barTop = heartY + heartSize + 7;
-  const barBottom = artBox.bottom - insetBottom;
-  const barH = Math.max(80, barBottom - barTop);
+  const { heartSize, barW, heartX, heartY, barX, barTop, barH } =
+    healthBarLayout(artBox);
   const gap = 3.2;
   const segH = (barH - gap * (HEALTH_BAR_SEGMENTS - 1)) / HEALTH_BAR_SEGMENTS;
   const fillTop = barTop + barH * (1 - ratio);
@@ -541,12 +578,12 @@ function paintFaceStatValue(
   ctx.letterSpacing = "0px";
 }
 
-function paintFrontRules(
+/** Stat icon-column positions, both rows. Shared by paint and hover. */
+export function characterRulesLayout(
   ctx: CanvasRenderingContext2D,
   stats: CharacterFaceStat[],
-  icons: Map<string, HTMLImageElement>,
-  rulesBox: { left: number; top: number; right: number; bottom: number } = FRAME_LAYOUT.rules,
-): void {
+  rulesBox: FaceBox,
+) {
   const byKey = new Map(stats.map((stat) => [stat.key, stat]));
   const rows = CHARACTER_FACE_STAT_ROWS.map((keys) =>
     keys.map((key) => byKey.get(key)!).filter(Boolean),
@@ -597,43 +634,56 @@ function paintFrontRules(
   const measured = rows.map((row) => measureRow(row));
   const rowH = iconSize + iconGap + numSize;
   const blockH = rowH * rows.length + rowGap * (rows.length - 1);
-  let y =
+  const blockTop =
     rulesBox.top +
     pad +
     Math.max(0, (rulesH - pad * 2 - blockH) / 2);
 
-  rows.forEach((row, rowIndex) => {
+  const columns = rows.flatMap((row, rowIndex) => {
     const layout = measured[rowIndex]!;
+    const top = blockTop + rowIndex * (rowH + rowGap);
     let x = rulesCx - layout.total / 2;
-    row.forEach((stat, i) => {
-      const colW = layout.widths[i]!;
-      const icon = icons.get(stat.iconSrc);
-      if (icon) {
-        const scale = Math.min(
-          iconSize / icon.naturalWidth,
-          iconSize / icon.naturalHeight,
-        );
-        const w = icon.naturalWidth * scale;
-        const h = icon.naturalHeight * scale;
-        ctx.drawImage(
-          icon,
-          x + (colW - w) / 2,
-          y + (iconSize - h) / 2,
-          w,
-          h,
-        );
-      }
-      paintFaceStatValue(
-        ctx,
-        stat,
-        x + colW / 2,
-        y + iconSize + iconGap + numSize / 2,
-        numSize,
-      );
-      x += colW + groupGap;
+    return row.map((stat, i) => {
+      const left = x;
+      const right = left + layout.widths[i]!;
+      x = right + groupGap;
+      return { stat, box: { left, top, right, bottom: top + rowH } };
     });
-    y += rowH + rowGap;
   });
+  return { iconSize, iconGap, numSize, columns };
+}
+
+function paintFrontRules(
+  ctx: CanvasRenderingContext2D,
+  stats: CharacterFaceStat[],
+  icons: Map<string, HTMLImageElement>,
+  rulesBox: FaceBox,
+): void {
+  const { iconSize, iconGap, numSize, columns } = characterRulesLayout(
+    ctx,
+    stats,
+    rulesBox,
+  );
+  for (const { stat, box } of columns) {
+    const cx = (box.left + box.right) / 2;
+    const icon = icons.get(stat.iconSrc);
+    if (icon) {
+      const scale = Math.min(
+        iconSize / icon.naturalWidth,
+        iconSize / icon.naturalHeight,
+      );
+      const w = icon.naturalWidth * scale;
+      const h = icon.naturalHeight * scale;
+      ctx.drawImage(icon, cx - w / 2, box.top + (iconSize - h) / 2, w, h);
+    }
+    paintFaceStatValue(
+      ctx,
+      stat,
+      cx,
+      box.top + iconSize + iconGap + numSize / 2,
+      numSize,
+    );
+  }
 }
 
 function fillBackParchment(
@@ -930,18 +980,7 @@ export async function paintCharacterFace(
   const { frame, paper, portrait, person, icons, levelArt, crudeXp, armorXp, armorStatic } =
     await loadCharacterArt(card, stats);
   ctx.setTransform(FACE_PAINT_SCALE, 0, 0, FACE_PAINT_SCALE, 0, 0);
-  const armorLayout = armorStatic
-    ? armorStaticLayout(armorStatic.quality)
-    : armorXp
-      ? armorXpLayout(armorXp.quality)
-      : null;
-  const artBox = armorLayout ? armorLayout.art : FRAME_LAYOUT.art;
-  const nameBox = armorLayout
-    ? armorLayout.name
-    : crudeXp
-      ? CRUDE_XP_NAME_BOX
-      : FRAME_LAYOUT.name;
-  const rulesBox = armorLayout ? armorLayout.rules : FRAME_LAYOUT.rules;
+  const { art: artBox, name: nameBox, rules: rulesBox } = characterFaceBoxes(card);
 
   ctx.clearRect(0, 0, FACE_W, FACE_H);
   ctx.drawImage(paper, 0, 0, FACE_W, FACE_H);

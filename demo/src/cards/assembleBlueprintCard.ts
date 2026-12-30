@@ -15,6 +15,7 @@ import {
   blueprintUsesText,
   type BlueprintCard,
 } from "../blueprintData";
+import { blueprintGoodTip } from "./cardIconTips";
 import { blueprintLevelTooltip } from "./cardLevelHover";
 import { bindHotZone } from "./tooltip";
 
@@ -183,7 +184,10 @@ export function assembleBlueprintCard(
       ...card.goods.map((good) => {
         const have = goodsHave[good.itemId] ?? 0;
         const chip = document.createElement("div");
-        chip.className = "loc-card-blueprint-good";
+        chip.className = "loc-card-blueprint-good hotzone";
+        chip.tabIndex = 0;
+        const goodTip = blueprintGoodTip(good, have);
+        bindHotZone(chip, goodTip.title, goodTip.detail);
         if (have >= good.count) chip.classList.add("is-ready");
         chip.innerHTML = `
           <img src="${blueprintGoodIconSrc(good)}" alt="" draggable="false" />

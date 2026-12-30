@@ -221,7 +221,7 @@ The plan card and the finished Location are separate cards. The plan names its p
 - **Id:** `blueprint.smelter`
 - **Role:** Location plan. Own card. Makes the Smelter Location — [cards/location.md](cards/location.md#smelter).
 - **Face text:** Iron bar ×10, Wood ×5.
-- **Goods:** **Iron bar ×10**, **Wood ×5**. Matching cards on the eight seats around the paper are consumed automatically, one card at a time, up to the need. Extra cards stay. The face counter shows consumed cards. Those cards’ levels freeze as each card is fed. The job starts only after the full cost is in.
+- **Goods:** **Iron bar ×10**, **Wood ×5**. Matching cards on the eight seats around the paper are consumed automatically, one card at a time, up to the need. Each card flies onto its own goods icon and sinks into it; once it is gone the counter goes up and that icon pulses. Extra cards stay. The face counter shows consumed cards. Those cards’ levels freeze as each card is fed. The job starts only after the full cost is in.
 - **Effort (working):** **5 person-minutes**, the current floor.
 - **Work (working):** board plan. Engineers stand adjacent to the paper.
 - **Engineer result:** one Smelter Location card, ready to place. The running Smelter still smelts **Iron ore ×5 → Iron bar ×1**.

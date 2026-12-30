@@ -1,0 +1,20 @@
+{
+  "input": {
+    "title": "BTE goods meat v2",
+    "steps": [
+      {
+        "id": "meat",
+        "toolName": "generate_image",
+        "arguments": {
+          "prompt": "One large thick raw cut of deep red meat with a pale fat edge and a short bone, lying on a sheet of plain brown butcher paper. Close-up still life filling the frame: the subject is large and dominant, spanning about three quarters of the picture width, centred, seen from a slightly raised three-quarter angle. It rests on a rough, worn timber workbench with pale scuffed planks and chipped edges, the bare wood around it clean and empty. Directly behind, close and out of focus, a crumbling plaster wall in warm brown and grey shadow, painted as a few large soft shapes, with dusty cream daylight from the upper left. Calm and uncluttered, soft contact shadow.\nPainterly post-collapse survival card game art, loose thick oil-paint brushwork with visible palette-knife strokes, weathered and dusty, muted earth palette of umber, rust, dusty cream and cool grey. Full-bleed illustration, readable at small card size. No furniture other than the bench, no debris, no rubble, no people, no card frame, no border, no text, no letters, no labels, no logos.",
+          "model": "krea-2-turbo",
+          "width": 1024,
+          "height": 768
+        }
+      }
+    ]
+  },
+  "billing_mode": "subscription",
+  "confirm_cost": true,
+  "app_source": "beyond-the-end-art-pipe"
+}

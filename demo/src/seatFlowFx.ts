@@ -1,7 +1,6 @@
-/** Hover preview: seat badges for production buildings. */
+/** Hover preview: light on the ground around production buildings, one patch per seat. */
 
 import * as THREE from "three";
-import { CARD_TYPE_TINT } from "./cardFrame";
 import type { ResourceSeatMode } from "./productionSeats";
 
 export type SeatGapMark = {
@@ -25,131 +24,137 @@ export type SeatFlowFxHandles = {
   unmount: () => void;
 };
 
-const FILL_Y = 0.03;
-const RING_Y = 0.034;
-const ICON_Y = 0.038;
-const BADGE_SIZE = 0.186;
-const EDGE_CLEARANCE = 0.128;
-const LANE = 0.194;
-const NONE_COLOR = 0xe6dece;
-const NONE_INK = 0x6f5a45;
-const FILL_COLOR = 0xe6dece;
+/** Pools lie on the mat, so cards cover them. Marks lie over card edges. */
+const POOL_Y = 0.012;
+const MARK_Y = 0.036;
+const POOL_ORDER = 1;
+/** Over resting cards. Lifted cards stay above. */
+const MARK_ORDER = 70;
+/** Space between the card edge and the nearest mark of a seat. */
+const EDGE_GAP = 0.02;
+/** The thin None bar needs more room, or the hover outline swallows it. */
+const CLOSED_GAP = 0.035;
+/** Space between the person and the goods mark of one side seat. */
+const PAIR_GAP = 0.045;
+/** Rounded card corners leave this much extra room, so corner marks move in. */
+const CORNER_ROUND = 0.02;
+/** World size of a mark texture. */
+const MARK_SIZE = 0.5;
+/** Mark shapes, in texture pixels from the mark center. */
+const CHEVRON_SPAN = 40;
+const CHEVRON_DEPTH = 36;
+const STROKE = 11;
+const PERSON = { halfW: 31, halfH: 37 };
+const PX = MARK_SIZE / 256;
+/** Diameter of the glow centered under each goods mark. */
+const POOL_SIZE = 0.68;
+const POOL_OPACITY = 0.28;
+const MARK_OPACITY = 0.66;
+/** A seat closed for goods. */
+const CLOSED_OPACITY = 0.34;
+const FADE_MS = 220;
+const TEXTURE_PX = 256;
+const LIGHT = "#fff0cf";
 
-type BadgeKind = "worker" | "in" | "out" | "none";
+type Light = THREE.Mesh<THREE.PlaneGeometry, THREE.MeshBasicMaterial>;
+type SeatFx = { pool: Light; goods: Light; worker: Light };
 
-type BadgeFx = {
-  fill: THREE.Mesh;
-  ring: THREE.Mesh;
-  icon: THREE.Mesh;
-};
-
-type SeatFx = {
-  worker: BadgeFx;
-  inn: BadgeFx;
-  out: BadgeFx;
-  none: BadgeFx;
-};
-
-function hexFromTint(tint: { r: number; g: number; b: number }): number {
-  return (tint.r << 16) | (tint.g << 8) | tint.b;
-}
-
-const WORKER_COLOR = hexFromTint(CARD_TYPE_TINT.character);
-const IN_COLOR = hexFromTint(CARD_TYPE_TINT.item);
-const OUT_COLOR = hexFromTint(CARD_TYPE_TINT.location);
-
-const ARROW_SRC = "/art/icons/seat-arrow-circle.png";
-const CIRCLE_SRC = "/art/icons/seat-circle.png";
-const CRATE_SRC = "/art/icons/seat-crate.png";
-const PERSON_SRC = "/art/icons/seat-person.png";
-const NONE_SRC = "/art/icons/seat-none.png";
-const DISK_SRC = "/art/icons/seat-disk.png";
-
-function loadIcon(src: string): THREE.Texture {
-  const texture = new THREE.TextureLoader().load(src);
+function drawTexture(
+  draw: (ctx: CanvasRenderingContext2D) => void,
+): THREE.CanvasTexture {
+  const canvas = document.createElement("canvas");
+  canvas.width = TEXTURE_PX;
+  canvas.height = TEXTURE_PX;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) throw new Error("2D canvas context unavailable");
+  ctx.translate(TEXTURE_PX / 2, TEXTURE_PX / 2);
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  draw(ctx);
+  const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
-  texture.generateMipmaps = false;
-  texture.minFilter = THREE.LinearFilter;
-  texture.magFilter = THREE.LinearFilter;
+  texture.anisotropy = 4;
   return texture;
 }
 
-function cardEdge(
-  cx: number,
-  cz: number,
-  towardX: number,
-  towardZ: number,
-  halfW: number,
-  halfH: number,
-): { x: number; z: number } {
-  const dx = towardX - cx;
-  const dz = towardZ - cz;
-  const dist = Math.hypot(dx, dz);
-  if (dist < 0.001) return { x: cx, z: cz };
-  const ux = dx / dist;
-  const uz = dz / dist;
-  const tx = Math.abs(ux) < 1e-6 ? Number.POSITIVE_INFINITY : halfW / Math.abs(ux);
-  const tz = Math.abs(uz) < 1e-6 ? Number.POSITIVE_INFINITY : halfH / Math.abs(uz);
-  const t = Math.min(tx, tz);
-  return { x: cx + ux * t, z: cz + uz * t };
+function drawPool(ctx: CanvasRenderingContext2D): void {
+  const r = TEXTURE_PX / 2;
+  const glow = ctx.createRadialGradient(0, 0, 0, 0, 0, r);
+  // Smooth falloff, so the pool has no visible edge.
+  for (let i = 0; i <= 8; i += 1) {
+    const t = i / 8;
+    const alpha = (0.5 + 0.5 * Math.cos(Math.PI * t)) ** 1.4;
+    glow.addColorStop(t, `rgba(255, 226, 170, ${alpha})`);
+  }
+  ctx.fillStyle = glow;
+  ctx.fillRect(-r, -r, TEXTURE_PX, TEXTURE_PX);
 }
 
-function makeSprite(
-  geo: THREE.PlaneGeometry,
-  map: THREE.Texture,
-  renderOrder: number,
-  color = 0xffffff,
-): THREE.Mesh {
-  const material = new THREE.MeshBasicMaterial({
-    map,
-    color,
-    transparent: true,
-    depthWrite: false,
-    depthTest: false,
-    opacity: 1,
-    alphaTest: 0.45,
-    side: THREE.DoubleSide,
-    fog: false,
+/** Draws a shape as light: a soft bloom under a slightly blurred core. */
+function drawLit(ctx: CanvasRenderingContext2D, shape: () => void): void {
+  ctx.fillStyle = LIGHT;
+  ctx.strokeStyle = LIGHT;
+  ctx.shadowColor = "rgba(255, 214, 140, 0.35)";
+  ctx.shadowBlur = 16;
+  shape();
+}
+
+function chevronTip(mode: ResourceSeatMode): number {
+  if (mode === "none") return 0;
+  return mode === "both" ? CHEVRON_DEPTH + 12 : CHEVRON_DEPTH / 2;
+}
+
+/** Distance from the card edge to a goods mark center, so its ink sits at EDGE_GAP. */
+function goodsReach(mode: ResourceSeatMode, corner: boolean): number {
+  const tip = chevronTip(mode);
+  const gap = EDGE_GAP + (mode === "none" ? CLOSED_GAP : 0);
+  if (!corner) return gap + (tip + STROKE / 2) * PX;
+  // An Out corner opens toward the card and wraps it. The others point a tip at it.
+  const inner = (mode === "output" ? -tip : tip) * Math.SQRT1_2;
+  const round = mode === "output" ? 0 : CORNER_ROUND;
+  return gap + (inner + STROKE / 2) * PX - round;
+}
+
+/**
+ * Goods mark. +X points away from the building: an outer chevron for goods
+ * out, an inner one for goods in, and a flat bar when the seat is closed.
+ */
+function drawGoods(ctx: CanvasRenderingContext2D, mode: ResourceSeatMode): void {
+  const span = CHEVRON_SPAN;
+  const depth = CHEVRON_DEPTH;
+  const chevron = (tipX: number, way: number) => {
+    ctx.beginPath();
+    ctx.moveTo(tipX - way * depth, -span);
+    ctx.lineTo(tipX, 0);
+    ctx.lineTo(tipX - way * depth, span);
+    ctx.stroke();
+  };
+  ctx.lineWidth = STROKE;
+  drawLit(ctx, () => {
+    if (mode === "none") {
+      ctx.beginPath();
+      ctx.moveTo(0, -span * 0.7);
+      ctx.lineTo(0, span * 0.7);
+      ctx.stroke();
+      return;
+    }
+    const tip = chevronTip(mode);
+    if (mode !== "input") chevron(tip, 1);
+    if (mode !== "output") chevron(-tip, -1);
   });
-  const mesh = new THREE.Mesh(geo, material);
-  mesh.rotation.order = "YXZ";
-  mesh.rotation.x = -Math.PI / 2;
-  mesh.renderOrder = renderOrder;
-  mesh.raycast = () => {};
-  mesh.visible = false;
-  return mesh;
 }
 
-function hideBadge(badge: BadgeFx): void {
-  badge.fill.visible = false;
-  badge.ring.visible = false;
-  badge.icon.visible = false;
-}
-
-function placeBadge(
-  badge: BadgeFx,
-  x: number,
-  z: number,
-  dirX: number,
-  dirZ: number,
-  rotateRing: boolean,
-): void {
-  badge.fill.visible = true;
-  badge.ring.visible = true;
-  badge.icon.visible = true;
-  badge.fill.position.set(x, FILL_Y, z);
-  badge.ring.position.set(x, RING_Y, z);
-  badge.icon.position.set(x, ICON_Y, z);
-  badge.fill.rotation.set(-Math.PI / 2, 0, 0);
-  badge.ring.rotation.set(
-    -Math.PI / 2,
-    rotateRing ? Math.atan2(-dirZ, dirX) : 0,
-    0,
-  );
-  badge.icon.rotation.set(-Math.PI / 2, 0, 0);
-  badge.fill.scale.set(BADGE_SIZE, BADGE_SIZE, 1);
-  badge.ring.scale.set(BADGE_SIZE, BADGE_SIZE, 1);
-  badge.icon.scale.set(BADGE_SIZE, BADGE_SIZE, 1);
+function drawWorker(ctx: CanvasRenderingContext2D): void {
+  drawLit(ctx, () => {
+    ctx.beginPath();
+    ctx.arc(0, -21, 16, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(-31, 37);
+    ctx.bezierCurveTo(-31, 0, 31, 0, 31, 37);
+    ctx.closePath();
+    ctx.fill();
+  });
 }
 
 export function createSeatFlowFx(
@@ -158,123 +163,128 @@ export function createSeatFlowFx(
   cardHeight: number,
 ): SeatFlowFxHandles {
   const seats: SeatFx[] = [];
-  const halfW = cardWidth * 0.5;
-  const halfH = cardHeight * 0.5;
-  const arrowTex = loadIcon(ARROW_SRC);
-  const circleTex = loadIcon(CIRCLE_SRC);
-  const crateTex = loadIcon(CRATE_SRC);
-  const personTex = loadIcon(PERSON_SRC);
-  const noneTex = loadIcon(NONE_SRC);
-  const diskTex = loadIcon(DISK_SRC);
+  const pools = new THREE.Group();
+  pools.renderOrder = POOL_ORDER;
+  const marksGroup = new THREE.Group();
+  marksGroup.renderOrder = MARK_ORDER;
+  scene.add(pools, marksGroup);
   const planeGeo = new THREE.PlaneGeometry(1, 1);
+  const poolTexture = drawTexture(drawPool);
+  const workerTexture = drawTexture(drawWorker);
+  const goodsTextures: Record<ResourceSeatMode, THREE.Texture> = {
+    both: drawTexture((ctx) => drawGoods(ctx, "both")),
+    input: drawTexture((ctx) => drawGoods(ctx, "input")),
+    output: drawTexture((ctx) => drawGoods(ctx, "output")),
+    none: drawTexture((ctx) => drawGoods(ctx, "none")),
+  };
+  let shownFor = "";
+  let shownAtMs = 0;
 
-  function makeBadge(
-    ringMap: THREE.Texture,
-    iconMap: THREE.Texture,
-    color: number,
-    iconColor = color,
-  ): BadgeFx {
-    const fill = makeSprite(planeGeo, diskTex, 3499, FILL_COLOR);
-    const ring = makeSprite(planeGeo, ringMap, 3500, color);
-    const icon = makeSprite(planeGeo, iconMap, 3501, iconColor);
-    scene.add(fill, ring, icon);
-    return { fill, ring, icon };
+  function makeLight(map: THREE.Texture, parent: THREE.Group): Light {
+    const isPool = parent === pools;
+    const mesh = new THREE.Mesh(
+      planeGeo,
+      new THREE.MeshBasicMaterial({
+        map,
+        transparent: true,
+        depthWrite: false,
+        depthTest: isPool,
+        blending: isPool ? THREE.AdditiveBlending : THREE.NormalBlending,
+        fog: false,
+      }),
+    );
+    mesh.rotation.order = "YXZ";
+    mesh.rotation.x = -Math.PI / 2;
+    mesh.raycast = () => {};
+    mesh.visible = false;
+    const size = isPool ? POOL_SIZE : MARK_SIZE;
+    mesh.scale.set(size, size, 1);
+    parent.add(mesh);
+    return mesh;
   }
 
   function ensureSeat(index: number): SeatFx {
-    const existing = seats[index];
-    if (existing) return existing;
-    const seat = {
-      worker: makeBadge(arrowTex, personTex, WORKER_COLOR),
-      inn: makeBadge(arrowTex, crateTex, IN_COLOR),
-      out: makeBadge(arrowTex, crateTex, OUT_COLOR),
-      none: makeBadge(circleTex, noneTex, NONE_COLOR, NONE_INK),
-    };
-    seats[index] = seat;
-    return seat;
-  }
-
-  function hideSeat(seat: SeatFx): void {
-    hideBadge(seat.worker);
-    hideBadge(seat.inn);
-    hideBadge(seat.out);
-    hideBadge(seat.none);
+    return (seats[index] ??= {
+      pool: makeLight(poolTexture, pools),
+      goods: makeLight(goodsTextures.both, marksGroup),
+      worker: makeLight(workerTexture, marksGroup),
+    });
   }
 
   return {
-    sync: ({ marks, visible }) => {
-      if (!visible || marks.length === 0) {
-        for (const seat of seats) hideSeat(seat);
+    sync: ({ marks, nowMs, visible }) => {
+      for (const seat of seats) {
+        seat.pool.visible = false;
+        seat.goods.visible = false;
+        seat.worker.visible = false;
+      }
+      const first = marks[0];
+      if (!visible || !first) {
+        shownFor = "";
         return;
       }
+      const key = `${first.buildingX},${first.buildingZ}`;
+      if (shownFor !== key) {
+        shownFor = key;
+        shownAtMs = nowMs;
+      }
+      const fade = Math.min(1, Math.max(0, (nowMs - shownAtMs) / FADE_MS));
 
       marks.forEach((mark, index) => {
-        const seat = ensureSeat(index);
-        hideSeat(seat);
-        const pathX = mark.seatX - mark.buildingX;
-        const pathZ = mark.seatZ - mark.buildingZ;
-        const pathLen = Math.hypot(pathX, pathZ) || 1;
-        const ux = pathX / pathLen;
-        const uz = pathZ / pathLen;
-        const px = -uz;
-        const pz = ux;
-
-        const buildingEdge = cardEdge(
-          mark.buildingX,
-          mark.buildingZ,
-          mark.seatX,
-          mark.seatZ,
-          halfW,
-          halfH,
-        );
-        const anchorX = buildingEdge.x + ux * EDGE_CLEARANCE;
-        const anchorZ = buildingEdge.z + uz * EDGE_CLEARANCE;
-
-        const kinds: BadgeKind[] = [];
-        if (mark.worker) kinds.push("worker");
-        if (mark.mode === "input" || mark.mode === "both") kinds.push("in");
-        if (mark.mode === "output" || mark.mode === "both") kinds.push("out");
-        if (mark.mode === "none") kinds.push("none");
-
-        kinds.forEach((kind, badgeIndex) => {
-          const shift = (badgeIndex - (kinds.length - 1) / 2) * LANE;
-          const x = anchorX + px * shift;
-          const z = anchorZ + pz * shift;
-          if (kind === "worker") {
-            placeBadge(seat.worker, x, z, -ux, -uz, true);
-          } else if (kind === "in") {
-            placeBadge(seat.inn, x, z, -ux, -uz, true);
-          } else if (kind === "out") {
-            placeBadge(seat.out, x, z, ux, uz, true);
-          } else {
-            placeBadge(seat.none, x, z, 0, 0, false);
-          }
+        const { pool, goods, worker } = ensureSeat(index);
+        const sx = Math.sign(mark.seatX - mark.buildingX);
+        const sz = Math.sign(mark.seatZ - mark.buildingZ);
+        const corner = sx !== 0 && sz !== 0;
+        const outward = Math.atan2(-sz, sx);
+        // A point beside this seat's edge or corner: out from the card, then along it.
+        const spot = (reach: number, along: number) => ({
+          x: mark.buildingX + sx * (cardWidth / 2 + reach) + (sx === 0 ? along : 0),
+          z: mark.buildingZ + sz * (cardHeight / 2 + reach) + (sz === 0 ? along : 0),
         });
-      });
+        // Person and goods mark form one tight pair, centered on the side.
+        const personAlong = (sx === 0 ? PERSON.halfW : PERSON.halfH) * PX;
+        const personOut = (sx === 0 ? PERSON.halfH : PERSON.halfW) * PX;
+        const goodsAlong = (CHEVRON_SPAN + STROKE / 2) * PX;
+        // Both sit on one center line, set by whichever needs more room.
+        const goodsOut = goodsReach(mark.mode, corner);
+        const reach = mark.worker ? Math.max(goodsOut, EDGE_GAP + personOut) : goodsOut;
+        const goodsSpot = spot(
+          reach,
+          mark.worker ? personAlong + PAIR_GAP / 2 : 0,
+        );
+        const workerSpot = spot(reach, -goodsAlong - PAIR_GAP / 2);
 
-      for (let i = marks.length; i < seats.length; i += 1) {
-        const seat = seats[i];
-        if (seat) hideSeat(seat);
-      }
+        // A closed seat gets no pool, so it reads as a dark gap in the ring.
+        pool.position.set(goodsSpot.x, POOL_Y, goodsSpot.z);
+        pool.material.opacity = POOL_OPACITY * fade;
+        pool.visible = mark.mode !== "none";
+
+        goods.material.map = goodsTextures[mark.mode];
+        goods.position.set(goodsSpot.x, MARK_Y, goodsSpot.z);
+        goods.rotation.y = outward;
+        goods.material.opacity =
+          (mark.mode === "none" ? CLOSED_OPACITY : MARK_OPACITY) * fade;
+        goods.visible = true;
+
+        worker.position.set(workerSpot.x, MARK_Y, workerSpot.z);
+        worker.material.opacity = MARK_OPACITY * fade;
+        worker.visible = mark.worker;
+      });
     },
     unmount: () => {
       for (const seat of seats) {
-        for (const badge of [seat.worker, seat.inn, seat.out, seat.none]) {
-          badge.fill.removeFromParent();
-          badge.ring.removeFromParent();
-          badge.icon.removeFromParent();
-          (badge.fill.material as THREE.Material).dispose();
-          (badge.ring.material as THREE.Material).dispose();
-          (badge.icon.material as THREE.Material).dispose();
-        }
+        for (const light of Object.values(seat)) light.material.dispose();
       }
       seats.length = 0;
-      arrowTex.dispose();
-      circleTex.dispose();
-      crateTex.dispose();
-      personTex.dispose();
-      noneTex.dispose();
-      diskTex.dispose();
+      pools.removeFromParent();
+      marksGroup.removeFromParent();
+      for (const texture of [
+        poolTexture,
+        workerTexture,
+        ...Object.values(goodsTextures),
+      ]) {
+        texture.dispose();
+      }
       planeGeo.dispose();
     },
   };

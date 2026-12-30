@@ -36,6 +36,7 @@ export type CharacterOpenFaceText = {
   qualityId?: import("./cardFrame").CardQuality;
   tipTitle?: string;
   tipDetail?: string;
+  iconZones?: readonly import("./cards/cardIconHover").CardIconZone[];
 };
 
 export type CharacterOpenSlotView = {
@@ -809,6 +810,17 @@ export function showCharacterOpen(
             bindHotZone(level, slot.faceText.tipTitle, slot.faceText.tipDetail);
           }
           type.append(level);
+          for (const zone of slot.faceText.iconZones ?? []) {
+            const icon = document.createElement("span");
+            icon.className = "character-open-slot-type-icon hotzone";
+            const box = frameBoxCss(zone.box);
+            icon.style.left = box.left;
+            icon.style.top = box.top;
+            icon.style.width = box.width;
+            icon.style.height = box.height;
+            bindHotZone(icon, zone.title, zone.detail);
+            type.append(icon);
+          }
           cell.appendChild(type);
         }
         cell.addEventListener("pointerdown", (event) => {

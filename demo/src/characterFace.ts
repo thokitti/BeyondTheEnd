@@ -63,7 +63,7 @@ export function formatCharacterHealthFace(
   return `${formatCharacterHealth(health)} (${formatCharacterHealth(maxHealth)})`;
 }
 
-function kitItem(
+export function kitItem(
   kit: readonly (ItemCard | null)[],
   slotId: CharacterKitSlotId,
 ): ItemCard | null {

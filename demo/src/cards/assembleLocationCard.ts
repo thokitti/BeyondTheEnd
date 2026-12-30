@@ -8,13 +8,18 @@ import {
 } from "../seriesFrame";
 import {
   ICON_META,
-  chancePoolTooltipDetail,
   faceRecipeSlots,
   plateSrc,
   type ChanceOutput,
   type RecipeOutput,
   type StarterLocation,
 } from "../locationData";
+import {
+  LOCATION_SEATS_TIP,
+  locationChanceTip,
+  locationInputTip,
+  locationOutputTip,
+} from "./cardIconTips";
 import { locationLevelTooltip } from "./cardLevelHover";
 import { bindHotZone } from "./tooltip";
 import { locationOpenIconBox } from "./paintLocationFace";
@@ -139,7 +144,10 @@ export function assembleLocationCard(loc: StarterLocation): HTMLElement {
   if (locationHasSeatConfig(loc.id)) {
     const box = locationOpenIconBox(loc);
     const mark = document.createElement("div");
-    mark.className = "loc-card-open-mark";
+    mark.className = "loc-card-open-mark hotzone";
+    mark.tabIndex = 0;
+    mark.setAttribute("role", "img");
+    bindHotZone(mark, LOCATION_SEATS_TIP.title, LOCATION_SEATS_TIP.detail);
     mark.style.left = `${(box.left / FRAME_FACE.width) * 100}%`;
     mark.style.top = `${(box.top / FRAME_FACE.height) * 100}%`;
     mark.style.width = `${(box.size / FRAME_FACE.width) * 100}%`;
@@ -183,7 +191,8 @@ function makeInputChip(inp: RecipeOutput): HTMLElement {
     <img src="${ICON_META[inp.icon].src}" alt="" draggable="false" />
     ${countBadge(inp.count, inp.icon)}
   `;
-  bindHotZone(el, inp.title, inp.detail);
+  const tip = locationInputTip(inp);
+  bindHotZone(el, tip.title, tip.detail);
   return el;
 }
 
@@ -202,7 +211,8 @@ function makeAlwaysChip(out: RecipeOutput): HTMLElement {
     <img src="${ICON_META[out.icon].src}" alt="" draggable="false" />
     ${countBadge(out.count, out.icon)}
   `;
-  bindHotZone(el, out.title, out.detail);
+  const tip = locationOutputTip(out);
+  bindHotZone(el, tip.title, tip.detail);
   return el;
 }
 
@@ -215,10 +225,7 @@ function makeChancePoolChip(chances: ChanceOutput[]): HTMLElement {
   el.innerHTML = `
     <img src="${ICON_META.item.src}" alt="" draggable="false" />
   `;
-  bindHotZone(
-    el,
-    "Random finds",
-    chancePoolTooltipDetail(chances),
-  );
+  const tip = locationChanceTip(chances);
+  bindHotZone(el, tip.title, tip.detail);
   return el;
 }

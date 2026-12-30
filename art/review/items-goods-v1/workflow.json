@@ -1,0 +1,90 @@
+{
+  "input": {
+    "title": "BTE goods plates v1",
+    "steps": [
+      {
+        "id": "food-a",
+        "toolName": "generate_image",
+        "arguments": {
+          "prompt": "A ripe red apple beside a dented, lightly rusted tin can with a plain bare metal side and closed lid. It rests on one worn, dark brown timber workbench top, seen from a slightly raised three-quarter angle. The tabletop is clean and empty around the object, broad quiet planks only. Behind it a dim abandoned room falls into soft shadow, painted as a few large blurred shapes of brown and grey, with gentle pale daylight entering from the upper left. Calm, uncluttered composition with one clear subject filling about two thirds of the picture width, and a soft contact shadow on the wood.\nPainterly post-collapse survival card game art, thick oil-paint and gouache brushwork, broad confident strokes, simplified readable shapes, muted earth palette of umber, rust, dusty cream and cool grey. Full-bleed illustration, readable at small card size. No debris, no rubble, no scraps, no people, no card frame, no border, no text, no letters, no labels, no logos.",
+          "model": "krea-2-turbo",
+          "width": 1024,
+          "height": 768
+        }
+      },
+      {
+        "id": "food-b",
+        "toolName": "generate_image",
+        "arguments": {
+          "prompt": "A small group of scavenged food: two dented unlabelled tin cans and one red apple standing in front of them. It rests on one worn, dark brown timber workbench top, seen from a slightly raised three-quarter angle. The tabletop is clean and empty around the object, broad quiet planks only. Behind it a dim abandoned room falls into soft shadow, painted as a few large blurred shapes of brown and grey, with gentle pale daylight entering from the upper left. Calm, uncluttered composition with one clear subject filling about two thirds of the picture width, and a soft contact shadow on the wood.\nPainterly post-collapse survival card game art, thick oil-paint and gouache brushwork, broad confident strokes, simplified readable shapes, muted earth palette of umber, rust, dusty cream and cool grey. Full-bleed illustration, readable at small card size. No debris, no rubble, no scraps, no people, no card frame, no border, no text, no letters, no labels, no logos.",
+          "model": "krea-2-turbo",
+          "width": 1024,
+          "height": 768
+        }
+      },
+      {
+        "id": "fabric-a",
+        "toolName": "generate_image",
+        "arguments": {
+          "prompt": "A neat folded stack of coarse salvaged cloth, cream linen on top, faded olive and rust brown layers beneath, one frayed corner hanging loose. It rests on one worn, dark brown timber workbench top, seen from a slightly raised three-quarter angle. The tabletop is clean and empty around the object, broad quiet planks only. Behind it a dim abandoned room falls into soft shadow, painted as a few large blurred shapes of brown and grey, with gentle pale daylight entering from the upper left. Calm, uncluttered composition with one clear subject filling about two thirds of the picture width, and a soft contact shadow on the wood.\nPainterly post-collapse survival card game art, thick oil-paint and gouache brushwork, broad confident strokes, simplified readable shapes, muted earth palette of umber, rust, dusty cream and cool grey. Full-bleed illustration, readable at small card size. No debris, no rubble, no scraps, no people, no card frame, no border, no text, no letters, no labels, no logos.",
+          "model": "krea-2-turbo",
+          "width": 1024,
+          "height": 768
+        }
+      },
+      {
+        "id": "fabric-b",
+        "toolName": "generate_image",
+        "arguments": {
+          "prompt": "A thick folded piece of tan canvas cloth beside one rolled bolt of worn brown fabric with a frayed edge. It rests on one worn, dark brown timber workbench top, seen from a slightly raised three-quarter angle. The tabletop is clean and empty around the object, broad quiet planks only. Behind it a dim abandoned room falls into soft shadow, painted as a few large blurred shapes of brown and grey, with gentle pale daylight entering from the upper left. Calm, uncluttered composition with one clear subject filling about two thirds of the picture width, and a soft contact shadow on the wood.\nPainterly post-collapse survival card game art, thick oil-paint and gouache brushwork, broad confident strokes, simplified readable shapes, muted earth palette of umber, rust, dusty cream and cool grey. Full-bleed illustration, readable at small card size. No debris, no rubble, no scraps, no people, no card frame, no border, no text, no letters, no labels, no logos.",
+          "model": "krea-2-turbo",
+          "width": 1024,
+          "height": 768
+        }
+      },
+      {
+        "id": "meat-a",
+        "toolName": "generate_image",
+        "arguments": {
+          "prompt": "One large raw cut of deep red meat with a pale fat edge and a bone, lying on a simple sheet of plain brown butcher paper. It rests on one worn, dark brown timber workbench top, seen from a slightly raised three-quarter angle. The tabletop is clean and empty around the object, broad quiet planks only. Behind it a dim abandoned room falls into soft shadow, painted as a few large blurred shapes of brown and grey, with gentle pale daylight entering from the upper left. Calm, uncluttered composition with one clear subject filling about two thirds of the picture width, and a soft contact shadow on the wood.\nPainterly post-collapse survival card game art, thick oil-paint and gouache brushwork, broad confident strokes, simplified readable shapes, muted earth palette of umber, rust, dusty cream and cool grey. Full-bleed illustration, readable at small card size. No debris, no rubble, no scraps, no people, no card frame, no border, no text, no letters, no labels, no logos.",
+          "model": "krea-2-turbo",
+          "width": 1024,
+          "height": 768
+        }
+      },
+      {
+        "id": "meat-b",
+        "toolName": "generate_image",
+        "arguments": {
+          "prompt": "One raw haunch of dark red meat with pale fat and a short clean bone end, lying on a plain wooden cutting board. It rests on one worn, dark brown timber workbench top, seen from a slightly raised three-quarter angle. The tabletop is clean and empty around the object, broad quiet planks only. Behind it a dim abandoned room falls into soft shadow, painted as a few large blurred shapes of brown and grey, with gentle pale daylight entering from the upper left. Calm, uncluttered composition with one clear subject filling about two thirds of the picture width, and a soft contact shadow on the wood.\nPainterly post-collapse survival card game art, thick oil-paint and gouache brushwork, broad confident strokes, simplified readable shapes, muted earth palette of umber, rust, dusty cream and cool grey. Full-bleed illustration, readable at small card size. No debris, no rubble, no scraps, no people, no card frame, no border, no text, no letters, no labels, no logos.",
+          "model": "krea-2-turbo",
+          "width": 1024,
+          "height": 768
+        }
+      },
+      {
+        "id": "cells-a",
+        "toolName": "generate_image",
+        "arguments": {
+          "prompt": "Two chunky rectangular salvaged power cells, dark gunmetal casings with worn teal painted panels, heavy metal contacts, and one small softly glowing cyan charge window on each. Blank unmarked casings. It rests on one worn, dark brown timber workbench top, seen from a slightly raised three-quarter angle. The tabletop is clean and empty around the object, broad quiet planks only. Behind it a dim abandoned room falls into soft shadow, painted as a few large blurred shapes of brown and grey, with gentle pale daylight entering from the upper left. Calm, uncluttered composition with one clear subject filling about two thirds of the picture width, and a soft contact shadow on the wood.\nPainterly post-collapse survival card game art, thick oil-paint and gouache brushwork, broad confident strokes, simplified readable shapes, muted earth palette of umber, rust, dusty cream and cool grey. Full-bleed illustration, readable at small card size. No debris, no rubble, no scraps, no people, no card frame, no border, no text, no letters, no labels, no logos.",
+          "model": "krea-2-turbo",
+          "width": 1024,
+          "height": 768
+        }
+      },
+      {
+        "id": "cells-b",
+        "toolName": "generate_image",
+        "arguments": {
+          "prompt": "One stout cylindrical and one rectangular salvaged battery cell standing together, worn teal and dark steel casings with brass contacts and a faint cyan glow from a small charge strip. Blank unmarked casings. It rests on one worn, dark brown timber workbench top, seen from a slightly raised three-quarter angle. The tabletop is clean and empty around the object, broad quiet planks only. Behind it a dim abandoned room falls into soft shadow, painted as a few large blurred shapes of brown and grey, with gentle pale daylight entering from the upper left. Calm, uncluttered composition with one clear subject filling about two thirds of the picture width, and a soft contact shadow on the wood.\nPainterly post-collapse survival card game art, thick oil-paint and gouache brushwork, broad confident strokes, simplified readable shapes, muted earth palette of umber, rust, dusty cream and cool grey. Full-bleed illustration, readable at small card size. No debris, no rubble, no scraps, no people, no card frame, no border, no text, no letters, no labels, no logos.",
+          "model": "krea-2-turbo",
+          "width": 1024,
+          "height": 768
+        }
+      }
+    ]
+  },
+  "billing_mode": "subscription",
+  "confirm_cost": true,
+  "app_source": "beyond-the-end-art-pipe"
+}

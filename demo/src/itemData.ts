@@ -589,7 +589,7 @@ export const IRON_BAR_CARD = bulkItem(
 );
 
 export const FOOD_CARD: ItemCard = {
-  ...bulkItem("item.bulk.food", "Food", "FOOD", "Food", "/art/icons/food.png"),
+  ...bulkItem("item.bulk.food", "Food", "FOOD", "Food", "/art/plates/plate-food-v1.png"),
   edible: true,
   foodValue: FOOD_VALUE,
   usage: FOOD_USAGE,
@@ -602,7 +602,7 @@ export const FABRIC_CARD = bulkItem(
   "Fabric",
   "FABRIC",
   "Cloth",
-  "/art/icons/fabric.png",
+  "/art/plates/plate-fabric-v1.png",
 );
 
 export const MEAT_CARD = bulkItem(
@@ -610,7 +610,7 @@ export const MEAT_CARD = bulkItem(
   "Meat",
   "MEAT",
   "Food",
-  "/art/icons/meat.png",
+  "/art/plates/plate-meat-v1.png",
 );
 
 export const POWER_CELL_CARD = bulkItem(
@@ -618,7 +618,7 @@ export const POWER_CELL_CARD = bulkItem(
   "Power Cell",
   "POWER CELL",
   "Power",
-  "/art/icons/cells.png",
+  "/art/plates/plate-power-cell-v1.png",
 );
 
 export const BULK_ITEM_CARDS: ItemCard[] = [

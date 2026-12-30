@@ -379,7 +379,7 @@ export const PRODUCTION_LOCATIONS: StarterLocation[] = [
         icon: "ore",
         count: 5,
         title: "Iron ore ×5",
-        detail: "Spend from Stockpile to work this recipe.",
+        detail: "Taken from the input seats around this building.",
       },
     ],
     always: [
@@ -409,7 +409,7 @@ export const PRODUCTION_LOCATIONS: StarterLocation[] = [
         icon: "wood",
         count: 1,
         title: "Wood ×1",
-        detail: "Spend from Stockpile to work this recipe.",
+        detail: "Taken from the input seats around this building.",
       },
     ],
     always: [

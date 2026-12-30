@@ -22,8 +22,15 @@ import {
   catalogLevelHitUv,
   catalogLevelTooltip,
   itemLevelTooltip,
-  pointerOverLevelHotZone,
+  pointerOverDomHotZone,
 } from "./cards/cardLevelHover";
+import {
+  blueprintGoodIconSpot,
+  catalogIconTipUv,
+  itemIconZones,
+} from "./cards/cardIconHover";
+import { blueprintGoodIconSrc } from "./blueprintData";
+import { createGoodsPulseFx, type GoodsPulseFx } from "./goodsPulseFx";
 import { hideCardTooltip, showCardTooltipAt } from "./cards/tooltip";
 import { hideItemCompare, showItemCompare } from "./itemComparePopup";
 import { characterSkillBreakdown } from "./characterData";
@@ -32,6 +39,7 @@ import { paintBlueprintFace } from "./cards/paintBlueprintFace";
 import { paintCardBack } from "./cards/paintCardBack";
 import {
   characterBackSkillAtUv,
+  CHARACTER_OPEN_ICON,
   characterOpenIconHit,
   paintCharacterBack,
   paintCharacterFace,
@@ -210,8 +218,15 @@ const SNAP_BACK_MS = 190;
 const SNAP_BACK_ARC = 0.52;
 /** Equip / swap: closed kit flies into the character; open kit drops into the slot. */
 const KIT_MOVE_MS = 480;
+/** Closed-character equip, long enough to read the card going in. */
+const KIT_ABSORB_MS = 600;
 const KIT_MOVE_OUT_MS = 340;
-const KIT_MOVE_ARC = 0.42;
+/** A card going into another card: fly to the icon, then sink into it. */
+const ABSORB_TRAVEL = 0.78;
+const ABSORB_ICON_SCALE = 0.17;
+const ABSORB_END_SCALE = 0.03;
+const ABSORB_ARC = 0.42;
+const ABSORB_HOVER_Y = 0.06;
 const KIT_CLEAR_GAP = 0.06;
 const STACK_CAP_START = 3;
 const STACK_CAP_MAX = 6;
@@ -310,6 +325,7 @@ type BoardHandles = {
   debugHud: DebugHudHandles;
   debugCardLevel: DebugCardLevelHandles;
   contribFx: ReturnType<typeof createContribFx>;
+  goodsPulseFx: GoodsPulseFx;
   seatFlowFx: ReturnType<typeof createSeatFlowFx>;
   onDebugLevelPointerDown: (e: PointerEvent) => void;
   cancelPendingStackFlip: () => void;
@@ -627,15 +643,16 @@ export function startBoard(
   let blueprintFeed: {
     blueprintId: number;
     card: TableCard;
-    fromX: number;
-    fromZ: number;
-    fromY: number;
+    itemId: string;
+    iconSpot: ReturnType<typeof blueprintGoodIconSpot>;
+    from: AbsorbFrom;
     startMs: number;
   } | null = null;
   const BLUEPRINT_FEED_MS = 720;
+  const goodsPulseFx = createGoodsPulseFx();
+  type AbsorbFrom = { x: number; y: number; z: number; yaw: number };
   type KitMoveCard = SnapBackCard & {
     shrink: boolean;
-    direct: boolean;
     delayMs: number;
     durationMs: number;
   };
@@ -1805,6 +1822,20 @@ export function startBoard(
     });
   }
 
+  /** Front only: the back never changes while goods are fed in. */
+  function paintBlueprintFront(card: TableCard): void {
+    const entry = catalogEntry(card);
+    if (!entry || entry.kind !== "blueprint") return;
+    const serial = ++card.frontPaintSerial;
+    void paintBlueprintFace(entry.blueprint, undefined, {
+      goodsHave: blueprintGoodsHave(card.instanceId),
+    }).then((painted) => {
+      if (generation !== boardGeneration) return;
+      if (card.frontPaintSerial !== serial) return;
+      applyCharacterFront(card, blitPaintedFront(card, painted), serial);
+    });
+  }
+
   function paintLocationFront(card: TableCard): void {
     const entry = catalogEntry(card);
     if (!entry || entry.kind !== "location") return;
@@ -1863,6 +1894,7 @@ export function startBoard(
           qualityId: entry.item.quality,
           tipTitle: itemLevelTooltip(entry.item).title,
           tipDetail: itemLevelTooltip(entry.item).detail,
+          iconZones: itemIconZones(entry.item),
         };
       })(),
         };
@@ -2160,7 +2192,7 @@ export function startBoard(
     clearKitSlotFlies(move);
     for (const incoming of move.incoming) {
       stashCardFromBoard(incoming);
-      incoming.group.scale.set(1, 1, 1);
+      resetAbsorbLook(incoming);
       showBoardCard(incoming);
     }
     const slots = kitSlotsFor(move.character);
@@ -2236,6 +2268,61 @@ export function startBoard(
     return outgoing.durationMs;
   }
 
+  /** Face pixel to world. A card showing its back is entered at the center. */
+  function facePointWorld(
+    card: TableCard,
+    spot: { cx: number; cy: number } | null,
+  ): THREE.Vector3 {
+    const front = spot && !cardShowsBack(card) ? spot : null;
+    const local = new THREE.Vector3(
+      front ? (front.cx / FRAME_FACE.width - 0.5) * cardWidth : 0,
+      0,
+      front ? (front.cy / FRAME_FACE.height - 0.5) * cardHeight : 0,
+    );
+    return card.group.localToWorld(local);
+  }
+
+  /** One card going into another: stays solid until it is on the icon, then sinks in. */
+  function applyAbsorbPose(
+    card: TableCard,
+    from: AbsorbFrom,
+    into: TableCard,
+    spot: { cx: number; cy: number } | null,
+    t: number,
+  ): void {
+    const target = facePointWorld(into, spot);
+    const fly = easeInOutCubic(Math.min(1, t / ABSORB_TRAVEL));
+    const sink = THREE.MathUtils.clamp(
+      (t - ABSORB_TRAVEL) / (1 - ABSORB_TRAVEL),
+      0,
+      1,
+    );
+    card.group.position.set(
+      THREE.MathUtils.lerp(from.x, target.x, fly),
+      THREE.MathUtils.lerp(from.y, target.y + ABSORB_HOVER_Y, fly) +
+        Math.sin(Math.PI * fly) * ABSORB_ARC,
+      THREE.MathUtils.lerp(from.z, target.z, fly),
+    );
+    const scale =
+      sink > 0
+        ? THREE.MathUtils.lerp(ABSORB_ICON_SCALE, ABSORB_END_SCALE, sink)
+        : THREE.MathUtils.lerp(1, ABSORB_ICON_SCALE, fly);
+    card.group.scale.setScalar(scale);
+    const opacity = 1 - sink * sink;
+    setCardTransparent(card, true);
+    card.frontMat.opacity = opacity;
+    card.backMat.opacity = opacity;
+    card.yaw = THREE.MathUtils.lerp(from.yaw, into.yaw, fly);
+    applyCardRestPose(card);
+    setCardRenderOrder(card, 80);
+  }
+
+  function resetAbsorbLook(card: TableCard): void {
+    card.group.scale.set(1, 1, 1);
+    card.frontMat.opacity = 1;
+    card.backMat.opacity = 1;
+  }
+
   function applyKitMoveCard(item: KitMoveCard, now: number, startMs: number): void {
     const card = item.card;
     const elapsed = now - startMs - item.delayMs;
@@ -2248,37 +2335,30 @@ export function startBoard(
     }
 
     const t = Math.min(1, elapsed / item.durationMs);
+    if (item.shrink && kitMove) {
+      applyAbsorbPose(
+        card,
+        { x: item.fromX, y: item.fromY, z: item.fromZ, yaw: item.fromRotY },
+        kitMove.character,
+        {
+          cx: CHARACTER_OPEN_ICON.left + CHARACTER_OPEN_ICON.size / 2,
+          cy: CHARACTER_OPEN_ICON.top + CHARACTER_OPEN_ICON.size / 2,
+        },
+        t,
+      );
+      return;
+    }
     const fly = easeInOutCubic(t);
     card.group.position.x = THREE.MathUtils.lerp(item.fromX, item.toX, fly);
     card.group.position.z = THREE.MathUtils.lerp(item.fromZ, item.toZ, fly);
     card.yaw = THREE.MathUtils.lerp(item.fromRotY, item.toRotY, fly);
     applyCardRestPose(card);
 
-    if (item.direct) {
-      const landStart = 0.82;
-      const land =
-        t < landStart ? 0 : easeInCubic((t - landStart) / (1 - landStart));
-      const hoverY = Math.max(item.fromY, CARD_LIFT_Y * 0.55 + CARD_REST_Y * 0.45);
-      card.group.position.y = THREE.MathUtils.lerp(hoverY, item.toY, land);
-    } else {
-      const landStart = 0.78;
-      const land =
-        t < landStart ? 0 : easeInCubic((t - landStart) / (1 - landStart));
-      const arc =
-        Math.sin(Math.min(1, t / landStart) * Math.PI) * KIT_MOVE_ARC * (1 - land);
-      const airY =
-        THREE.MathUtils.lerp(
-          item.fromY,
-          CARD_LIFT_Y + 0.12,
-          Math.min(1, fly * 1.5),
-        ) + arc;
-      card.group.position.y = THREE.MathUtils.lerp(airY, item.toY, land);
-    }
-
-    if (item.shrink) {
-      const scale = THREE.MathUtils.lerp(1, 0.72, fly);
-      card.group.scale.set(scale, scale, scale);
-    }
+    const landStart = 0.82;
+    const land =
+      t < landStart ? 0 : easeInCubic((t - landStart) / (1 - landStart));
+    const hoverY = Math.max(item.fromY, CARD_LIFT_Y * 0.55 + CARD_REST_Y * 0.45);
+    card.group.position.y = THREE.MathUtils.lerp(hoverY, item.toY, land);
   }
 
   function kitMoveCardDone(item: KitMoveCard, now: number, startMs: number): boolean {
@@ -2403,7 +2483,6 @@ export function startBoard(
         toY: flyOut.restY,
         toRotY: 0,
         shrink: false,
-        direct: true,
         delayMs: 0,
         durationMs: KIT_MOVE_OUT_MS,
       });
@@ -2480,9 +2559,8 @@ export function startBoard(
         toY: CARD_REST_Y,
         toRotY: character.yaw,
         shrink: true,
-        direct: false,
         delayMs: 0,
-        durationMs: KIT_MOVE_MS,
+        durationMs: KIT_ABSORB_MS,
       });
       moving.push(incomingCard);
     }
@@ -2511,7 +2589,6 @@ export function startBoard(
         toY: flyOut.restY,
         toRotY: 0,
         shrink: false,
-        direct: true,
         delayMs: 0,
         durationMs: KIT_MOVE_OUT_MS,
       };
@@ -3161,7 +3238,11 @@ export function startBoard(
       hideCardTooltip();
       return;
     }
-    if (pointerOverLevelHotZone(lastClientX, lastClientY)) {
+    if (pointerOverDomHotZone(lastClientX, lastClientY)) {
+      return;
+    }
+    if (pointerOverBoardUi(lastClientX, lastClientY)) {
+      hideCardTooltip();
       return;
     }
     if (hoveredCard && cardShowsBack(hoveredCard)) {
@@ -3228,21 +3309,25 @@ export function startBoard(
         return;
       }
     }
-    if (
-      !face ||
-      face.card !== hoveredCard ||
-      !entry ||
-      !catalogLevelHitUv(entry, face.u, face.v)
-    ) {
+    if (!face || face.card !== hoveredCard || !entry) {
       hideCardTooltip();
       return;
     }
-    const tip = catalogLevelTooltip(
-      entry,
-      entry.kind === "character" ? kitItemsFor(face.card) : [],
-      entry.kind === "character" ? kitAmmoPacksFor(face.card) : [],
-      entry.kind === "character" ? faceVitalsFor(face.card) : undefined,
-    );
+    const isCharacter = entry.kind === "character";
+    const kit = isCharacter ? kitItemsFor(face.card) : [];
+    const ammoPacks = isCharacter ? kitAmmoPacksFor(face.card) : [];
+    const vitals = isCharacter ? faceVitalsFor(face.card) : undefined;
+    const tip = catalogLevelHitUv(entry, face.u, face.v)
+      ? catalogLevelTooltip(entry, kit, ammoPacks, vitals)
+      : catalogIconTipUv(entry, face.u, face.v, {
+          kit,
+          ammoPacks,
+          vitals,
+          goodsHave:
+            entry.kind === "blueprint"
+              ? blueprintGoodsHave(face.card.instanceId)
+              : undefined,
+        });
     if (!tip) {
       hideCardTooltip();
       return;
@@ -4502,10 +4587,13 @@ export function startBoard(
       shade.rotation.x = -Math.PI / 2;
       shade.rotation.y = card.yaw;
       shade.rotation.z = 0;
-      const spread = 1 + liftT * 0.18;
+      const spread = (1 + liftT * 0.18) * card.group.scale.x;
       shade.scale.set(spread, spread, 1);
       card.contactShadeMat.opacity =
-        CONTACT_SHADE_OPACITY * (1 - liftT * 0.72) * (card.flipActive ? 0.35 : 1);
+        CONTACT_SHADE_OPACITY *
+        (1 - liftT * 0.72) *
+        (card.flipActive ? 0.35 : 1) *
+        card.frontMat.opacity;
     }
   }
 
@@ -5099,7 +5187,7 @@ export function startBoard(
       const card = cards.find(
         (entry) => entry.instanceId === view.blueprintInstanceId,
       );
-      if (card) void paintCatalogOntoCard(card);
+      if (card) paintBlueprintFront(card);
     }
     for (const id of [...blueprintGoodsKeys.keys()]) {
       if (!live.has(id)) blueprintGoodsKeys.delete(id);
@@ -5749,23 +5837,39 @@ export function startBoard(
 
   function restoreFeedCard(card: TableCard): void {
     feedingCardIds.delete(card.instanceId);
-    card.group.scale.set(1, 1, 1);
-    card.frontMat.opacity = 1;
-    card.backMat.opacity = 1;
+    resetAbsorbLook(card);
     card.group.position.set(card.stackX, card.restY, card.stackZ);
     applyCardRestPose(card);
     if (cardsInStack(card.stackId).length > 0) layoutStack(card.stackId);
   }
 
-  function finishBlueprintFeed(): void {
+  function pulseBlueprintGood(
+    paper: TableCard,
+    feed: NonNullable<typeof blueprintFeed>,
+    now: number,
+  ): void {
+    const entry = catalogEntry(paper);
+    if (entry?.kind !== "blueprint" || cardShowsBack(paper)) return;
+    const good = entry.blueprint.goods.find((item) => item.itemId === feed.itemId);
+    if (!good || !feed.iconSpot) return;
+    goodsPulseFx.pulse(
+      {
+        group: paper.group,
+        iconSrc: blueprintGoodIconSrc(good),
+        x: (feed.iconSpot.cx / FRAME_FACE.width - 0.5) * cardWidth,
+        z: (feed.iconSpot.cy / FRAME_FACE.height - 0.5) * cardHeight,
+        size: (feed.iconSpot.size / FRAME_FACE.width) * cardWidth,
+      },
+      now,
+    );
+  }
+
+  function finishBlueprintFeed(paper: TableCard, now: number): void {
     const feed = blueprintFeed;
     if (!feed) return;
     blueprintFeed = null;
     const card = feed.card;
     feedingCardIds.delete(card.instanceId);
-    card.group.scale.set(1, 1, 1);
-    card.frontMat.opacity = 1;
-    card.backMat.opacity = 1;
     if (!cards.includes(card)) {
       engineering.abortFeed(feed.blueprintId);
       return;
@@ -5773,7 +5877,9 @@ export function startBoard(
     if (!engineering.commitFeed(feed.blueprintId, card.instanceId)) {
       restoreFeedCard(card);
       engineering.abortFeed(feed.blueprintId);
+      return;
     }
+    pulseBlueprintGood(paper, feed, now);
   }
 
   function startBlueprintFeed(now: number): void {
@@ -5793,12 +5899,25 @@ export function startBoard(
       feedingCardIds.add(card.instanceId);
       if (cardsInStack(card.stackId).length > 0) layoutStack(card.stackId);
       bringToTop([card]);
+      const plan = catalogEntry(paper);
       blueprintFeed = {
         blueprintId: next.blueprintInstanceId,
         card,
-        fromX: card.group.position.x,
-        fromZ: card.group.position.z,
-        fromY: card.group.position.y,
+        itemId: next.itemId,
+        iconSpot:
+          plan?.kind === "blueprint"
+            ? blueprintGoodIconSpot(
+                plan.blueprint,
+                next.itemId,
+                blueprintGoodsHave(paper.instanceId),
+              )
+            : null,
+        from: {
+          x: card.group.position.x,
+          y: card.group.position.y,
+          z: card.group.position.z,
+          yaw: card.yaw,
+        },
         startMs: now,
       };
     } catch (error) {
@@ -5826,22 +5945,8 @@ export function startBoard(
       return;
     }
     const t = Math.min(1, (now - feed.startMs) / BLUEPRINT_FEED_MS);
-    const fly = easeInCubic(t);
-    const arc = Math.sin(Math.PI * t) * 0.42;
-    card.group.position.x = THREE.MathUtils.lerp(feed.fromX, paper.stackX, fly);
-    card.group.position.z = THREE.MathUtils.lerp(feed.fromZ, paper.stackZ, fly);
-    card.group.position.y =
-      THREE.MathUtils.lerp(feed.fromY, paper.restY + 0.06, fly) + arc;
-    const scale = THREE.MathUtils.lerp(1, 0.16, fly);
-    card.group.scale.set(scale, scale, scale);
-    setCardTransparent(card, true);
-    const opacity = 1 - THREE.MathUtils.smoothstep(t, 0.35, 1);
-    card.frontMat.opacity = opacity;
-    card.backMat.opacity = opacity;
-    card.yaw = 0;
-    applyCardRestPose(card);
-    setCardRenderOrder(card, 80);
-    if (t >= 1) finishBlueprintFeed();
+    applyAbsorbPose(card, feed.from, paper, feed.iconSpot, t);
+    if (t >= 1) finishBlueprintFeed(paper, now);
   }
 
   let animationId = 0;
@@ -5855,6 +5960,7 @@ export function startBoard(
       updateKitMove(now);
       updateStackCycles(now);
       updateBlueprintFeed(now);
+      goodsPulseFx.tick(now);
       updateCardLift();
       syncHeldCardOverlay();
       updateHoldFx(now);
@@ -5913,6 +6019,7 @@ export function startBoard(
     debugHud,
     debugCardLevel,
     contribFx,
+    goodsPulseFx,
     seatFlowFx,
     onDebugLevelPointerDown,
     cancelPendingStackFlip,
@@ -5939,6 +6046,7 @@ export function stopBoard(): void {
   active.debugHud.unmount();
   active.debugCardLevel.unmount();
   active.contribFx.unmount();
+  active.goodsPulseFx.dispose();
   active.seatFlowFx.unmount();
   active.renderer.domElement.removeEventListener(
     "pointerdown",
