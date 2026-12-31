@@ -211,6 +211,32 @@ export const ARMOR_PLAIN_STATIC_WELL = { cx: 665.42, cy: 105.21 };
 export const ARMOR_GOOD_STATIC_WELL = { cx: 662.86, cy: 110.33 };
 export const ARMOR_SUPERIOR_STATIC_WELL = { cx: 666.64, cy: 103.02 };
 
+/** Whose side a character is on. The frame shows it. */
+export type CharacterSide = "enemy" | "friend" | "neutral";
+
+export const CHARACTER_SIDES: { id: CharacterSide; label: string }[] = [
+  { id: "enemy", label: "Enemy" },
+  { id: "friend", label: "Friend" },
+  { id: "neutral", label: "Neutral" },
+];
+
+/** All sides and tiers share one layout. Level is always the XP ring; there is no static plaque. */
+const SIDE_LAYOUT = {
+  name: { left: 58, top: 66, right: 592, bottom: 164 },
+  art: { left: 53, top: 187, right: 715, bottom: 549 },
+  rules: { left: 56, top: 592, right: 712, bottom: 968 },
+} as const satisfies Record<string, FrameBox>;
+const SIDE_BACK_FIELD = { left: 56, top: 66, right: 712, bottom: 968 } as const satisfies FrameBox;
+const SIDE_XP_RING = { cx: 668, cy: 102, outer: 66 };
+
+/** Paper and ring groove are shared. The ring light only differs by side. */
+const SIDE_PAPER_SRC = "/art/frame/character-side-paper.png";
+const SIDE_TRACK_SRC = "/art/frame/character-side-xp-track.png";
+
+function sideSrc(side: CharacterSide, quality: CardQuality, part: "xp-cut" | "back"): string {
+  return `/art/frame/character-side-${side}-${quality}-${part}.png`;
+}
+
 const ARMOR_XP_FRAME_SRC: Record<CardQuality, string> = {
   crude: ARMOR_CRUDE_FRAME_SRC,
   plain: ARMOR_PLAIN_FRAME_SRC,
@@ -346,32 +372,32 @@ export function hasArmorXpFrame(_quality: CardQuality): boolean {
   return true;
 }
 
-export function armorXpFrameSrc(quality: CardQuality): string {
-  return ARMOR_XP_FRAME_SRC[quality];
+export function armorXpFrameSrc(quality: CardQuality, side?: CharacterSide): string {
+  return side ? sideSrc(side, quality, "xp-cut") : ARMOR_XP_FRAME_SRC[quality];
 }
 
-export function armorXpPaperSrc(quality: CardQuality): string {
-  return ARMOR_XP_PAPER_SRC[quality];
+export function armorXpPaperSrc(quality: CardQuality, side?: CharacterSide): string {
+  return side ? SIDE_PAPER_SRC : ARMOR_XP_PAPER_SRC[quality];
 }
 
-export function armorXpTrackSrc(quality: CardQuality): string {
-  return ARMOR_XP_TRACK_SRC[quality];
+export function armorXpTrackSrc(quality: CardQuality, side?: CharacterSide): string {
+  return side ? SIDE_TRACK_SRC : ARMOR_XP_TRACK_SRC[quality];
 }
 
-export function armorXpOverlaySrc(quality: CardQuality): string {
-  return ARMOR_XP_OVERLAY_SRC[quality];
+export function armorXpOverlaySrc(quality: CardQuality, side?: CharacterSide): string {
+  return side ? `/art/frame/character-side-${side}-xp-overlay.png` : ARMOR_XP_OVERLAY_SRC[quality];
 }
 
-export function armorXpLayout(quality: CardQuality) {
-  return ARMOR_XP_LAYOUT[quality];
+export function armorXpLayout(quality: CardQuality, side?: CharacterSide) {
+  return side ? SIDE_LAYOUT : ARMOR_XP_LAYOUT[quality];
 }
 
-export function armorXpRing(quality: CardQuality) {
-  return ARMOR_XP_RING_BY_QUALITY[quality];
+export function armorXpRing(quality: CardQuality, side?: CharacterSide) {
+  return side ? SIDE_XP_RING : ARMOR_XP_RING_BY_QUALITY[quality];
 }
 
-export function armorXpWell(quality: CardQuality) {
-  return ARMOR_XP_WELL_BY_QUALITY[quality];
+export function armorXpWell(quality: CardQuality, side?: CharacterSide) {
+  return side ? SIDE_XP_RING : ARMOR_XP_WELL_BY_QUALITY[quality];
 }
 
 export function armorStaticFrameSrc(quality: CardQuality): string {
@@ -390,14 +416,14 @@ export function armorStaticWell(quality: CardQuality) {
   return ARMOR_STATIC_WELL_BY_QUALITY[quality];
 }
 
-export function armorBackFrameSrc(quality: CardQuality): string {
-  return ARMOR_BACK_FRAME_SRC[quality];
+export function armorBackFrameSrc(quality: CardQuality, side?: CharacterSide): string {
+  return side ? sideSrc(side, quality, "back") : ARMOR_BACK_FRAME_SRC[quality];
 }
 
-export function armorBackPaperSrc(quality: CardQuality): string {
-  return ARMOR_BACK_PAPER_SRC[quality];
+export function armorBackPaperSrc(quality: CardQuality, side?: CharacterSide): string {
+  return side ? SIDE_PAPER_SRC : ARMOR_BACK_PAPER_SRC[quality];
 }
 
-export function armorBackField(quality: CardQuality) {
-  return ARMOR_BACK_FIELD_BY_QUALITY[quality];
+export function armorBackField(quality: CardQuality, side?: CharacterSide) {
+  return side ? SIDE_BACK_FIELD : ARMOR_BACK_FIELD_BY_QUALITY[quality];
 }

@@ -119,17 +119,68 @@ Category color does not have to cover the whole frame. It must identify the card
 
 | Type | Color |
 |------|--------|
-| Character | Green |
+| Character | By side: enemy red, friend blue, neutral bone |
 | Location | Brown |
 | Item | Yellow |
 | Event | Rust red |
 | Blueprint | Blue |
 
-The identifier can be a painted body, inner rail, inset, or strong accent. Character frames use green or olive as that identifier, not an all-green body.
+The identifier can be a painted body, inner rail, inset, or strong accent. Character frames use the side color as that identifier, not an all-red or all-blue body.
 
 Keep type color separate from chroma key green `#00FF00`. Frame paint, rails, and lights stay muted or metallic. GPT may return transparent PNG windows, or chroma windows that are punched later.
 
 Watch pairs that sit close in hue: Good copper against Location brown, and Pristine gold against Item yellow. Value, placement, and finish have to keep the type readable.
+
+---
+
+## Character sides
+
+A Character frame shows whose side the person is on. There are three templates, each with five tiers, front and back (31 December 2026). **Our own people use Friend** on the board, in the kit view, and in the character builder. Enemy faces use Enemy. Neutral is ready for travellers and traders. Locations, Items, Events, and Blueprints keep their own frames.
+
+| Side | Colors | XP ring | Feel |
+|------|--------|---------|------|
+| Enemy | Black, gold, red | Red | Elite killer |
+| Friend | Steel white, navy, gold | Blue | Peacekeeper |
+| Neutral | Dark silver, black, pale gold | Warm white | Wanderer |
+
+| Tier | What the gear is made of | Cord |
+|------|--------------------------|------|
+| Crude | Scrap metal, rust, cracked leather or canvas | Torn rag |
+| Plain | Worn leather and steel | Rough rope |
+| Good | Stitched canvas, leather and aged brass | Tidy cord |
+| Superior | Clean armor plates and silver, thin lights | Tight braid |
+| Pristine | The full suit with gold and glowing seams | Braid with a clasp |
+
+- **No static plaque.** Side frames only have the XP ring.
+- All tiers and sides share one layout, so windows and ring sit in the same place on every card.
+- The frame is what the person wears. Items keep the machine look.
+- The side color is an accent. Every frame has at least two other tones, so it never looks like a color filter.
+- A braided cord wraps around the card at the divider. It carries the side color on every tier: a rag on Crude, a cord on Pristine.
+- The size budget above is a hard limit. Measure before showing: rails 36–38 px, picture about 90% of card width, outer shape 3:4.
+- Good does not use copper on side frames, because it sits too close to enemy red. Use dark aged brass.
+- Tried and dropped: an all-red body, an all-blue body, red-white-blue, and leather with a rag at Good tier.
+
+See them in the demo under Library → Templates → Character — Enemy, Friend, or Neutral. 
+
+### How the side frames were made
+
+This is the recipe that worked. Use it for the next frame series before the older GPT steps under [How we work](#how-we-work).
+
+1. **Look first.** Several very different ideas from a clean canvas, one shot per idea, on two or three free models. Put the same portrait in all of them.
+2. **Paint from a clean canvas** at 1152×1536 with Flux 3 Klein. Name the materials, not only the tier. Do not paint on top of a flat layout guide: it comes out flat and loses the depth.
+3. **Trim in code.** Models draw rails at 70–90 px whatever the prompt says, and thicken them again when asked to clean up edges. Keep the outer part of the painting and cut the windows, lips, and ring groove in code.
+4. **Fold in the side color.** On Plain and Good the color sits on the inner band, which the trim removes. The build squeezes a wider band into the rail.
+5. **Measure, then show.** A frame outside the size budget is not shown for approval.
+6. **Judge on real cards**, large and small, with enemy, friend, and neutral next to each other.
+
+| File | What it is |
+|------|------------|
+| `art/approved/character-sides/` | The chosen paintings, and where the card sits in each |
+| `_tools/build_character_sides.mjs` | Paintings → runtime frames |
+| `_tools/measure_character_sides.mjs` | Checks rails, picture width, and 3:4 |
+| `demo/public/art/frame/character-side-*.png` | 30 frames, plus one shared paper, one shared ring groove, and three ring lights |
+
+All tiers share the Pristine paper for now, so paper does not show quality on these cards.
 
 ---
 
@@ -195,7 +246,7 @@ Start a new series at the top of the quality ladder, then derive the rest from t
 2. **XP cut.** Image-edit the accepted filled Pristine. Open the black track. Runtime draws the cyan ring.
 3. **Static plaque.** Image-edit the accepted Pristine. Same seat and outer size as the XP housing. Metal plaque, empty well, no groove.
 4. **Backside.** Image-edit the accepted Pristine into a full frame with no splits and no level hardware.
-5. **Wire each accepted keeper into the demo Cards area** so it can be judged at gallery size. Leave unfinished quality tiers as blank placeholders.
+5. **Wire each accepted keeper into the demo Library** so it can be judged at gallery size. Leave unfinished quality tiers as blank placeholders.
 6. **Climb the other qualities** from the accepted Pristine keepers, one card at a time: Crude, then Plain, Good, and Superior. Feed the accepted Pristine picture in and ask for that tier’s wear, metal, and tech.
 7. **A 5×3 sheet** can come later, if a full staircase comparison is useful. It is not the first look.
 

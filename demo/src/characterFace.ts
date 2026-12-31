@@ -45,9 +45,15 @@ export type CharacterFaceVitals = {
   rationsFoodValue: number;
 };
 
-/** Working HP pool: (Brawns + Health) × 12.5. */
+/** Working HP pool: a base everyone has, plus a little per point. */
+export const HEALTH_BASE = 40;
+export const HEALTH_PER_POINT = 5;
+
 export function characterMaxHealth(card: CharacterCard): number {
-  return (card.groups.brawns + card.skills.health) * 12.5;
+  return (
+    HEALTH_BASE +
+    (card.groups.brawns + card.skills.health) * HEALTH_PER_POINT
+  );
 }
 
 export function formatCharacterHealth(value: number): string {

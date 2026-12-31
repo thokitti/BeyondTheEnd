@@ -33,7 +33,21 @@ import { blueprintGoodIconSrc } from "./blueprintData";
 import { createGoodsPulseFx, type GoodsPulseFx } from "./goodsPulseFx";
 import { hideCardTooltip, showCardTooltipAt } from "./cards/tooltip";
 import { hideItemCompare, showItemCompare } from "./itemComparePopup";
-import { characterSkillBreakdown } from "./characterData";
+import type { CharacterCard, CharacterSkillId } from "./characterData";
+import {
+  GROWTH,
+  applyWork,
+  characterSkillTip,
+  leadershipXpFactor,
+  locationWorkSkill,
+  skillScore,
+  skillSpeedFactor,
+  type GrowthUps,
+} from "./growth";
+import { createGrowthFx, type GrowthFx } from "./growthFx";
+import { createGrowSheen, type GrowSheen } from "./growSheen";
+import { HIKING_PACK_ID, HIKING_PACK_RATIONS } from "./itemData";
+import { PLAYER_CHARACTER_ID, playerCard, playerItemId } from "./playerCharacter";
 import { resetCardTextStyle } from "./cards/cardTextStyle";
 import { paintBlueprintFace } from "./cards/paintBlueprintFace";
 import { paintCardBack } from "./cards/paintCardBack";
@@ -43,6 +57,8 @@ import {
   characterOpenIconHit,
   paintCharacterBack,
   paintCharacterFace,
+  repaintCharacterBars,
+  repaintCharacterXp,
 } from "./cards/paintCharacterFace";
 import {
   CHARACTER_KIT_SLOTS,
@@ -72,9 +88,10 @@ import {
   locationHasSeatConfig,
   PRODUCTION_SEAT_FIELDS,
   productionSeatModeAt,
+  seatAllowsInput,
   type ResourceSeatMode,
 } from "./productionSeats";
-import { createSeatFlowFx, type SeatGapMark } from "./seatFlowFx";
+import { createSeatFlowFx, type SeatGapMark, type SeatLitMark } from "./seatFlowFx";
 import { paintItemFace } from "./cards/paintItemFace";
 import {
   ammoPackFitsWeapon,
@@ -140,9 +157,11 @@ import {
   paintJobOverlay,
   type JobOverlay,
 } from "./jobOverlay";
-import { locationJobLabel, type StarterLocation } from "./locationData";
+import { locationHasRecipe, locationJobLabel, type StarterLocation } from "./locationData";
 import {
   createProductionSim,
+  locationCanOutput,
+  locationInputItemIds,
   type BoardPiece,
   type ProductionSim,
 } from "./production";
@@ -274,6 +293,7 @@ type TableCard = {
   backMesh: THREE.Mesh;
   frontMat: THREE.MeshBasicMaterial;
   backMat: THREE.MeshBasicMaterial;
+  growSheen: GrowSheen;
   aimRing: THREE.Mesh;
   aimRingMat: THREE.MeshBasicMaterial;
   jobOverlay: JobOverlay;
@@ -301,6 +321,8 @@ type TableCard = {
   paintSerial: number;
   /** Front-only refreshes (vitals, hover, food labels) must not cancel back paints. */
   frontPaintSerial: number;
+  /** Back-only refreshes (skill progress). */
+  backPaintSerial: number;
   faceSerial: number;
   frontCanvas: HTMLCanvasElement | null;
   openIconHover: boolean;
@@ -326,6 +348,7 @@ type BoardHandles = {
   debugCardLevel: DebugCardLevelHandles;
   contribFx: ReturnType<typeof createContribFx>;
   goodsPulseFx: GoodsPulseFx;
+  growthFx: GrowthFx;
   seatFlowFx: ReturnType<typeof createSeatFlowFx>;
   onDebugLevelPointerDown: (e: PointerEvent) => void;
   cancelPendingStackFlip: () => void;
@@ -650,6 +673,7 @@ export function startBoard(
   } | null = null;
   const BLUEPRINT_FEED_MS = 720;
   const goodsPulseFx = createGoodsPulseFx();
+  const growthFx = createGrowthFx(container);
   type AbsorbFrom = { x: number; y: number; z: number; yaw: number };
   type KitMoveCard = SnapBackCard & {
     shrink: boolean;
@@ -1239,6 +1263,7 @@ export function startBoard(
     }
     setCharacterOpenDropTarget(null, null);
     hideItemCompare();
+    hideLevelBlockTip();
   }
 
   function hidePickupMarker(): void {
@@ -1595,6 +1620,24 @@ export function startBoard(
     return slots;
   }
 
+  /** Put a new item straight into its slot, without the flight. */
+  function placeInKit(character: TableCard, itemId: string): void {
+    const item = createTableCard({
+      frontLabel: "",
+      frontBg: "#2a2420",
+      frontFg: "#e8d4b0",
+      backLabel: "ITEM",
+      x: character.stackX,
+      z: character.stackZ,
+    });
+    const painted = paintCatalogOntoCard(item, itemId);
+    stashCardFromBoard(item);
+    const slotId = kitSlotIdForItem(item);
+    if (!slotId) return;
+    kitSlotsFor(character)[kitSlotIndex(slotId)] = [item];
+    void painted.then(() => refreshCharacterOpen());
+  }
+
   function kitSlotTop(cards: readonly TableCard[]): TableCard | null {
     return cards.length > 0 ? cards[cards.length - 1]! : null;
   }
@@ -1686,7 +1729,9 @@ export function startBoard(
     const bonus =
       backpack?.id === "item.backpack.traveling-backpack"
         ? travelingBackpackBonuses(backpack.level).rations
-        : 0;
+        : backpack?.id === HIKING_PACK_ID
+          ? HIKING_PACK_RATIONS
+          : 0;
     return RATIONS_STACK_CAP + bonus;
   }
 
@@ -1746,12 +1791,50 @@ export function startBoard(
     return slice.length === 1 && itemFitsKitSlot(slice[0]!, slotId);
   }
 
+  /** Gear limit: a person equips items of their own level or lower. */
+  function kitLevelBlock(
+    character: TableCard,
+    slice: readonly TableCard[],
+  ): { title: string; detail: string } | null {
+    const entry = catalogEntry(character);
+    if (entry?.kind !== "character") return null;
+    const level = entry.character.level;
+    for (const card of slice) {
+      const item = kitItemFromCard(card);
+      if (!item || item.level <= level) continue;
+      return {
+        title: `Needs level ${item.level}`,
+        detail: `${entry.character.name} is level ${level}. People can equip items of their own level or lower.`,
+      };
+    }
+    return null;
+  }
+
+  /** Why the held item cannot go to the person under the pointer, if it is level. */
+  function heldKitLevelBlock(
+    slice: TableCard[],
+  ): { title: string; detail: string } | null {
+    const lead = slice[0];
+    if (!lead) return null;
+    if (isCharacterOpen() && pointerOverCharacterOpen(lastClientX, lastClientY)) {
+      const slotId = characterOpenSlotAt(lastClientX, lastClientY);
+      const id = openCharacterIdValue();
+      const character = cards.find((card) => card.instanceId === id);
+      if (!slotId || !character || !itemFitsKitSlot(lead, slotId)) return null;
+      return kitLevelBlock(character, slice);
+    }
+    const character = characterUnderHeldDrop(slice);
+    if (!character || !kitSlotIdForItem(lead)) return null;
+    return kitLevelBlock(character, slice);
+  }
+
   function kitSliceDropAllowed(
     character: TableCard,
     slice: readonly TableCard[],
     slotId: CharacterKitSlotId,
   ): boolean {
     if (!kitSliceFitsSlot(slice, slotId, character)) return false;
+    if (kitLevelBlock(character, slice)) return false;
     const occupants = kitSlotsFor(character)[kitSlotIndex(slotId)] ?? [];
     if (occupants.length === 0) {
       if (slotId === "ammo") return slice.length <= KIT_AMMO_STACK_CAP;
@@ -1819,6 +1902,55 @@ export function startBoard(
       if (generation !== boardGeneration) return;
       if (card.frontPaintSerial !== serial) return;
       applyCharacterFront(card, blitPaintedFront(card, painted), serial);
+    });
+  }
+
+  /** XP ring and level number only. Falls back to a full front paint. */
+  function paintCharacterXp(card: TableCard): void {
+    const entry = catalogEntry(card);
+    const canvas = card.frontCanvas;
+    if (entry?.kind !== "character") return;
+    if (!canvas) {
+      paintCharacterFront(card);
+      return;
+    }
+    void repaintCharacterXp(entry.character, canvas).then((done) => {
+      if (generation !== boardGeneration || card.frontCanvas !== canvas) return;
+      if (!done) {
+        paintCharacterFront(card);
+        return;
+      }
+      if (card.frontMat.map) card.frontMat.map.needsUpdate = true;
+      card.faceSerial += 1;
+    });
+  }
+
+  function paintCharacterBars(card: TableCard): void {
+    const entry = catalogEntry(card);
+    if (entry?.kind !== "character") return;
+    const canvas = card.backMat.map?.image as unknown;
+    if (
+      !(canvas instanceof HTMLCanvasElement) ||
+      !repaintCharacterBars(entry.character, canvas)
+    ) {
+      paintCharacterBackOnly(card);
+      return;
+    }
+    card.backMat.map!.needsUpdate = true;
+    card.growSheen.setBars(entry.character);
+    card.faceSerial += 1;
+  }
+
+  function paintCharacterBackOnly(card: TableCard): void {
+    const entry = catalogEntry(card);
+    if (!entry || entry.kind !== "character") return;
+    const serial = ++card.backPaintSerial;
+    void paintCharacterBack(entry.character).then((canvas) => {
+      if (generation !== boardGeneration) return;
+      if (card.backPaintSerial !== serial) return;
+      applyCanvasTexture(card.backMat, canvas);
+      card.growSheen.setBars(entry.character);
+      card.faceSerial += 1;
     });
   }
 
@@ -1901,6 +2033,7 @@ export function startBoard(
       }),
       quality,
       entry?.kind === "character" ? entry.character.frameSeries : undefined,
+      entry?.kind === "character" ? entry.character.side : undefined,
     );
   }
 
@@ -1999,6 +2132,7 @@ export function startBoard(
       [],
       entry?.kind === "character" ? entry.character.quality : "good",
       entry?.kind === "character" ? entry.character.frameSeries : undefined,
+      entry?.kind === "character" ? entry.character.side : undefined,
     );
     refreshCharacterOpen();
   }
@@ -2742,7 +2876,23 @@ export function startBoard(
     return equipped ? { equipped, held } : null;
   }
 
+  let levelBlockTipOpen = false;
+
+  function hideLevelBlockTip(): void {
+    if (!levelBlockTipOpen) return;
+    levelBlockTipOpen = false;
+    hideCardTooltip(0);
+  }
+
   function syncItemCompare(slice: TableCard[]): void {
+    const block = heldKitLevelBlock(slice);
+    if (block) {
+      hideItemCompare();
+      levelBlockTipOpen = true;
+      showCardTooltipAt(lastClientX, lastClientY, block.title, block.detail);
+      return;
+    }
+    hideLevelBlockTip();
     const pair = occupiedKitCompare(slice);
     if (!pair) {
       hideItemCompare();
@@ -3254,7 +3404,7 @@ export function startBoard(
       }
       const hit = characterBackSkillAtUv(face.u, face.v, entry.character);
       const tip = hit
-        ? characterSkillBreakdown(entry.character, hit.skillId)
+        ? characterSkillTip(entry.character, hit.skillId)
         : null;
       if (!tip) {
         hideCardTooltip();
@@ -3493,6 +3643,7 @@ export function startBoard(
       backMesh,
       frontMat,
       backMat,
+      growSheen: createGrowSheen(backMat),
       aimRing,
       aimRingMat,
       jobOverlay,
@@ -3518,6 +3669,7 @@ export function startBoard(
       catalog: null,
       paintSerial: 0,
       frontPaintSerial: 0,
+      backPaintSerial: 0,
       faceSerial: 0,
       frontCanvas: null,
       openIconHover: false,
@@ -3541,6 +3693,7 @@ export function startBoard(
     applyAimRingFit(card);
     const serial = ++card.paintSerial;
     const frontSerial = ++card.frontPaintSerial;
+    const backSerial = ++card.backPaintSerial;
     const paint =
       entry.kind === "location"
         ? paintLocationFace(entry.location)
@@ -3566,7 +3719,10 @@ export function startBoard(
       .then(([canvas, backCanvas]) => {
         if (generation !== boardGeneration) return;
         if (card.paintSerial !== serial) return;
-        applyCanvasTexture(card.backMat, backCanvas);
+        if (card.backPaintSerial === backSerial) {
+          applyCanvasTexture(card.backMat, backCanvas);
+          if (entry.kind === "character") card.growSheen.setBars(entry.character);
+        }
         if (card.frontPaintSerial === frontSerial) {
           card.frontCanvas = canvas;
           card.openIconHover = false;
@@ -3612,14 +3768,19 @@ export function startBoard(
   let demoWorker: TableCard | null = null;
   if (loc) {
     demoWorker = createTableCard({
-      frontLabel: "MAYA",
+      frontLabel: playerCard()?.cardLabel ?? "MAYA",
       frontBg: "#2a2420",
       frontFg: "#e8d4b0",
       backLabel: "CHARACTER",
       x: GRID_CELL_X,
       z: 0,
     });
-    void paintCatalogOntoCard(demoWorker, "character.maya");
+    const itemId = playerItemId();
+    if (itemId) placeInKit(demoWorker, itemId);
+    void paintCatalogOntoCard(
+      demoWorker,
+      playerCard() ? PLAYER_CHARACTER_ID : "character.maya",
+    );
     if (openingDropActive) {
       demoWorker.group.visible = false;
       demoWorker.contactShade.visible = false;
@@ -4867,6 +5028,10 @@ export function startBoard(
   });
   const seatFlowFx = createSeatFlowFx(scene, cardWidth, cardHeight);
 
+  /** Debug only: multiplies XP, never work speed. */
+  const XP_RATES = [1, 10, 100];
+  let xpRate = 1;
+
   const debugHud = mountDebugHud({
     host: container,
     onSpawn: (cardId) => {
@@ -4883,6 +5048,11 @@ export function startBoard(
     },
     onCycleClockSpeed: () => {
       debugHud.setClockSpeed(simClock.cycleSpeed());
+    },
+    xpRate,
+    onCycleXpRate: () => {
+      xpRate = XP_RATES[(XP_RATES.indexOf(xpRate) + 1) % XP_RATES.length]!;
+      debugHud.setXpRate(xpRate);
     },
     contribFx: contribStyleLabel(contribFx.style()),
     onCycleContribFx: () => {
@@ -5099,6 +5269,192 @@ export function startBoard(
     void paintCatalogOntoCard(card, entry.id);
   }
 
+  /**
+   * Production and engineering each skip people who are busy with the other.
+   * The flag stops the two checks from calling each other forever when both
+   * have a running job. An engineer on a running job stays with that job.
+   */
+  let readingEngineers = false;
+
+  function productionWorkerReady(instanceId: number): boolean {
+    readingEngineers = true;
+    try {
+      return !engineering.busyWorkers().includes(instanceId);
+    } finally {
+      readingEngineers = false;
+    }
+  }
+
+  function characterOnBoard(
+    instanceId: number,
+  ): { card: TableCard; character: CharacterCard } | null {
+    const card = cards.find((entry) => entry.instanceId === instanceId);
+    const entry = card ? catalogEntry(card) : undefined;
+    return card && entry?.kind === "character"
+      ? { card, character: entry.character }
+      : null;
+  }
+
+  function hungerSpeed(instanceId: number): number {
+    const vitals = characterVitals.get(instanceId);
+    return vitals ? workSpeedFactor(vitals.hunger) : 1;
+  }
+
+  /** Contribution of one person: hunger, then the skill the job uses. */
+  function personWorkSpeed(
+    instanceId: number,
+    skillId: CharacterSkillId | null,
+  ): number {
+    const person = skillId ? characterOnBoard(instanceId) : null;
+    const skill =
+      person && skillId ? skillSpeedFactor(person.character, skillId) : 1;
+    return hungerSpeed(instanceId) * skill;
+  }
+
+  const GROWTH_FLUSH_MS = 250;
+  let growthFlushedAt = 0;
+  let tickWork: { id: number; skillId: CharacterSkillId; ms: number }[] = [];
+  /** Work since the last flush, in ms: person → skill → time. */
+  const pendingWork = new Map<number, Map<CharacterSkillId, number>>();
+  const growthBackKey = new Map<number, string>();
+
+  function noteWork(
+    instanceId: number,
+    skillId: CharacterSkillId | null,
+    dtMs: number,
+  ): void {
+    if (!skillId) return;
+    tickWork.push({ id: instanceId, skillId, ms: dtMs });
+  }
+
+  /**
+   * A person between two sites staffs both, but a minute still teaches one
+   * minute. Skill speed stays out of XP, so good workers do not snowball.
+   */
+  function bankTickWork(): void {
+    if (tickWork.length === 0) return;
+    const jobsPer = new Map<number, number>();
+    for (const work of tickWork) {
+      jobsPer.set(work.id, (jobsPer.get(work.id) ?? 0) + 1);
+    }
+    for (const work of tickWork) {
+      const ms = (work.ms * hungerSpeed(work.id)) / jobsPer.get(work.id)!;
+      const skills = pendingWork.get(work.id) ?? new Map();
+      skills.set(work.skillId, (skills.get(work.skillId) ?? 0) + ms);
+      pendingWork.set(work.id, skills);
+    }
+    tickWork = [];
+  }
+
+  /** The neighbor with the most Leadership. Only the best one counts. */
+  function leaderBeside(card: TableCard): TableCard | null {
+    let best: TableCard | null = null;
+    let bestScore = 0;
+    for (const [dx, dz] of WORKER_SEATS) {
+      const top = cellCardsAt(
+        card.stackX + dx * GRID_CELL_X,
+        card.stackZ + dz * GRID_CELL_Z,
+      ).at(-1);
+      const entry = top ? catalogEntry(top) : undefined;
+      if (!top || entry?.kind !== "character") continue;
+      const score = skillScore(entry.character, "leadership");
+      if (score > bestScore) {
+        best = top;
+        bestScore = score;
+      }
+    }
+    return best;
+  }
+
+  function growCharacter(
+    card: TableCard,
+    gains: ReadonlyMap<CharacterSkillId, number>,
+  ): void {
+    const entry = catalogEntry(card);
+    if (entry?.kind !== "character") return;
+    const before = entry.character;
+    let character = before;
+    const ups: GrowthUps = { level: null, groups: [], skills: [] };
+    for (const [skillId, minutes] of gains) {
+      const next = applyWork(character, skillId, minutes);
+      character = next.card;
+      ups.level = next.ups.level ?? ups.level;
+      ups.groups.push(...next.ups.groups);
+      ups.skills.push(...next.ups.skills);
+    }
+    if (character === before) return;
+
+    const vitals = vitalsFor(card);
+    card.catalog = { ...entry, character };
+    const healthGain = characterMaxHealth(character) - characterMaxHealth(before);
+    if (healthGain > 0) {
+      characterVitals.set(card.instanceId, {
+        ...vitals,
+        maxHealth: vitals.maxHealth + healthGain,
+        health: vitals.health + healthGain,
+      });
+    }
+
+    const backKey = [
+      ...Object.values(character.groupProgress ?? {}).map((p) => Math.floor(p * 20)),
+      ...Object.values(character.skillProgress ?? {}).map((p) => Math.floor(p * 20)),
+    ].join(":");
+    const backChanged = growthBackKey.get(card.instanceId) !== backKey;
+    growthBackKey.set(card.instanceId, backKey);
+
+    const ringMoved =
+      character.level !== before.level ||
+      Math.floor(character.xpProgress * 100) !==
+        Math.floor(before.xpProgress * 100);
+    if (character.quality !== before.quality) {
+      void paintCatalogOntoCard(card);
+    } else {
+      if (healthGain > 0) paintCharacterFront(card);
+      else if (ringMoved) paintCharacterXp(card);
+      if (ups.groups.length > 0 || ups.skills.length > 0) {
+        paintCharacterBackOnly(card);
+      } else if (backChanged) {
+        paintCharacterBars(card);
+      }
+    }
+    if (ups.level != null || ups.groups.length > 0 || ups.skills.length > 0) {
+      const box = cardScreenAabb(card);
+      growthFx.show((box.minX + box.maxX) / 2, box.minY, ups);
+    }
+  }
+
+  function tickGrowth(now: number): void {
+    bankTickWork();
+    if (pendingWork.size === 0 || now - growthFlushedAt < GROWTH_FLUSH_MS) return;
+    growthFlushedAt = now;
+    const gains = new Map<
+      number,
+      { card: TableCard; skills: Map<CharacterSkillId, number> }
+    >();
+    const add = (card: TableCard, skillId: CharacterSkillId, minutes: number) => {
+      const gain = gains.get(card.instanceId) ?? { card, skills: new Map() };
+      gain.skills.set(skillId, (gain.skills.get(skillId) ?? 0) + minutes);
+      gains.set(card.instanceId, gain);
+      card.growSheen.mark(skillId, now);
+    };
+    for (const [id, skills] of pendingWork) {
+      const worker = characterOnBoard(id);
+      if (!worker) continue;
+      const leaderCard = leaderBeside(worker.card);
+      const leader = leaderCard ? characterOnBoard(leaderCard.instanceId) : null;
+      const boost = leader ? leadershipXpFactor(leader.character) : 1;
+      for (const [skillId, ms] of skills) {
+        const minutes = (ms / 60_000) * xpRate;
+        add(worker.card, skillId, minutes * boost);
+        if (leader) {
+          add(leader.card, "leadership", minutes * GROWTH.leadershipXpShare);
+        }
+      }
+    }
+    pendingWork.clear();
+    for (const gain of gains.values()) growCharacter(gain.card, gain.skills);
+  }
+
   const production: ProductionSim = createProductionSim({
     pieces: productionPieces,
     stackCap: () => stackCap,
@@ -5108,11 +5464,11 @@ export function startBoard(
       const card = cards.find((entry) => entry.instanceId === instanceId);
       if (card) removeBoardCard(card);
     },
-    workerReady: (instanceId) => !engineering.busyWorkers().includes(instanceId),
-    workerSpeed: (instanceId) => {
-      const vitals = characterVitals.get(instanceId);
-      return vitals ? workSpeedFactor(vitals.hunger) : 1;
-    },
+    workerReady: productionWorkerReady,
+    workerSpeed: (instanceId, location) =>
+      personWorkSpeed(instanceId, locationWorkSkill(location.id)),
+    onWork: (instanceId, location, dtMs) =>
+      noteWork(instanceId, locationWorkSkill(location.id), dtMs),
     seatMode: (instanceId, dx, dz) =>
       productionSeatModeAt(
         productionSeatModes.get(instanceId) ?? defaultProductionSeatModes(),
@@ -5128,10 +5484,8 @@ export function startBoard(
       const card = cards.find((entry) => entry.instanceId === instanceId);
       if (card) removeBoardCard(card);
     },
-    workerSpeed: (instanceId) => {
-      const vitals = characterVitals.get(instanceId);
-      return vitals ? workSpeedFactor(vitals.hunger) : 1;
-    },
+    workerSpeed: (instanceId) => personWorkSpeed(instanceId, "engineering"),
+    onWork: (instanceId, dtMs) => noteWork(instanceId, "engineering", dtMs),
     blueprintFor: (instanceId) => {
       const card = cards.find((entry) => entry.instanceId === instanceId);
       const entry = card ? catalogEntry(card) : undefined;
@@ -5147,7 +5501,8 @@ export function startBoard(
       const entry = card ? catalogEntry(card) : undefined;
       return entry?.kind === "item" ? entry.item.level : 1;
     },
-    locationBusyWorkers: () => production.busyWorkers(),
+    locationBusyWorkers: () =>
+      readingEngineers ? [] : production.busyWorkers(),
     setUsesLeft: (instanceId, usesLeft) => {
       const card = cards.find((entry) => entry.instanceId === instanceId);
       const live = card ? catalogEntry(card) : undefined;
@@ -5468,6 +5823,8 @@ export function startBoard(
     characterFaceKey.delete(character.instanceId);
     characterVitals.delete(character.instanceId);
     characterReloads.delete(character.instanceId);
+    pendingWork.delete(character.instanceId);
+    growthBackKey.delete(character.instanceId);
     kitLoadouts.delete(character.instanceId);
     removeBoardCard(character);
   }
@@ -5583,7 +5940,7 @@ export function startBoard(
     if (entry.character.frameSeries === "character.armor") {
       return isArmorStatic(entry.character.armorHardware)
         ? armorStaticLayout(entry.character.quality).art
-        : armorXpLayout(entry.character.quality).art;
+        : armorXpLayout(entry.character.quality, entry.character.side).art;
     }
     return FRAME_LAYOUT.art;
   }
@@ -5670,31 +6027,210 @@ export function startBoard(
     return hoveredCard;
   }
 
+  /** What a card takes and gives through the seats around it. */
+  type SeatRules = {
+    modeAt: (dx: number, dz: number) => ResourceSeatMode;
+    /** False when no goods pass its seats at all. */
+    goods: boolean;
+    /** Item ids it would take from a seat now. */
+    wants: readonly string[];
+    workerReady: (instanceId: number) => boolean;
+    /** Whether finished goods could land in a cell now. */
+    canLand: (x: number, z: number) => boolean;
+  };
+
+  /** Same landing rule as the production sim: an empty cell, or a stack of a made item with room. */
+  function outputCanLand(location: StarterLocation, x: number, z: number): boolean {
+    if (!cellAllowsDrop(x, z)) return false;
+    const stack = cellCardsAt(x, z);
+    const itemId = stack[0]?.catalogId;
+    if (!itemId) return stack.length === 0;
+    // Its own input parked on a Both seat is not in the way.
+    if (locationInputItemIds(location).includes(itemId)) return true;
+    return stack.length < stackCap && locationCanOutput(location, itemId);
+  }
+
+  /** Null for cards that neighbors cannot contribute to. */
+  function seatRulesFor(card: TableCard): SeatRules | null {
+    const entry = catalogEntry(card);
+    if (entry?.kind === "location") {
+      const hasRecipe = locationHasRecipe(entry.location);
+      const configurable = isSeatConfigLocation(card);
+      if (!hasRecipe && !configurable) return null;
+      return {
+        // Explore sites take no goods. Finds can land on any seat.
+        modeAt: (dx, dz) =>
+          configurable ? productionSeatModeAt(seatModesFor(card), dx, dz) : "output",
+        goods: true,
+        wants: hasRecipe ? locationInputItemIds(entry.location) : [],
+        workerReady: (id) => hasRecipe && productionWorkerReady(id),
+        canLand: (x, z) => !hasRecipe || outputCanLand(entry.location, x, z),
+      };
+    }
+    if (entry?.kind === "blueprint") {
+      const plan = entry.blueprint;
+      if (plan.usesLeft <= 0) return null;
+      const have = blueprintGoodsHave(card.instanceId);
+      return {
+        modeAt: () => "input",
+        goods: plan.goods.length > 0,
+        wants: plan.goods
+          .filter((good) => (have[good.itemId] ?? 0) < good.count)
+          .map((good) => good.itemId),
+        workerReady: (id) => !production.busyWorkers().includes(id),
+        canLand: () => true,
+      };
+    }
+    return null;
+  }
+
+  /** What the cards on one seat would do for the card in the middle now. */
+  function seatContribution(
+    rules: SeatRules,
+    dx: number,
+    dz: number,
+    neighbors: readonly TableCard[],
+  ): { working: boolean; feeding: boolean } {
+    const top = neighbors.at(-1);
+    return {
+      working:
+        (dx === 0 || dz === 0) &&
+        top !== undefined &&
+        catalogEntry(top)?.kind === "character" &&
+        rules.workerReady(top.instanceId),
+      feeding:
+        seatAllowsInput(rules.modeAt(dx, dz)) &&
+        neighbors.some((item) => item.catalogId && rules.wants.includes(item.catalogId)),
+    };
+  }
+
   function collectSeatGapMarks(): SeatGapMark[] {
     const card = seatGapCard();
-    if (!card || !isSeatConfigLocation(card)) return [];
+    if (!card || card.stackIndex !== 0) return [];
     if (isHeld(card) || card.flipActive || cardShowsBack(card)) return [];
-    const modes = seatModesFor(card);
+    const rules = seatRulesFor(card);
+    if (!rules) return [];
     const marks: SeatGapMark[] = [];
     for (const field of PRODUCTION_SEAT_FIELDS) {
-      if (field.center) continue;
+      const worker = field.dx === 0 || field.dz === 0;
+      if (field.center || (!worker && !rules.goods)) continue;
+      const seatX = card.stackX + field.dx * GRID_CELL_X;
+      const seatZ = card.stackZ + field.dz * GRID_CELL_Z;
       marks.push({
         buildingX: card.stackX,
         buildingZ: card.stackZ,
-        seatX: card.stackX + field.dx * GRID_CELL_X,
-        seatZ: card.stackZ + field.dz * GRID_CELL_Z,
+        seatX,
+        seatZ,
+        outBlocked: !rules.canLand(seatX, seatZ),
+        ...seatContribution(rules, field.dx, field.dz, cellCardsAt(seatX, seatZ)),
         dx: field.dx,
         dz: field.dz,
-        worker: field.dx === 0 || field.dz === 0,
-        mode: productionSeatModeAt(modes, field.dx, field.dz),
+        worker,
+        goods: rules.goods,
+        mode: rules.modeAt(field.dx, field.dz),
       });
     }
     return marks;
   }
 
+  type HeldLanding = { cards: TableCard[]; x: number; z: number; joins: boolean };
+
+  /** Where the held cards would land if dropped now. Blocked spots are left out. */
+  function heldLandings(): HeldLanding[] {
+    const lead = heldCards[0];
+    if (!lead) return [];
+    if (isProductionOpen() && pointerOverProductionOpen(lastClientX, lastClientY)) {
+      return [];
+    }
+    if (isCharacterOpen() && pointerOverCharacterOpen(lastClientX, lastClientY)) {
+      return [];
+    }
+    if (groupMove) {
+      return planGroupDrop(heldCards, lead)
+        .filter((move) => move.allowed)
+        .map((move) => ({
+          cards: move.cards,
+          x: move.destX,
+          z: move.destZ,
+          joins: move.joinId !== null,
+        }));
+    }
+    const cell = gridCellAt(lead.group.position.x, lead.group.position.z);
+    if (!cellAllowsDrop(cell.x, cell.z)) return [];
+    const occupied = stackIdOnCell(cell.x, cell.z, lead.stackId);
+    if (occupied !== null && !canJoinStacks(heldCards, occupied)) return [];
+    return [{ cards: heldCards, x: cell.x, z: cell.z, joins: occupied !== null }];
+  }
+
+  /**
+   * Icons to light while cards are held. A held location or blueprint lights one
+   * per neighbor that would work there or feed it from the aimed slot. One on the
+   * mat lights the seat where a held card would do the same.
+   */
+  function collectSeatLitMarks(): SeatLitMark[] {
+    const landings = heldLandings();
+    if (landings.length === 0) return [];
+    const landingAt = (x: number, z: number) =>
+      landings.find((landing) => sameCell(landing.x, landing.z, x, z));
+    const buildings = [
+      ...landings.flatMap(({ cards: [card], x, z, joins }) =>
+        card && !joins ? [{ card, x, z, held: true }] : [],
+      ),
+      ...cards
+        .filter((card) => card.stackIndex === 0 && !isHeld(card) && !card.flipActive)
+        .map((card) => ({ card, x: card.stackX, z: card.stackZ, held: false })),
+    ];
+    return buildings.flatMap(({ card, x, z, held }): SeatLitMark[] => {
+      if (cardShowsBack(card)) return [];
+      const rules = seatRulesFor(card);
+      if (!rules) return [];
+      const at = card.group.position;
+      return PRODUCTION_SEAT_FIELDS.flatMap((field): SeatLitMark[] => {
+        if (field.center) return [];
+        const seatX = x + field.dx * GRID_CELL_X;
+        const seatZ = z + field.dz * GRID_CELL_Z;
+        const landing = landingAt(seatX, seatZ);
+        // On the mat, only the seat a held card is aimed at lights up.
+        if (!held && !landing) return [];
+        const neighbors = held
+          ? [...cellCardsAt(seatX, seatZ), ...(landing?.cards ?? [])]
+          : landing!.cards;
+        const { working, feeding } = seatContribution(
+          rules,
+          field.dx,
+          field.dz,
+          neighbors,
+        );
+        const kind = working ? "worker" : feeding ? "goods" : null;
+        if (!kind) return [];
+        return [
+          {
+            key: `${card.instanceId}:${x},${z}:${field.id}`,
+            held,
+            kind,
+            buildingX: at.x,
+            buildingZ: at.z,
+            cardY: at.y,
+            seatX: at.x + field.dx * GRID_CELL_X,
+            seatZ: at.z + field.dz * GRID_CELL_Z,
+            dx: field.dx,
+            dz: field.dz,
+            worker: field.dx === 0 || field.dz === 0,
+            goods: rules.goods,
+            outBlocked: false,
+            working,
+            feeding,
+            mode: rules.modeAt(field.dx, field.dz),
+          },
+        ];
+      });
+    });
+  }
+
   function syncSeatFlowFx(now: number): void {
     seatFlowFx.sync({
       marks: collectSeatGapMarks(),
+      lit: collectSeatLitMarks(),
       nowMs: now,
       paused: simClock.isPaused(),
       visible: !openingDropActive,
@@ -5972,6 +6508,7 @@ export function startBoard(
         if (!simClock.isPaused()) {
           production.tick(dt);
           engineering.tick(dt);
+          tickGrowth(now);
           tickHunger(dt);
           tickReloads(dt);
         } else {
@@ -5988,6 +6525,7 @@ export function startBoard(
         syncContribFx(now);
         syncSeatFlowFx(now);
       }
+      for (const card of cards) card.growSheen.tick(now);
       renderer.render(scene, camera);
       debugHud.tick(now);
     } catch (error) {
@@ -6020,6 +6558,7 @@ export function startBoard(
     debugCardLevel,
     contribFx,
     goodsPulseFx,
+    growthFx,
     seatFlowFx,
     onDebugLevelPointerDown,
     cancelPendingStackFlip,
@@ -6047,6 +6586,7 @@ export function stopBoard(): void {
   active.debugCardLevel.unmount();
   active.contribFx.unmount();
   active.goodsPulseFx.dispose();
+  active.growthFx.unmount();
   active.seatFlowFx.unmount();
   active.renderer.domElement.removeEventListener(
     "pointerdown",

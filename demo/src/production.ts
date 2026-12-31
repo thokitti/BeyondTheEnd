@@ -33,6 +33,11 @@ const RESOURCE_DELTAS: ReadonlyArray<readonly [number, number]> = [
   [-1, -1],
 ];
 
+/** What a "random item" output can turn into. */
+const RANDOM_ITEM_POOL = ALL_ITEM_CARDS.filter(
+  (item) => !item.id.startsWith("item.ammo."),
+);
+
 const BULK_BY_ICON: Partial<Record<ResourceIconId, string>> = {
   food: "item.bulk.food",
   fabric: "item.bulk.fabric",
@@ -43,6 +48,20 @@ const BULK_BY_ICON: Partial<Record<ResourceIconId, string>> = {
   plank: "item.bulk.plank",
   meat: "item.bulk.meat",
 };
+
+/** Item ids a location takes from its input seats. */
+export function locationInputItemIds(location: StarterLocation): string[] {
+  return location.inputs.flatMap((input) => BULK_BY_ICON[input.icon] ?? []);
+}
+
+/** True when a cycle of this location can make the item. */
+export function locationCanOutput(location: StarterLocation, itemId: string): boolean {
+  return [...location.always, ...location.chances].some((made) =>
+    made.icon === "item"
+      ? RANDOM_ITEM_POOL.some((item) => item.id === itemId)
+      : BULK_BY_ICON[made.icon] === itemId,
+  );
+}
 
 export type SeatKind = "worker" | "resource";
 
@@ -86,7 +105,10 @@ export type ProductionWorld = {
   ) => void;
   removePiece: (instanceId: number) => void;
   workerReady?: (instanceId: number) => boolean;
-  workerSpeed?: (instanceId: number) => number;
+  /** Full speed of this person at this location: hunger, skill, and so on. */
+  workerSpeed?: (instanceId: number, location: StarterLocation) => number;
+  /** Called for every person who put work in this tick. */
+  onWork?: (instanceId: number, location: StarterLocation, dtMs: number) => void;
   seatMode?: (instanceId: number, dx: number, dz: number) => ResourceSeatMode;
 };
 
@@ -170,9 +192,9 @@ export function createProductionSim(world: ProductionWorld): ProductionSim {
     return world.workerReady ? world.workerReady(instanceId) : true;
   }
 
-  function workerSpeed(instanceId: number): number {
-    const speed = world.workerSpeed ? world.workerSpeed(instanceId) : 1;
-    return Math.max(0.25, Math.min(1, speed));
+  function workerSpeed(instanceId: number, location: BoardPiece): number {
+    if (!world.workerSpeed || !location.location) return 1;
+    return Math.max(0.25, world.workerSpeed(instanceId, location.location));
   }
 
   function staffWorkers(location: BoardPiece, pieces: BoardPiece[]): BoardPiece[] {
@@ -193,7 +215,7 @@ export function createProductionSim(world: ProductionWorld): ProductionSim {
 
   function contributionFor(location: BoardPiece, pieces: BoardPiece[]): number {
     return staffWorkers(location, pieces).reduce(
-      (sum, worker) => sum + workerSpeed(worker.instanceId),
+      (sum, worker) => sum + workerSpeed(worker.instanceId, location),
       0,
     );
   }
@@ -482,6 +504,11 @@ export function createProductionSim(world: ProductionWorld): ProductionSim {
         const contribution = contributionFor(location, world.pieces());
         if (dtMs > 0 && contribution > 0) {
           job.effortDoneMs += contribution * dtMs;
+          if (location.location) {
+            for (const worker of staffWorkers(location, world.pieces())) {
+              world.onWork?.(worker.instanceId, location.location, dtMs);
+            }
+          }
         }
         if (job.effortDoneMs < job.effortCostMs) continue;
 
@@ -571,7 +598,6 @@ export function createProductionSim(world: ProductionWorld): ProductionSim {
 }
 
 function randomItemId(): string {
-  const pool = ALL_ITEM_CARDS.filter((item) => !item.id.startsWith("item.ammo."));
-  const pick = pool[Math.floor(Math.random() * pool.length)];
+  const pick = RANDOM_ITEM_POOL[Math.floor(Math.random() * RANDOM_ITEM_POOL.length)];
   return pick?.id ?? "item.bulk.food";
 }

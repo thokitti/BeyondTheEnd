@@ -445,7 +445,7 @@ export const PRODUCTION_LOCATIONS: StarterLocation[] = [
   },
 ];
 
-/** All Location faces for Cards gallery / art preload. */
+/** All Location faces for the Library / art preload. */
 export const ALL_LOCATIONS: StarterLocation[] = [
   ...EXTERNAL_LOCATIONS,
   ...PRODUCTION_LOCATIONS,

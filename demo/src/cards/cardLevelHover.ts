@@ -131,6 +131,7 @@ export function characterLevelTooltip(
     "Type: Character",
     `Quality: ${qualityName(card.quality)}`,
     `XP: ${xp}%`,
+    `Can equip: level ${card.level} and below`,
     `Health: ${formatCharacterHealth(health)} / ${formatCharacterHealth(maxHealth)}`,
     `Armor: ${characterArmorTotal(kit)}`,
     ...stats
@@ -192,7 +193,7 @@ function characterLevelWell(card: CharacterCard): {
       const well = armorStaticWell(card.quality);
       return { cx: well.cx, cy: well.cy, r: WELL_HIT_R };
     }
-    const well = armorXpWell(card.quality);
+    const well = armorXpWell(card.quality, card.side);
     return { cx: well.cx, cy: well.cy, r: CHAR_XP_HIT_R };
   }
   if (card.quality === "crude") {

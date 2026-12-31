@@ -16,6 +16,7 @@ import {
 } from "./characterData";
 import {
   ALL_ITEM_CARDS,
+  KEEPSAKE_CARDS,
   MELEE_WEAPON_LEVEL_RANGES,
   TRAVELING_BACKPACK_CARD,
   WORK_PACK_CARD,
@@ -35,6 +36,7 @@ import {
   type StarterLocation,
 } from "./locationData";
 import { TEMPLATE_CARDS, type TemplateCard } from "./templateData";
+import { PLAYER_CHARACTER_ID, playerCard } from "./playerCharacter";
 
 export type CardLevelRange = {
   min: number;
@@ -132,7 +134,9 @@ export const CATALOG_CARDS: CatalogCard[] = [
     (item): CatalogCard => ({
       id: item.id,
       name: item.name,
-      group: item.id.startsWith("item.bulk.")
+      group: KEEPSAKE_CARDS.includes(item)
+        ? "Items — Carried from before"
+        : item.id.startsWith("item.bulk.")
         ? "Items — Bulk"
         : item.id.startsWith("item.helmet.")
           ? "Items — Helmet"
@@ -150,6 +154,12 @@ export const CATALOG_CARDS: CatalogCard[] = [
 ];
 
 export function catalogCardById(id: string): CatalogCard | undefined {
+  if (id === PLAYER_CHARACTER_ID) {
+    const character = playerCard();
+    return character
+      ? { id, name: character.name, group: "Characters", kind: "character", character }
+      : undefined;
+  }
   return CATALOG_CARDS.find((card) => card.id === id);
 }
 
@@ -205,6 +215,8 @@ export function cloneCatalogCard(entry: CatalogCard): CatalogCard {
           frontSkills: { ...entry.character.frontSkills },
           groups: { ...entry.character.groups },
           skills: { ...entry.character.skills },
+          groupProgress: { ...entry.character.groupProgress },
+          skillProgress: { ...entry.character.skillProgress },
         },
         entry.character.level,
       ),

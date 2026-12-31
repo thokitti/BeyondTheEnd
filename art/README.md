@@ -24,6 +24,24 @@ Approved art is the source of truth for style. The game **assembles** cards at r
 
 Scripts + API wiring come later; credentials stay in `secrets/sogni.env`.
 
+## What we have learned about the models
+
+Checked in December 2026.
+
+| Model | Cost | Good for | Weak at |
+|-------|------|----------|---------|
+| `flux-3-klein` | Unlimited | **Frames and hard surfaces.** Slim shapes, believable materials | Makes rails thicker in edits |
+| `krea-2-turbo` | Unlimited | **Portraits and scenes** in our painted style | Frames. Ignores small parts such as the XP ring |
+| `qwen-2512-lightning` | Unlimited | Wild ideas, strong glow | Bulky, adds parts nobody asked for |
+| `z-turbo` | Unlimited | Clean, quick layouts | Plain |
+| `gpt-image-2.6-sunburst` edit, 768×1024 | About 12–37 Sparks each | Careful repaints of an existing picture | Costs Sparks, needs approval |
+
+- **Check which model really ran.** Sogni accepts an unknown model name and quietly uses another one. `qwen-image-edit-2511` ran as Flux. Read `selectedModel` in the finished workflow.
+- **At most 10 workflows at a time.** The eleventh is refused with error 409.
+- **Portraits: put the expression first.** At the end of the prompt it is ignored, and everyone gets the same blank stare. Leave out words like "grim".
+- **Wide portraits:** 1344×720, with empty space above the head or hat.
+- **Look for emblems and lookalikes:** no red cross, no flags, no film masks.
+
 ## App identity (do not rotate)
 
 Sogni rate-limits / can lock accounts that mint **new app IDs** every call (SDK `appId` daily new-ID cap → `4061`). OpenRouter-style clients have the same class of problem if `X-Title` / referer changes every request.

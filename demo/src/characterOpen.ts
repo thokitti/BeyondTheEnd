@@ -4,6 +4,7 @@ import {
   armorBackField,
   armorBackFrameSrc,
   armorBackPaperSrc,
+  type CharacterSide,
 } from "./armorFrame";
 import {
   FRAME_FACE,
@@ -90,6 +91,7 @@ let handles: CharacterOpenHandles | null = null;
 let openCharacterId: number | null = null;
 let openQuality: CardQuality = "good";
 let openFrameSeries: "character.armor" | undefined;
+let openSide: CharacterSide | undefined;
 let panelLeft: number | null = null;
 let panelTop: number | null = null;
 let drag:
@@ -121,7 +123,7 @@ function loadImage(src: string): Promise<HTMLImageElement> {
 
 function kitChrome(): KitChrome {
   if (openFrameSeries === "character.armor") {
-    const field = armorBackField(openQuality);
+    const field = armorBackField(openQuality, openSide);
     const rail = {
       left: field.left,
       right: FRAME_FACE.width - field.right,
@@ -129,8 +131,8 @@ function kitChrome(): KitChrome {
       bottom: FRAME_FACE.height - field.bottom,
     };
     return {
-      frameSrc: armorBackFrameSrc(openQuality),
-      paperSrc: armorBackPaperSrc(openQuality),
+      frameSrc: armorBackFrameSrc(openQuality, openSide),
+      paperSrc: armorBackPaperSrc(openQuality, openSide),
       corner: Math.max(
         FRAME_CORNER,
         rail.left,
@@ -752,12 +754,14 @@ export function showCharacterOpen(
   slots: CharacterOpenSlotView[],
   quality: CardQuality = "good",
   frameSeries?: "character.armor",
+  side?: CharacterSide,
 ): void {
   const overlay = ensureRoot();
   const switched = openCharacterId !== characterInstanceId;
   openCharacterId = characterInstanceId;
   openQuality = quality;
   openFrameSeries = frameSeries;
+  openSide = side;
   if (switched) {
     panelLeft = null;
     panelTop = null;

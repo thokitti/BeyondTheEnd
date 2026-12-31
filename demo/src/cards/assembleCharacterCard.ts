@@ -1,7 +1,7 @@
 import {
-  characterSkillBreakdown,
   type CharacterCard,
 } from "../characterData";
+import { characterSkillTip } from "../growth";
 import { FRAME_FACE } from "../cardFrame";
 import {
   characterBackSkillAtFace,
@@ -70,7 +70,7 @@ function bindBackSkillTips(
     const x = ((event.clientX - rect.left) / rect.width) * FRAME_FACE.width;
     const y = ((event.clientY - rect.top) / rect.height) * FRAME_FACE.height;
     const hit = characterBackSkillAtFace(x, y, card);
-    const tip = hit ? characterSkillBreakdown(card, hit.skillId) : null;
+    const tip = hit ? characterSkillTip(card, hit.skillId) : null;
     if (!tip) {
       hideCardTooltip();
       return;

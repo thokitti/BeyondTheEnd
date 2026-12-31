@@ -72,7 +72,7 @@ A character who starts a colony day at hunger **0** reaches **24** by the end of
 
 A Food meal has food value **20**. Eating at hunger **25** drops that person to hunger **5**.
 
-Demo HP for scale: Maya and Rhee are **75 HP**, Jonah is **62.5 HP**. After hunger reaches **100**, **−5 HP** per hour kills Maya in **15** colony hours if nothing restores HP.
+Demo HP for scale: a level 1 character with no extra points in Health has **50 HP**. After hunger reaches **100**, **−5 HP** per hour kills them in **10** colony hours if nothing restores HP.
 
 ---
 

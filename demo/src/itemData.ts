@@ -753,7 +753,54 @@ export const AMMO_CARDS: ItemCard[] = AMMO_DEFS.map((ammo) =>
   ammoCard(ammo.slug, ammo.name, ammo.cardLabel, ammo.count),
 );
 
+/** The one thing a built character carried from before. Basic gear with a small bonus. */
+export const HIKING_PACK_ID = "item.backpack.hiking-pack";
+export const HIKING_PACK_RATIONS = 1;
+
+export const KEEPSAKE_CARDS: ItemCard[] = [
+  {
+    id: "item.keepsake.fathers-wrench",
+    name: "Father's Wrench",
+    cardLabel: "FATHER'S WRENCH",
+    ...itemFrameFields(1),
+    slotLabel: "Tool",
+    level: 1,
+    plateSrc: "/art/plates/plate-fathers-wrench-v1.webp",
+  },
+  {
+    ...weaponCard(
+      "brothers-club",
+      "Brother's Club",
+      "BROTHER'S CLUB",
+      "Melee",
+      "/art/plates/plate-brothers-club-v1.webp",
+      1,
+      { time: 2 },
+    ),
+    modifier: 3,
+  },
+  {
+    id: HIKING_PACK_ID,
+    name: "Hiking Pack",
+    cardLabel: "HIKING PACK",
+    ...itemFrameFields(1),
+    slotLabel: `Backpack · +${HIKING_PACK_RATIONS} Ration`,
+    level: 1,
+    plateSrc: "/art/plates/plate-hiking-pack-v1.webp",
+  },
+  {
+    id: "item.keepsake.first-aid-tin",
+    name: "Mother's First Aid Tin",
+    cardLabel: "FIRST AID TIN",
+    ...itemFrameFields(1),
+    slotLabel: "Medkit",
+    level: 1,
+    plateSrc: "/art/plates/plate-first-aid-tin-v1.webp",
+  },
+];
+
 export const ALL_ITEM_CARDS: ItemCard[] = [
+  ...KEEPSAKE_CARDS,
   ...MELEE_WEAPON_CARDS,
   ...RANGED_WEAPON_CARDS,
   ...BULK_ITEM_CARDS,

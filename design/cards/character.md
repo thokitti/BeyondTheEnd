@@ -17,11 +17,11 @@ Characters are the **staffing currency** for production: a Location runs when a 
 
 **Cards in cards:** open a character to see gear slots. An equipped [Item](item.md) sits in that person’s matching slot. Unequipped Items can stay on the mat, in hand, or in a haul stack — [item.md](item.md). A held Item can also drop onto a closed character and equip into the matching empty slot: the Item flies into the character. Dropping onto the open inventory plane equips the same way, and the Item drops into the matching slot. Hold a kit Item over a character whose matching slot is already filled to compare the two cards’ stats. The equipped card is marked (equipped). A missing stat compares as 0 and is colored from that. Dropping onto that filled slot swaps the Items: the Item that was inside slides straight out to the held Item’s start position, and once it is clear of the character or the open slot the held Item drops in. Same-caliber ammo is the exception: if the Ammo slot already holds 1 or 2 packs of that caliber, the drop stacks instead of swapping, up to **3** packs. **Field** and **Pasture** also open and hold up to **9** nested production cards — [location.md](location.md#nested). Other people stay flat on the mat.
 
-Frame: shared mat master, Character olive body, portrait window, name on top. Status mark (Leader / wanderer / …) can sit on that band later. Quality uses the same five steps as every other play card — [production.md](../production.md#progression--quality), [gui.md](../gui.md#card-chrome-shared). Live character frames follow character level. Working bands on the **1–60** ladder: **1–12** Crude, **13–24** Plain, **25–36** Good, **37–48** Superior, **49–60** Pristine. The Iron Man quality-ladder gallery faces keep a fixed tier so every frame can still be judged.
+Frame: by side and tier ([frames.md](../frames.md#character-sides)); our own people use Friend, portrait window, name on top. The portrait window is wide (about 1.86:1), so portraits are shot for it: **1344×720**, head and shoulders, face centered, a little air above the hair, and a dark blurred background that hints at who they are. Status mark (Leader / wanderer / …) can sit on that band later. Quality uses the same five steps as every other play card — [production.md](../production.md#progression--quality), [gui.md](../gui.md#card-chrome-shared). Live character frames follow character level. Working bands on the **1–60** ladder: **1–12** Crude, **13–24** Plain, **25–36** Good, **37–48** Superior, **49–60** Pristine. The Iron Man quality-ladder gallery faces keep a fixed tier so every frame can still be judged.
 
-Each character has a **level**. The face shows the metal level marker in the top-right corner, overlaying the frame and brushing the card edges. The metal housing wraps a cyan XP ring. The ring fills clockwise from the top as XP moves toward the next level. XP curve stays TBD. Demo faces use a working fill so the ring can be read. The four spawnable test characters pick frame quality from their authored levels. The kit-open mark is a larger 3×3 dot grid on the top-right of the portrait window. Each dot is one kit slot in the same order as the open plane: white when that slot is empty, blue halo when it is filled.
+Each character has a **level**. The face shows the metal level marker in the top-right corner, overlaying the frame and brushing the card edges. The metal housing wraps a cyan XP ring. The ring fills clockwise from the top as XP moves toward the next level. XP comes from work, and the curve is a working one — [skills.md](../skills.md). The four spawnable test characters pick frame quality from their authored levels. The kit-open mark is a larger 3×3 dot grid on the top-right of the portrait window. Each dot is one kit slot in the same order as the open plane: white when that slot is empty, blue halo when it is filled.
 
-The lower parchment is two rows of weapon-style stats: icon above, number below. Top row: **Health** and **Armor**. Bottom row: **Melee damage**, **Ranged damage**, and **Ranged ammo** while a ranged weapon is equipped. Health is `(Brawns + Health) × 12.5`. Armor is the sum of armor on every equipped item. Melee and ranged damage come from the equipped weapon in that slot, or 0 when the slot is empty. Ranged ammo shows the gun’s loaded shots as `loaded/capacity`, then the remaining rounds of packs that gun can fire, in parentheses. Packs of another caliber do not count. An empty loaded count or empty pack reserve paints that **0** in red.
+The lower parchment is two rows of weapon-style stats: icon above, number below. Top row: **Health** and **Armor**. Bottom row: **Melee damage**, **Ranged damage**, and **Ranged ammo** while a ranged weapon is equipped. Health is `40 + (Brawns + Health) × 5`. Armor is the sum of armor on every equipped item. Melee and ranged damage come from the equipped weapon in that slot, or 0 when the slot is empty. Ranged ammo shows the gun’s loaded shots as `loaded/capacity`, then the remaining rounds of packs that gun can fire, in parentheses. Packs of another caliber do not count. An empty loaded count or empty pack reserve paints that **0** in red.
 
 ---
 
@@ -31,8 +31,8 @@ The lower parchment is two rows of weapon-style stats: icon above, number below.
   1.1 Character  
   1.2 Leader (tag)  
 2. Parameters *(every character)*  
-  2.1 Conflict (3)  
-  2.2 Work skills *(names under revision)*  
+  2.1 Skills  
+  2.2 Growth  
 3. Vitals & combat output *(not parameters)*  
   3.1 HP  
   3.2 Damage  
@@ -80,31 +80,27 @@ The lower parchment is two rows of weapon-style stats: icon above, number below.
 
 ## 2. Parameters
 
-Stable ratings on every character — **not** HP/damage. Small ranges (tune later). Soft bonuses for Locations first; hard gates only if a recipe truly needs a specialist.
+Ratings on every character — **not** HP/damage. They grow from use and have no cap. Skill gives soft bonuses. Decisions and open questions live in [skills.md](../skills.md).
 
 UI: compact on chrome or open-character panel — [gui.md](../gui.md).
 
-### 2.1 Conflict (3)
+### 2.1 Skills
 
-| Param | Linked to |
-|-------|-----------|
-| **Melee** | Close fight; melee weapons |
-| **Ranged** | Shoot; firearms / thrown |
-| **Defence** | Mitigate hits (with armor gear) |
+Six groups with three skills each. **Score = group + skill.**
 
-### 2.2 Work skills *(under revision)*
+| Brawns | Reflexes | Survival | Crafting | Brains | Social |
+|--------|----------|----------|----------|--------|--------|
+| Labor | Movement | Farming | Smithing | Engineering | Leadership |
+| Melee | Driving | Animals | Repair | Medicine | Diplomacy |
+| Health | Shooting | Scavenging | Tailoring | Electronics | Trading |
 
-Farming / Crafting / Labor all read as manual labor. The work set is being reworked. **Names are not locked.**
+**Engineering** finishes blueprints. It is both a **verb** and a **skill**. **Research** is out. What each skill covers: [skills.md](../skills.md#skill-list).
 
-Working lean: **Farming**, **Labor**, and **Engineering**.
+**Defence** was a parameter of its own. Working lean: armor and Movement cover it. Older text that says **Ranged** as a parameter means **Shooting**.
 
-| Skill | Linked to |
-|-------|-----------|
-| **Engineering** | Finish blueprints; technical work. This is both a **verb** and a **skill**. |
-| **Farming** | Field, Pasture, and food sites *(name still open)* |
-| **Labor** | Mine, haul, cart / storage, general staffing *(name still open)* |
+### 2.2 Growth
 
-**Research** is out. Capacity stays on the **leader** tag.
+Work feeds three separate tracks: the skill used, its group, and the character level. Each has its own next goal, and there are no points to hand out — [skills.md](../skills.md#growth). The back of the card shows a progress bar behind every skill and group name, filling from left to right.
 
 ---
 
@@ -115,7 +111,7 @@ Outside the named parameters.
 ### 3.1 HP
 
 - Current / max pool. Wounded / downed thresholds drive staffing and lose checks.
-- Max HP is `(Brawns + Health) × 12.5`. The closed face prints that pool as **Health**.
+- Max HP is `40 + (Brawns + Health) × 5`, so everyone has a solid base and points add a little. The closed face prints that pool as **Health**.
 - Not a “build” param like Melee; it changes in play.
 - Optional later: max HP nudged by traits or gear — not required for MVP.
 - Healing cards restore HP by **heal value** after **apply time** — [item.md](item.md#11-healing). Rest recovery stays the current wounded rule until a later call joins the two.
@@ -141,6 +137,8 @@ Outside the named parameters.
 ## 4. Loadout slots
 
 Open the character → nine [Item](item.md) slots, 3×3. Empty slots are normal (scarcity). An Item enters a slot when equipped. Dropping a held Item onto the closed character equips it into the matching empty slot: the Item flies into the character. Dropping a held Item onto the open inventory plane equips it into the matching slot: the Item drops into that slot. Hold a kit Item over a character whose matching slot is already filled to compare the two cards’ stats. The equipped card is marked (equipped). A missing stat compares as 0 and is colored from that. Dropping onto that filled slot swaps the Items: the Item that was inside slides straight out to the held Item’s start position, and once it is clear of the character or the open slot the held Item drops in. Same-caliber ammo stacks in the Ammo slot instead of swapping, up to **3** packs. The closed-mat cue is the 3×3 kit-open mark on the portrait: white for an empty slot, blue halo for a filled one. Slot rules live here. Matching Item cards live in [item.md](item.md).
+
+**Gear limit:** a person can equip items of their own level or lower. A held Item above that is refused, and a tooltip names the level it needs.
 
 | | | |
 |--|--|--|
@@ -192,8 +190,7 @@ Holds ammunition packs for the equipped ranged weapon. The slot stacks up to **3
 
 ### Open
 
-- Final work-skill names beside Engineering.
-- Numeric ranges for params; soft bonus formulas per Location.
+- Skill, growth, and level questions: [skills.md](../skills.md).
 - How many characters at start; new arrivals → **hand then place** (working lean) — [gameplay.md](../gameplay.md#hand--staging-working).
 - Exact damage formula (Item value × param × quality); ranged reach in fields (lean: multiple fields, not automatically the whole mat).
 - Hunger drain rate.

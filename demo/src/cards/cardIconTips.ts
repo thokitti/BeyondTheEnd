@@ -3,6 +3,8 @@
 import type { BlueprintGoods } from "../blueprintData";
 import type { CharacterCard } from "../characterData";
 import {
+  HEALTH_BASE,
+  HEALTH_PER_POINT,
   characterAmmoReserve,
   characterArmorTotal,
   characterMaxHealth,
@@ -126,7 +128,7 @@ function healthLines(
   maxHealth: number,
 ): string[] {
   const lines = [
-    `Max: (Brawns ${card.groups.brawns} + Health ${card.skills.health}) × 12.5 = ${formatCharacterHealth(characterMaxHealth(card))}`,
+    `Max: ${HEALTH_BASE} + (Brawns ${card.groups.brawns} + Health ${card.skills.health}) × ${HEALTH_PER_POINT} = ${formatCharacterHealth(characterMaxHealth(card))}`,
   ];
   if (health < maxHealth) {
     lines.push(

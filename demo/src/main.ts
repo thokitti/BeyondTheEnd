@@ -6,7 +6,14 @@ import {
   whenBoardOpeningReady,
 } from "./board";
 import { startCardGallery, stopCardGallery } from "./cardGallery";
+import {
+  startCharacterBuilder,
+  stopCharacterBuilder,
+  type BuilderLook,
+} from "./characterBuilder";
+import type { StoryAnswers } from "./characterStory";
 import { startIntro, stopIntro } from "./intro";
+import { setPlayer } from "./playerCharacter";
 import {
   startLocationPick,
   stopLocationPick,
@@ -83,6 +90,7 @@ function finishOpening(): void {
 function returnToMenu(): void {
   stopBoard();
   stopIntro();
+  stopCharacterBuilder();
   stopLocationPick();
   stopCardGallery();
   hideCardZoom();
@@ -134,14 +142,32 @@ function startNewGame(): void {
   resetGameHost();
   chosenLocation = undefined;
 
-  if (loadSettings().skipIntro) {
-    startLocationThenBoard();
-    return;
-  }
-
+  setPlayer(null);
   setUiScreen({ name: "menu" });
+  askStory(!loadSettings().skipIntro, null, null);
+}
+
+/** Story and questions, then the finished character, then the first site. */
+function askStory(
+  withStory: boolean,
+  before: StoryAnswers | null,
+  look: BuilderLook | null,
+): void {
   startIntro({
-    onComplete: () => startLocationThenBoard(),
+    withStory,
+    before,
+    onComplete: (story) => {
+      startCharacterBuilder({
+        story,
+        look,
+        onDone: (choices) => {
+          setPlayer(choices);
+          startLocationThenBoard();
+        },
+        onChangeAnswers: (kept) => askStory(false, story, kept),
+        onAbort: () => returnToMenu(),
+      });
+    },
     onAbort: () => returnToMenu(),
   });
 }

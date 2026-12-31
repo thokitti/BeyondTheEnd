@@ -47,7 +47,10 @@ export type EngineeringWorld = {
   pieces: () => BoardPiece[];
   cellAllows: (x: number, z: number) => boolean;
   removePiece: (instanceId: number) => void;
+  /** Full speed of this engineer: hunger, skill, and so on. */
   workerSpeed?: (instanceId: number) => number;
+  /** Called for every person who put work in this tick. */
+  onWork?: (instanceId: number, dtMs: number) => void;
   blueprintFor: (instanceId: number) => BlueprintCard | null;
   characterLevel: (instanceId: number) => number;
   itemLevel: (instanceId: number) => number;
@@ -137,7 +140,7 @@ export function createEngineeringSim(world: EngineeringWorld): EngineeringSim {
 
   function workerSpeed(instanceId: number): number {
     const speed = world.workerSpeed ? world.workerSpeed(instanceId) : 1;
-    return Math.max(0.25, Math.min(1, speed));
+    return Math.max(0.25, speed);
   }
 
   function locationBusy(): Set<number> {
@@ -242,6 +245,7 @@ export function createEngineeringSim(world: EngineeringWorld): EngineeringSim {
       share.effort += speed * dtMs;
       share.level = world.characterLevel(worker.instanceId);
       job.people.set(worker.instanceId, share);
+      world.onWork?.(worker.instanceId, dtMs);
     }
   }
 

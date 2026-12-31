@@ -89,3 +89,15 @@ Runtime copies (+ keyed frame / cut icons) live under `demo/public/art/` and are
 
 **App source for Sogni:** always `beyond-the-end-art-pipe`.  
 **Billing:** Unlimited / `subscription` when possible.
+
+## Character sides, faces, and intro (December 2026)
+
+| File | Notes |
+|------|--------|
+| `character-sides/*.webp`, `cuts.json` | Paintings behind the Enemy, Friend, and Neutral frames. Built by `_tools/build_character_sides.mjs`. |
+| `portrait-{id}-wide-v*.png` | Wide portrait masters, 1344×720. Tags are in [`design/faces.md`](../../design/faces.md). |
+| `enemy-{group}-{name}-v1.png` | Enemy portrait masters. |
+| `intro-q*.png` | Pictures for the story questions. |
+| `plate-brothers-club`, `-fathers-wrench`, `-first-aid-tin`, `-hiking-pack` | The items a player can bring. |
+
+Only the version in use belongs here. Replaced versions go back to `art/work/`.

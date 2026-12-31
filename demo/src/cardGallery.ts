@@ -1,3 +1,4 @@
+import { CHARACTER_SIDES, type CharacterSide } from "./armorFrame";
 import { assembleBlueprintCard } from "./cards/assembleBlueprintCard";
 import {
   assembleCharacterBack,
@@ -22,6 +23,7 @@ import {
 } from "./cardLibrary";
 import {
   ARMOR_CHARACTER_CARDS,
+  SIDE_CHARACTER_CARDS,
   ARMOR_STATIC_CARDS,
   CHARACTER_CARDS,
   type CharacterCard,
@@ -43,6 +45,7 @@ import {
   type StarterLocation,
 } from "./locationData";
 import { templatesForSeries, type TemplateCard } from "./templateData";
+import { addFaceSection } from "./faceGallery";
 import { hideCardTooltip } from "./cards/tooltip";
 import { bindDomCardInspect } from "./cardZoom";
 import { formatBindCode, getBinding } from "./keybinds";
@@ -72,6 +75,7 @@ let galleryXpFill = 0.62;
 const GALLERY_XP_CARDS: CharacterCard[] = [
   ...CHARACTER_CARDS,
   ...ARMOR_CHARACTER_CARDS,
+  ...SIDE_CHARACTER_CARDS,
 ];
 
 function galleryXpCardById(id: string): CharacterCard | undefined {
@@ -87,6 +91,14 @@ function applyGalleryXpFill(progress: number): void {
 
 const TREE: TreeNode[] = [
   {
+    id: "faces",
+    label: "Faces",
+    children: [
+      { id: "faces.people", label: "People" },
+      { id: "faces.enemies", label: "Enemies" },
+    ],
+  },
+  {
     id: "components",
     label: "Components",
     children: [
@@ -99,10 +111,16 @@ const TREE: TreeNode[] = [
   {
     id: "templates",
     label: "Templates",
-    children: TEMPLATE_SERIES.map((series) => ({
-      id: `templates.${series.id}`,
-      label: series.name,
-    })),
+    children: [
+      ...CHARACTER_SIDES.map((side) => ({
+        id: `templates.side.${side.id}`,
+        label: `Character — ${side.label}`,
+      })),
+      ...TEMPLATE_SERIES.map((series) => ({
+        id: `templates.${series.id}`,
+        label: series.name,
+      })),
+    ],
   },
   {
     id: "cards",
@@ -358,6 +376,25 @@ function addIronManSeriesLanes(stage: HTMLElement, title: string): void {
   );
 }
 
+function addSideLanes(stage: HTMLElement, side: CharacterSide, title: string): void {
+  const cards = SIDE_CHARACTER_CARDS.filter((card) => card.side === side);
+  stage.appendChild(
+    makeLane(`${title} — front`, (row) => {
+      for (const card of cards) {
+        card.xpProgress = galleryXpFill;
+        row.appendChild(makeSlot(assembleCharacterCard(card), card.id));
+      }
+    }),
+  );
+  stage.appendChild(
+    makeLane(`${title} — back`, (row) => {
+      for (const card of cards) {
+        row.appendChild(makeSlot(assembleCharacterBack(card), `${card.id}.back`));
+      }
+    }),
+  );
+}
+
 function repaintDrawnXpCards(stage: HTMLElement): void {
   for (const face of stage.querySelectorAll<HTMLElement>(
     '[data-character-id][data-face="front"]',
@@ -446,6 +483,10 @@ function populateStage(stage: HTMLElement, selected: string): void {
     showLibrary || selected === "templates" || selected.startsWith("templates.");
   const showCards = showLibrary || selected === "cards" || selected.startsWith("cards.");
 
+  if (selected === "faces") addFaceSection(stage, "all");
+  if (selected === "faces.people") addFaceSection(stage, "people");
+  if (selected === "faces.enemies") addFaceSection(stage, "enemies");
+
   if (showLibrary) {
     const templatesHead = document.createElement("h2");
     templatesHead.className = "card-gallery-section-title";
@@ -454,6 +495,11 @@ function populateStage(stage: HTMLElement, selected: string): void {
   }
 
   if (showTemplates) {
+    for (const side of CHARACTER_SIDES) {
+      const id = `templates.side.${side.id}`;
+      if (selected.startsWith("templates.") && selected !== id) continue;
+      addSideLanes(stage, side.id, `Character — ${side.label}`);
+    }
     for (const series of TEMPLATE_SERIES) {
       if (
         selected.startsWith("templates.") &&
@@ -726,7 +772,7 @@ export function startCardGallery(options: CardGalleryOptions): void {
   root.innerHTML = `
     <header class="card-gallery-bar">
       <button type="button" class="card-gallery-back" id="card-gallery-back">← Menu</button>
-      <h1 class="card-gallery-title">Cards</h1>
+      <h1 class="card-gallery-title">Library</h1>
       <div class="card-gallery-zoom" id="cg-zoom-label" title="Ctrl+wheel to zoom · note the % when cards become readable">
         <button type="button" class="card-gallery-zoom-btn" id="cg-zoom-out" aria-label="Zoom out">−</button>
         <span class="card-gallery-zoom-key">Zoom</span>
@@ -758,7 +804,7 @@ export function startCardGallery(options: CardGalleryOptions): void {
       </div>
     </header>
     <div class="card-gallery-body">
-      <nav class="card-gallery-tree" id="card-gallery-tree" aria-label="Card library"></nav>
+      <nav class="card-gallery-tree" id="card-gallery-tree" aria-label="Library"></nav>
       <div class="card-gallery-viewport" id="card-gallery-viewport">
         <div class="card-gallery-stage" id="card-gallery-stage"></div>
       </div>
@@ -845,7 +891,7 @@ export function startCardGallery(options: CardGalleryOptions): void {
     libraryBtn.type = "button";
     libraryBtn.className = "card-gallery-tree-item";
     libraryBtn.dataset.node = "library";
-    libraryBtn.textContent = "Library";
+    libraryBtn.textContent = "All cards";
     libraryBtn.classList.toggle("is-selected", selectedNode === "library");
     libraryBtn.addEventListener("click", () => {
       selectedNode = "library";

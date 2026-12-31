@@ -1,6 +1,7 @@
 /** Demo character cards — review mocks promoted to spawnable faces. */
 
-import { qualityForLevel, type CardQuality } from "./cardFrame";
+import type { CharacterSide } from "./armorFrame";
+import { QUALITY_STEPS, qualityForLevel, type CardQuality } from "./cardFrame";
 
 /** Working: character frame quality follows level in 12-step bands on 1–60. */
 export function characterQualityForLevel(level: number): CardQuality {
@@ -14,7 +15,7 @@ export const CHARACTER_SKILL_GROUPS = [
     label: "Brawns",
     column: 0,
     skills: [
-      { id: "mining", label: "Mining" },
+      { id: "labor", label: "Labor" },
       { id: "melee", label: "Melee" },
       { id: "health", label: "Health" },
     ],
@@ -36,7 +37,7 @@ export const CHARACTER_SKILL_GROUPS = [
     skills: [
       { id: "farming", label: "Farming" },
       { id: "animals", label: "Animals" },
-      { id: "foraging", label: "Foraging" },
+      { id: "scavenging", label: "Scavenging" },
     ],
   },
   {
@@ -55,8 +56,8 @@ export const CHARACTER_SKILL_GROUPS = [
     column: 1,
     skills: [
       { id: "engineering", label: "Engineering" },
-      { id: "research", label: "Research" },
-      { id: "science", label: "Science" },
+      { id: "medicine", label: "Medicine" },
+      { id: "electronics", label: "Electronics" },
     ],
   },
   {
@@ -64,7 +65,7 @@ export const CHARACTER_SKILL_GROUPS = [
     label: "Social",
     column: 1,
     skills: [
-      { id: "charisma", label: "Charisma" },
+      { id: "leadership", label: "Leadership" },
       { id: "diplomacy", label: "Diplomacy" },
       { id: "trading", label: "Trading" },
     ],
@@ -103,10 +104,12 @@ export type CharacterCard = {
   frameSeries?: "character.armor";
   /** XP housing is the default armor hardware. Static uses the plaque. */
   armorHardware?: "xp" | "static";
+  /** Enemy, friend, or neutral frame. Own people are friends. Without it the card keeps Iron Man green. */
+  side?: CharacterSide;
   portraitSrc: string;
   /** Character level. Live faces pick frame quality from this level. */
   level: number;
-  /** Fill of the XP ring toward the next level, 0–1. Curve TBD. */
+  /** Fill of the XP ring toward the next level, 0–1. Curve: growth.ts. */
   xpProgress: number;
   health: number;
   ammo: number;
@@ -114,23 +117,10 @@ export type CharacterCard = {
   frontSkills: Record<FrontSkillId, number>;
   groups: Record<CharacterGroupId, number>;
   skills: Record<CharacterSkillId, number>;
+  /** Fill toward the next group / skill level, 0–1. Missing = 0. */
+  groupProgress?: Partial<Record<CharacterGroupId, number>>;
+  skillProgress?: Partial<Record<CharacterSkillId, number>>;
 };
-
-/** Group score plus the skill score, e.g. Survival 2 + Animals 2. */
-export function characterSkillBreakdown(
-  card: CharacterCard,
-  skillId: CharacterSkillId,
-): { title: string; detail: string } | null {
-  for (const group of CHARACTER_SKILL_GROUPS) {
-    const skill = group.skills.find((entry) => entry.id === skillId);
-    if (!skill) continue;
-    return {
-      title: skill.label,
-      detail: `${group.label} ${card.groups[group.id]} + ${skill.label} ${card.skills[skill.id]}`,
-    };
-  }
-  return null;
-}
 
 const GLYPH_ROOT = "/art/characters/glyphs";
 
@@ -147,206 +137,117 @@ export const CHARACTER_GLYPHS = {
   engineering: `${GLYPH_ROOT}/engineering.png`,
 } as const;
 
+/**
+ * Level 1 is the same for everyone: 1 in every group and skill, plus
+ * 10 skill points placed on top — design/character_builder.md.
+ */
+export function startingGrowth(
+  points: Partial<Record<CharacterSkillId, number>>,
+) {
+  return {
+    level: 1,
+    quality: characterQualityForLevel(1),
+    xpProgress: 0,
+    frontSkills: {
+      melee: 1,
+      ranged: 1,
+      defence: 1,
+      nature: 1,
+      industry: 1,
+      engineering: 1,
+    },
+    groups: {
+      brawns: 1,
+      reflexes: 1,
+      survival: 1,
+      handicraft: 1,
+      brains: 1,
+      social: 1,
+    },
+    skills: Object.fromEntries(
+      CHARACTER_SKILLS.map((skill) => [skill.id, 1 + (points[skill.id] ?? 0)]),
+    ) as Record<CharacterSkillId, number>,
+  };
+}
+
 export const CHARACTER_CARDS: CharacterCard[] = [
   {
     id: "character.maya",
     name: "Maya",
     cardLabel: "MAYA",
-    quality: characterQualityForLevel(48),
     frameSeries: "character.armor",
     armorHardware: "xp",
-    portraitSrc: "/art/characters/portraits/maya.png",
-    level: 48,
-    xpProgress: 0.62,
+    side: "friend",
+    portraitSrc: "/art/characters/portraits/maya-wide.webp",
+    ...startingGrowth({
+      leadership: 3,
+      diplomacy: 1,
+      medicine: 2,
+      scavenging: 2,
+      melee: 2,
+    }),
     health: 8,
     ammo: 4,
     rations: 3,
-    frontSkills: {
-      melee: 3,
-      ranged: 2,
-      defence: 3,
-      nature: 2,
-      industry: 2,
-      engineering: 3,
-    },
-    groups: {
-      brawns: 3,
-      reflexes: 3,
-      survival: 2,
-      handicraft: 2,
-      brains: 3,
-      social: 3,
-    },
-    skills: {
-      mining: 2,
-      melee: 3,
-      health: 3,
-      movement: 3,
-      driving: 2,
-      shooting: 2,
-      farming: 2,
-      animals: 2,
-      foraging: 2,
-      smithing: 2,
-      repair: 3,
-      tailoring: 2,
-      engineering: 3,
-      research: 2,
-      science: 2,
-      charisma: 3,
-      diplomacy: 2,
-      trading: 2,
-    },
   },
   {
     id: "character.jonah",
     name: "Jonah",
     cardLabel: "JONAH",
-    quality: characterQualityForLevel(1),
     frameSeries: "character.armor",
     armorHardware: "xp",
-    portraitSrc: "/art/characters/portraits/jonah.png",
-    level: 1,
-    xpProgress: 0.28,
+    side: "friend",
+    portraitSrc: "/art/characters/portraits/jonah-wide.webp",
+    ...startingGrowth({
+      shooting: 2,
+      animals: 2,
+      movement: 2,
+      driving: 2,
+      medicine: 1,
+      health: 1,
+    }),
     health: 7,
     ammo: 6,
     rations: 4,
-    frontSkills: {
-      melee: 2,
-      ranged: 4,
-      defence: 2,
-      nature: 5,
-      industry: 1,
-      engineering: 1,
-    },
-    groups: {
-      brawns: 2,
-      reflexes: 4,
-      survival: 5,
-      handicraft: 1,
-      brains: 1,
-      social: 2,
-    },
-    skills: {
-      mining: 1,
-      melee: 2,
-      health: 3,
-      movement: 4,
-      driving: 2,
-      shooting: 4,
-      farming: 4,
-      animals: 5,
-      foraging: 5,
-      smithing: 1,
-      repair: 2,
-      tailoring: 1,
-      engineering: 1,
-      research: 1,
-      science: 1,
-      charisma: 2,
-      diplomacy: 1,
-      trading: 2,
-    },
   },
   {
     id: "character.rhee",
     name: "Rhee",
     cardLabel: "RHEE",
-    quality: characterQualityForLevel(1),
     frameSeries: "character.armor",
     armorHardware: "xp",
-    portraitSrc: "/art/characters/portraits/rhee.png",
-    level: 1,
-    xpProgress: 0.81,
+    side: "friend",
+    portraitSrc: "/art/characters/portraits/rhee-wide.webp",
+    ...startingGrowth({
+      labor: 2,
+      smithing: 2,
+      repair: 2,
+      health: 1,
+      farming: 2,
+      electronics: 1,
+    }),
     health: 6,
     ammo: 2,
     rations: 2,
-    frontSkills: {
-      melee: 2,
-      ranged: 1,
-      defence: 3,
-      nature: 1,
-      industry: 5,
-      engineering: 2,
-    },
-    groups: {
-      brawns: 4,
-      reflexes: 2,
-      survival: 1,
-      handicraft: 5,
-      brains: 1,
-      social: 2,
-    },
-    skills: {
-      mining: 5,
-      melee: 2,
-      health: 2,
-      movement: 2,
-      driving: 3,
-      shooting: 1,
-      farming: 1,
-      animals: 1,
-      foraging: 1,
-      smithing: 5,
-      repair: 4,
-      tailoring: 3,
-      engineering: 2,
-      research: 1,
-      science: 1,
-      charisma: 2,
-      diplomacy: 2,
-      trading: 3,
-    },
   },
   {
     id: "character.calder",
     name: "Calder",
     cardLabel: "CALDER",
-    quality: characterQualityForLevel(1),
     frameSeries: "character.armor",
     armorHardware: "xp",
-    portraitSrc: "/art/characters/portraits/calder.png",
-    level: 1,
-    xpProgress: 0.14,
+    side: "friend",
+    portraitSrc: "/art/characters/portraits/calder-wide.webp",
+    ...startingGrowth({
+      electronics: 2,
+      engineering: 3,
+      repair: 2,
+      smithing: 1,
+      scavenging: 2,
+    }),
     health: 8,
     ammo: 1,
     rations: 5,
-    frontSkills: {
-      melee: 1,
-      ranged: 2,
-      defence: 2,
-      nature: 1,
-      industry: 3,
-      engineering: 5,
-    },
-    groups: {
-      brawns: 2,
-      reflexes: 2,
-      survival: 1,
-      handicraft: 3,
-      brains: 5,
-      social: 3,
-    },
-    skills: {
-      mining: 2,
-      melee: 1,
-      health: 3,
-      movement: 2,
-      driving: 3,
-      shooting: 2,
-      farming: 1,
-      animals: 1,
-      foraging: 2,
-      smithing: 3,
-      repair: 4,
-      tailoring: 2,
-      engineering: 5,
-      research: 4,
-      science: 5,
-      charisma: 3,
-      diplomacy: 3,
-      trading: 2,
-    },
   },
 ];
 
@@ -366,6 +267,7 @@ export function withCharacterLevel(
 export const ARMOR_CHARACTER_CARDS: CharacterCard[] = [
   {
     ...CHARACTER_CARDS[0],
+    side: undefined,
     id: "character.maya.armor.crude",
     name: "Maya — Iron Man Crude",
     quality: "crude",
@@ -376,6 +278,7 @@ export const ARMOR_CHARACTER_CARDS: CharacterCard[] = [
   },
   {
     ...CHARACTER_CARDS[0],
+    side: undefined,
     id: "character.maya.armor.plain",
     name: "Maya — Iron Man Plain",
     quality: "plain",
@@ -386,6 +289,7 @@ export const ARMOR_CHARACTER_CARDS: CharacterCard[] = [
   },
   {
     ...CHARACTER_CARDS[0],
+    side: undefined,
     id: "character.maya.armor.good",
     name: "Maya — Iron Man Good",
     quality: "good",
@@ -396,6 +300,7 @@ export const ARMOR_CHARACTER_CARDS: CharacterCard[] = [
   },
   {
     ...CHARACTER_CARDS[0],
+    side: undefined,
     id: "character.maya.armor.superior",
     name: "Maya — Iron Man Superior",
     quality: "superior",
@@ -406,6 +311,7 @@ export const ARMOR_CHARACTER_CARDS: CharacterCard[] = [
   },
   {
     ...CHARACTER_CARDS[0],
+    side: undefined,
     id: "character.maya.armor",
     name: "Maya — Iron Man Pristine",
     quality: "pristine",
@@ -416,10 +322,39 @@ export const ARMOR_CHARACTER_CARDS: CharacterCard[] = [
   },
 ];
 
+/** One face per tier for each side frame. Levels sit in the middle of the tier's band. */
+export const SIDE_CHARACTER_CARDS: CharacterCard[] = (
+  [
+    ["enemy", ["raiders-sack", "raiders-goggles", "raiders-gasmask", "tech-visor", "raiders-boss"]],
+    ["friend", ["wren", "kofi", "tuva", "amara", "ingrid"]],
+    ["neutral", ["moss", "suri", "yusuf", "josephine", "safiya"]],
+  ] as const
+).flatMap(([side, faces]) =>
+  QUALITY_STEPS.map((step, i) => {
+    const face = faces[i]!;
+    const name = side === "enemy" ? face.split("-")[1]! : face;
+    return {
+      ...CHARACTER_CARDS[0]!,
+      id: `character.side.${side}.${step.id}`,
+      name,
+      cardLabel: name.toUpperCase(),
+      portraitSrc:
+        side === "enemy"
+          ? `/art/characters/enemies/${face}.webp`
+          : `/art/characters/portraits/${face}-wide.webp`,
+      side,
+      quality: step.id,
+      level: 6 + i * 12,
+      xpProgress: 0.62,
+    };
+  }),
+);
+
 /** Complete Iron Man static-plaque faces for every quality. */
 export const ARMOR_STATIC_CARDS: CharacterCard[] = [
   {
     ...CHARACTER_CARDS[0],
+    side: undefined,
     id: "character.maya.armor.static.crude",
     name: "Maya — Iron Man Crude static",
     quality: "crude",
@@ -430,6 +365,7 @@ export const ARMOR_STATIC_CARDS: CharacterCard[] = [
   },
   {
     ...CHARACTER_CARDS[0],
+    side: undefined,
     id: "character.maya.armor.static.plain",
     name: "Maya — Iron Man Plain static",
     quality: "plain",
@@ -440,6 +376,7 @@ export const ARMOR_STATIC_CARDS: CharacterCard[] = [
   },
   {
     ...CHARACTER_CARDS[0],
+    side: undefined,
     id: "character.maya.armor.static.good",
     name: "Maya — Iron Man Good static",
     quality: "good",
@@ -450,6 +387,7 @@ export const ARMOR_STATIC_CARDS: CharacterCard[] = [
   },
   {
     ...CHARACTER_CARDS[0],
+    side: undefined,
     id: "character.maya.armor.static.superior",
     name: "Maya — Iron Man Superior static",
     quality: "superior",
@@ -460,6 +398,7 @@ export const ARMOR_STATIC_CARDS: CharacterCard[] = [
   },
   {
     ...CHARACTER_CARDS[0],
+    side: undefined,
     id: "character.maya.armor.static",
     name: "Maya — Iron Man Pristine static",
     quality: "pristine",

@@ -214,7 +214,7 @@ Revisited against the locked design. Defaults below are **working decisions** fo
 | Question | Working answer |
 |----------|----------------|
 | **Win / lose (first scenario)** | **Lose:** **leader** character downed, or Food at 0 for a grace duration. **Win:** survive a duration **T** *or* complete one target recipe/building (e.g. “Workshop online”). Exact times tuned in playtest. |
-| **Character parameters** | Fight: Melee, Ranged, Defence. Work skills under revision; **Engineering** is a locked skill and verb. **HP**, **damage**, and **hunger** outside that set — hunger is a per-person bar that drains on the realtime clock; damage mainly from equipped Items, scaled by Melee/Ranged and quality. Leader adds **capacity**. |
+| **Character parameters** | Six groups with three skills each, growing from use without a cap. Score = group + skill. Level limits which items a person can equip. Detail: [`design/skills.md`](design/skills.md). **HP**, **damage**, and **hunger** outside that set — hunger is a per-person bar that drains on the realtime clock; damage mainly from equipped Items, with skill deciding how reliably a hit lands. Leader adds **capacity**. |
 | **Exploration / new cards** | Stand adjacent to an Event or Location until the timer finishes. Leaving resets the timer. Finds are scarce. A small deck / draft pile can still stub MVP. No shop. |
 | **Combat randomness** | **Light** — deterministic base (attack vs defense), small variance or crit chance so skill/layout still dominate. Not a dice-fest. |
 | **Adjacency shape** | **Workers / staffing / explore / melee:** 4 orthogonal. **Resource in/out:** 8 seats including diagonals. |

@@ -41,7 +41,7 @@ Time on the card is always a readout of that remainder and the people present **
 
 Effort cost is a rules number. The face, the ring, and the hover do not print it as its own unit. A Location cycle can still be thought of as **1 minute** for one healthy person at **base**: no skill and no modifiers.
 
-**1 person-minute** is that base pile. Skills and modifiers change how fast people fill it, and later may change quality. They do not rewrite the job’s printed base cost. Whether skill affects speed, quality, or both stays open.
+**1 person-minute** is that base pile. Skills and modifiers change how fast people fill it, and later may change quality. They do not rewrite the job’s printed base cost. Skill gives a small speed bonus and mainly improves the result — [skills.md](skills.md).
 
 ---
 
@@ -175,7 +175,7 @@ World processes stay colony-clock time, because nobody is putting work in:
 - Cart haul uses the same effort conversion when haul time is designed. A driver doing the haul contributes.
 - Explore and scavenge may later lock the card and treat the person as away, unable to be reassigned.
 - Per-card effort costs still tune from the **1 person-minute** Location start, base without skill and modifiers. Blueprint finish stays longer than a Location cycle.
-- Skill may later change speed, quality, or both. The base person-minute stays the unskilled, unmodified pile.
+- Skill adds a small speed bonus, +0.5% per point of score as a working number — [skills.md](skills.md). The base person-minute stays the unskilled, unmodified pile.
 
 ---
 

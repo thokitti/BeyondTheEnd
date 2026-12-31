@@ -29,6 +29,9 @@ Hub for the game design spec. **This folder is canon for design.**
 | [gameplay.md](gameplay.md) | Loop, board, combat, production, win/lose |
 | [clock.md](clock.md) | Realtime clock, Space pause, colony day/hour, timed-job overlay |
 | [hunger.md](hunger.md) | Personal hunger, edible items, food value, degradation, Rations, character-face hunger icon |
+| [skills.md](skills.md) | Skills, checks, tiers, loot chests, experience, level up. Decisions first, then open questions |
+| [character_builder.md](character_builder.md) | Making your own character at the start: questions during the intro, the item they carried, portrait, name |
+| [faces.md](faces.md) | The cast: every face and enemy picture, with the tags the game searches |
 | [production.md](production.md) | Goods, resource card inventory, quality, chains, finished Locations, later-parked ideas |
 | [logistics.md](logistics.md) | Stack cap 3→6, 4 worker / 8 resource seats, storage, carts |
 | [blueprints.md](blueprints.md) | Scarcity, blueprints, engineering, unlocks, catalog |

@@ -12,6 +12,7 @@ export type DebugHudHandles = {
   setStackCap: (cap: number) => void;
   setClockSpeed: (speed: number) => void;
   setContribFx: (style: string) => void;
+  setXpRate: (rate: number) => void;
   tick: (now: number) => void;
   isOpen: () => boolean;
   close: () => void;
@@ -25,6 +26,8 @@ export function mountDebugHud(options: {
   onCycleStackCap: () => void;
   onCycleClockSpeed: () => void;
   onCycleContribFx: () => void;
+  onCycleXpRate: () => void;
+  xpRate: number;
   contribFx: string;
   getStats: () => DebugStatsSnapshot;
   camHeight: number;
@@ -87,6 +90,19 @@ export function mountDebugHud(options: {
     throw new Error("debug contrib markup incomplete");
   }
 
+  const xpBtn = document.createElement("button");
+  xpBtn.type = "button";
+  xpBtn.id = "btn-xp-rate";
+  xpBtn.title = "Debug: cycle XP rate 1x, 10x, 100x. Work speed stays the same.";
+  xpBtn.innerHTML = `
+    XP: <span id="debug-xp-rate">${options.xpRate}x</span>
+    <span class="debug-spawn-tag">Debug</span>
+  `;
+  const xpRateEl = xpBtn.querySelector<HTMLElement>("#debug-xp-rate");
+  if (!xpRateEl) {
+    throw new Error("debug xp rate markup incomplete");
+  }
+
   const statsBtn = document.createElement("button");
   statsBtn.type = "button";
   statsBtn.id = "btn-debug-stats";
@@ -138,6 +154,10 @@ export function mountDebugHud(options: {
     clockSpeedEl.textContent = `${speed}x`;
   };
 
+  const setXpRate = (rate: number) => {
+    xpRateEl.textContent = `${rate}x`;
+  };
+
   const setContribFx = (style: string) => {
     contribFxEl.textContent = style;
   };
@@ -157,6 +177,11 @@ export function mountDebugHud(options: {
     options.onCycleClockSpeed();
   });
 
+  xpBtn.addEventListener("click", (event) => {
+    event.preventDefault();
+    options.onCycleXpRate();
+  });
+
   contribBtn.addEventListener("click", (event) => {
     event.preventDefault();
     options.onCycleContribFx();
@@ -171,6 +196,7 @@ export function mountDebugHud(options: {
   root.appendChild(groundBtn);
   root.appendChild(stackBtn);
   root.appendChild(speedBtn);
+  root.appendChild(xpBtn);
   root.appendChild(contribBtn);
   root.appendChild(statsBtn);
   root.appendChild(zoom);
@@ -200,6 +226,7 @@ export function mountDebugHud(options: {
     setStackCap,
     setClockSpeed,
     setContribFx,
+    setXpRate,
     tick: (now) => {
       stats.tick(now, options.getStats);
     },

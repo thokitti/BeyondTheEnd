@@ -29,6 +29,7 @@ import {
   type CharacterGroupId,
   type CharacterSkillId,
 } from "../characterData";
+import { groupProgress, skillProgress } from "../growth";
 import {
   CHARACTER_FACE_STAT_ROWS,
   CHARACTER_STAT_ICON_SRC,
@@ -99,7 +100,7 @@ export function characterFaceBoxes(card: CharacterCard): {
   if (card.frameSeries === "character.armor") {
     return isArmorStatic(card.armorHardware)
       ? armorStaticLayout(card.quality)
-      : armorXpLayout(card.quality);
+      : armorXpLayout(card.quality, card.side);
   }
   return {
     art: FRAME_LAYOUT.art,
@@ -157,7 +158,7 @@ const BACK_SKILL_LAYOUT = backSkillLayout(BACK_FIELD);
 
 function backLayoutFor(card?: CharacterCard) {
   return card?.frameSeries === "character.armor"
-    ? backSkillLayout(armorBackField(card.quality))
+    ? backSkillLayout(armorBackField(card.quality, card.side))
     : BACK_SKILL_LAYOUT;
 }
 
@@ -271,11 +272,11 @@ function paintArmorXpFill(
   ctx: CanvasRenderingContext2D,
   xpProgress: number,
   overlay: HTMLImageElement,
-  quality: CardQuality,
+  ring: { cx: number; cy: number; outer: number },
 ): void {
   const progress = Math.max(0, Math.min(1, xpProgress));
   if (progress <= 0) return;
-  const { cx, cy, outer } = armorXpRing(quality);
+  const { cx, cy, outer } = ring;
   const start = -Math.PI / 2;
   ctx.save();
   ctx.beginPath();
@@ -715,6 +716,76 @@ function fillBackParchment(
   ctx.restore();
 }
 
+const SKILL_INDENT = 18;
+/** Air between a row's text and the ends of the bar behind it. */
+const BAR_PAD_X = 10;
+/** Gap between the bars of two neighboring rows. */
+const BAR_GAP_Y = 6;
+const BAR_TRACK = "rgba(74, 52, 32, 0.1)";
+const BAR_FILL = { group: "rgba(19, 124, 139, 0.36)", skill: "rgba(38, 176, 192, 0.45)" };
+
+type ProgressBarSpot = {
+  /** `skill:<id>` or `group:<id>`. */
+  id: string;
+  kind: keyof typeof BAR_FILL;
+  x0: number;
+  x1: number;
+  y: number;
+  height: number;
+  progress: number;
+};
+
+/** The bar behind every group and skill row on the back. */
+export function characterBackBars(card: CharacterCard): ProgressBarSpot[] {
+  const layout = backLayoutFor(card);
+  const height = Math.round(layout.lineStep - BAR_GAP_Y);
+  const spots: ProgressBarSpot[] = [];
+  const rowsIn: [number, number] = [0, 0];
+  for (const group of CHARACTER_SKILL_GROUPS) {
+    const block = rowsIn[group.column]++;
+    const x0 = group.column === 0 ? layout.left : layout.mid + layout.colGap;
+    const x1 = group.column === 0 ? layout.mid - layout.colGap : layout.right;
+    const blockTop =
+      layout.contentTop +
+      block * (layout.rowsPerGroup * layout.lineStep + layout.groupGap);
+    const rowY = (row: number) =>
+      Math.round(blockTop + row * layout.lineStep + BAR_GAP_Y / 2);
+    spots.push({
+      id: `group:${group.id}`,
+      kind: "group",
+      x0: x0 - BAR_PAD_X,
+      x1: x1 + BAR_PAD_X,
+      y: rowY(0),
+      height,
+      progress: groupProgress(card, group.id),
+    });
+    group.skills.forEach((skill, index) => {
+      spots.push({
+        id: `skill:${skill.id}`,
+        kind: "skill",
+        x0: x0 + SKILL_INDENT - BAR_PAD_X,
+        x1: x1 + BAR_PAD_X,
+        y: rowY(index + 1),
+        height,
+        progress: skillProgress(card, skill.id),
+      });
+    });
+  }
+  return spots;
+}
+
+/** Bar behind a row: how far that skill or group is toward its next level. */
+function paintProgressBar(
+  ctx: CanvasRenderingContext2D,
+  { kind, x0, x1, y, height, progress }: ProgressBarSpot,
+): void {
+  const fill = Math.max(0, Math.min(1, progress));
+  ctx.fillStyle = BAR_TRACK;
+  ctx.fillRect(x0, y, x1 - x0, height);
+  ctx.fillStyle = BAR_FILL[kind];
+  ctx.fillRect(x0, y, (x1 - x0) * fill, height);
+}
+
 function paintBackSkills(
   ctx: CanvasRenderingContext2D,
   card: CharacterCard,
@@ -734,7 +805,7 @@ function paintBackSkills(
     colGap,
     contentBottom,
   } = backLayoutFor(card);
-  const skillIndent = 18;
+  const skillIndent = SKILL_INDENT;
 
   ctx.strokeStyle = INK_SOFT;
   ctx.lineWidth = 1;
@@ -742,6 +813,8 @@ function paintBackSkills(
   ctx.moveTo(mid, contentTop + 6);
   ctx.lineTo(mid, contentBottom - 6);
   ctx.stroke();
+
+  for (const spot of characterBackBars(card)) paintProgressBar(ctx, spot);
 
   ctx.textBaseline = "middle";
 
@@ -819,12 +892,6 @@ function paintBackSkills(
     ctx.textBaseline = "middle";
     ctx.letterSpacing = "0px";
     ctx.fillText(String(card.groups[group.id]), x1, y);
-    ctx.strokeStyle = INK_SOFT;
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.moveTo(x0, y + headingSize * 0.5);
-    ctx.lineTo(x1, y + headingSize * 0.5);
-    ctx.stroke();
   };
 
   const paintSkill = (
@@ -836,10 +903,17 @@ function paintBackSkills(
     ctx.font = `${cardBoldText() ? 700 : 600} ${fontSize}px ${FONT_BODY}`;
     ctx.fillStyle = CARD_INK.theme;
     ctx.textAlign = "left";
-    ctx.fillText(skill.label, x0 + skillIndent, y, x1 - x0 - skillIndent - 36);
+    const score = String(card.skills[skill.id]);
+    const scoreRoom = Math.max(36, ctx.measureText(score).width + 12);
+    ctx.fillText(
+      skill.label,
+      x0 + skillIndent,
+      y,
+      x1 - x0 - skillIndent - scoreRoom,
+    );
     ctx.fillStyle = CARD_INK.title;
     ctx.textAlign = "right";
-    ctx.fillText(String(card.skills[skill.id]), x1, y);
+    ctx.fillText(score, x1, y);
   };
 
   for (let i = 0; i < pairCount; i++) {
@@ -888,7 +962,6 @@ type ArmorXpArt = {
   paper: HTMLImageElement;
   track: HTMLImageElement;
   overlay: HTMLImageElement;
-  quality: CardQuality;
 };
 
 type ArmorStaticArt = {
@@ -897,14 +970,14 @@ type ArmorStaticArt = {
   quality: CardQuality;
 };
 
-async function loadArmorXpArt(quality: CardQuality): Promise<ArmorXpArt> {
+async function loadArmorXpArt({ quality, side }: CharacterCard): Promise<ArmorXpArt> {
   const [frame, paper, track, overlay] = await Promise.all([
-    loadImage(armorXpFrameSrc(quality)),
-    loadImage(armorXpPaperSrc(quality)),
-    loadImage(armorXpTrackSrc(quality)),
-    loadImage(armorXpOverlaySrc(quality)),
+    loadImage(armorXpFrameSrc(quality, side)),
+    loadImage(armorXpPaperSrc(quality, side)),
+    loadImage(armorXpTrackSrc(quality, side)),
+    loadImage(armorXpOverlaySrc(quality, side)),
   ]);
-  return { frame, paper, track, overlay, quality };
+  return { frame, paper, track, overlay };
 }
 
 async function loadArmorStaticArt(quality: CardQuality): Promise<ArmorStaticArt> {
@@ -944,7 +1017,7 @@ async function loadCharacterArt(
       loadImage(CHARACTER_GLYPHS.character),
       useCrudeXp || useArmor ? Promise.resolve(null) : loadLevelArt(),
       useCrudeXp ? loadCrudeXpArt() : Promise.resolve(null),
-      useArmorXp ? loadArmorXpArt(card.quality) : Promise.resolve(null),
+      useArmorXp ? loadArmorXpArt(card) : Promise.resolve(null),
       useArmorStatic ? loadArmorStaticArt(card.quality) : Promise.resolve(null),
       ...iconSrcs.map((src) => loadImage(src)),
     ]);
@@ -991,7 +1064,12 @@ export async function paintCharacterFace(
   }
   if (armorXp) {
     ctx.drawImage(armorXp.track, 0, 0, FACE_W, FACE_H);
-    paintArmorXpFill(ctx, card.xpProgress, armorXp.overlay, armorXp.quality);
+    paintArmorXpFill(
+      ctx,
+      card.xpProgress,
+      armorXp.overlay,
+      armorXpRing(card.quality, card.side),
+    );
   }
   ctx.drawImage(frame, 0, 0, FACE_W, FACE_H);
   if (!crudeXp && !armorXp && !armorStatic) paintTypeMark(ctx, person);
@@ -1013,7 +1091,7 @@ export async function paintCharacterFace(
   if (crudeXp) {
     paintCrudeXpLevel(ctx, card.level);
   } else if (armorXp) {
-    paintXpWellLevel(ctx, card.level, armorXpWell(armorXp.quality));
+    paintXpWellLevel(ctx, card.level, armorXpWell(card.quality, card.side));
   } else if (armorStatic) {
     paintXpWellLevel(ctx, card.level, armorStaticWell(armorStatic.quality));
   } else if (levelArt) {
@@ -1032,6 +1110,107 @@ export async function paintCharacterFace(
   return c;
 }
 
+function finishedFaceContext(
+  canvas: HTMLCanvasElement,
+): CanvasRenderingContext2D | null {
+  if (canvas.width !== FACE_W * FACE_PAINT_SCALE) return null;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+  ctx.setTransform(FACE_PAINT_SCALE, 0, 0, FACE_PAINT_SCALE, 0, 0);
+  return ctx;
+}
+
+/**
+ * Redraw only the XP ring and level number on a finished front. XP moves all
+ * the time, and a full paint costs about 100 ms. Returns false when this frame
+ * needs a full paint instead.
+ */
+export async function repaintCharacterXp(
+  card: CharacterCard,
+  canvas: HTMLCanvasElement,
+): Promise<boolean> {
+  if (card.frameSeries !== "character.armor") return false;
+  if (isArmorStatic(card.armorHardware)) return false;
+  const [art, portrait] = await Promise.all([
+    loadArmorXpArt(card),
+    loadImage(card.portraitSrc),
+    ensureCardFonts(),
+  ]);
+  const ctx = finishedFaceContext(canvas);
+  if (!ctx) return false;
+  const ring = armorXpRing(card.quality, card.side);
+  const { cx, cy, outer } = ring;
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(cx, cy, outer + 2, 0, Math.PI * 2);
+  ctx.clip();
+  ctx.drawImage(art.paper, 0, 0, FACE_W, FACE_H);
+  coverCropTop(ctx, portrait, characterFaceBoxes(card).art);
+  ctx.drawImage(art.track, 0, 0, FACE_W, FACE_H);
+  paintArmorXpFill(ctx, card.xpProgress, art.overlay, ring);
+  ctx.drawImage(art.frame, 0, 0, FACE_W, FACE_H);
+  paintXpWellLevel(ctx, card.level, armorXpWell(card.quality, card.side));
+  ctx.restore();
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  return true;
+}
+
+type BackArt = { frame: HTMLImageElement; paper: HTMLImageElement };
+
+/** Art of backs already painted once, so bar updates can run without waiting. */
+const backArtCache = new Map<string, BackArt>();
+
+const backArtKey = (card: CharacterCard) => 
+  `${card.frameSeries}:${card.quality}:${card.side ?? ""}`;
+
+/** Everything on the back that sits under the skill rows. */
+function paintBackBase(
+  ctx: CanvasRenderingContext2D,
+  card: CharacterCard,
+  { frame, paper }: BackArt,
+): void {
+  if (card.frameSeries === "character.armor") {
+    ctx.drawImage(paper, 0, 0, FACE_W, FACE_H);
+    ctx.drawImage(frame, 0, 0, FACE_W, FACE_H);
+    return;
+  }
+  fillBackParchment(ctx, paper);
+  ctx.drawImage(frame, 0, 0, FACE_W, FACE_H);
+  fillBackParchment(ctx, paper);
+}
+
+/**
+ * Redraw the skill rows on a finished back. The bars sit behind the text, so
+ * the paper, bars and text are all drawn again inside the rows' area. Returns
+ * false when this back needs a full paint instead.
+ */
+export function repaintCharacterBars(
+  card: CharacterCard,
+  canvas: HTMLCanvasElement,
+): boolean {
+  const art = backArtCache.get(backArtKey(card));
+  if (!art) return false;
+  const ctx = finishedFaceContext(canvas);
+  if (!ctx) return false;
+  const { left, right, contentTop, contentBottom } = backLayoutFor(card);
+  const x = Math.floor(left - BAR_PAD_X) - 2;
+  const y = Math.floor(contentTop) - 2;
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(
+    x,
+    y,
+    Math.ceil(right + BAR_PAD_X) + 2 - x,
+    Math.ceil(contentBottom) + 2 - y,
+  );
+  ctx.clip();
+  paintBackBase(ctx, card, art);
+  paintBackSkills(ctx, card);
+  ctx.restore();
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  return true;
+}
+
 export async function paintCharacterBack(
   card: CharacterCard,
   canvas?: HTMLCanvasElement,
@@ -1040,21 +1219,15 @@ export async function paintCharacterBack(
   const useArmor = card.frameSeries === "character.armor";
   const [frame, paper] = await Promise.all([
     loadImage(
-      useArmor ? armorBackFrameSrc(card.quality) : frameSrc("character", card.quality),
+      useArmor ? armorBackFrameSrc(card.quality, card.side) : frameSrc("character", card.quality),
     ),
-    loadImage(useArmor ? armorBackPaperSrc(card.quality) : paperSrc(card.quality)),
+    loadImage(useArmor ? armorBackPaperSrc(card.quality, card.side) : paperSrc(card.quality)),
   ]);
 
   ctx.setTransform(FACE_PAINT_SCALE, 0, 0, FACE_PAINT_SCALE, 0, 0);
   ctx.clearRect(0, 0, FACE_W, FACE_H);
-  if (useArmor) {
-    ctx.drawImage(paper, 0, 0, FACE_W, FACE_H);
-    ctx.drawImage(frame, 0, 0, FACE_W, FACE_H);
-  } else {
-    fillBackParchment(ctx, paper);
-    ctx.drawImage(frame, 0, 0, FACE_W, FACE_H);
-    fillBackParchment(ctx, paper);
-  }
+  backArtCache.set(backArtKey(card), { frame, paper });
+  paintBackBase(ctx, card, { frame, paper });
   paintBackSkills(ctx, card);
 
   ctx.setTransform(1, 0, 0, 1, 0, 0);
