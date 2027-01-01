@@ -443,6 +443,8 @@ One Field or one Pasture is capped at nine. Growth means more buildings, or full
 
 ## 6. Nested farm cards
 
+Suggested crops, seeds, animals, feed, yields, and the Mill and Bakery: [farming.md](../farming.md).
+
 These cards live inside Field or Pasture. They set production. Nested animal and crop cards live **inside** that one building. They are instance cards. Other people and Events stay on the mat.
 
 The closed Field or Pasture still sits on the mat with the usual **4** worker seats and **8** resource seats. People staff it. Goods go in and out on the resource seats. The inside decides what those seats are working toward.

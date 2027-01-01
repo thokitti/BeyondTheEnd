@@ -1,6 +1,6 @@
 """Cut the black-on-white job icons into transparent masks for the job ring.
 
-art/approved/job-icons/<job>.png -> demo/public/art/icons/job-<job>.png
+art/approved/job-icons/<job>.png -> demo/art-src/icons/job-<job>.png
 """
 from pathlib import Path
 
@@ -8,7 +8,7 @@ from PIL import Image, ImageFilter
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "art" / "approved" / "job-icons"
-DST = ROOT / "demo" / "public" / "art" / "icons"
+DST = ROOT / "demo" / "art-src" / "icons"
 SIZE = 256
 INK = (46, 40, 34)
 

@@ -10,9 +10,10 @@ Card **art plates** (under chrome/text) land here eventually. See design discuss
 | `art/raw/` | Optional dump from API runs | **Ignored** |
 | `art/approved/` | Chosen plates / frames ready for the demo | **Tracked** — see [`approved/README.md`](approved/README.md) |
 | `art/prompts/` | Prompt packs / style lock MD (no secrets) | Track |
-| `demo/public/art/` | **Runtime copies** the demo loads (frame, plates, keyed icons) | Track with demo |
+| `demo/art-src/` | **Runtime originals** as PNG (frame, plates, keyed icons) | Track with demo |
+| `demo/public/art/` | The WebP files the demo loads. Made from `demo/art-src/` with `npm run art` | Track with demo |
 
-Approved art is the source of truth for style. The game **assembles** cards at runtime from layers under `demo/public/art/` + recipe data — do not bake every card variant as a single PNG. Icon chroma-cut helper: `_tools/cut_resource_icons.py`.
+Approved art is the source of truth for style. The game **assembles** cards at runtime from layers under `demo/art-src/` + recipe data — do not bake every card variant as a single PNG. Icon chroma-cut helper: `_tools/cut_resource_icons.py`.
 
 **Card face aspect (game-wide):** portrait **3:4** (e.g. 768×1024). DOM, canvas paint, and 3D mesh must match — see [`design/gui.md`](../design/gui.md#face-aspect-game-wide). Frame creation guidance: [`design/frames.md`](../design/frames.md). GPT Image is allowed for frame jobs: one card at a time, text-to-image first, then image edit from an accepted card.
 
@@ -20,7 +21,7 @@ Approved art is the source of truth for style. The game **assembles** cards at r
 
 1. Style bake-off T2I → pick one → save as style lock under `art/approved/` or `art/prompts/`
 2. Image-edit / variations for Location plates, materials, etc. into `art/work/`
-3. Promote keepers to `art/approved/`, copy/cut into `demo/public/art/`, wire via card assembler
+3. Promote keepers to `art/approved/`, copy/cut into `demo/art-src/`, run `npm run art` in `demo/`, wire via card assembler
 
 Scripts + API wiring come later; credentials stay in `secrets/sogni.env`.
 

@@ -7,7 +7,7 @@ import numpy as np
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-DST = ROOT / "demo" / "public" / "art" / "mat" / "ground"
+DST = ROOT / "demo" / "art-src" / "mat" / "ground"
 REVIEW = ROOT / "art" / "review" / "ground-basics-v1"
 SIZE = 512
 

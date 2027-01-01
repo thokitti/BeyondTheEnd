@@ -364,13 +364,13 @@ export async function createPlayMat(
   const gritPieces = [...(catalog.grit ?? [])].sort((a, b) => b.area - a.area);
 
   const [plate, base, alt, wear, mottle, grit, cracks, ...pieceTextures] = await Promise.all([
-    loadOptionalTexture(`${APRON_ROOT}/apron-plate-v1.png`),
-    loadTexture(`${APRON_ROOT}/apron-base-v1.png`),
-    loadOptionalTexture(`${APRON_ROOT}/apron-base-alt-v1.png`),
-    loadTexture(`${APRON_ROOT}/apron-wear-v1.png`),
-    loadOptionalTexture(`${APRON_ROOT}/apron-mottle-v1.png`),
-    loadOptionalTexture(`${APRON_ROOT}/apron-grit-v1.png`),
-    loadOptionalTexture(`${APRON_ROOT}/apron-cracks-v1.png`),
+    loadOptionalTexture(`${APRON_ROOT}/apron-plate-v1.webp`),
+    loadTexture(`${APRON_ROOT}/apron-base-v1.webp`),
+    loadOptionalTexture(`${APRON_ROOT}/apron-base-alt-v1.webp`),
+    loadTexture(`${APRON_ROOT}/apron-wear-v1.webp`),
+    loadOptionalTexture(`${APRON_ROOT}/apron-mottle-v1.webp`),
+    loadOptionalTexture(`${APRON_ROOT}/apron-grit-v1.webp`),
+    loadOptionalTexture(`${APRON_ROOT}/apron-cracks-v1.webp`),
     ...chipPieces.map((piece) =>
       loadTexture(`${APRON_ROOT}/pieces/${piece.file}`),
     ),

@@ -1,5 +1,7 @@
 /** Open-character kit view: 9 slots over the mat, with the board still reachable. */
 
+import { CHARACTER_KIT_SLOTS, type CharacterKitSlotId } from "./characterKit";
+import { loadImage } from "./images";
 import {
   armorBackField,
   armorBackFrameSrc,
@@ -18,19 +20,6 @@ import {
   seriesWellBox,
 } from "./seriesFrame";
 
-export const CHARACTER_KIT_SLOTS = [
-  { id: "medkit", label: "Medkit" },
-  { id: "helmet", label: "Helmet" },
-  { id: "rations", label: "Rations" },
-  { id: "tool", label: "Tool" },
-  { id: "armor", label: "Armor" },
-  { id: "backpack", label: "Backpack" },
-  { id: "melee", label: "Melee" },
-  { id: "ranged", label: "Ranged" },
-  { id: "ammo", label: "Ammo" },
-] as const;
-
-export type CharacterKitSlotId = (typeof CHARACTER_KIT_SLOTS)[number]["id"];
 
 export type CharacterOpenFaceText = {
   /** Where the level number sits on this item's frame. */
@@ -104,22 +93,6 @@ let drag:
     }
   | null = null;
 let paintToken = 0;
-
-const imageCache = new Map<string, HTMLImageElement>();
-
-function loadImage(src: string): Promise<HTMLImageElement> {
-  const hit = imageCache.get(src);
-  if (hit?.complete && hit.naturalWidth > 0) return Promise.resolve(hit);
-  return new Promise((resolve, reject) => {
-    const img = new Image();
-    img.onload = () => {
-      imageCache.set(src, img);
-      resolve(img);
-    };
-    img.onerror = () => reject(new Error(`Failed to load ${src}`));
-    img.src = src;
-  });
-}
 
 function kitChrome(): KitChrome {
   if (openFrameSeries === "character.armor") {

@@ -1,3 +1,6 @@
+import { beginFace, faceScaleOf, resetFaceTransform, shadowPx } from "./faceCanvas";
+import { ensureCardFonts } from "./cardFonts";
+import { loadImage } from "../images";
 import {
   FRAME_FACE,
   FRAME_LAYOUT,
@@ -59,11 +62,6 @@ import {
   cardContentSizeCqw,
   itemContentTopInset,
 } from "./cardTextStyle";
-import {
-  FACE_PAINT_SCALE,
-  bleedTransparentRgb,
-  ensureCardFonts,
-} from "./paintLocationFace";
 
 const FACE_W = FRAME_FACE.width;
 const FACE_H = FRAME_FACE.height;
@@ -219,24 +217,6 @@ export function characterBackSkillAtUv(
   card?: CharacterCard,
 ): CharacterBackSkillHit | null {
   return characterBackSkillAtFace(u * FACE_W, (1 - v) * FACE_H, card);
-}
-
-const imageCache = new Map<string, HTMLImageElement>();
-
-function loadImage(src: string): Promise<HTMLImageElement> {
-  const hit = imageCache.get(src);
-  if (hit?.complete && hit.naturalWidth > 0) return Promise.resolve(hit);
-  return new Promise((resolve, reject) => {
-    const img = new Image();
-    img.decoding = "async";
-    img.onload = () => {
-      imageCache.set(src, img);
-      resolve(img);
-    };
-    img.onerror = () => reject(new Error(`Failed to load ${src}`));
-    img.src = src;
-    imageCache.set(src, img);
-  });
 }
 
 function coverCropTop(
@@ -397,8 +377,8 @@ function paintTintedGlyph(
   const dx = x + (size - w) / 2;
   const dy = y + (size - h) / 2;
   const off = document.createElement("canvas");
-  off.width = Math.max(1, Math.ceil(w * FACE_PAINT_SCALE));
-  off.height = Math.max(1, Math.ceil(h * FACE_PAINT_SCALE));
+  off.width = Math.max(1, Math.ceil(w * faceScaleOf(ctx)));
+  off.height = Math.max(1, Math.ceil(h * faceScaleOf(ctx)));
   const octx = off.getContext("2d");
   if (!octx) return;
   octx.drawImage(img, 0, 0, off.width, off.height);
@@ -407,8 +387,8 @@ function paintTintedGlyph(
   octx.fillRect(0, 0, off.width, off.height);
   ctx.save();
   ctx.shadowColor = "rgba(8, 6, 4, 0.72)";
-  ctx.shadowBlur = 7;
-  ctx.shadowOffsetY = 1;
+  ctx.shadowBlur = shadowPx(ctx, 3.5);
+  ctx.shadowOffsetY = shadowPx(ctx, 0.5);
   ctx.drawImage(off, dx, dy, w, h);
   ctx.restore();
 }
@@ -492,7 +472,7 @@ function paintHealthBar(
       roundRectPath(ctx, barX, y, barW, segH, 2.4);
       ctx.fillStyle = glow;
       ctx.shadowColor = color;
-      ctx.shadowBlur = 5;
+      ctx.shadowBlur = shadowPx(ctx, 2.5);
       ctx.fill();
       ctx.shadowBlur = 0;
       ctx.fillStyle = "rgba(255, 248, 230, 0.28)";
@@ -518,7 +498,7 @@ function paintOpenMark(
 
   if (hover) {
     ctx.shadowColor = "rgba(140, 214, 255, 0.7)";
-    ctx.shadowBlur = 12;
+    ctx.shadowBlur = shadowPx(ctx, 6);
     ctx.strokeStyle = "rgba(186, 230, 255, 0.9)";
     ctx.lineWidth = 2.4;
     roundRectPath(ctx, x - 3, y - 3, size + 6, size + 6, 12);
@@ -675,8 +655,8 @@ function paintAttackButton(
   const box = [cx - size / 2, cy - size * 0.54, size, size, size * 0.2] as const;
   ctx.save();
   ctx.shadowColor = lit ? "rgba(255, 96, 40, 0.95)" : "rgba(60, 16, 8, 0.6)";
-  ctx.shadowBlur = size * (lit ? 0.3 : 0.12);
-  ctx.shadowOffsetY = lit ? 0 : size * 0.05;
+  ctx.shadowBlur = shadowPx(ctx, size * (lit ? 0.15 : 0.06));
+  ctx.shadowOffsetY = lit ? 0 : shadowPx(ctx, size * 0.025);
   const fill = ctx.createLinearGradient(0, box[1], 0, box[1] + size);
   fill.addColorStop(0, lit ? "#ffb06a" : "#ef8a62");
   fill.addColorStop(1, lit ? "#f2642e" : "#cf4a2c");
@@ -984,16 +964,9 @@ async function prepareFace(
   canvas: HTMLCanvasElement;
   ctx: CanvasRenderingContext2D;
 }> {
-  const c = canvas ?? document.createElement("canvas");
-  c.width = FACE_W * FACE_PAINT_SCALE;
-  c.height = FACE_H * FACE_PAINT_SCALE;
-  const ctx = c.getContext("2d");
-  if (!ctx) throw new Error("2D canvas context unavailable");
-  ctx.setTransform(FACE_PAINT_SCALE, 0, 0, FACE_PAINT_SCALE, 0, 0);
-  ctx.imageSmoothingEnabled = true;
-  ctx.imageSmoothingQuality = "high";
+  const { canvas: c, ctx } = beginFace(canvas);
   await ensureCardFonts();
-  ctx.setTransform(FACE_PAINT_SCALE, 0, 0, FACE_PAINT_SCALE, 0, 0);
+  resetFaceTransform(ctx);
   return { canvas: c, ctx };
 }
 
@@ -1092,7 +1065,7 @@ export async function paintCharacterFace(
   );
   const { frame, paper, portrait, person, icons, levelArt, crudeXp, armorXp, armorStatic } =
     await loadCharacterArt(card, stats);
-  ctx.setTransform(FACE_PAINT_SCALE, 0, 0, FACE_PAINT_SCALE, 0, 0);
+  resetFaceTransform(ctx);
   const { art: artBox, name: nameBox, rules: rulesBox } = characterFaceBoxes(card);
 
   ctx.clearRect(0, 0, FACE_W, FACE_H);
@@ -1149,17 +1122,16 @@ export async function paintCharacterFace(
   paintFrontRules(ctx, stats, icons, rulesBox, opts?.attack);
 
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  bleedTransparentRgb(ctx, c.width, c.height, 4);
   return c;
 }
 
 function finishedFaceContext(
   canvas: HTMLCanvasElement,
 ): CanvasRenderingContext2D | null {
-  if (canvas.width !== FACE_W * FACE_PAINT_SCALE) return null;
+  if (canvas.width % FACE_W !== 0) return null;
   const ctx = canvas.getContext("2d");
   if (!ctx) return null;
-  ctx.setTransform(FACE_PAINT_SCALE, 0, 0, FACE_PAINT_SCALE, 0, 0);
+  resetFaceTransform(ctx);
   return ctx;
 }
 
@@ -1267,13 +1239,12 @@ export async function paintCharacterBack(
     loadImage(useArmor ? armorBackPaperSrc(card.quality, card.side) : paperSrc(card.quality)),
   ]);
 
-  ctx.setTransform(FACE_PAINT_SCALE, 0, 0, FACE_PAINT_SCALE, 0, 0);
+  resetFaceTransform(ctx);
   ctx.clearRect(0, 0, FACE_W, FACE_H);
   backArtCache.set(backArtKey(card), { frame, paper });
   paintBackBase(ctx, card, { frame, paper });
   paintBackSkills(ctx, card);
 
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  bleedTransparentRgb(ctx, c.width, c.height, 4);
   return c;
 }

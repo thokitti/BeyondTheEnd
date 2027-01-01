@@ -258,6 +258,8 @@ Extractors lean **single output**. Field and Pasture follow the nested cards ins
 
 ## Farming
 
+Crops, seeds, animals, Mill, Bakery, and food values: [farming.md](farming.md).
+
 Farming is **Field** and **Pasture**. Both open like a person and take **cards in cards**, up to **9**. Nested cards set production. Detail: [cards/location.md](cards/location.md#nested).
 
 - **Field:** crop cards inside. Different crops grow different resources.

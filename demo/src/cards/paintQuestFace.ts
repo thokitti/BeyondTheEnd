@@ -3,17 +3,15 @@
  * name and the content — design/player_drive.md.
  */
 
+import { FACE_SCALE_FULL, beginFace, newFaceCanvas, shadowPx, type FaceScale } from "./faceCanvas";
+import { ensureCardFonts } from "./cardFonts";
+import { loadImage } from "../images";
 import { blueprintGoodIconSrc, type BlueprintGoods } from "../blueprintData";
 import { FRAME_FACE } from "../cardFrame";
 import { formatJobTime } from "../clock";
 import { CARD_FONTS, CARD_INK } from "../locationData";
 import type { QuestCard } from "../questData";
 import { fitCardTitleSize, paintCardTitle } from "./paintCardTitle";
-import {
-  FACE_PAINT_SCALE,
-  bleedTransparentRgb,
-  ensureCardFonts,
-} from "./paintLocationFace";
 
 type Box = { left: number; top: number; right: number; bottom: number };
 
@@ -55,25 +53,6 @@ export function questGoodSpots(
     cy: GOODS_TOP + GOOD_ICON / 2,
     size: GOOD_ICON,
   }));
-}
-
-const images = new Map<string, Promise<HTMLImageElement>>();
-
-function loadImage(src: string): Promise<HTMLImageElement> {
-  let pending = images.get(src);
-  if (!pending) {
-    pending = new Promise((resolve, reject) => {
-      const img = new Image();
-      img.onload = () => resolve(img);
-      img.onerror = () => {
-        images.delete(src);
-        reject(new Error(`Failed to load ${src}`));
-      };
-      img.src = src;
-    });
-    images.set(src, pending);
-  }
-  return pending;
 }
 
 /** Same tears every time a card is painted, so they do not jump between repaints. */
@@ -126,7 +105,7 @@ function tearHole(ctx: CanvasRenderingContext2D, box: Box, random: () => number)
   ctx.save();
   ctx.lineJoin = "round";
   ctx.shadowColor = "rgba(18, 9, 3, 0.95)";
-  ctx.shadowBlur = 34 * FACE_PAINT_SCALE;
+  ctx.shadowBlur = shadowPx(ctx, 34);
   ctx.strokeStyle = "rgba(24, 12, 5, 0.8)";
   ctx.lineWidth = 15;
   ctx.stroke(path);
@@ -152,8 +131,8 @@ function tearHole(ctx: CanvasRenderingContext2D, box: Box, random: () => number)
   }
   // The picture lies above the paper, so it throws a shadow in.
   ctx.shadowColor = "rgba(20, 10, 4, 0.85)";
-  ctx.shadowBlur = 20 * FACE_PAINT_SCALE;
-  ctx.shadowOffsetY = 7 * FACE_PAINT_SCALE;
+  ctx.shadowBlur = shadowPx(ctx, 20);
+  ctx.shadowOffsetY = shadowPx(ctx, 7);
   ctx.strokeStyle = "#1c0f06";
   ctx.lineWidth = 5;
   ctx.stroke(path);
@@ -209,15 +188,9 @@ function paintText(
 }
 
 /** Picture from edge to edge. `color` 0 is gray and faded, 1 is the full picture. */
-async function startFace(quest: QuestCard, color: number) {
+async function startFace(quest: QuestCard, color: number, faceScale: FaceScale) {
   const [picture] = await Promise.all([loadImage(quest.picture.src), ensureCardFonts()]);
-  const canvas = document.createElement("canvas");
-  canvas.width = FACE_W * FACE_PAINT_SCALE;
-  canvas.height = FACE_H * FACE_PAINT_SCALE;
-  const ctx = canvas.getContext("2d");
-  if (!ctx) throw new Error("2D canvas context unavailable");
-  ctx.scale(FACE_PAINT_SCALE, FACE_PAINT_SCALE);
-  ctx.imageSmoothingQuality = "high";
+  const { canvas, ctx } = beginFace(newFaceCanvas(faceScale));
 
   const shape = new Path2D();
   shape.roundRect(EDGE, EDGE, FACE_W - EDGE * 2, FACE_H - EDGE * 2, CORNER);
@@ -260,7 +233,6 @@ async function startFace(quest: QuestCard, color: number) {
 
 function finishFace(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D): HTMLCanvasElement {
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  bleedTransparentRgb(ctx, canvas.width, canvas.height, 4);
   return canvas;
 }
 
@@ -302,9 +274,10 @@ function questShare(quest: QuestCard, progress: QuestProgress): number {
 export async function paintQuestTask(
   quest: QuestCard,
   progress: QuestProgress = { goodsHave: {}, work: 0 },
+  faceScale: FaceScale = FACE_SCALE_FULL,
 ): Promise<HTMLCanvasElement> {
   const [face, ...icons] = await Promise.all([
-    startFace(quest, quest.done ? 1 : questShare(quest, progress)),
+    startFace(quest, quest.done ? 1 : questShare(quest, progress), faceScale),
     ...quest.goods.map((good) => loadImage(blueprintGoodIconSrc(good))),
   ]);
   const { canvas, ctx, shape, random } = face;
@@ -315,7 +288,7 @@ export async function paintQuestTask(
   if (quest.done) {
     ctx.save();
     ctx.shadowColor = "rgba(255, 196, 92, 0.95)";
-    ctx.shadowBlur = 26 * FACE_PAINT_SCALE;
+    ctx.shadowBlur = shadowPx(ctx, 26);
     ctx.strokeStyle = "#ffd98a";
     ctx.lineWidth = 9;
     ctx.stroke(shape);
@@ -381,8 +354,11 @@ export async function paintQuestTask(
 }
 
 /** Second side: what happened. */
-export async function paintQuestStory(quest: QuestCard): Promise<HTMLCanvasElement> {
-  const { canvas, ctx, random } = await startFace(quest, 1);
+export async function paintQuestStory(
+  quest: QuestCard,
+  faceScale: FaceScale = FACE_SCALE_FULL,
+): Promise<HTMLCanvasElement> {
+  const { canvas, ctx, random } = await startFace(quest, 1, faceScale);
   tearHole(ctx, TASK_HOLE, random);
   paintText(
     ctx,
@@ -397,8 +373,9 @@ export async function paintQuestStory(quest: QuestCard): Promise<HTMLCanvasEleme
 export async function paintQuestReward(
   quest: QuestCard,
   rewards: readonly (HTMLCanvasElement | null)[],
+  faceScale: FaceScale = FACE_SCALE_FULL,
 ): Promise<HTMLCanvasElement> {
-  const { canvas, ctx, random } = await startFace(quest, 1);
+  const { canvas, ctx, random } = await startFace(quest, 1, faceScale);
   ctx.fillStyle = "rgba(14, 9, 4, 0.42)";
   ctx.save();
   ctx.globalCompositeOperation = "source-atop";
@@ -412,7 +389,7 @@ export async function paintQuestReward(
     const h = FACE_H * scale;
     ctx.save();
     ctx.shadowColor = "rgba(255, 206, 120, 0.85)";
-    ctx.shadowBlur = 30 * FACE_PAINT_SCALE;
+    ctx.shadowBlur = shadowPx(ctx, 30);
     ctx.drawImage(face, cx - w / 2, cy - h / 2, w, h);
     ctx.restore();
   });
@@ -420,8 +397,11 @@ export async function paintQuestReward(
 }
 
 /** The back while the quest is still open: only the picture, in the dark. */
-export async function paintQuestBack(quest: QuestCard): Promise<HTMLCanvasElement> {
-  const { canvas, ctx, random } = await startFace(quest, 0);
+export async function paintQuestBack(
+  quest: QuestCard,
+  faceScale: FaceScale = FACE_SCALE_FULL,
+): Promise<HTMLCanvasElement> {
+  const { canvas, ctx, random } = await startFace(quest, 0, faceScale);
   ctx.save();
   ctx.globalCompositeOperation = "source-atop";
   ctx.fillStyle = "rgba(12, 9, 6, 0.55)";

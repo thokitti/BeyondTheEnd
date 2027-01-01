@@ -1,4 +1,7 @@
-/** The character the player built. Kept for the tab, so a reload keeps them. */
+/**
+ * The character the player built. It belongs to the run: opening a board sets it.
+ * Kept for the tab as well, so a reload keeps them.
+ */
 
 import {
   startingGrowth,
@@ -77,8 +80,8 @@ export function playerCard(): CharacterCard | null {
   return player ? buildPlayerCard(player) : null;
 }
 
-export function playerItemId(): string | null {
-  return player?.itemId ?? null;
+export function currentPlayer(): PlayerChoices | null {
+  return player;
 }
 
 export function setPlayer(choices: PlayerChoices | null): void {

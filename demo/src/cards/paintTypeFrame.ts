@@ -1,3 +1,6 @@
+import { beginFace } from "./faceCanvas";
+import { ensureCardFonts } from "./cardFonts";
+import { loadImage } from "../images";
 import { paperSrc, type CardQuality } from "../cardFrame";
 import {
   CARD_FONTS,
@@ -5,29 +8,10 @@ import {
   FRAME_FACE,
   FRAME_NAME_BOX,
 } from "../locationData";
-import { FACE_PAINT_SCALE, ensureCardFonts } from "./paintLocationFace";
 
 const FACE_W = FRAME_FACE.width;
 const FACE_H = FRAME_FACE.height;
 const FONT_DISPLAY = `"${CARD_FONTS.display}", sans-serif`;
-
-const imageCache = new Map<string, HTMLImageElement>();
-
-function loadImage(src: string): Promise<HTMLImageElement> {
-  const hit = imageCache.get(src);
-  if (hit?.complete && hit.naturalWidth > 0) return Promise.resolve(hit);
-  return new Promise((resolve, reject) => {
-    const img = new Image();
-    img.decoding = "async";
-    img.onload = () => {
-      imageCache.set(src, img);
-      resolve(img);
-    };
-    img.onerror = () => reject(new Error(`Failed to load ${src}`));
-    img.src = src;
-    imageCache.set(src, img);
-  });
-}
 
 /** Type-frame face for Character / Item / Event / Blueprint (gallery chrome). */
 export async function paintTypeFrameFace(
@@ -35,14 +19,7 @@ export async function paintTypeFrameFace(
   frameSrc: string,
   quality: CardQuality = "plain",
 ): Promise<HTMLCanvasElement> {
-  const canvas = document.createElement("canvas");
-  canvas.width = FACE_W * FACE_PAINT_SCALE;
-  canvas.height = FACE_H * FACE_PAINT_SCALE;
-  const ctx = canvas.getContext("2d");
-  if (!ctx) throw new Error("2D canvas context unavailable");
-  ctx.setTransform(FACE_PAINT_SCALE, 0, 0, FACE_PAINT_SCALE, 0, 0);
-  ctx.imageSmoothingEnabled = true;
-  ctx.imageSmoothingQuality = "high";
+  const { canvas, ctx } = beginFace();
 
   const [, frame, paper] = await Promise.all([
     ensureCardFonts(),

@@ -1,3 +1,6 @@
+import { beginFace } from "./faceCanvas";
+import { ensureCardFonts } from "./cardFonts";
+import { loadImage } from "../images";
 import { FRAME_FACE } from "../cardFrame";
 import {
   layoutForSeries,
@@ -13,48 +16,18 @@ import {
 import { CARD_FONTS, CARD_INK } from "../locationData";
 import type { TemplateCard } from "../templateData";
 import { paintCardTitle } from "./paintCardTitle";
-import {
-  FACE_PAINT_SCALE,
-  bleedTransparentRgb,
-  ensureCardFonts,
-} from "./paintLocationFace";
 
 const FACE_W = FRAME_FACE.width;
 const FACE_H = FRAME_FACE.height;
 const cq = (n: number) => (FACE_W * n) / 100;
 const FONT_BODY = `"${CARD_FONTS.body}", sans-serif`;
 
-const imageCache = new Map<string, HTMLImageElement>();
-
-function loadImage(src: string): Promise<HTMLImageElement> {
-  const hit = imageCache.get(src);
-  if (hit?.complete && hit.naturalWidth > 0) return Promise.resolve(hit);
-  return new Promise((resolve, reject) => {
-    const img = new Image();
-    img.decoding = "async";
-    img.onload = () => {
-      imageCache.set(src, img);
-      resolve(img);
-    };
-    img.onerror = () => reject(new Error(`Failed to load ${src}`));
-    img.src = src;
-    imageCache.set(src, img);
-  });
-}
-
 /** Paint a template face: layered standard set, paper-face, or whitepaper corners. */
 export async function paintTemplateFace(
   card: TemplateCard,
   canvas?: HTMLCanvasElement,
 ): Promise<HTMLCanvasElement> {
-  const c = canvas ?? document.createElement("canvas");
-  c.width = FACE_W * FACE_PAINT_SCALE;
-  c.height = FACE_H * FACE_PAINT_SCALE;
-  const ctx = c.getContext("2d");
-  if (!ctx) throw new Error("2D canvas context unavailable");
-  ctx.setTransform(FACE_PAINT_SCALE, 0, 0, FACE_PAINT_SCALE, 0, 0);
-  ctx.imageSmoothingEnabled = true;
-  ctx.imageSmoothingQuality = "high";
+  const { canvas: c, ctx } = beginFace(canvas);
 
   const series = seriesById(card.seriesId);
   const layout = layoutForSeries(series, card.quality);
@@ -113,6 +86,5 @@ export async function paintTemplateFace(
   ctx.fillText(card.seriesName, rulesCx, rulesMid + rulesGap / 2);
 
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  bleedTransparentRgb(ctx, c.width, c.height, 4);
   return c;
 }

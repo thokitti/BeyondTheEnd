@@ -8,14 +8,14 @@ Tracked in git. Promote keepers here from `art/work/` after review.
 
 ## Frames
 
-Working mat set: one shared quality master, type by painted body color, quality by wear, corner metal, and paper. Papers are separate layers under punched frames. Review copies stay under `art/review/templates/`. Demo faces resolve frames and papers from [`demo/src/cardFrame.ts`](../../demo/src/cardFrame.ts) and load `demo/public/art/frame/type-{type}-{quality}-keyed.png` plus `paper-{quality}-keyed.png`. Dark-iron type chrome below is the previous try.
+Working mat set: one shared quality master, type by painted body color, quality by wear, corner metal, and paper. Papers are separate layers under punched frames. Review copies stay under `art/review/templates/`. Demo faces resolve frames and papers from [`demo/src/cardFrame.ts`](../../demo/src/cardFrame.ts) and load `demo/art-src/frame/type-{type}-{quality}-keyed.png` plus `paper-{quality}-keyed.png`. Dark-iron type chrome below is the previous try.
 
 | File | Notes |
 |------|--------|
 | `art/review/templates/type-mock-sheet-v1.png` | **Working review.** Type × quality array on the shared master. |
 | `art/review/templates/paper-mock-sheet-v1.png` | **Working review.** Quality papers, Crude–Pristine. |
-| `demo/public/art/frame/type-{type}-{quality}-keyed.png` | **Runtime.** Punched frames. Character / Location / Item / Event / Blueprint × Crude–Pristine. |
-| `demo/public/art/frame/paper-{quality}-keyed.png` | **Runtime.** Quality papers under the frames. |
+| `demo/art-src/frame/type-{type}-{quality}-keyed.png` | **Runtime.** Punched frames. Character / Location / Item / Event / Blueprint × Crude–Pristine. |
+| `demo/art-src/frame/paper-{quality}-keyed.png` | **Runtime.** Quality papers under the frames. |
 | `frame-dark-iron-character-v1.png` | Previous try. Character. Person mark on the top name band. |
 | `frame-dark-iron-location-v1.png` | Previous try. Location. Place mark, heavier corner plates, blank rules parchment. |
 | `frame-dark-iron-item-v1.png` | Previous try. Item. Object/pouch mark, slightly tighter picture window. |
@@ -89,7 +89,7 @@ Same painterly post-collapse look; full-bleed (no frame/text). Suburbs = T2I `kr
 | `plate-energy-cartridges-v1.png` | Energy cartridges |
 | `plate-44-magnum-v1.png` | .44 Magnum |
 
-Runtime copies (+ keyed frame / cut icons) live under `demo/public/art/` and are assembled in the demo — not baked per card.
+Runtime copies (+ keyed frame / cut icons) live under `demo/art-src/` and are assembled in the demo — not baked per card.
 
 **App source for Sogni:** always `beyond-the-end-art-pipe`.  
 **Billing:** Unlimited / `subscription` when possible.

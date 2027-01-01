@@ -1,0 +1,405 @@
+/* Buttons, clock, and the debug menu. */
+
+#btn-menu {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  appearance: none;
+  border: 1px solid var(--border);
+  background: rgba(30, 36, 32, 0.9);
+  color: var(--text);
+  padding: 0.45rem 0.75rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+  z-index: 2;
+  user-select: none;
+}
+#btn-menu[hidden] {
+  display: none !important;
+}
+#clock-hud {
+  position: absolute;
+  top: 12px;
+  right: 88px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 2;
+  user-select: none;
+}
+#clock-hud[hidden] {
+  display: none !important;
+}
+#btn-pause,
+#colony-clock {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: rgba(30, 36, 32, 0.9);
+  color: var(--text);
+  padding: 0.45rem 0.75rem;
+  font-size: 0.85rem;
+}
+#btn-pause {
+  cursor: pointer;
+  min-width: 4.6rem;
+}
+#colony-clock {
+  min-width: 7.4rem;
+  text-align: center;
+}
+/* Paused: the world stands still and this button is the way back. */
+#clock-hud.is-paused #btn-pause {
+  border-color: #d9b36a;
+  color: #f2d9a0;
+}
+.time-still * {
+  animation-play-state: paused !important;
+}
+/* Debug menu: right-click on the mat. */
+#debug-menu {
+  user-select: none;
+}
+#debug-menu[hidden] {
+  display: none !important;
+}
+.debug-menu-list,
+#debug-menu .debug-spawn-panel {
+  position: fixed;
+  z-index: 20;
+  box-sizing: border-box;
+  border: 1px solid var(--border);
+  background: rgba(20, 24, 22, 0.96);
+  color: var(--text);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+.debug-menu-list {
+  width: 224px;
+  padding: 0.35rem 0;
+}
+.debug-menu-head,
+#debug-zoom {
+  padding: 0.2rem 0.75rem 0.35rem;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+}
+.debug-menu-head {
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.debug-menu-row {
+  appearance: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  padding: 0.34rem 0.75rem;
+  font: inherit;
+  font-size: 0.85rem;
+  text-align: left;
+  cursor: pointer;
+}
+.debug-menu-row:hover,
+.debug-menu-row:focus-visible,
+.debug-menu-row.is-open {
+  background: rgba(196, 165, 116, 0.16);
+  color: var(--accent);
+  outline: none;
+}
+.debug-menu-value {
+  color: var(--muted);
+  white-space: nowrap;
+}
+.debug-menu-divider {
+  height: 1px;
+  margin: 0.35rem 0;
+  background: var(--border);
+}
+.debug-spawn-tag {
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  padding: 0.08rem 0.32rem;
+}
+.debug-spawn-panel {
+  width: min(320px, calc(100vw - 24px));
+  background: rgba(20, 24, 22, 0.94);
+  border: 1px solid var(--border);
+  padding: 0.65rem 0.55rem 0.7rem;
+  max-height: min(72vh, 560px);
+  overflow: auto;
+}
+.debug-spawn-panel[hidden] {
+  display: none !important;
+}
+.debug-spawn-heading {
+  margin: 0 0.2rem 0.4rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.debug-spawn-search-label {
+  display: block;
+  margin-bottom: 0.55rem;
+}
+.debug-spawn-search {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--border);
+  background: #1a201c;
+  color: var(--text);
+  padding: 0.4rem 0.5rem;
+  font: inherit;
+  font-size: 0.82rem;
+  user-select: text;
+}
+.debug-spawn-search:focus {
+  outline: none;
+  border-color: var(--accent-dim);
+}
+.debug-spawn-tree {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+}
+.debug-spawn-tree[hidden],
+.debug-spawn-empty[hidden] {
+  display: none !important;
+}
+.debug-spawn-tree-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.15rem;
+}
+.debug-spawn-tree-twist,
+.debug-spawn-tree-branch {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  font: inherit;
+}
+.debug-spawn-tree-twist {
+  width: 1.1rem;
+  color: var(--muted);
+  padding: 0.28rem 0 0;
+  flex-shrink: 0;
+}
+.debug-spawn-tree-twist-spacer {
+  width: 1.1rem;
+  flex-shrink: 0;
+}
+.debug-spawn-tree-branch {
+  flex: 1;
+  text-align: left;
+  padding: 0.28rem 0.3rem;
+  font-size: 0.8rem;
+  font-weight: 650;
+  color: var(--accent);
+}
+.debug-spawn-tree-branch:hover,
+.debug-spawn-tree-twist:hover {
+  color: var(--text);
+}
+.debug-spawn-item {
+  appearance: none;
+  flex: 1;
+  width: 100%;
+  border: 1px solid var(--border);
+  background: #252c27;
+  color: var(--text);
+  padding: 0.35rem 0.5rem;
+  text-align: left;
+  cursor: grab;
+  touch-action: none;
+}
+.debug-spawn-ghost {
+  position: fixed;
+  z-index: 80;
+  pointer-events: none;
+  padding: 0.35rem 0.55rem;
+  border: 1px solid #c4a574;
+  background: rgba(37, 44, 39, 0.94);
+  color: #e8d4b0;
+  font-size: 0.84rem;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+}
+.debug-spawn-item:hover,
+.debug-spawn-item:focus-visible {
+  border-color: var(--accent-dim);
+  color: var(--accent);
+  outline: none;
+}
+.debug-spawn-name {
+  display: block;
+  font-size: 0.84rem;
+}
+.debug-spawn-id {
+  display: block;
+  margin-top: 0.12rem;
+  font-size: 0.66rem;
+  color: var(--muted);
+  word-break: break-all;
+}
+.debug-spawn-empty {
+  margin: 0.35rem 0.2rem 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+#debug-stats {
+  position: absolute;
+  top: 52px;
+  right: 12px;
+  z-index: 3;
+  min-width: 228px;
+  padding: 0.55rem 0.7rem 0.6rem;
+  border: 1px solid var(--border);
+  background: rgba(30, 36, 32, 0.92);
+  color: var(--text);
+  pointer-events: none;
+  user-select: none;
+}
+#debug-stats[hidden] {
+  display: none !important;
+}
+.debug-stats-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.4rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.debug-stats-grid {
+  display: grid;
+  grid-template-columns: 4.6rem 1fr;
+  gap: 0.12rem 0.55rem;
+  margin: 0;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+.debug-stats-grid dt {
+  color: var(--muted);
+}
+.debug-stats-grid dd {
+  margin: 0;
+  text-align: right;
+  white-space: nowrap;
+}
+#debug-stats-fps {
+  color: var(--accent);
+}
+#debug-card-level {
+  position: fixed;
+  z-index: 20;
+  width: 208px;
+  padding: 0.55rem 0.6rem 0.65rem;
+  border: 1px solid var(--border);
+  background: rgba(20, 24, 22, 0.96);
+  color: var(--text);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  pointer-events: auto;
+  user-select: none;
+}
+#debug-card-level[hidden] {
+  display: none !important;
+}
+.debug-card-level-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  margin-bottom: 0.35rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.debug-card-level-name {
+  margin: 0 0 0.2rem;
+  font-size: 0.82rem;
+}
+.debug-card-level-available {
+  margin: 0 0 0.45rem;
+  color: var(--accent);
+  font-size: 0.75rem;
+}
+.debug-card-level-row {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 0.4rem;
+}
+.debug-card-level-step,
+.debug-card-level-ok {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: rgba(30, 36, 32, 0.92);
+  color: var(--text);
+  cursor: pointer;
+}
+.debug-card-level-step {
+  width: 1.7rem;
+  height: 1.7rem;
+  font-size: 1rem;
+  line-height: 1;
+}
+.debug-card-level-input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid var(--border);
+  background: #141814;
+  color: var(--text);
+  padding: 0.28rem 0.35rem;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.debug-card-level-slider {
+  width: 100%;
+  margin: 0 0 0.4rem;
+  accent-color: var(--accent);
+}
+.debug-card-level-note {
+  margin: 0 0 0.4rem;
+  color: #e0a070;
+  font-size: 0.72rem;
+}
+.debug-card-level-note[hidden] {
+  display: none !important;
+}
+.debug-card-health,
+.debug-card-hunger {
+  margin: 0.15rem 0 0.15rem;
+  padding-top: 0.4rem;
+  border-top: 1px solid var(--border);
+}
+.debug-card-health[hidden],
+.debug-card-hunger[hidden] {
+  display: none !important;
+}
+.debug-card-level-ok {
+  width: 100%;
+  padding: 0.32rem 0.5rem;
+  font-size: 0.8rem;
+}
+.debug-card-level-ok:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.debug-card-level-step:hover,
+.debug-card-level-step:focus-visible,
+.debug-card-level-ok:hover,
+.debug-card-level-ok:focus-visible {
+  border-color: var(--accent-dim);
+}

@@ -8,7 +8,7 @@ from PIL import Image, ImageEnhance
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "art" / "work" / "mat-rural-v1"
-DST = ROOT / "demo" / "public" / "art" / "mat" / "rural"
+DST = ROOT / "demo" / "art-src" / "mat" / "rural"
 TILE = 512
 
 TILES = (

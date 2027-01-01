@@ -94,8 +94,18 @@ export type EngineeringFeed = {
   itemId: string;
 };
 
+/** Plans and quests under way, by card number. A card flying into a plan counts as not handed in yet. */
+export type EngineeringSnapshot = (Omit<EngineeringJob, "people" | "fed" | "feedingItemId"> & {
+  id: number;
+  people: [number, PeopleShare][];
+  fed: [string, number][];
+})[];
+
 export type EngineeringSim = {
   tick: (dtMs: number) => void;
+  snapshot: () => EngineeringSnapshot;
+  /** Before the first tick, with the cards already in place. */
+  restore: (saved: EngineeringSnapshot) => void;
   jobs: () => EngineeringJobView[];
   busyWorkers: () => number[];
   nextFeed: () => EngineeringFeed | null;
@@ -156,26 +166,20 @@ export function createEngineeringSim(world: EngineeringWorld): EngineeringSim {
   }
 
   function staffWorkers(paper: BoardPiece, pieces: BoardPiece[]): BoardPiece[] {
-    const busy = locationBusy();
     const workers: BoardPiece[] = [];
     for (const [dx, dz] of WORKER_DELTAS) {
       const cell = neighborCell(paper.x, paper.z, dx, dz);
       const top = occupantAt(pieces, cell.x, cell.z).at(-1);
-      if (
-        top?.kind === "character" &&
-        !busy.has(top.instanceId)
-      ) {
-        workers.push(top);
-      }
+      if (top?.kind === "character") workers.push(top);
     }
-    return workers;
+    // Asked last: it makes every place look for its people.
+    if (workers.length === 0) return workers;
+    const busy = locationBusy();
+    return workers.filter((worker) => !busy.has(worker.instanceId));
   }
 
-  function contributionFor(paper: BoardPiece, pieces: BoardPiece[]): number {
-    return staffWorkers(paper, pieces).reduce(
-      (sum, worker) => sum + workerSpeed(worker.instanceId),
-      0,
-    );
+  function contributionOf(workers: readonly BoardPiece[]): number {
+    return workers.reduce((sum, worker) => sum + workerSpeed(worker.instanceId), 0);
   }
 
   function resourceSeats(paper: BoardPiece): { x: number; z: number }[] {
@@ -349,7 +353,7 @@ export function createEngineeringSim(world: EngineeringWorld): EngineeringSim {
           job.effortCostMs = plan.effortCostMs;
         }
 
-        const contribution = contributionFor(paper, world.pieces());
+        const contribution = contributionOf(staffWorkers(paper, world.pieces()));
         if (dtMs > 0 && contribution > 0) {
           job.effortDoneMs += contribution * dtMs;
           recordPeople(job, paper, world.pieces(), dtMs);
@@ -359,15 +363,31 @@ export function createEngineeringSim(world: EngineeringWorld): EngineeringSim {
         finishJob(paper, world.blueprintFor(paper.instanceId) ?? plan, job);
       }
     },
+    snapshot: () =>
+      structuredClone(
+        [...jobs].map(([id, { feedingItemId: _, people, fed, ...job }]) => ({
+          id,
+          ...job,
+          people: [...people],
+          fed: [...fed],
+        })),
+      ),
+    restore: (saved) => {
+      jobs.clear();
+      for (const { id, people, fed, ...job } of structuredClone(saved)) {
+        jobs.set(id, { ...job, people: new Map(people), fed: new Map(fed), feedingItemId: null });
+      }
+    },
     jobs: () => {
       const pieces = world.pieces();
       return papers(pieces).flatMap((paper) => {
         const plan = world.blueprintFor(paper.instanceId);
         if (!plan) return [];
         const job = jobFor(paper.instanceId, plan);
-        const staffed = staffWorkers(paper, pieces).length > 0;
+        const workers = staffWorkers(paper, pieces);
+        const staffed = workers.length > 0;
         const started = job.started;
-        const contribution = contributionFor(paper, pieces);
+        const contribution = contributionOf(workers);
         const effortCostMs = job.effortCostMs ?? plan.effortCostMs ?? WORK_CYCLE_MS;
         const effortDoneMs = job.effortDoneMs;
         const missing = !started && staffed ? missingGoodsLines(job, plan) : [];

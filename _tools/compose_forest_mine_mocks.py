@@ -6,10 +6,10 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
-FRAME_DIR = ROOT / "demo" / "public" / "art" / "frame"
+FRAME_DIR = ROOT / "demo" / "art-src" / "frame"
 FONT_DIR = ROOT / "demo" / "public" / "fonts"
 PLATES = ROOT / "art" / "approved"
-ICONS = ROOT / "demo" / "public" / "art" / "icons"
+ICONS = ROOT / "demo" / "art-src" / "icons"
 OUT = ROOT / "art" / "review" / "locations-forest-mine-v1" / "cards"
 OUT.mkdir(parents=True, exist_ok=True)
 

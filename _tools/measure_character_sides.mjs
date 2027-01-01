@@ -3,7 +3,7 @@
 import { chromium } from "playwright-core";
 import fs from "node:fs";
 import { fileURLToPath } from "node:url";
-const F=fileURLToPath(new URL("../demo/public/art/frame/", import.meta.url));const b=await chromium.launch({channel:"chrome",headless:true});const p=await b.newPage();let bad=0;
+const F=fileURLToPath(new URL("../demo/art-src/frame/", import.meta.url));const b=await chromium.launch({channel:"chrome",headless:true});const p=await b.newPage();let bad=0;
 for(const s of ["enemy","friend","neutral"])for(const t of ["crude","plain","good","superior","pristine"]){const r=await p.evaluate(async u=>{const i=new Image();i.src=u;await i.decode();const c=document.createElement("canvas");c.width=768;c.height=1024;const x=c.getContext("2d");x.drawImage(i,0,0);const a=x.getImageData(0,0,768,1024).data,s=(X,Y)=>a[(Y*768+X)*4+3]>128;const med=v=>v.sort((a,b)=>a-b)[v.length>>1];const L=[],R=[],Li=[],Ri=[],T=[],B=[];
  for(let Y=230;Y<500;Y+=9){let q=0;while(!s(q,Y))q++;L.push(q);let z=767;while(!s(z,Y))z--;R.push(z);let m=384;while(!s(m,Y))m--;Li.push(m);m=384;while(!s(m,Y))m++;Ri.push(m);}
  for(let X=150;X<560;X+=9){let q=0;while(!s(X,q))q++;T.push(q);let z=1023;while(!s(X,z))z--;B.push(z);}

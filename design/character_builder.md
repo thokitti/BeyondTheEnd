@@ -130,6 +130,18 @@ After "A New Dawn". This one gives the item and no points.
 
 Then the player picks a portrait, types a name, and sees the finished card.
 
+### Planned text changes
+
+The player now lives in the vault until the game starts — [quest_road.md](quest_road.md#how-it-begins). Three texts do not fit that yet. Not in the demo.
+
+| Where | Now | Suggested |
+|-------|-----|-----------|
+| Question 4, Driving answer | Got everyone out the back and drove all night. Not everyone wanted to come. | Took the truck out the back and let them chase me. All night. They never found our door again. |
+| Question 5, second paragraph | Nine days of walking, and there it was | Nine days from home, and there it was |
+| Question 6, opening | Twenty years. You have lost homes, people, and most of what you owned. | Twenty years behind the same door. You have lost people, and most of what you owned. |
+
+Then one new page follows after question 6: the vote, the locks, and the green patch.
+
 **Rules this draft follows**
 
 - Every one of the 18 skills can be reached.

@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "art" / "approved" / "frame-weathered-metal-v2.png"
 DESTS = [
     ROOT / "art" / "approved" / "frame-weathered-metal-v2-keyed.png",
-    ROOT / "demo" / "public" / "art" / "frame" / "frame-weathered-metal-v2-keyed.png",
+    ROOT / "demo" / "art-src" / "frame" / "frame-weathered-metal-v2-keyed.png",
 ]
 
 

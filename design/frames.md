@@ -179,7 +179,7 @@ This is the recipe that worked. Use it for the next frame series before the olde
 | `art/approved/character-sides/` | The chosen paintings, and where the card sits in each |
 | `_tools/build_character_sides.mjs` | Paintings → runtime frames |
 | `_tools/measure_character_sides.mjs` | Checks rails, picture width, and 3:4 |
-| `demo/public/art/frame/character-side-*.png` | 30 frames, plus one shared paper, one shared ring groove, and three ring lights |
+| `demo/art-src/frame/character-side-*.png` | 30 frames, plus one shared paper, one shared ring groove, and three ring lights |
 
 All tiers share the Pristine paper for now, so paper does not show quality on these cards.
 
@@ -226,7 +226,7 @@ This scale holds for the whole game, not only for Locations.
 | `_tools/measure_card_frames.mjs` | Checks rails, picture width, and 3:4 on all Location and Item frames |
 | `demo/src/paintedFrame.ts` | The layout that Location and Item frames share |
 | `demo/src/locationFrame.ts` | The looks. A card picks its look with `frame` in `locationData.ts` |
-| `demo/public/art/frame/location-*.png` | 40 frames and one back paper. Fronts use the character side paper |
+| `demo/art-src/frame/location-*.png` | 40 frames and one back paper. Fronts use the character side paper |
 
 See them in the demo under Library → Templates → External or Building.
 
@@ -263,7 +263,7 @@ An Item frame tells what the thing is **for** before the name is read. There are
 | `art/approved/item-frames/` | The 15 chosen paintings, and where to cut each one (`cuts.json`) |
 | `_tools/build_card_frames.mjs item` | Paintings → runtime frames |
 | `demo/src/itemFrame.ts` | The looks, and which item wears which |
-| `demo/public/art/frame/item-*.png` | 30 frames. Papers are shared with Locations |
+| `demo/art-src/frame/item-*.png` | 30 frames. Papers are shared with Locations |
 
 See them in the demo under Library → Templates → Armory, Food, or Bulk goods.
 

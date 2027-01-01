@@ -1,133 +1,126 @@
+/**
+ * Runs in the browser's storage: one slot, and the save before it as a backup.
+ * What a run looks like: run/runRecord.ts.
+ */
+
+import { runProblem, type RunRecord } from "./run/runRecord";
+
 const SAVE_KEY = "bte.save.v1";
-const SETTINGS_KEY = "bte.settings.v1";
+const BACKUP_KEY = "bte.save.v1.backup";
 
-export type Keybinds = {
-  inspectCard: string;
-  multiSelect: string;
-};
+/** Raise this when an old save can no longer be read as it is, and add a step to `UPGRADES`. */
+export const SAVE_VERSION = 1;
 
-const DEFAULT_KEYBINDS: Keybinds = {
-  inspectCard: "AltLeft",
-  multiSelect: "ShiftLeft",
-};
+/** From version `n` to `n + 1`. */
+const UPGRADES: Record<number, (run: unknown) => unknown> = {};
 
 export type SaveEnvelope = {
   schemaVersion: number;
   savedAt: string;
-  run: Record<string, unknown>;
+  run: RunRecord;
 };
 
-export const EDGE_PAN_DISTANCE_DEFAULT_PX = 108;
-export const EDGE_PAN_DISTANCE_MAX_PX = 240;
-const EDGE_PAN_DISTANCE_LEGACY_DEFAULTS_PX = new Set([28, 72]);
+export type SaveResult =
+  | { ok: true; savedAt: string }
+  /** `full`: no room left. `blocked`: the browser allows no storage, as in some private windows. */
+  | { ok: false; reason: "full" | "blocked" };
 
-export type Settings = {
-  skipIntro: boolean;
-  keybinds: Keybinds;
-  /** Pixel band at the window edge that starts a pan. 0 disables. */
-  edgePanDistancePx: number;
-};
+export type LoadResult =
+  | { found: "save"; save: SaveEnvelope; fromBackup: boolean }
+  | { found: "nothing" }
+  /** `newer`: made by a later version of the game. */
+  | { found: "unreadable"; reason: string; newer: boolean };
 
-const defaultSettings: Settings = {
-  skipIntro: false,
-  keybinds: { ...DEFAULT_KEYBINDS },
-  edgePanDistancePx: EDGE_PAN_DISTANCE_DEFAULT_PX,
-};
-
-function parseKeybinds(raw: unknown): Keybinds {
-  const next = { ...DEFAULT_KEYBINDS };
-  if (!raw || typeof raw !== "object") return next;
-  const parsed = raw as Partial<Keybinds>;
-  for (const id of Object.keys(DEFAULT_KEYBINDS) as (keyof Keybinds)[]) {
-    const value = parsed[id];
-    if (typeof value === "string" && value.length > 0) {
-      next[id] = value;
+/** Reads a save from text: from storage, or a file someone sent. */
+export function parseSave(text: string): LoadResult {
+  const unreadable = (reason: string, newer = false): LoadResult => ({ found: "unreadable", reason, newer });
+  let raw: Partial<SaveEnvelope> | null;
+  try {
+    raw = JSON.parse(text) as Partial<SaveEnvelope> | null;
+  } catch {
+    return unreadable("not JSON");
+  }
+  const version = raw?.schemaVersion;
+  if (!raw || typeof version !== "number" || typeof raw.savedAt !== "string") return unreadable("not a save");
+  if (version > SAVE_VERSION) return unreadable(`version ${version}`, true);
+  let run: unknown = raw.run;
+  for (let from = version; from < SAVE_VERSION; from += 1) {
+    const upgrade = UPGRADES[from];
+    if (!upgrade) return unreadable(`no way up from version ${from}`);
+    try {
+      run = upgrade(run);
+    } catch {
+      return unreadable(`upgrade from version ${from} failed`);
     }
   }
-  return next;
+  const problem = runProblem(run);
+  if (problem) return unreadable(problem);
+  return {
+    found: "save",
+    fromBackup: false,
+    save: { schemaVersion: SAVE_VERSION, savedAt: raw.savedAt, run: run as RunRecord },
+  };
+}
+
+/** The newest save that can be read. */
+export function readSave(): LoadResult {
+  let text: string | null = null;
+  let backup: string | null = null;
+  try {
+    text = localStorage.getItem(SAVE_KEY);
+    backup = localStorage.getItem(BACKUP_KEY);
+  } catch {
+    return { found: "nothing" };
+  }
+  const newest: LoadResult = text === null ? { found: "nothing" } : parseSave(text);
+  // A newer game's save is fine, only not for us. Opening the backup instead would lose it.
+  if (newest.found === "save" || (newest.found === "unreadable" && newest.newer) || backup === null) return newest;
+  const older = parseSave(backup);
+  return older.found === "save" ? { ...older, fromBackup: true } : newest;
 }
 
 export function loadSave(): SaveEnvelope | null {
-  try {
-    const raw = localStorage.getItem(SAVE_KEY);
-    if (!raw) return null;
-    const parsed = JSON.parse(raw) as SaveEnvelope;
-    if (
-      typeof parsed?.schemaVersion !== "number" ||
-      typeof parsed?.savedAt !== "string" ||
-      typeof parsed?.run !== "object" ||
-      parsed.run === null
-    ) {
-      return null;
-    }
-    return parsed;
-  } catch {
-    return null;
-  }
+  const result = readSave();
+  return result.found === "save" ? result.save : null;
 }
 
 export function hasSave(): boolean {
   return loadSave() !== null;
 }
 
-export function writeSave(run: Record<string, unknown>): SaveEnvelope {
+export function writeSave(run: RunRecord): SaveResult {
   const envelope: SaveEnvelope = {
-    schemaVersion: 1,
+    schemaVersion: SAVE_VERSION,
     savedAt: new Date().toISOString(),
     run,
   };
-  localStorage.setItem(SAVE_KEY, JSON.stringify(envelope));
-  return envelope;
+  try {
+    const before = localStorage.getItem(SAVE_KEY);
+    // When this fails, the browser keeps the old save as it was.
+    localStorage.setItem(SAVE_KEY, JSON.stringify(envelope));
+    // Only a save that can be read is worth keeping as a backup.
+    if (before !== null && parseSave(before).found === "save") {
+      try {
+        localStorage.setItem(BACKUP_KEY, before);
+      } catch {
+        // No room for both. The new save matters more.
+        localStorage.removeItem(BACKUP_KEY);
+      }
+    }
+    return { ok: true, savedAt: envelope.savedAt };
+  } catch (error) {
+    const full = error instanceof DOMException && /quota/i.test(error.name);
+    return { ok: false, reason: full ? "full" : "blocked" };
+  }
 }
 
 export function clearSave(): void {
-  localStorage.removeItem(SAVE_KEY);
-}
-
-export function parseEdgePanDistancePx(raw: unknown): number {
-  if (typeof raw !== "number" || !Number.isFinite(raw)) {
-    return EDGE_PAN_DISTANCE_DEFAULT_PX;
-  }
-  return Math.min(
-    EDGE_PAN_DISTANCE_MAX_PX,
-    Math.max(0, Math.round(raw)),
-  );
-}
-
-export function loadSettings(): Settings {
   try {
-    const raw = localStorage.getItem(SETTINGS_KEY);
-    if (!raw) return { ...defaultSettings, keybinds: { ...DEFAULT_KEYBINDS } };
-    const parsed = JSON.parse(raw) as Partial<Settings>;
-    return {
-      skipIntro: Boolean(parsed.skipIntro),
-      keybinds: parseKeybinds(parsed.keybinds),
-      edgePanDistancePx:
-        typeof parsed.edgePanDistancePx === "number" &&
-        EDGE_PAN_DISTANCE_LEGACY_DEFAULTS_PX.has(parsed.edgePanDistancePx)
-          ? EDGE_PAN_DISTANCE_DEFAULT_PX
-          : parseEdgePanDistancePx(parsed.edgePanDistancePx),
-    };
+    localStorage.removeItem(SAVE_KEY);
+    localStorage.removeItem(BACKUP_KEY);
   } catch {
-    return { ...defaultSettings, keybinds: { ...DEFAULT_KEYBINDS } };
+    /* storage is blocked, so there is nothing to clear */
   }
-}
-
-export function saveSettings(patch: Partial<Settings>): Settings {
-  const current = loadSettings();
-  const next: Settings = {
-    skipIntro:
-      patch.skipIntro === undefined ? current.skipIntro : Boolean(patch.skipIntro),
-    keybinds: patch.keybinds
-      ? parseKeybinds({ ...current.keybinds, ...patch.keybinds })
-      : current.keybinds,
-    edgePanDistancePx:
-      patch.edgePanDistancePx === undefined
-        ? current.edgePanDistancePx
-        : parseEdgePanDistancePx(patch.edgePanDistancePx),
-  };
-  localStorage.setItem(SETTINGS_KEY, JSON.stringify(next));
-  return next;
 }
 
 export function formatSavedAt(iso: string): string {

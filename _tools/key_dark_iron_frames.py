@@ -78,9 +78,9 @@ def main() -> None:
         keyed = key_frame(src)
         dests = [
             ROOT / "art" / "approved" / f"frame-dark-iron-{name}-v1-keyed.png",
-            ROOT / "demo" / "public" / "art" / "frame" / f"frame-dark-iron-{name}-v1-keyed.png",
+            ROOT / "demo" / "art-src" / "frame" / f"frame-dark-iron-{name}-v1-keyed.png",
         ]
-        runtime_src = ROOT / "demo" / "public" / "art" / "frame" / f"frame-dark-iron-{name}-v1.png"
+        runtime_src = ROOT / "demo" / "art-src" / "frame" / f"frame-dark-iron-{name}-v1.png"
         runtime_src.parent.mkdir(parents=True, exist_ok=True)
         Image.open(src).save(runtime_src)
         for dest in dests:

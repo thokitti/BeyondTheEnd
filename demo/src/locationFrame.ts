@@ -35,7 +35,7 @@ export type LocationFrameKey = { quality: CardQuality; frame?: LocationFrameId }
 
 export function locationFrameSrc({ quality, frame }: LocationFrameKey): string {
   return frame
-    ? `/art/frame/location-${frame}-${quality}-front.png`
+    ? `/art/frame/location-${frame}-${quality}-front.webp`
     : seriesStaticFrameSrc("location", quality);
 }
 
@@ -56,7 +56,7 @@ export function locationWell({ quality, frame }: LocationFrameKey): { cx: number
 
 export function locationBackFrameSrc({ quality, frame }: LocationFrameKey): string {
   return frame
-    ? `/art/frame/location-${frame}-${quality}-back.png`
+    ? `/art/frame/location-${frame}-${quality}-back.webp`
     : seriesBackFrameSrc("location", quality);
 }
 

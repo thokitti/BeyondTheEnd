@@ -1,7 +1,7 @@
 /** Last step of the builder: who the answers became, and their face and name. */
 
 import { CHARACTER_SKILLS } from "./characterData";
-import { CHARACTER_KIT_SLOTS } from "./characterOpen";
+import { CHARACTER_KIT_SLOTS } from "./characterKit";
 import { STORY_ITEMS, storyLines, storyPoints, type StoryAnswers } from "./characterStory";
 import {
   paintCharacterBack,

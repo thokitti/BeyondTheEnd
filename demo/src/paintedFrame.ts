@@ -15,6 +15,6 @@ export const PAINTED_BACK_FIELD = {
   right: 712,
   bottom: 968,
 } as const satisfies FrameBox;
-export const PAINTED_PAPER_SRC = "/art/frame/character-side-paper.png";
+export const PAINTED_PAPER_SRC = "/art/frame/character-side-paper.webp";
 /** One unbroken sheet, because the back has a single open field. */
-export const PAINTED_BACK_PAPER_SRC = "/art/frame/location-back-paper.png";
+export const PAINTED_BACK_PAPER_SRC = "/art/frame/location-back-paper.webp";

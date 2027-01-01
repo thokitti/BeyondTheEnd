@@ -26,11 +26,11 @@ If Unlimited cannot run, stop and ask before Sparks. No GPT Image, Seedream, See
 
 **Style:** painterly post-collapse, oil-paint, muted earth, readable object, no frame, no text, no people.
 
-**Refs:** `art/approved/plate-suburbs-krea-style-v1.png`, `demo/public/art/plates/plate-iron-pipe-v1.png`, `plate-wood-v1.png`, `plate-plank-v1.png`, `plate-iron-ore-v1.png`, `plate-iron-bar-v1.png`.
+**Refs:** `art/approved/plate-suburbs-krea-style-v1.png`, `demo/art-src/plates/plate-iron-pipe-v1.png`, `plate-wood-v1.png`, `plate-plank-v1.png`, `plate-iron-ore-v1.png`, `plate-iron-bar-v1.png`.
 
-**Plate:** 1024×768, full-bleed object scene. Save review → `art/review/`, keeper → `art/approved/plate-<slug>-v1.png`, runtime → `demo/public/art/plates/`.
+**Plate:** 1024×768, full-bleed object scene. Save review → `art/review/`, keeper → `art/approved/plate-<slug>-v1.png`, runtime → `demo/art-src/plates/`.
 
-**Icon:** only if a Location face must show the good. 1024×1024, one object, chroma `#00FF00`, readable light/contrast. Cut with `_tools/cut_resource_icons.py` into `demo/public/art/icons/`. Inspect; regenerate if dark, extra objects, or bad cut.
+**Icon:** only if a Location face must show the good. 1024×1024, one object, chroma `#00FF00`, readable light/contrast. Cut with `_tools/cut_resource_icons.py` into `demo/art-src/icons/`. Inspect; regenerate if dark, extra objects, or bad cut.
 
 ## 3. Frame and face
 

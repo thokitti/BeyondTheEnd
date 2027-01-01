@@ -12,9 +12,9 @@ import numpy as np
 from PIL import Image, ImageFilter
 
 ROOT = Path(__file__).resolve().parents[1]
-SRC = ROOT / "demo" / "public" / "art" / "templates" / "whiteprint-good-keyed.png"
+SRC = ROOT / "demo" / "art-src" / "templates" / "whiteprint-good-keyed.png"
 REVIEW = ROOT / "art" / "review" / "templates" / "blueprint-whitepaper-v1"
-RUNTIME = ROOT / "demo" / "public" / "art" / "templates"
+RUNTIME = ROOT / "demo" / "art-src" / "templates"
 
 FACE_W, FACE_H = 768, 1024
 SEATS = ("tl", "tr", "bl", "br")

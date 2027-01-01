@@ -43,7 +43,7 @@ export function itemFrameId(item: ItemCard): ItemFrameId | null {
 export function itemFrameSrc(item: ItemCard): string {
   const frame = itemFrameId(item);
   return frame
-    ? `/art/frame/item-${frame}-${item.quality}-front.png`
+    ? `/art/frame/item-${frame}-${item.quality}-front.webp`
     : seriesStaticFrameSrc("item", item.quality);
 }
 
@@ -62,7 +62,7 @@ export function itemWell(item: ItemCard): { cx: number; cy: number } {
 export function itemBackFrameSrc(item: ItemCard): string {
   const frame = itemFrameId(item);
   return frame
-    ? `/art/frame/item-${frame}-${item.quality}-back.png`
+    ? `/art/frame/item-${frame}-${item.quality}-back.webp`
     : seriesBackFrameSrc("item", item.quality);
 }
 

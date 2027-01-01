@@ -4,7 +4,7 @@ import { chromium } from "playwright-core";
 import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 
-const DIR = fileURLToPath(new URL("../", import.meta.url)) + "demo/public/art/frame/";
+const DIR = fileURLToPath(new URL("../", import.meta.url)) + "demo/art-src/frame/";
 const LOOKS = [
   ...["contours", "anomaly", "reactor", "blastdoor"].map((look) => "location-" + look),
   ...["plasma", "cryo", "ingot"].map((look) => "item-" + look),

@@ -1,0 +1,575 @@
+/* Cards drawn as page elements. */
+
+/* Runtime Location card (layers + hot zones).
+   Sizes use cqw so pick + board face stay proportional at any card width. */
+.loc-card {
+  position: relative;
+  aspect-ratio: 3 / 4; /* game-wide card face standard */
+  width: 100%;
+  container-type: inline-size;
+  container-name: loc-card;
+  border-radius: 0;
+  overflow: visible;
+  background: transparent; /* keyed frame — no black plate behind */
+  box-shadow: none;
+  color: var(--card-ink-title);
+  font-family: var(--font-card-body);
+  filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.45));
+}
+.loc-card-visual {
+  position: absolute;
+  inset: 0;
+  background: transparent;
+}
+.loc-card-art-window {
+  /* left/top/width/height from FRAME_LAYOUT.art — plate fills the hole; frame clips corners */
+  position: absolute;
+  z-index: 1;
+  overflow: hidden;
+  border-radius: 0;
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.35),
+    inset 0 3px 10px rgba(0, 0, 0, 0.45),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.25),
+    inset 3px 0 8px rgba(0, 0, 0, 0.2),
+    inset -3px 0 8px rgba(0, 0, 0, 0.2);
+}
+.loc-card-blueprint-art {
+  position: absolute;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask-image:
+    linear-gradient(to right, transparent, #000 7%, #000 93%, transparent),
+    linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent, #000 7%, #000 93%, transparent),
+    linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent);
+  mask-composite: intersect;
+}
+.loc-card-blueprint-art[hidden] {
+  display: none;
+}
+.loc-card-plate {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+}
+.loc-card-paper {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+  display: block;
+  z-index: 0;
+  background: transparent;
+}
+.loc-card-canvas-face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+.loc-card-xp-track {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+  display: block;
+  z-index: 1;
+  background: transparent;
+}
+.loc-card-xp-track[hidden] {
+  display: none;
+}
+.loc-card-frame,
+.loc-card-corner {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+  display: block;
+  z-index: 2;
+  background: transparent;
+}
+.loc-card-corner[hidden] {
+  display: none;
+}
+/* Name rail — separate box on the frame's title segment */
+.loc-card-nameplate {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0 0.2rem 0 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.loc-card-nameplate-center {
+  justify-content: center;
+  padding: 0;
+}
+.loc-card-name-center {
+  text-align: center;
+}
+.loc-card-item-rules {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  text-align: center;
+}
+.loc-card-item-rules span {
+  display: block;
+}
+.loc-card-item-rules.is-weapon {
+  gap: 2.4cqw;
+}
+.loc-card-weapon-caption {
+  display: block;
+}
+.loc-card-weapon-stats {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 6.8cqw;
+  min-width: 0;
+}
+.loc-card-weapon-stat {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5cqw;
+  min-width: 0;
+}
+.loc-card-weapon-stat img {
+  width: 11.4cqw;
+  height: 11.4cqw;
+  object-fit: contain;
+  flex: 0 0 auto;
+}
+.loc-card-item-rules.is-weapon .loc-card-weapon-stat span {
+  display: block;
+  white-space: nowrap;
+  line-height: 1;
+  font-size: 7cqw;
+}
+.loc-card-item-rules span.ammo-empty,
+.loc-card-item-rules.is-weapon .loc-card-weapon-stat span.ammo-empty {
+  display: inline;
+  color: #b42318;
+}
+.loc-card-item-rules.is-weapon:not(:has(.loc-card-weapon-stat:nth-child(3))) .loc-card-weapon-stats {
+  gap: 12.2cqw;
+}
+.loc-card-name {
+  margin: 0;
+  font-family: var(--font-card-body);
+  font-size: 7.4cqw;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #4a3420;
+  text-shadow: 0 0.09em 0 rgba(255, 248, 230, 0.75);
+  text-align: left;
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+.loc-card-has-level .loc-card-name {
+  max-width: 100%;
+}
+.loc-card-level {
+  position: absolute;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0 0 0.35cqw;
+  box-sizing: border-box;
+  pointer-events: auto;
+  cursor: help;
+  background: url("/art/ui/level-badge.webp") center / contain no-repeat;
+  font-family: var(--font-card-body);
+  font-size: 8.6cqw;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: #f4efe4;
+  text-shadow: 0 0.08em 0 rgba(18, 14, 10, 0.55);
+  line-height: 1;
+}
+.loc-card .hotzone {
+  pointer-events: auto;
+  cursor: help;
+}
+.loc-card-level[hidden] {
+  display: none;
+}
+.loc-card-level-well .loc-card-level {
+  background: none;
+  padding: 0.8cqw 0 0;
+  font-size: 10.42cqw;
+}
+.loc-card-level-well .loc-card-level.loc-card-level-wide {
+  font-size: 8.85cqw;
+}
+.loc-card-blueprint-level {
+  background: none;
+  padding: 0 0 0.8cqw 0.32cqw;
+  border: 0.95cqw solid #2f6f8a;
+  border-radius: 50%;
+  font-size: 10.42cqw;
+  line-height: 1;
+  color: #2f6f8a;
+  text-shadow: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.loc-card-blueprint-level.loc-card-level-wide {
+  font-size: 8.85cqw;
+}
+.loc-card-blueprint-kind {
+  position: absolute;
+  z-index: 3;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  font-family: var(--font-card-body);
+  font-size: 5.8cqw;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #2f6f8a;
+  line-height: 1;
+}
+.loc-card-blueprint-flavour,
+.loc-card-blueprint-uses {
+  position: absolute;
+  z-index: 3;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  text-align: center;
+  font-family: var(--font-card-body);
+  font-weight: 700;
+  color: #4a3420;
+  line-height: 1.15;
+}
+.loc-card-blueprint-flavour {
+  font-size: 5.2cqw;
+}
+.loc-card-blueprint-uses {
+  font-size: 4.4cqw;
+}
+.loc-card-blueprint-flavour[hidden] {
+  display: none;
+}
+.loc-card-blueprint-goods {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 7.2cqw;
+  pointer-events: none;
+  padding-top: 1.2cqw;
+  box-sizing: border-box;
+}
+.loc-card-blueprint-goods[hidden],
+.loc-card-item-rules[hidden] {
+  display: none;
+}
+.loc-card-blueprint-good {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2cqw;
+  min-width: 17.6cqw;
+}
+.loc-card-blueprint-good img {
+  width: 17.6cqw;
+  height: 17.6cqw;
+  object-fit: contain;
+}
+.loc-card-blueprint-good span {
+  font-family: var(--font-card-body);
+  font-size: 4.8cqw;
+  font-weight: 700;
+  color: #16110c;
+  line-height: 1;
+}
+.loc-card-blueprint-good.is-ready span {
+  color: #2f7a3a;
+}
+/* Flavour — fixed upper band (FRAME_THEME_BOX) */
+.loc-card-theme {
+  position: absolute;
+  z-index: 3;
+  margin: 0;
+  padding: 0.2cqw 0.4cqw;
+  box-sizing: border-box;
+  overflow: hidden;
+  font-family: var(--font-card-body);
+  font-size: 5.952cqw;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  color: #4a3420;
+  text-shadow: 0 0.09em 0 rgba(255, 248, 230, 0.75);
+  pointer-events: none;
+}
+/* Recipe icons — fixed lower band (FRAME_IO_BOX); same Y on every card */
+.loc-card-io {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 2.2cqw;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 0 0.4cqw;
+  overflow: visible;
+}
+.loc-card-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7cqw;
+  flex: 0 0 auto;
+  min-width: 0;
+}
+.loc-card-arrow {
+  font-family: var(--font-card-body);
+  font-size: 6.5cqw;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--card-ink-arrow);
+  flex: 0 0 auto;
+  align-self: center;
+  text-shadow: none;
+  -webkit-text-stroke: 0.08cqw rgba(40, 28, 16, 0.2);
+}
+.loc-card-grid {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 20cqw;
+  grid-template-rows: 20cqw;
+  gap: 1.5cqw;
+  justify-content: center;
+  justify-items: center;
+}
+.loc-card-empty {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20cqw;
+  height: 20cqw;
+  border: 0.3cqw solid var(--card-ink-empty);
+  border-radius: 0.9cqw;
+  color: var(--card-ink-empty);
+  font-family: var(--font-card-body);
+  font-weight: 700;
+  font-size: 6.5cqw;
+  box-sizing: border-box;
+}
+.loc-icon-chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20cqw;
+  height: 20cqw;
+  padding: 1.4cqw;
+  box-sizing: border-box;
+  border: none;
+  background: transparent; /* no light plate behind icons */
+  border-radius: 0.8cqw;
+  cursor: help;
+  overflow: visible;
+}
+.loc-icon-chance {
+  opacity: 0.92;
+  outline: 0.2cqw dashed rgba(40, 24, 16, 0.28);
+  outline-offset: -0.2cqw;
+}
+.loc-icon-chip img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  /* kill any leftover near-white/green matte in browsers that composite oddly */
+  background: transparent;
+}
+.loc-icon-chip:hover,
+.loc-icon-chip:focus-visible {
+  background: rgba(40, 24, 16, 0.1);
+}
+.loc-icon-count {
+  position: absolute;
+  top: 0.7cqw;
+  right: 0.7cqw;
+  left: auto;
+  bottom: auto;
+  z-index: 2;
+  font-family: var(--font-card-body);
+  font-size: 5.6cqw;
+  font-weight: 900;
+  letter-spacing: 0;
+  line-height: 1;
+  color: var(--card-ink-badge);
+  background: none;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  /* dusty parchment halo — lifts count off dark icon pixels */
+  -webkit-text-stroke: 0.22cqw var(--card-ink-badge-halo);
+  paint-order: stroke fill;
+  text-shadow:
+    0 0 0.28cqw var(--card-ink-badge-halo),
+    0 0 0.55cqw var(--card-ink-badge-halo);
+  box-shadow: none;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.loc-chance-pct {
+  position: absolute;
+  left: 0.25cqw;
+  top: 0.15cqw;
+  z-index: 1;
+  font-family: var(--font-card-body);
+  font-size: 2.9cqw;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  color: var(--card-ink-badge);
+  text-shadow: 0 0 2px #000, 0 1px 2px #000, 0 0 4px #000;
+  line-height: 1;
+}
+.loc-card-empty:hover,
+.loc-card-empty:focus-visible {
+  background: rgba(40, 24, 16, 0.1);
+}
+.loc-icon-chip:focus-visible,
+.loc-card-empty:focus-visible {
+  outline: 2px solid rgba(40, 24, 16, 0.45);
+  outline-offset: 1px;
+}
+
+.combat-pop {
+  position: fixed;
+  z-index: 6;
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+  color: #fff3d6;
+  text-shadow: 0 0 4px #000, 0 2px 3px #000, 0 0 1px #000;
+  animation: combat-pop 1.3s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+}
+.combat-pop.is-hurt { color: #ff6a58; }
+.combat-pop.is-dealt { color: #ffd76a; }
+.combat-pop.is-crit { color: #ffb02e; font-size: 2.1rem; }
+.combat-pop.is-miss { color: #c9d0d2; font-size: 1.1rem; font-weight: 600; }
+.combat-pop.is-heal { color: #86e38a; }
+@keyframes combat-pop {
+  0% { opacity: 0; transform: translate(-50%, -20%) scale(0.5); }
+  14% { opacity: 1; transform: translate(-50%, -70%) scale(1.18); }
+  26% { transform: translate(-50%, -80%) scale(1); }
+  70% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -210%) scale(0.95); }
+}
+#raid-banner {
+  position: absolute;
+  top: 84px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  padding: 0.55rem 1.2rem;
+  border: 1px solid #c8402f;
+  background: rgba(40, 12, 10, 0.92);
+  color: #ffd9d2;
+  font-size: 1.05rem;
+  font-weight: 600;
+  pointer-events: none;
+}
+#raid-banner[hidden] { display: none; }
+#raid-banner.is-calm {
+  border-color: var(--border);
+  background: rgba(30, 36, 32, 0.92);
+  color: var(--text);
+}
+.growth-pop {
+  position: fixed;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.3rem 0.65rem;
+  border-radius: 6px;
+  border: 1px solid #3fc3d6;
+  background: rgba(12, 24, 28, 0.92);
+  color: #d8f6fa;
+  font-size: 0.85rem;
+  line-height: 1.3;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: growth-pop 2.2s ease-out forwards;
+}
+.growth-pop strong {
+  color: #6fe3f2;
+  font-size: 1rem;
+}
+@keyframes growth-pop {
+  0% { opacity: 0; transform: translate(-50%, -60%); }
+  12% { opacity: 1; transform: translate(-50%, -100%); }
+  75% { opacity: 1; transform: translate(-50%, -115%); }
+  100% { opacity: 0; transform: translate(-50%, -140%); }
+}
+.card-tooltip {
+  position: fixed;
+  z-index: 100;
+  max-width: 18rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: 6px;
+  background: #141814;
+  border: 1px solid var(--border);
+  color: var(--text);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+  font-size: 0.8rem;
+  line-height: 1.35;
+}
+.card-tooltip strong {
+  display: block;
+  color: var(--accent);
+  margin-bottom: 0.2rem;
+  font-size: 0.78rem;
+}
+.card-tooltip span {
+  color: var(--muted);
+  white-space: pre-line;
+}

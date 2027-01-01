@@ -13,7 +13,7 @@ import {
   type CharacterFaceStat,
   type CharacterFaceVitals,
 } from "../characterFace";
-import { CHARACTER_KIT_SLOTS } from "../characterOpen";
+import { CHARACTER_KIT_SLOTS } from "../characterKit";
 import { COMBAT } from "../combat";
 import { WORK_CYCLE_MS, formatJobTime } from "../clock";
 import {

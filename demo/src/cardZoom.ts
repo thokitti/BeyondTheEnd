@@ -7,6 +7,8 @@ const SIDE_HYSTERESIS = 0.08;
 let overlay: HTMLElement | null = null;
 let stage: HTMLElement | null = null;
 let shownKey = "";
+/** The card whose sharp picture is on show or being painted. */
+let sharpGroup: string | null = null;
 let visible = false;
 let hiding = false;
 let hideTimer: number | null = null;
@@ -108,15 +110,38 @@ function alreadyShowing(key: string): boolean {
   return shownKey === key && visible;
 }
 
+/** How to paint the same face in more detail. `group` stays the same while the card is only repainted. */
+export type SharperFace = { group: string; paint: () => Promise<HTMLCanvasElement> };
+
 export function showCardZoomCanvas(
   source: HTMLCanvasElement,
   key: string,
+  sharper?: SharperFace,
 ): void {
   if (alreadyShowing(key)) {
     applyPlacement();
     return;
   }
-  present(key, copyCanvas(source), true);
+  // A repaint of the card on show keeps its sharp picture until the new one is ready.
+  const repaint = sharper !== undefined && sharpGroup === sharper.group && visible;
+  if (repaint) shownKey = key;
+  else present(key, copyCanvas(source), true);
+  sharpGroup = null;
+  if (!sharper) return;
+  const width = (stage?.clientWidth ?? 0) * window.devicePixelRatio;
+  if (width <= source.width) {
+    if (repaint) present(key, copyCanvas(source), true);
+    return;
+  }
+  sharpGroup = sharper.group;
+  void sharper
+    .paint()
+    .then((face) => {
+      if (shownKey !== key || !visible) return;
+      face.className = "card-zoom-face";
+      stage?.replaceChildren(face);
+    })
+    .catch((error: unknown) => console.error(error));
 }
 
 export function showCardZoomElement(source: HTMLElement, key: string): void {

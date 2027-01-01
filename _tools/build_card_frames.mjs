@@ -1,5 +1,5 @@
 // Builds the painted Location frames (4 looks) and Item frames (3 looks): 5 tiers, front and back.
-// Paintings and cut positions: art/approved/{location,item}-frames. Output: demo/public/art/frame/{location,item}-*.png
+// Paintings and cut positions: art/approved/{location,item}-frames. Output: demo/art-src/frame/{location,item}-*.png
 // Run: node _tools/build_card_frames.mjs location|item [look]   (needs playwright-core and Chrome)
 // Sizes are fixed in design/frames.md. Check them afterwards with measure_card_frames.mjs.
 import { chromium } from "playwright-core";
@@ -10,7 +10,7 @@ const ROOT = fileURLToPath(new URL("../", import.meta.url));
 const [, , kind, only] = process.argv;
 if (kind !== "location" && kind !== "item") throw new Error("Say which frames to build: location or item");
 const SRC = (process.env.SRC || ROOT + `art/approved/${kind}-frames`) + "/";
-const OUT = (process.env.OUT || ROOT + "demo/public/art/frame") + "/";
+const OUT = (process.env.OUT || ROOT + "demo/art-src/frame") + "/";
 // Per frame: zone = painted rail width folded into the thin rail, divider = painted strip [top, bottom],
 // rim and slot = outer edge and hole of the painted level badge [x, y, radius].
 // Optional: top and bottom = rail height there when it differs from zone, pad = side trim of the divider, fold = corner size on the card, inset = trim of a rough outer edge, filter = CSS filter on the painting,
@@ -313,7 +313,7 @@ for (let i = 0; i < keys.length; i += 4) await Promise.all(keys.slice(i, i + 4).
 // The shared card paper only has texture behind the name and the text. Stretch the text part into one sheet for the backs. Items use it too.
 if (kind === "location" && !only) {
   const page = await browser.newPage();
-  const src = "data:image/png;base64," + fs.readFileSync(ROOT + "demo/public/art/frame/character-side-paper.png").toString("base64");
+  const src = "data:image/png;base64," + fs.readFileSync(ROOT + "demo/art-src/frame/character-side-paper.png").toString("base64");
   const png = await page.evaluate(async (src) => {
     const img = new Image();
     img.src = src;

@@ -1,22 +1,22 @@
 /** White icons shown inside the job ring. The art is used as a mask, so any dark icon works. */
 
 const SOURCES = {
-  eat: "/art/icons/character-hunger.png?v=2",
-  reload: "/art/icons/weapon-reload.png?v=2",
-  melee: "/art/icons/weapon-melee.png?v=3",
-  ranged: "/art/icons/weapon-ranged.png?v=3",
-  engineer: "/art/characters/glyphs/engineering.png",
-  work: "/art/characters/glyphs/industry.png",
-  scavenge: "/art/icons/job-scavenge.png?v=1",
-  chop: "/art/icons/job-chop.png?v=1",
-  mine: "/art/icons/job-mine.png?v=1",
-  smelt: "/art/icons/job-smelt.png?v=1",
-  saw: "/art/icons/job-saw.png?v=1",
-  heal: "/art/icons/job-heal.png?v=1",
-  down: "/art/icons/job-down.png?v=1",
-  escape: "/art/icons/job-escape.png?v=1",
-  away: "/art/icons/job-away.png?v=1",
-  steal: "/art/icons/job-steal.png?v=1",
+  eat: "/art/icons/character-hunger.webp?v=2",
+  reload: "/art/icons/weapon-reload.webp?v=2",
+  melee: "/art/icons/weapon-melee.webp?v=3",
+  ranged: "/art/icons/weapon-ranged.webp?v=3",
+  engineer: "/art/characters/glyphs/engineering.webp",
+  work: "/art/characters/glyphs/industry.webp",
+  scavenge: "/art/icons/job-scavenge.webp?v=1",
+  chop: "/art/icons/job-chop.webp?v=1",
+  mine: "/art/icons/job-mine.webp?v=1",
+  smelt: "/art/icons/job-smelt.webp?v=1",
+  saw: "/art/icons/job-saw.webp?v=1",
+  heal: "/art/icons/job-heal.webp?v=1",
+  down: "/art/icons/job-down.webp?v=1",
+  escape: "/art/icons/job-escape.webp?v=1",
+  away: "/art/icons/job-away.webp?v=1",
+  steal: "/art/icons/job-steal.webp?v=1",
 } as const;
 
 export type JobIcon = keyof typeof SOURCES;

@@ -232,25 +232,25 @@ export const GALLERY_BACKGROUNDS: GalleryBackground[] = [
     id: "grass",
     name: "Grass",
     cssColor: "#2a3324",
-    imageSrc: "/art/mat/ground/grass-v1.png",
+    imageSrc: "/art/mat/ground/grass-v1.webp",
   },
   {
     id: "dirt",
     name: "Dirt",
     cssColor: "#3a2e24",
-    imageSrc: "/art/mat/ground/dirt-v1.png",
+    imageSrc: "/art/mat/ground/dirt-v1.webp",
   },
   {
     id: "asphalt",
     name: "Asphalt",
     cssColor: "#2c2e30",
-    imageSrc: "/art/mat/ground/asphalt-v1.png",
+    imageSrc: "/art/mat/ground/asphalt-v1.webp",
   },
   {
     id: "apron",
     name: "Ruin apron",
     cssColor: "#3a3834",
-    imageSrc: "/art/mat/apron/apron-base-v1.png",
+    imageSrc: "/art/mat/apron/apron-base-v1.webp",
   },
 ];
 
@@ -281,11 +281,11 @@ export function paperFaceSrc(
 ): string {
   if (seriesId === "blueprint.whitepaper") return whitepaperPaperSrc();
   const slug = seriesId.replace("blueprint.", "");
-  return `${TEMPLATE_ASSET_ROOT}/${slug}-${quality}-keyed.png`;
+  return `${TEMPLATE_ASSET_ROOT}/${slug}-${quality}-keyed.webp`;
 }
 
 export function whitepaperPaperSrc(): string {
-  return `${TEMPLATE_ASSET_ROOT}/whitepaper-keyed.png`;
+  return `${TEMPLATE_ASSET_ROOT}/whitepaper-keyed.webp`;
 }
 
 export function whitepaperMetalForQuality(
@@ -298,14 +298,14 @@ export function whitepaperCornerSrc(
   metal: WhitepaperMetal,
   seat: CornerSeat,
 ): string {
-  return `${TEMPLATE_ASSET_ROOT}/whitepaper-corner-${metal}-${seat}.png`;
+  return `${TEMPLATE_ASSET_ROOT}/whitepaper-corner-${metal}-${seat}.webp`;
 }
 
 export function whitepaperCornerCropSrc(
   metal: WhitepaperMetal,
   seat: CornerSeat,
 ): string {
-  return `${TEMPLATE_ASSET_ROOT}/whitepaper-corner-${metal}-${seat}-crop.png`;
+  return `${TEMPLATE_ASSET_ROOT}/whitepaper-corner-${metal}-${seat}-crop.webp`;
 }
 
 export function whitepaperCornerSrcs(quality: CardQuality): string[] {
@@ -326,9 +326,9 @@ export function cornerCapSrc(
   }
   if (seriesId.startsWith("blueprint.")) {
     const slug = seriesId.replace("blueprint.", "");
-    return `${TEMPLATE_ASSET_ROOT}/${slug}-${quality}-corners.png`;
+    return `${TEMPLATE_ASSET_ROOT}/${slug}-${quality}-corners.webp`;
   }
-  return `${TEMPLATE_ASSET_ROOT}/standard-${quality}-corners.png`;
+  return `${TEMPLATE_ASSET_ROOT}/standard-${quality}-corners.webp`;
 }
 
 export function templateFaceSrc(
@@ -583,7 +583,7 @@ export const FRAME_COMPONENTS: LibraryComponent[] = [
         id: `component.frame.${typeId}.armor.${step.id}.back`,
         name: `${typeId === "location" ? "Iron Man brown" : typeId === "item" ? "Iron Man yellow" : "Iron Man rust"} · ${step.label} back`,
         kind: "frame" as const,
-        src: `/art/frame/series-${typeId}-${step.id}-back.png`,
+        src: `/art/frame/series-${typeId}-${step.id}-back.webp`,
         caption: `${typeId}-armor-${step.id}-back`,
       },
     ]),

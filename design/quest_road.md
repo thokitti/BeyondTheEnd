@@ -13,11 +13,13 @@ How a run gets from the first night to one of the endings: the story, the roads,
 3. [Stations and routes](#stations-and-routes)
 4. [Kinds of quests](#kinds-of-quests)
 5. [Choices](#choices)
-6. [Chapters](#chapters)
-7. [Factions](#factions)
-8. [Endings](#endings)
-9. [The ship](#the-ship)
-10. [Open](#open)
+6. [How it begins](#how-it-begins)
+7. [Chapters](#chapters)
+8. [What the player thinks](#what-the-player-thinks)
+9. [Factions](#factions)
+10. [Endings](#endings)
+11. [The ship](#the-ship)
+12. [Open](#open)
 
 ---
 
@@ -51,7 +53,11 @@ Think of a journey with fixed stations. Everyone passes the same stations in the
 | **R16** | **The backbone is how we survive.** Factions and neighbors are ways to solve a problem, and never the road itself. |
 | **R17** | **The last chapter asks "Is this enough?"** The camp is safe and works, but it is all it will ever be. Nothing the player built is taken away. |
 | **R18** | **Four endings stay, and one leaves.** The four answer how *we* survive. The ship asks how *the world* does, and the answer is: not from here. |
-| **R19** | **There is a prologue,** from the first card to the first wood floor. |
+| **R19** | **There is a prologue.** It holds the basics, the first shelter, a weapon, a surprise or two, and the first fight. |
+| **R20** | **The player left the vault.** The others were too afraid to leave, and quite mad. The future was never in the bunker, so the player went to find out what was out there. |
+| **R21** | **The map is a green patch.** Green land is rare in this world, and it can be lived on. That is why the camp is here. |
+| **R22** | **The first companion comes in chapter 1.** So do the neighbors, who can be good or bad. |
+| **R23** | **The questline keeps coming back to farming.** Food is the thread through all chapters — [farming.md](farming.md#through-the-story). |
 
 ---
 
@@ -86,6 +92,7 @@ A FLOOR ──► ──┤             ├──► STATION ──┤          
 - **A dead end is worth doing.** It gives a person, a place, gear, or a good laugh.
 - **Drops fit where they came from.** Something found in a mine has a reason to be in that mine.
 - **How the player lives decides what drops.** Much fighting brings more of the Loud Boys, and much trading brings more of the neighbors.
+- **Quests ask for the result, never the method.** "Feed ten people for a week", and not "build a Bakery".
 - **Never stuck.** There is always a way onward on the mat, or coming with the next finished job.
 - **Two slots** (P3 in [player_drive.md](player_drive.md#decided)): one for the road and one for everything else.
 
@@ -104,46 +111,86 @@ A FLOOR ──► ──┤             ├──► STATION ──┤          
 
 ---
 
+## How it begins
+
+The ten intro cards stay as they are. After the last question comes one short page, and then the mat.
+
+**The vault.** The player grew up behind the door that closed in 2043. They were one of the few who went out, and came back with stories nobody wanted to hear. After the trip to the mountain the others had had enough, and voted to lock the door for good.
+
+Draft:
+
+> *They had a vote every spring about opening the door. Every spring, the door won.*
+>
+> *So one morning you opened it yourself. Somebody screamed. Somebody waved. Then you heard the locks.*
+>
+> *You walked until the ash stopped. And there it was: green.*
+
+**What this gives the game**
+
+- **They cannot go back.** The door is locked.
+- **The green patch explains the map:** why the player stays, why others want it, and why there is an edge. Clearing land wins a little more of it.
+- **It mirrors the ending.** The player leaves a safe place because the future is not there. In the last chapter they have built a safe place of their own, and face the same choice. Nobody says this out loud.
+- **The vault can come back.** Someone from it can be the first companion, an odd neighbor camp, or a knock on the door when their food runs out.
+
+A start in the City or the Suburbs is green that has begun to grow between the ruins.
+
+---
+
 ## Chapters
 
-A prologue and four chapters. **Each one is a bigger survival problem than the last.** The split is a working lean. The player never sees "chapter 2 of 4" or a bar. A new chapter is felt when it starts, with one picture and a title in the style of the intro.
+A prologue and four chapters. **Each one is a bigger survival problem than the last.** The split and the names are working leans. The player never sees "chapter 2 of 4" or a bar. A new chapter is felt when it starts, with one picture and a title in the style of the intro.
 
-| Part | The problem | What the camp must learn | The factions |
-|------|-------------|--------------------------|--------------|
-| **Prologue. The night** | We have nowhere to sleep | Build | Nobody, only sounds in the dark |
-| **1. The hunger** | Scavenging is not enough | Hunt, grow, store, keep watch | The first strangers |
-| **2. The winter** | The cold will kill us if we are not ready | Heat, tools, chains that run by themselves | They offer help, at a price |
-| **3. The camp** | We have something, and others want it | Defend it, care for people, hold them together | All roads are open, but it gets harder to please everyone |
+| Part | The problem | What happens | Others |
+|------|-------------|--------------|--------|
+| **Prologue. The night** | I need to settle before dark | Shelter, basics, a weapon, the first fight | Alone |
+| **1. The hunger** | Finding food is not enough | The first field, the first production | The first companion, and neighbors, good and bad |
+| **2. A future here?** | It works, so now it must grow | Long chains, treasure hunts, hints of the ship | Dealing with the factions begins |
+| **3. Good or evil?** | More people, and the food is short again | Optimizing, future tech, hard choices | It gets difficult to please everyone |
 | **4. Is this enough?** | We survive here, and nothing more | Decide what to become | One road is chosen, and the others close |
 
-**Every problem has several answers.** Heat in the winter can come from cutting wood, from a heater Meridian lends out with a contract, from what the Ashborn know, or from someone the Loud Boys rob. Doing it alone is always possible. That way the player makes friends and enemies because the camp was cold.
+**Every problem has several answers.** When food is short, the camp can build better, trade with a neighbor, take Meridian's machine with its contract, learn from the Ashborn, or rob someone with the Loud Boys. Doing it alone is always possible. That way the player makes friends and enemies because the camp was hungry.
 
 **Each chapter shows the endings in small,** so the player has tasted every answer before the last choice.
 
 ### Prologue: The night
 
-The first 15 minutes or so, which is the first day on the colony clock. It starts at 09:00 and the dark comes around Hour 11.
+**One colony day, about 24 minutes.** It starts at 09:00, the dark comes around Hour 11, and the prologue ends when the sun comes up.
 
-1. A few cards, one worry: it will get dark.
-2. The quest **A place to sleep** lies on the mat.
-3. It gives the Wood Floor blueprint. The player finds wood and puts people to work.
-4. The floor stands. The first night falls, and something moves out there.
-5. The title of chapter 1 appears.
+1. The player is alone on the green patch. It will get dark.
+2. The quest **A place to sleep** gives the Wood Floor blueprint — [ground.md](ground.md).
+3. Gathering wood and building teach that **things work by themselves when they lie beside each other.**
+4. The floor stands. Something moves out there.
+5. A weapon is found and equipped.
+6. The first fight, in the dark, against one weak enemy.
+7. Sunrise, and the title of chapter 1.
 
-- **One road, no choices.** It teaches placing cards, work, goods, and blueprints without saying so.
-- **Nobody can die, but it must feel close.**
+- **One road, no choices.**
+- **The player cannot lose here, but it must feel close.**
 - **It can be skipped** on later runs, which then start with the floor in place.
 
 ### Chapter 1: The hunger
 
+- **The player is still alone at first.** One person does everything, so the first companion doubles the camp.
 - **Food can come from hunting,** fast and dangerous, or from searching empty houses, safer and less certain.
-- **The threat is unseen at first.** There are tracks around the camp, and something took the meat. Fear is strongest before the player knows what it is.
-- **"What is out there?" becomes "*who* is out there?"** when the first attack comes.
-- **It ends when food is no longer luck:** the camp can make it and store it.
+- **Somebody else is here.** Tracks around the camp, and something took the meat.
+- **Neighbors can be good or bad,** and it is not clear at once which.
+- **It ends when food is no longer luck:** the first field gives a harvest — [farming.md](farming.md).
+
+### Chapter 2: A future here?
+
+- The bread chain, and the first time a whole chain runs by itself.
+- The factions come with offers.
+- Treasure hunts far out, and the first hints of the ship.
+
+### Chapter 3: Good or evil?
+
+- **Success causes the problem.** More people eat more, and the old food chain is too small.
+- **Strange loot begins here.** Some of it is not from the old world as anyone knew it. It is better than it should be, and some of it comes from the same place as the ship.
+- **Good or evil has no meter.** The player wonders because the evil choice is useful.
 
 ### The last choice
 
-Chapter 4 opens when the camp is safe and someone asks: *is this enough?* Everyone who trusts the player enough has an answer and makes an offer. The player must know that this is the point of no return. The game saves right before it, so another ending can be tried without a whole new run. The quiet life is always possible, so nobody is left without an ending.
+Chapter 4 opens with a harvest feast. The camp is safe, everyone is full, and someone asks: *is this enough?* Everyone who trusts the player enough has an answer and makes an offer. The player must know that this is the point of no return. The game saves right before it, so another ending can be tried without a whole new run. The quiet life is always possible, so nobody is left without an ending.
 
 ### Numbers
 
@@ -151,11 +198,11 @@ First guesses, for planning only. The levels follow the XP curve in [skills.md](
 
 | Part | Main quests | Play time | One about every | Level at the end |
 |------|-------------|-----------|-----------------|------------------|
-| Prologue | 1 | 15 min | | 3 |
-| 1. The hunger | 4 | 2 h 45 min | 40 min | 10 |
-| 2. The winter | 6 | 12 h | 2 h | 23 |
-| 3. The camp | 8 | 17 h | 2 h | 34 |
-| 4. Is this enough? | 6 | 8 h | 1 h 20 min | 38 |
+| Prologue | 2 | 24 min | 12 min | 4 |
+| 1. The hunger | 4 | 2 h 36 min | 40 min | 10 |
+| 2. A future here? | 6 | 12 h | 2 h | 23 |
+| 3. Good or evil? | 8 | 17 h | 2 h | 34 |
+| 4. Is this enough? | 5 | 8 h | 1 h 36 min | 38 |
 | **Total** | **25** | **40 h** | | |
 
 - **Quick, slow, quick.** The start hooks the player, the middle gives room to build, and the end speeds up.
@@ -163,6 +210,20 @@ First guesses, for planning only. The levels follow the XP curve in [skills.md](
 - Tier 5 and level 60 are for those who keep playing toward 100 hours.
 - Story quests ask for things, people, and choices. They do not demand a level.
 - One run shows 25 main quests. All routes, dead ends, and endings together need more, perhaps 60.
+
+---
+
+## What the player thinks
+
+**The thought comes first, then the quest that causes it.** Each part has one "ohh!" about placing cards, and each is bigger than the last.
+
+| Part | The "ohh!" | Other thoughts |
+|------|------------|----------------|
+| **Prologue** | This works by itself, if I just put them beside each other. Easy | I can't run. I need to settle |
+| **1** | I should move these cards. Then I get even more done | Yes, we are building something! · Can I trust these neighbors? |
+| **2** | There are so many ways to lay this out. If I put it *this* way, my whole chain is automated | Could this be the future? · What was that thing they found? |
+| **3** | I have not looked at my food chain for hours. If I rearrange it, one person is free to go scavenging | This loot is awesome. This is not just after the end, this is future tech · I need more food. How do I get more food? · Should I be good or evil? |
+| **4** *(suggested)* | It all runs without me. So what is it for? | Is this enough? |
 
 ---
 
@@ -248,13 +309,13 @@ The frigate from [ip.md](ip.md#the-frigate) lies in a hidden dock behind the ste
 
 ## Open
 
-1. **Is winter the big test in the middle?** There is no cold and there are no seasons in the game yet, so chapter 2 needs new rules.
+1. **Do we want winter and cold?** Parked. Food is enough pressure for now, and cold would need new rules.
 2. **Which stations?** See [quest_map.md](quest_map.md). The floor is the first.
 3. **How many routes between stations?** Lean: two, and three in the middle of the run.
 4. **Can the player change route on the way?** Lean: yes, but work already put into the first one is lost.
 5. **Can a quest be refused?** Lean: dead ends can. A milestone waits.
 6. **Does a run stop at the ending,** or can the camp be played on afterwards?
-7. **What makes someone ask "is this enough?"** There must be a moment that opens the last chapter.
+7. **What makes someone ask "is this enough?"** Lean: a harvest feast, where everyone is full for the first time in twenty years.
 8. **Is the voice on the radio part of it?** Parked for now.
 
 ---

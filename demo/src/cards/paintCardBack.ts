@@ -1,3 +1,6 @@
+import { FACE_SCALE_FULL, FACE_SCALE_MAT, beginFace, faceScaleOf } from "./faceCanvas";
+import { ensureCardFonts } from "./cardFonts";
+import { loadImage } from "../images";
 import {
   FRAME_FACE,
   FRAME_LAYOUT,
@@ -23,33 +26,10 @@ import { locationBackField, locationBackFrameSrc, locationBackPaperSrc } from ".
 import { itemBackField, itemBackFrameSrc, itemBackPaperSrc } from "../itemFrame";
 import { paintCardTitle } from "./paintCardTitle";
 import { paintQuestBack } from "./paintQuestFace";
-import {
-  FACE_PAINT_SCALE,
-  bleedTransparentRgb,
-  ensureCardFonts,
-} from "./paintLocationFace";
 
 const FACE_W = FRAME_FACE.width;
 const FACE_H = FRAME_FACE.height;
 const cq = (n: number) => (FACE_W * n) / 100;
-
-const imageCache = new Map<string, HTMLImageElement>();
-
-function loadImage(src: string): Promise<HTMLImageElement> {
-  const hit = imageCache.get(src);
-  if (hit?.complete && hit.naturalWidth > 0) return Promise.resolve(hit);
-  return new Promise((resolve, reject) => {
-    const img = new Image();
-    img.decoding = "async";
-    img.onload = () => {
-      imageCache.set(src, img);
-      resolve(img);
-    };
-    img.onerror = () => reject(new Error(`Failed to load ${src}`));
-    img.src = src;
-    imageCache.set(src, img);
-  });
-}
 
 /** Quests paint their own back. */
 type FramedCard = Exclude<CatalogCard, { kind: "quest" }>;
@@ -129,15 +109,10 @@ export async function paintCardBack(
   label: string,
   canvas?: HTMLCanvasElement,
 ): Promise<HTMLCanvasElement> {
-  if (entry.kind === "quest") return paintQuestBack(entry.quest);
-  const c = canvas ?? document.createElement("canvas");
-  c.width = FACE_W * FACE_PAINT_SCALE;
-  c.height = FACE_H * FACE_PAINT_SCALE;
-  const ctx = c.getContext("2d");
-  if (!ctx) throw new Error("2D canvas context unavailable");
-  ctx.setTransform(FACE_PAINT_SCALE, 0, 0, FACE_PAINT_SCALE, 0, 0);
-  ctx.imageSmoothingEnabled = true;
-  ctx.imageSmoothingQuality = "high";
+  const { canvas: c, ctx } = beginFace(canvas);
+  if (entry.kind === "quest") {
+    return paintQuestBack(entry.quest, faceScaleOf(ctx) === FACE_SCALE_MAT ? FACE_SCALE_MAT : FACE_SCALE_FULL);
+  }
 
   const quality = catalogQuality(entry);
   const ironType = catalogIronManType(entry);
@@ -219,6 +194,5 @@ export async function paintCardBack(
   }
 
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  bleedTransparentRgb(ctx, c.width, c.height, 4);
   return c;
 }

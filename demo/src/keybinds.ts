@@ -1,4 +1,4 @@
-import { loadSettings, saveSettings, type Keybinds } from "./save";
+import { loadSettings, saveSettings, type Keybinds } from "./settings";
 
 export type KeybindId = keyof Keybinds;
 

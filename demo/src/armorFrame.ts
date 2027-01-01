@@ -5,93 +5,93 @@ export const ARMOR_SERIES_ID = "character.armor" as const;
 export const IRON_MAN_SERIES_NAME = "Iron Man green";
 
 export const ARMOR_PRISTINE_FRAME_SRC =
-  "/art/frame/character-armor-pristine-xp-cut.png";
+  "/art/frame/character-armor-pristine-xp-cut.webp";
 export const ARMOR_PRISTINE_PAPER_SRC =
-  "/art/frame/character-armor-pristine-paper.png";
+  "/art/frame/character-armor-pristine-paper.webp";
 export const ARMOR_PRISTINE_TRACK_SRC =
-  "/art/frame/character-armor-pristine-xp-track.png";
+  "/art/frame/character-armor-pristine-xp-track.webp";
 export const ARMOR_PRISTINE_OVERLAY_SRC =
-  "/art/frame/character-armor-pristine-xp-overlay.png";
+  "/art/frame/character-armor-pristine-xp-overlay.webp";
 
 export const ARMOR_PRISTINE_STATIC_FRAME_SRC =
-  "/art/frame/character-armor-pristine-static.png";
+  "/art/frame/character-armor-pristine-static.webp";
 export const ARMOR_PRISTINE_STATIC_PAPER_SRC =
-  "/art/frame/character-armor-pristine-static-paper.png";
+  "/art/frame/character-armor-pristine-static-paper.webp";
 
 export const ARMOR_PRISTINE_BACK_FRAME_SRC =
-  "/art/frame/character-armor-pristine-back.png";
+  "/art/frame/character-armor-pristine-back.webp";
 export const ARMOR_PRISTINE_BACK_PAPER_SRC =
-  "/art/frame/character-armor-pristine-back-paper.png";
+  "/art/frame/character-armor-pristine-back-paper.webp";
 
 export const ARMOR_CRUDE_FRAME_SRC =
-  "/art/frame/character-armor-crude-xp-cut.png";
+  "/art/frame/character-armor-crude-xp-cut.webp";
 export const ARMOR_CRUDE_PAPER_SRC =
-  "/art/frame/character-armor-crude-paper.png";
+  "/art/frame/character-armor-crude-paper.webp";
 export const ARMOR_CRUDE_TRACK_SRC =
-  "/art/frame/character-armor-crude-xp-track.png";
+  "/art/frame/character-armor-crude-xp-track.webp";
 export const ARMOR_CRUDE_OVERLAY_SRC =
-  "/art/frame/character-armor-crude-xp-overlay.png";
+  "/art/frame/character-armor-crude-xp-overlay.webp";
 
 export const ARMOR_PLAIN_FRAME_SRC =
-  "/art/frame/character-armor-plain-xp-cut.png";
+  "/art/frame/character-armor-plain-xp-cut.webp";
 export const ARMOR_PLAIN_PAPER_SRC =
-  "/art/frame/character-armor-plain-paper.png";
+  "/art/frame/character-armor-plain-paper.webp";
 export const ARMOR_PLAIN_TRACK_SRC =
-  "/art/frame/character-armor-plain-xp-track.png";
+  "/art/frame/character-armor-plain-xp-track.webp";
 export const ARMOR_PLAIN_OVERLAY_SRC =
-  "/art/frame/character-armor-plain-xp-overlay.png";
+  "/art/frame/character-armor-plain-xp-overlay.webp";
 
 export const ARMOR_GOOD_FRAME_SRC =
-  "/art/frame/character-armor-good-xp-cut.png";
+  "/art/frame/character-armor-good-xp-cut.webp";
 export const ARMOR_GOOD_PAPER_SRC =
-  "/art/frame/character-armor-good-paper.png";
+  "/art/frame/character-armor-good-paper.webp";
 export const ARMOR_GOOD_TRACK_SRC =
-  "/art/frame/character-armor-good-xp-track.png";
+  "/art/frame/character-armor-good-xp-track.webp";
 export const ARMOR_GOOD_OVERLAY_SRC =
-  "/art/frame/character-armor-good-xp-overlay.png";
+  "/art/frame/character-armor-good-xp-overlay.webp";
 
 export const ARMOR_SUPERIOR_FRAME_SRC =
-  "/art/frame/character-armor-superior-xp-cut.png";
+  "/art/frame/character-armor-superior-xp-cut.webp";
 export const ARMOR_SUPERIOR_PAPER_SRC =
-  "/art/frame/character-armor-superior-paper.png";
+  "/art/frame/character-armor-superior-paper.webp";
 export const ARMOR_SUPERIOR_TRACK_SRC =
-  "/art/frame/character-armor-superior-xp-track.png";
+  "/art/frame/character-armor-superior-xp-track.webp";
 export const ARMOR_SUPERIOR_OVERLAY_SRC =
-  "/art/frame/character-armor-superior-xp-overlay.png";
+  "/art/frame/character-armor-superior-xp-overlay.webp";
 
 export const ARMOR_CRUDE_STATIC_FRAME_SRC =
-  "/art/frame/character-armor-crude-static.png";
+  "/art/frame/character-armor-crude-static.webp";
 export const ARMOR_CRUDE_STATIC_PAPER_SRC =
-  "/art/frame/character-armor-crude-static-paper.png";
+  "/art/frame/character-armor-crude-static-paper.webp";
 export const ARMOR_PLAIN_STATIC_FRAME_SRC =
-  "/art/frame/character-armor-plain-static.png";
+  "/art/frame/character-armor-plain-static.webp";
 export const ARMOR_PLAIN_STATIC_PAPER_SRC =
-  "/art/frame/character-armor-plain-static-paper.png";
+  "/art/frame/character-armor-plain-static-paper.webp";
 export const ARMOR_GOOD_STATIC_FRAME_SRC =
-  "/art/frame/character-armor-good-static.png";
+  "/art/frame/character-armor-good-static.webp";
 export const ARMOR_GOOD_STATIC_PAPER_SRC =
-  "/art/frame/character-armor-good-static-paper.png";
+  "/art/frame/character-armor-good-static-paper.webp";
 export const ARMOR_SUPERIOR_STATIC_FRAME_SRC =
-  "/art/frame/character-armor-superior-static.png";
+  "/art/frame/character-armor-superior-static.webp";
 export const ARMOR_SUPERIOR_STATIC_PAPER_SRC =
-  "/art/frame/character-armor-superior-static-paper.png";
+  "/art/frame/character-armor-superior-static-paper.webp";
 
 export const ARMOR_CRUDE_BACK_FRAME_SRC =
-  "/art/frame/character-armor-crude-back.png";
+  "/art/frame/character-armor-crude-back.webp";
 export const ARMOR_CRUDE_BACK_PAPER_SRC =
-  "/art/frame/character-armor-crude-back-paper.png";
+  "/art/frame/character-armor-crude-back-paper.webp";
 export const ARMOR_PLAIN_BACK_FRAME_SRC =
-  "/art/frame/character-armor-plain-back.png";
+  "/art/frame/character-armor-plain-back.webp";
 export const ARMOR_PLAIN_BACK_PAPER_SRC =
-  "/art/frame/character-armor-plain-back-paper.png";
+  "/art/frame/character-armor-plain-back-paper.webp";
 export const ARMOR_GOOD_BACK_FRAME_SRC =
-  "/art/frame/character-armor-good-back.png";
+  "/art/frame/character-armor-good-back.webp";
 export const ARMOR_GOOD_BACK_PAPER_SRC =
-  "/art/frame/character-armor-good-back-paper.png";
+  "/art/frame/character-armor-good-back-paper.webp";
 export const ARMOR_SUPERIOR_BACK_FRAME_SRC =
-  "/art/frame/character-armor-superior-back.png";
+  "/art/frame/character-armor-superior-back.webp";
 export const ARMOR_SUPERIOR_BACK_PAPER_SRC =
-  "/art/frame/character-armor-superior-back-paper.png";
+  "/art/frame/character-armor-superior-back-paper.webp";
 
 /** Measured on the 768×1024 master after the XP groove cut. */
 export const ARMOR_LAYOUT = {
@@ -230,11 +230,11 @@ const SIDE_BACK_FIELD = { left: 56, top: 66, right: 712, bottom: 968 } as const 
 const SIDE_XP_RING = { cx: 668, cy: 102, outer: 66 };
 
 /** Paper and ring groove are shared. The ring light only differs by side. */
-const SIDE_PAPER_SRC = "/art/frame/character-side-paper.png";
-const SIDE_TRACK_SRC = "/art/frame/character-side-xp-track.png";
+const SIDE_PAPER_SRC = "/art/frame/character-side-paper.webp";
+const SIDE_TRACK_SRC = "/art/frame/character-side-xp-track.webp";
 
 function sideSrc(side: CharacterSide, quality: CardQuality, part: "xp-cut" | "back"): string {
-  return `/art/frame/character-side-${side}-${quality}-${part}.png`;
+  return `/art/frame/character-side-${side}-${quality}-${part}.webp`;
 }
 
 const ARMOR_XP_FRAME_SRC: Record<CardQuality, string> = {
@@ -385,7 +385,7 @@ export function armorXpTrackSrc(quality: CardQuality, side?: CharacterSide): str
 }
 
 export function armorXpOverlaySrc(quality: CardQuality, side?: CharacterSide): string {
-  return side ? `/art/frame/character-side-${side}-xp-overlay.png` : ARMOR_XP_OVERLAY_SRC[quality];
+  return side ? `/art/frame/character-side-${side}-xp-overlay.webp` : ARMOR_XP_OVERLAY_SRC[quality];
 }
 
 export function armorXpLayout(quality: CardQuality, side?: CharacterSide) {

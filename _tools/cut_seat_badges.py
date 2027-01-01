@@ -8,7 +8,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "art" / "review" / "seat-badge-ideas-v5" / "seat-badge-ideas-v5-raw.png"
-DST = ROOT / "demo" / "public" / "art" / "icons"
+DST = ROOT / "demo" / "art-src" / "icons"
 REVIEW = ROOT / "art" / "review" / "seat-badge-ideas-v5" / "cut"
 DST.mkdir(parents=True, exist_ok=True)
 REVIEW.mkdir(parents=True, exist_ok=True)

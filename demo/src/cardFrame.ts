@@ -7,8 +7,8 @@
  * Face stack: paper (quality) → plate → punched frame (type + quality) → text.
  *
  * To replace the frames later:
- * 1. Drop new keyed PNGs at `type-{type}-{quality}-keyed.png`
- * 2. Drop matching papers at `paper-{quality}-keyed.png`
+ * 1. Drop new keyed PNGs in art-src/frame as `type-{type}-{quality}-keyed.png`
+ * 2. Drop matching papers there as `paper-{quality}-keyed.png`, then `npm run art`
  * 3. Remeasure FRAME_LAYOUT on the 768×1024 master
  * 4. Leave card data unchanged
  */
@@ -33,8 +33,8 @@ export const FRAME_SET = {
   id: "quality-master-v6",
   face: { width: 768, height: 1024 },
   assetRoot: "/art/frame",
-  filePattern: "type-{type}-{quality}-keyed.png",
-  paperPattern: "paper-{quality}-keyed.png",
+  filePattern: "type-{type}-{quality}-keyed.webp",
+  paperPattern: "paper-{quality}-keyed.webp",
 } as const;
 
 export const FRAME_FACE = FRAME_SET.face;
@@ -115,11 +115,11 @@ export function qualityForLevel(level: number): CardQuality {
 }
 
 export function frameSrc(typeId: CardTypeId, quality: CardQuality): string {
-  return `${FRAME_SET.assetRoot}/type-${typeId}-${quality}-keyed.png`;
+  return `${FRAME_SET.assetRoot}/type-${typeId}-${quality}-keyed.webp`;
 }
 
 export function paperSrc(quality: CardQuality): string {
-  return `${FRAME_SET.assetRoot}/paper-${quality}-keyed.png`;
+  return `${FRAME_SET.assetRoot}/paper-${quality}-keyed.webp`;
 }
 
 export function allFrameSrcs(): string[] {

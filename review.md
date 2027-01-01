@@ -17,6 +17,7 @@ What is ready for a person to test. Development goes on while the list waits.
 | [R2](#r2) | Debug menu | 1 min | Good or not |
 | [R3](#r3) | Life on the land, and pause | 3 min | Too much or too little |
 | [R4](#r4) | Combat alpha | 30 min | 15 decisions |
+| [R5](#r5) | Groundwork for saves, and smaller art | 5 min | Anything that looks or works worse |
 
 ---
 
@@ -121,6 +122,26 @@ If time is short, do these three from the guide:
 3. **Down and rescue** (10): do you notice in time that someone fell?
 
 Then the decision that matters most for what comes next: **how often should raids come, and what starts them?** The lean is that most come from locations the player has placed.
+
+**Your verdict:**
+
+---
+
+<a id="r5"></a>
+
+## R5. Groundwork for saves, and smaller art
+
+**Added:** 1 January 2027 · **How it is built:** [ARCHITECTURE.md](demo/ARCHITECTURE.md)
+
+Nothing new to see. The code under the cards was rebuilt so a run can be saved, and all art became smaller files. It should look and play as before, only smoother.
+
+1. Play a few minutes as usual: move cards, fill a kit, start a raid from the debug menu.
+2. Hold **Alt** over a few cards. The large picture should be as sharp as before.
+3. Add several cards from the debug menu. The game should not stutter.
+4. Go to another tab for a few minutes and come back. The clock should have stood still.
+
+- [ ] Does any card or frame look worse than before?
+- [ ] Does anything behave differently?
 
 **Your verdict:**
 

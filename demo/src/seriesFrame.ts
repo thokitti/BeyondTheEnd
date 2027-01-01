@@ -114,19 +114,19 @@ const BACK_FIELD = {
 } as const;
 
 export function seriesStaticFrameSrc(typeId: IronManTypeId, quality: CardQuality): string {
-  return `/art/frame/series-${typeId}-${quality}-static.png`;
+  return `/art/frame/series-${typeId}-${quality}-static.webp`;
 }
 
 export function seriesStaticPaperSrc(typeId: IronManTypeId, quality: CardQuality): string {
-  return `/art/frame/series-${typeId}-${quality}-static-paper.png`;
+  return `/art/frame/series-${typeId}-${quality}-static-paper.webp`;
 }
 
 export function seriesBackFrameSrc(typeId: IronManTypeId, quality: CardQuality): string {
-  return `/art/frame/series-${typeId}-${quality}-back.png`;
+  return `/art/frame/series-${typeId}-${quality}-back.webp`;
 }
 
 export function seriesBackPaperSrc(typeId: IronManTypeId, quality: CardQuality): string {
-  return `/art/frame/series-${typeId}-${quality}-back-paper.png`;
+  return `/art/frame/series-${typeId}-${quality}-back-paper.webp`;
 }
 
 export function seriesStaticLayout(typeId: IronManTypeId, quality: CardQuality) {

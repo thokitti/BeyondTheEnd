@@ -8,7 +8,7 @@ from PIL import Image, ImageEnhance
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "art" / "work" / "ground-basics-v1"
-DST = ROOT / "demo" / "public" / "art" / "mat" / "ground"
+DST = ROOT / "demo" / "art-src" / "mat" / "ground"
 REVIEW = ROOT / "art" / "review" / "ground-basics-v1"
 SIZE = 1024
 BAND = 56

@@ -1,5 +1,6 @@
 /** Open production building: compact seat 3×3 over reserved card slots. */
 
+import { loadImage } from "./images";
 import { FRAME_FACE } from "./cardFrame";
 import {
   PRODUCTION_SEAT_FIELDS,
@@ -54,22 +55,6 @@ let drag:
     }
   | null = null;
 let paintToken = 0;
-
-const imageCache = new Map<string, HTMLImageElement>();
-
-function loadImage(src: string): Promise<HTMLImageElement> {
-  const hit = imageCache.get(src);
-  if (hit?.complete && hit.naturalWidth > 0) return Promise.resolve(hit);
-  return new Promise((resolve, reject) => {
-    const img = new Image();
-    img.onload = () => {
-      imageCache.set(src, img);
-      resolve(img);
-    };
-    img.onerror = () => reject(new Error(`Failed to load ${src}`));
-    img.src = src;
-  });
-}
 
 function chromeRail(): KitRail {
   const field = locationBackField(openFrame);

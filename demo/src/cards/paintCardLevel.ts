@@ -1,14 +1,15 @@
+import { loadImage } from "../images";
 import { CARD_FONTS } from "../locationData";
 
 const FONT_BODY = `"${CARD_FONTS.body}", sans-serif`;
 
-export const LEVEL_BADGE_SRC = "/art/ui/level-badge.png";
-export const LEVEL_XP_RING_SRC = "/art/ui/level-xp-ring.png";
-export const LEVEL_XP_WRAP_SRC = "/art/ui/level-xp-wrap.png";
+export const LEVEL_BADGE_SRC = "/art/ui/level-badge.webp";
+export const LEVEL_XP_RING_SRC = "/art/ui/level-xp-ring.webp";
+export const LEVEL_XP_WRAP_SRC = "/art/ui/level-xp-wrap.webp";
 
-export const CRUDE_XP_FRAME_SRC = "/art/frame/character-crude-xp-frame-punched.png";
-export const CRUDE_XP_TRACK_SRC = "/art/frame/character-crude-xp-track.png";
-export const CRUDE_XP_OVERLAY_SRC = "/art/frame/character-crude-xp-overlay.png";
+export const CRUDE_XP_FRAME_SRC = "/art/frame/character-crude-xp-frame-punched.webp";
+export const CRUDE_XP_TRACK_SRC = "/art/frame/character-crude-xp-track.webp";
+export const CRUDE_XP_OVERLAY_SRC = "/art/frame/character-crude-xp-overlay.webp";
 
 /** Baked XP groove on the crude character frame. */
 export const CRUDE_XP_RING = { cx: 666, cy: 108, outer: 70.5 };
@@ -35,24 +36,6 @@ export type CrudeXpArt = {
   track: HTMLImageElement;
   overlay: HTMLImageElement;
 };
-
-const imageCache = new Map<string, HTMLImageElement>();
-
-function loadImage(src: string): Promise<HTMLImageElement> {
-  const hit = imageCache.get(src);
-  if (hit?.complete && hit.naturalWidth > 0) return Promise.resolve(hit);
-  return new Promise((resolve, reject) => {
-    const img = new Image();
-    img.decoding = "async";
-    img.onload = () => {
-      imageCache.set(src, img);
-      resolve(img);
-    };
-    img.onerror = () => reject(new Error(`Failed to load ${src}`));
-    img.src = src;
-    imageCache.set(src, img);
-  });
-}
 
 export async function loadLevelArt(): Promise<LevelArt> {
   const [badge, ring, wrap] = await Promise.all([

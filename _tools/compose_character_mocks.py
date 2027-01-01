@@ -6,7 +6,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
-FRAME_DIR = ROOT / "demo" / "public" / "art" / "frame"
+FRAME_DIR = ROOT / "demo" / "art-src" / "frame"
 FONT_DIR = ROOT / "demo" / "public" / "fonts"
 REVIEW = ROOT / "art" / "review" / "characters-v1"
 ICON_DIR = REVIEW / "icons-v6"

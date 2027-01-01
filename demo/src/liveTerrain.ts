@@ -4,14 +4,12 @@
  * Cards are never covered. They draw after the terrain (renderOrder 10 and up).
  */
 import * as THREE from "three";
+import { START_LAND, type LandSize, type LandSnapshot } from "./landSize";
 import { PLAY_MAT_CELL_X as CELL_X, PLAY_MAT_CELL_Z as CELL_Z } from "./playMat";
 
 const ROOT = "/art/terrain";
 
-/** The cleared land, counted in spaces out from the middle space at 0,0. It starts as 11 x 7. */
-type LandSide = "left" | "right" | "far" | "near";
-type LandSize = Record<LandSide, number>;
-export const START_LAND: Readonly<LandSize> = { left: 5, right: 5, far: 3, near: 3 };
+type LandSide = keyof LandSize;
 /** Spaces added by one finished Clear Land blueprint: two columns, or one row. */
 const LAND_STEP: Readonly<LandSize> = { left: 2, right: 2, far: 1, near: 1 };
 const HALF_W = (START_LAND.left + 0.5) * CELL_X;
@@ -135,6 +133,7 @@ export type LiveTerrain = {
   cycleTime: () => TimeMode;
   /** 1 by day, a little less at night, so cards sit in the scene and stay readable. */
   cardLight: () => number;
+  snapshot: () => LandSnapshot;
   dispose: () => void;
 };
 
@@ -790,6 +789,7 @@ const MAX_CARD_SHADOWS = 400;
 
 /** A path from a place at the edge, out into the land beyond. */
 type Trail = {
+  id: string;
   hint: PathHint;
   x: number;
   z: number;
@@ -802,6 +802,7 @@ type Trail = {
 };
 
 type Mark = {
+  id: string;
   x: number;
   z: number;
   wear: Wear;
@@ -813,7 +814,8 @@ type Mark = {
   pieces: Piece[];
 };
 
-export async function createLiveTerrain(startId?: string): Promise<LiveTerrain> {
+/** `before` is what the ground remembers from an earlier sitting. */
+export async function createLiveTerrain(startId?: string, before?: LandSnapshot): Promise<LiveTerrain> {
   const surface: Surface = startId && CONCRETE_STARTS.includes(startId) ? "concrete" : "dirt";
   const textures = await Promise.all([
     loadTexture(`ground-${surface}`, true),
@@ -1024,7 +1026,7 @@ export async function createLiveTerrain(startId?: string): Promise<LiveTerrain> 
     if (slot < 0) return null;
     const { things, pieces } = scatterPieces(wear, x, z);
     things.forEach((thing, i) => loose.put(slot * PIECES_PER_MARK + i, thing));
-    const mark: Mark = { x, z, wear, worn: 0, heat: 0, slot, pieces };
+    const mark: Mark = { id, x, z, wear, worn: 0, heat: 0, slot, pieces };
     marks.set(key, mark);
     return mark;
   }
@@ -1063,22 +1065,30 @@ export async function createLiveTerrain(startId?: string): Promise<LiveTerrain> 
   /** Paths stay with their place, also when the camp grows past it. */
   const trails = new Map<string, Trail & { things: { thing: Thing; along: number }[] }>();
 
+  function layTrail(id: string, x: number, z: number, heading: number): Trail | null {
+    const taken = new Set([...trails.values()].map((trail) => trail.slot));
+    const slot = trailUniforms.findIndex((_, i) => !taken.has(i));
+    if (slot < 0) return null;
+    const hint = PATH_HINTS[id] ?? PLAIN_PATH;
+    const trail: Trail = { id, hint, x, z, heading, trodden: 0, overgrown: 0, slot };
+    const things = pathThings(trail);
+    things.forEach(({ thing }, i) => dropped.put(slot * THINGS_PER_TRAIL + i, thing));
+    trailLook.value[slot] = hint.look;
+    const laid = { ...trail, things };
+    trails.set(trailKey(id, x, z), laid);
+    return laid;
+  }
+
+  const trailKey = (id: string, x: number, z: number) =>
+    `${Math.round(x / CELL_X)},${Math.round(z / CELL_Z)},${id}`;
+
   function treadTrails(locations: readonly TerrainLocation[], dt: number, life: number): void {
     const used = new Set<string>();
     for (const spot of locations) {
       if (!spot.trail) continue;
-      const key = `${Math.round(spot.x / CELL_X)},${Math.round(spot.z / CELL_Z)},${spot.id}`;
+      const key = trailKey(spot.id, spot.x, spot.z);
       used.add(key);
-      if (trails.has(key)) continue;
-      const taken = new Set([...trails.values()].map((trail) => trail.slot));
-      const slot = trailUniforms.findIndex((_, i) => !taken.has(i));
-      if (slot < 0) continue;
-      const hint = PATH_HINTS[spot.id] ?? PLAIN_PATH;
-      const trail: Trail = { hint, x: spot.x, z: spot.z, heading: headingOut(land, spot.x, spot.z), trodden: 0, overgrown: 0, slot };
-      const things = pathThings(trail);
-      things.forEach(({ thing }, i) => dropped.put(slot * THINGS_PER_TRAIL + i, thing));
-      trailLook.value[slot] = hint.look;
-      trails.set(key, { ...trail, things });
+      if (!trails.has(key)) layTrail(spot.id, spot.x, spot.z, headingOut(land, spot.x, spot.z));
     }
     for (const [key, trail] of trails) {
       const inUse = used.has(key);
@@ -1177,7 +1187,10 @@ export async function createLiveTerrain(startId?: string): Promise<LiveTerrain> 
   }
 
   function growLand(x: number, z: number): void {
-    const side = nearestSide(land, x, z);
+    growSide(nearestSide(land, x, z));
+  }
+
+  function growSide(side: LandSide): void {
     land[side] += LAND_STEP[side];
     setEdges(placedEdges, land);
     const out = LAND_STEP[side] * (side === "left" || side === "right" ? CELL_X : CELL_Z);
@@ -1210,6 +1223,8 @@ export async function createLiveTerrain(startId?: string): Promise<LiveTerrain> 
     const time = shared.uTime.value;
     ground.position.set(frame.viewX, 0, frame.viewZ);
 
+    // The sky starts at the right hour, also when a run is opened again.
+    if (lastHours === null) shownHour = (START_HOUR + frame.hours) % 24;
     let passed = Math.max(0, frame.hours - (lastHours ?? frame.hours));
     lastHours = frame.hours;
     if (timeMode === "fast" && passed > 0) {
@@ -1272,9 +1287,36 @@ export async function createLiveTerrain(startId?: string): Promise<LiveTerrain> 
     puffGeo.instanceCount = puffCount;
   }
 
+  if (before) {
+    for (const side of ["left", "right", "far", "near"] as const) {
+      while (land[side] < before.size[side]) growSide(side);
+    }
+    shared.uLand.value.copy(placedEdges);
+    for (const { id, x, z, worn } of before.marks) {
+      const mark = markFor(id, x, z);
+      if (mark) mark.worn = worn;
+    }
+    for (const { id, x, z, heading, trodden, overgrown: closed } of before.trails) {
+      const trail = layTrail(id, x, z, heading);
+      if (trail) Object.assign(trail, { trodden, overgrown: closed });
+    }
+  }
+
   return {
     group,
     canPlaceAt,
+    snapshot: () => ({
+      size: { ...land },
+      marks: [...marks.values()].map(({ id, x, z, worn }) => ({ id, x, z, worn })),
+      trails: [...trails.values()].map(({ id, x, z, heading, trodden, overgrown: closed }) => ({
+        id,
+        x,
+        z,
+        heading,
+        trodden,
+        overgrown: closed,
+      })),
+    }),
     edges: () => shared.uLand.value,
     growLand,
     tick,

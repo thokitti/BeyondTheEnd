@@ -1,5 +1,5 @@
 // Builds the Enemy, Friend and Neutral character frames (5 tiers, front and back).
-// Paintings: art/approved/character-sides. Output: demo/public/art/frame/character-side-*.png
+// Paintings: art/approved/character-sides. Output: demo/art-src/frame/character-side-*.png
 // Run: node _tools/build_character_sides.mjs [enemy|friend|neutral]   (needs playwright-core and Chrome)
 // Sizes are fixed in design/frames.md. Check them afterwards with measure_character_sides.mjs.
 import { chromium } from "playwright-core";
@@ -23,7 +23,7 @@ const LACQUER={crude:[.5,.7,1.7,1,.25],plain:[.5,.7,2.1,0,.25],good:[.5,.7,2.3,0
 const HARDWARE={plain:[[60,1226,134,1500],[60,1412,290,1500],[1018,1226,1100,1500],[850,1412,1100,1500]],good:[[50,30,134,182],[50,30,186,82],[1026,30,1110,182],[974,30,1110,82],[50,1354,134,1505],[50,1452,186,1505],[1026,1354,1110,1505],[974,1452,1110,1505]]};
 const PRI={enemy:{metal:"#5a5450",edge:"#c9a25a",dark:"#1d1b1c"},friend:{metal:"#a9adb3",edge:"#e2e4e6",dark:"#3c4148"},neutral:{metal:"#8b8780",edge:"#cdbb8c",dark:"#2c2b2a"}};
 const file=id=>V+id+".webp",url=f=>`data:image/${f.endsWith("webp")?"webp":"png"};base64,`+fs.readFileSync(f).toString("base64");
-const F=(process.env.OUT||ROOT+"demo/public/art/frame")+"/",IN=ROOT+"demo/public/art/frame/",XP={enemy:["#ff2417","#ffb3a6"],friend:["#2f93ff","#c4e4ff"],neutral:["#e9d3a0","#fffaf0"]};
+const F=(process.env.OUT||ROOT+"demo/art-src/frame")+"/",IN=ROOT+"demo/art-src/frame/",XP={enemy:["#ff2417","#ffb3a6"],friend:["#2f93ff","#c4e4ff"],neutral:["#e9d3a0","#fffaf0"]};
 for(const key in S){if(process.argv[2]&&!key.startsWith(process.argv[2]))continue;const [k,tier]=key.split("-"),[id,ring,cord,clasp,clean,cordId]=S[key];const top=tier==="pristine",lit=top||tier==="superior";const T={...(top?PRI[k]:METAL[tier]),light:lit?GLOW[k]:PAINT[k],glow:top?9:lit?5:0};const res=await p.evaluate(async({k,lacquer,hardware,xp,pap,src,cordSrc,top,zone,m,ring,cord,T,clasp,clean})=>{const im=async s=>{const i=new Image();i.src=s;await i.decode();return i};const mk=()=>{const c=document.createElement("canvas");c.width=1152;c.height=1536;return [c,c.getContext("2d")]};const raw=await im(src),ci=cordSrc?await im(cordSrc):raw;let i=raw;
  if(lacquer){const [lo,hi,gain,cool,brass]=lacquer,[c0,q0]=mk();c0.width=raw.width;c0.height=raw.height;q0.drawImage(raw,0,0);const im0=q0.getImageData(0,0,c0.width,c0.height),d=im0.data,ss=(a,b,v)=>{const t=Math.min(1,Math.max(0,(v-a)/(b-a)));return t*t*(3-2*t);};
   const ramp=[[0,8,3,4],[.12,48,6,7],[.35,128,16,14],[.65,196,34,26],[1,255,128,104]];

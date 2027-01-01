@@ -107,16 +107,16 @@ export const ICON_META: Record<
   ResourceIconId,
   { label: string; src: string }
 > = {
-  food: { label: "Food", src: "/art/icons/food.png" },
-  metal: { label: "Metal", src: "/art/icons/metal.png" },
-  fabric: { label: "Fabric", src: "/art/icons/fabric.png" },
-  cells: { label: "Power Cells", src: "/art/icons/cells.png" },
-  item: { label: "Random Item", src: "/art/icons/item.png" },
-  wood: { label: "Wood", src: "/art/icons/wood.png" },
-  ore: { label: "Iron ore", src: "/art/icons/ore.png" },
-  bar: { label: "Iron bar", src: "/art/icons/bar.png" },
-  plank: { label: "Plank", src: "/art/icons/plank.png" },
-  meat: { label: "Meat", src: "/art/icons/meat.png" },
+  food: { label: "Food", src: "/art/icons/food.webp" },
+  metal: { label: "Metal", src: "/art/icons/metal.webp" },
+  fabric: { label: "Fabric", src: "/art/icons/fabric.webp" },
+  cells: { label: "Power Cells", src: "/art/icons/cells.webp" },
+  item: { label: "Random Item", src: "/art/icons/item.webp" },
+  wood: { label: "Wood", src: "/art/icons/wood.webp" },
+  ore: { label: "Iron ore", src: "/art/icons/ore.webp" },
+  bar: { label: "Iron bar", src: "/art/icons/bar.webp" },
+  plank: { label: "Plank", src: "/art/icons/plank.webp" },
+  meat: { label: "Meat", src: "/art/icons/meat.webp" },
 };
 
 /** Card face type — Bebas Neue (titles) + Titillium Web (body). Self-hosted OFL. */
@@ -153,7 +153,7 @@ export const STARTER_LOCATIONS: StarterLocation[] = [
     theme: "Visit the countryside to see what you find.",
     pickLine: "Calories first",
     prefer: "Farming, Labor",
-    plate: "plate-rural-krea-style-v1.png",
+    plate: "plate-rural-krea-style-v1.webp",
     inputs: [],
     always: [
       {
@@ -192,7 +192,7 @@ export const STARTER_LOCATIONS: StarterLocation[] = [
     theme: "Visit the suburbs to see what you find.",
     pickLine: "Balanced + gear spice",
     prefer: "Labor, light Crafting",
-    plate: "plate-suburbs-krea-style-v1.png",
+    plate: "plate-suburbs-krea-style-v1.webp",
     inputs: [],
     always: [
       {
@@ -244,7 +244,7 @@ export const STARTER_LOCATIONS: StarterLocation[] = [
     theme: "Visit the city to see what you find.",
     pickLine: "Iron bar / kit. Stay hungry",
     prefer: "Labor, Crafting",
-    plate: "plate-city-krea-style-v1.png",
+    plate: "plate-city-krea-style-v1.webp",
     inputs: [],
     always: [
       {
@@ -300,7 +300,7 @@ export const FOREST_LOCATION: StarterLocation = {
   theme: "Mainly chop lumber. Occasional scavenge.",
   pickLine: "Chop lumber",
   prefer: "Farming, Labor",
-  plate: "plate-forest-krea-style-v1.png",
+  plate: "plate-forest-krea-style-v1.webp",
   inputs: [],
   always: [
     {
@@ -341,7 +341,7 @@ export const MINE_LOCATION: StarterLocation = {
   theme: "Mainly mining. Occasional scavenge.",
   pickLine: "Mining",
   prefer: "TBD",
-  plate: "plate-mine-krea-style-v1.png",
+  plate: "plate-mine-krea-style-v1.webp",
   inputs: [],
   always: [
     {
@@ -383,7 +383,7 @@ export const PRODUCTION_LOCATIONS: StarterLocation[] = [
     theme: "Camp fire and scrap.",
     pickLine: "Smelt Iron ore",
     prefer: "Crafting, Labor",
-    plate: "plate-smelter-krea-style-v1.png",
+    plate: "plate-smelter-krea-style-v1.webp",
     inputs: [
       {
         icon: "ore",
@@ -414,7 +414,7 @@ export const PRODUCTION_LOCATIONS: StarterLocation[] = [
     theme: "Open shed, sawdust, stacked logs.",
     pickLine: "Cut Wood",
     prefer: "Labor, Crafting",
-    plate: "plate-sawmill-krea-style-v1.png",
+    plate: "plate-sawmill-krea-style-v1.webp",
     inputs: [
       {
         icon: "wood",
@@ -446,7 +446,7 @@ export const PRODUCTION_LOCATIONS: StarterLocation[] = [
     theme: "Turns advanced blueprints into real things.",
     pickLine: "Build advanced blueprints",
     prefer: "Engineering",
-    plate: "plate-workbench-v1.png",
+    plate: "plate-workbench-v1.webp",
     inputs: [],
     always: [],
     chances: [],

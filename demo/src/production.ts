@@ -132,8 +132,14 @@ type LocationJob = {
 /** People who left the camp for an outside place, until the work cycle there is done. */
 export type Trip = { locationInstanceId: number; crew: number[]; remainingMs: number; progress: number };
 
+/** Running work, by the card number of the place. */
+export type ProductionSnapshot = (LocationJob & { id: number })[];
+
 export type ProductionSim = {
   tick: (dtMs: number) => void;
+  snapshot: () => ProductionSnapshot;
+  /** Before the first tick, with the cards already in place. */
+  restore: (saved: ProductionSnapshot) => void;
   jobs: () => LocationJobView[];
   seats: () => SeatCell[];
   busyWorkers: () => number[];
@@ -578,6 +584,11 @@ export function createProductionSim(world: ProductionWorld): ProductionSim {
         }
         resetEffort(job);
       }
+    },
+    snapshot: () => structuredClone([...jobs].map(([id, job]) => ({ id, ...job }))),
+    restore: (saved) => {
+      jobs.clear();
+      for (const { id, ...job } of structuredClone(saved)) jobs.set(id, job);
     },
     jobs: () => {
       const pieces = world.pieces();

@@ -1,5 +1,6 @@
 /** Shared 3×3 open-mark badge used on character and production faces. */
 
+import { shadowPx } from "./faceCanvas";
 import { FRAME_FACE } from "../cardFrame";
 
 const FACE_W = FRAME_FACE.width;
@@ -154,7 +155,7 @@ export function paintOpenMark(
 
   if (hover) {
     ctx.shadowColor = "rgba(140, 214, 255, 0.7)";
-    ctx.shadowBlur = 12;
+    ctx.shadowBlur = shadowPx(ctx, 6);
     ctx.strokeStyle = "rgba(186, 230, 255, 0.9)";
     ctx.lineWidth = 2.4;
     roundRectPath(ctx, x - 3, y - 3, size + 6, size + 6, 12);

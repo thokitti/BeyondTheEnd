@@ -21,6 +21,7 @@ Play stays **realtime**. The mat keeps running while you place, open cards, and 
 - The mat stays playable while paused. You can read cards, open a character, and move cards.
 - **Menu** leaves the run. Pause holds the run.
 - Raids and alerts leave the clock running. The player chooses when to pause.
+- **A hidden tab stands still.** Time goes on when you come back, and never catches up.
 - A new run opens with the clock **running**. Continue comes when saves exist.
 
 ---

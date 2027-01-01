@@ -39,6 +39,8 @@ export type ContribCard = {
   inset: ContribInset;
   face: HTMLCanvasElement | null;
   faceSerial: number;
+  /** The face belongs to several cards, and is never painted over. */
+  sharedFace: boolean;
   tint: ContribTint;
 };
 
@@ -275,20 +277,34 @@ type FaceSample = {
 };
 
 const faceSamples = new WeakMap<HTMLCanvasElement, FaceSample>();
+/** Only the outline is read, so a small copy is enough. */
+const SAMPLE_W = 384;
+const SAMPLE_H = 512;
+let sampleCtx: CanvasRenderingContext2D | null = null;
+
+function newSampleContext(): CanvasRenderingContext2D {
+  const canvas = document.createElement("canvas");
+  canvas.width = SAMPLE_W;
+  canvas.height = SAMPLE_H;
+  const ctx = canvas.getContext("2d", { willReadFrequently: true });
+  if (!ctx) throw new Error("2D canvas context unavailable");
+  return ctx;
+}
 
 function sampleFace(card: ContribCard): FaceSample | null {
   const face = card.face;
   if (!face) return null;
   const cached = faceSamples.get(face);
-  if (cached && cached.serial === card.faceSerial) return cached;
-  const ctx = face.getContext("2d", { willReadFrequently: true });
-  if (!ctx) return null;
-  const image = ctx.getImageData(0, 0, face.width, face.height);
+  // A shared face is never painted over, so one reading serves every card that shows it.
+  if (cached && (card.sharedFace || cached.serial === card.faceSerial)) return cached;
+  sampleCtx ??= newSampleContext();
+  sampleCtx.clearRect(0, 0, SAMPLE_W, SAMPLE_H);
+  sampleCtx.drawImage(face, 0, 0, SAMPLE_W, SAMPLE_H);
   const sample = {
     serial: card.faceSerial,
-    width: face.width,
-    height: face.height,
-    data: image.data,
+    width: SAMPLE_W,
+    height: SAMPLE_H,
+    data: sampleCtx.getImageData(0, 0, SAMPLE_W, SAMPLE_H).data,
   };
   faceSamples.set(face, sample);
   return sample;

@@ -9,15 +9,13 @@ import {
   canonicalBindCode,
   type KeybindId,
 } from "./keybinds";
+import { formatSavedAt, hasSave, loadSave } from "./save";
 import {
   EDGE_PAN_DISTANCE_MAX_PX,
-  formatSavedAt,
-  hasSave,
-  loadSave,
   loadSettings,
   parseEdgePanDistancePx,
   saveSettings,
-} from "./save";
+} from "./settings";
 import { setUiScreen } from "./session";
 
 export type MenuCallbacks = {

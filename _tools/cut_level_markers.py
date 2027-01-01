@@ -1,4 +1,4 @@
-"""Chroma-cut level badge and XP ring into demo/public/art/ui/."""
+"""Chroma-cut level badge and XP ring into demo/art-src/ui/."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -8,7 +8,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 SRC_V1 = ROOT / "art" / "review" / "ui-level-v1"
 SRC_V2 = ROOT / "art" / "review" / "ui-level-v2"
-DST = ROOT / "demo" / "public" / "art" / "ui"
+DST = ROOT / "demo" / "art-src" / "ui"
 APPROVED = ROOT / "art" / "approved"
 DST.mkdir(parents=True, exist_ok=True)
 APPROVED.mkdir(parents=True, exist_ok=True)

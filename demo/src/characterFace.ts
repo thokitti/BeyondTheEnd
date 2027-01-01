@@ -1,7 +1,7 @@
 /** Closed-character face stats: health, armor, hunger, and equipped combat output. */
 
 import type { CharacterCard } from "./characterData";
-import { CHARACTER_KIT_SLOTS, type CharacterKitSlotId } from "./characterOpen";
+import { CHARACTER_KIT_SLOTS, type CharacterKitSlotId } from "./characterKit";
 import { formatHungerLabel } from "./hunger";
 import {
   WEAPON_RANGED_DAMAGE_ICON_SRC,
@@ -18,9 +18,9 @@ import {
 import { formatCombatNumber, rawLevelBaseline, roundCombat } from "./itemLevel";
 
 export const CHARACTER_STAT_ICON_SRC = {
-  health: "/art/icons/character-health.png?v=1",
-  armor: "/art/icons/character-armor.png?v=1",
-  hunger: "/art/icons/character-hunger.png?v=2",
+  health: "/art/icons/character-health.webp?v=1",
+  armor: "/art/icons/character-armor.webp?v=1",
+  hunger: "/art/icons/character-hunger.webp?v=2",
   melee: WEAPON_STAT_ICON_SRC.damage,
   ranged: WEAPON_RANGED_DAMAGE_ICON_SRC,
   ammo: WEAPON_STAT_ICON_SRC.ammo,

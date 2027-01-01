@@ -106,7 +106,7 @@ Audience for now: **you + early testers** — keep it simple, not cloud accounts
 }
 ```
 
-`run` holds board, stockpile, clock, intro flags, etc. (filled out when we implement).
+`run` holds the character, clock, cards, work, fights, and the land. The format is built and tested; autosave and Continue come next — [ARCHITECTURE.md](../demo/ARCHITECTURE.md#the-run).
 
 **Out of scope for now:** accounts, cloud sync, encrypted saves. Optional later: “Download JSON” for backup between machines.
 
@@ -165,7 +165,7 @@ Runtime catalog: [`demo/src/cardFrame.ts`](../demo/src/cardFrame.ts).
 
 To replace the frames later: drop the new keyed set and matching papers, remeasure the layout boxes on the 768×1024 master, and leave card data unchanged. Location faces, Item faces, templates, gallery, pick, and the board all inherit that catalog.
 
-Review copies of the current array: `art/review/templates/type-mock-sheet-v1.png`. Papers: `art/review/templates/paper-mock-sheet-v1.png`. Runtime copies: `demo/public/art/frame/type-*-keyed.png` and `demo/public/art/frame/paper-*-keyed.png`.
+Review copies of the current array: `art/review/templates/type-mock-sheet-v1.png`. Papers: `art/review/templates/paper-mock-sheet-v1.png`. Runtime copies: `demo/art-src/frame/type-*-keyed.png` and `demo/art-src/frame/paper-*-keyed.png`.
 
 ### Mat faces (runtime assembly)
 

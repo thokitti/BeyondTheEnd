@@ -127,16 +127,16 @@ export type CharacterCard = {
 const GLYPH_ROOT = "/art/characters/glyphs";
 
 export const CHARACTER_GLYPHS = {
-  character: `${GLYPH_ROOT}/character.png`,
-  health: `${GLYPH_ROOT}/health.png`,
-  ammo: `${GLYPH_ROOT}/ammo.png`,
-  rations: `${GLYPH_ROOT}/rations.png`,
-  melee: `${GLYPH_ROOT}/melee.png`,
-  ranged: `${GLYPH_ROOT}/ranged.png`,
-  defence: `${GLYPH_ROOT}/defence.png`,
-  nature: `${GLYPH_ROOT}/nature.png`,
-  industry: `${GLYPH_ROOT}/industry.png`,
-  engineering: `${GLYPH_ROOT}/engineering.png`,
+  character: `${GLYPH_ROOT}/character.webp`,
+  health: `${GLYPH_ROOT}/health.webp`,
+  ammo: `${GLYPH_ROOT}/ammo.webp`,
+  rations: `${GLYPH_ROOT}/rations.webp`,
+  melee: `${GLYPH_ROOT}/melee.webp`,
+  ranged: `${GLYPH_ROOT}/ranged.webp`,
+  defence: `${GLYPH_ROOT}/defence.webp`,
+  nature: `${GLYPH_ROOT}/nature.webp`,
+  industry: `${GLYPH_ROOT}/industry.webp`,
+  engineering: `${GLYPH_ROOT}/engineering.webp`,
 } as const;
 
 /**

@@ -167,6 +167,12 @@ type State = {
   goalCell: { cx: number; cz: number } | null;
 };
 
+/** Found again by itself within a moment, so a save leaves it out. */
+type Passing = "targetId" | "swing" | "plan" | "goal" | "goalCell";
+
+/** Everyone in a fight, by card number. A strike on its way starts over. */
+export type CombatSnapshot = (Omit<State, Passing> & { id: number })[];
+
 const PLAN_MS = 400;
 
 /** The ways a card can walk. */
@@ -274,6 +280,9 @@ export type Targets = { kind: StrikeKind; ids: number[] };
 
 export type CombatSim = {
   tick: (dtMs: number) => void;
+  snapshot: () => CombatSnapshot;
+  /** Before the first tick, with the cards already in place. */
+  restore: (saved: CombatSnapshot) => void;
   /** In a fight, pulling out, or down. Such a person does no other work. */
   engaged: (id: number) => boolean;
   /** An enemy stands beside them, so they cannot simply walk away. */
@@ -764,6 +773,17 @@ export function createCombatSim(world: CombatWorld): CombatSim {
           }
         }
       }
+    },
+    snapshot: () =>
+      structuredClone(
+        [...states].map(([id, { targetId: _t, swing: _s, plan: _p, goal: _g, goalCell: _c, ...kept }]) => ({
+          id,
+          ...kept,
+        })),
+      ),
+    restore: (saved) => {
+      states.clear();
+      for (const { id, ...kept } of structuredClone(saved)) Object.assign(stateOf(id), kept);
     },
     threatened: (id) => {
       const fighter = byId(id);

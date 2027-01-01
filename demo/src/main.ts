@@ -13,7 +13,9 @@ import {
 } from "./characterBuilder";
 import type { StoryAnswers } from "./characterStory";
 import { startIntro, stopIntro } from "./intro";
-import { setPlayer } from "./playerCharacter";
+import { currentPlayer, type PlayerChoices } from "./playerCharacter";
+import { newRun, type RunRecord } from "./run/runRecord";
+import { loadSave } from "./save";
 import {
   startLocationPick,
   stopLocationPick,
@@ -21,12 +23,11 @@ import {
 import {
   STARTER_LOCATIONS,
   locationById,
-  type StarterLocation,
 } from "./locationData";
 import { hideCardZoom } from "./cardZoom";
 import { formatBindCode, getBinding, initKeybinds } from "./keybinds";
 import { initMenu } from "./menu";
-import { loadSettings } from "./save";
+import { loadSettings } from "./settings";
 import { getUiScreen, setUiScreen } from "./session";
 
 initKeybinds();
@@ -39,8 +40,6 @@ if (!gameEl || !btnMenuEl) {
 const game: HTMLElement = gameEl;
 const btnMenu: HTMLButtonElement = btnMenuEl;
 
-let chosenLocation: StarterLocation | undefined;
-
 function resetGameHost(): void {
   game.classList.remove("active");
   game.replaceChildren();
@@ -52,10 +51,7 @@ function resetGameHost(): void {
   game.appendChild(hint);
 }
 
-function enterBoard(
-  location?: StarterLocation,
-  opts: { openingDrop?: boolean } = {},
-): void {
+function enterBoard(run: RunRecord, opts: { openingDrop?: boolean } = {}): void {
   stopIntro();
   if (!opts.openingDrop) {
     stopLocationPick();
@@ -68,14 +64,10 @@ function enterBoard(
   btnMenu.hidden = Boolean(opts.openingDrop);
   const clockHud = document.querySelector<HTMLElement>("#clock-hud");
   if (clockHud) clockHud.hidden = Boolean(opts.openingDrop);
-  if (location) {
-    chosenLocation = location;
-  }
-  const loc = location ?? chosenLocation;
-  setUiScreen({ name: "board", locationId: loc?.id });
+  setUiScreen({ name: "board", locationId: run.startLocationId });
   startBoard(game, {
+    run,
     onRequestMenu: returnToMenu,
-    startingLocation: loc,
     openingDrop: opts.openingDrop,
   });
 }
@@ -94,7 +86,6 @@ function returnToMenu(): void {
   stopLocationPick();
   stopCardGallery();
   hideCardZoom();
-  chosenLocation = undefined;
   game.classList.remove("opening");
   resetGameHost();
   btnMenu.hidden = true;
@@ -118,7 +109,8 @@ function openCardGallery(): void {
   startCardGallery({ onClose: () => returnToMenu() });
 }
 
-function startLocationThenBoard(): void {
+/** The run begins, and the earlier player is replaced, when the board opens. */
+function startLocationThenBoard(player: PlayerChoices): void {
   menu.hideAll();
   btnMenu.hidden = true;
   resetGameHost();
@@ -126,7 +118,7 @@ function startLocationThenBoard(): void {
   setUiScreen({ name: "menu" });
   startLocationPick({
     onPick: (loc) => {
-      enterBoard(loc, { openingDrop: true });
+      enterBoard(newRun(loc, player), { openingDrop: true });
       return whenBoardOpeningReady();
     },
     landingRect: () => startingCardScreenRect(),
@@ -140,9 +132,7 @@ function startNewGame(): void {
   menu.hideAll();
   btnMenu.hidden = true;
   resetGameHost();
-  chosenLocation = undefined;
 
-  setPlayer(null);
   setUiScreen({ name: "menu" });
   askStory(!loadSettings().skipIntro, null, null);
 }
@@ -160,10 +150,7 @@ function askStory(
       startCharacterBuilder({
         story,
         look,
-        onDone: (choices) => {
-          setPlayer(choices);
-          startLocationThenBoard();
-        },
+        onDone: (choices) => startLocationThenBoard(choices),
         onChangeAnswers: (kept) => askStory(false, story, kept),
         onAbort: () => returnToMenu(),
       });
@@ -175,8 +162,8 @@ function askStory(
 const menu = initMenu({
   onNewGame: () => startNewGame(),
   onContinue: () => {
-    // Full run hydrate later; for now skip intro/pick and open board when a save exists.
-    enterBoard();
+    const save = loadSave();
+    if (save) enterBoard(save.run);
   },
   onCards: () => openCardGallery(),
 });
@@ -195,10 +182,8 @@ function restoreUiScreen(): void {
       menu.showSettings();
       return;
     case "board": {
-      const loc =
-        locationById(screen.locationId) ?? chosenLocation ?? STARTER_LOCATIONS[0];
-      chosenLocation = loc;
-      enterBoard(loc);
+      const loc = locationById(screen.locationId) ?? STARTER_LOCATIONS[0]!;
+      enterBoard(newRun(loc, currentPlayer()));
       return;
     }
     case "menu":

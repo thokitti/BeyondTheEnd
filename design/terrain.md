@@ -19,6 +19,8 @@ The ground is a **real place seen from above**, not a playing mat or a strategy 
 
 ## Starting land
 
+**In the story this is a green patch,** rare land that can be lived on in a world of ash — [quest_road.md](quest_road.md#how-it-begins). That is why the camp is here, and why others want it.
+
 One rectangle of **11 × 7 spaces** (77), all free. One kind of ground, never two:
 
 | Start | Ground |
@@ -118,5 +120,5 @@ Paintings are in `art/approved/terrain/`. Loose things are painted on plain whit
 
 - Whether new land brings obstacles, finds or the other kind of ground, and whether each strip should cost more than the last.
 - Own ground for Suburbs.
-- A crop field for a real Field card.
+- A crop field for a real Field card — [farming.md](farming.md).
 - Whether night should affect play.

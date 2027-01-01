@@ -81,13 +81,13 @@ export type WeaponFaceStat = {
 };
 
 export const WEAPON_STAT_ICON_SRC: Record<WeaponStatKey, string> = {
-  damage: "/art/icons/weapon-melee.png?v=3",
-  time: "/art/icons/weapon-time.png?v=2",
-  ammo: "/art/icons/weapon-ammo.png?v=2",
-  reload: "/art/icons/weapon-reload.png?v=2",
+  damage: "/art/icons/weapon-melee.webp?v=3",
+  time: "/art/icons/weapon-time.webp?v=2",
+  ammo: "/art/icons/weapon-ammo.webp?v=2",
+  reload: "/art/icons/weapon-reload.webp?v=2",
 };
 
-export const WEAPON_RANGED_DAMAGE_ICON_SRC = "/art/icons/weapon-ranged.png?v=3";
+export const WEAPON_RANGED_DAMAGE_ICON_SRC = "/art/icons/weapon-ranged.webp?v=3";
 
 export function isAmmoItem(item: ItemCard): boolean {
   return item.id.startsWith("item.ammo.");
@@ -229,14 +229,14 @@ export function spendAmmoRounds(item: ItemCard, rounds: number): ItemCard {
   };
 }
 
-export const IRON_ORE_PLATE = "/art/plates/plate-iron-ore-v1.png";
-export const IRON_BAR_PLATE = "/art/plates/plate-iron-bar-v1.png";
-export const WOOD_PLATE = "/art/plates/plate-wood-v1.png";
-export const PLANK_PLATE = "/art/plates/plate-plank-v1.png";
-export const TACTICAL_HELMET_PLATE = "/art/plates/plate-tactical-helmet-v1.png";
-export const FIELD_HELMET_PLATE = "/art/plates/plate-field-helmet-v1.png";
-export const TRAVELING_BACKPACK_PLATE = "/art/plates/plate-traveling-backpack-v1.png";
-export const WORK_PACK_PLATE = "/art/plates/plate-work-pack-v1.png";
+export const IRON_ORE_PLATE = "/art/plates/plate-iron-ore-v1.webp";
+export const IRON_BAR_PLATE = "/art/plates/plate-iron-bar-v1.webp";
+export const WOOD_PLATE = "/art/plates/plate-wood-v1.webp";
+export const PLANK_PLATE = "/art/plates/plate-plank-v1.webp";
+export const TACTICAL_HELMET_PLATE = "/art/plates/plate-tactical-helmet-v1.webp";
+export const FIELD_HELMET_PLATE = "/art/plates/plate-field-helmet-v1.webp";
+export const TRAVELING_BACKPACK_PLATE = "/art/plates/plate-traveling-backpack-v1.webp";
+export const WORK_PACK_PLATE = "/art/plates/plate-work-pack-v1.webp";
 
 export {
   FRAME_ART_BOX as QUALITY_ART_BOX,
@@ -375,7 +375,7 @@ export const MELEE_WEAPON_CARDS: ItemCard[] = MELEE_WEAPON_DEFS.map((weapon) =>
     weapon.name,
     weapon.cardLabel,
     "Melee",
-    `/art/plates/plate-${weapon.slug}-v1.png`,
+    `/art/plates/plate-${weapon.slug}-v1.webp`,
     weapon.level,
     { time: weapon.time },
   ),
@@ -571,7 +571,7 @@ export const RANGED_WEAPON_CARDS: ItemCard[] = RANGED_WEAPON_DEFS.map((weapon) =
     weapon.name,
     weapon.cardLabel,
     "Ranged",
-    `/art/plates/plate-${weapon.slug}-v1.png`,
+    `/art/plates/plate-${weapon.slug}-v1.webp`,
     1,
     {
       time: weapon.time,
@@ -635,7 +635,7 @@ export const IRON_BAR_CARD = bulkItem(
 );
 
 export const FOOD_CARD: ItemCard = {
-  ...bulkItem("item.bulk.food", "Food", "FOOD", "Food", "/art/plates/plate-food-v1.png"),
+  ...bulkItem("item.bulk.food", "Food", "FOOD", "Food", "/art/plates/plate-food-v1.webp"),
   edible: true,
   foodValue: FOOD_VALUE,
   usage: FOOD_USAGE,
@@ -648,7 +648,7 @@ export const FABRIC_CARD = bulkItem(
   "Fabric",
   "FABRIC",
   "Cloth",
-  "/art/plates/plate-fabric-v1.png",
+  "/art/plates/plate-fabric-v1.webp",
 );
 
 export const MEAT_CARD = bulkItem(
@@ -656,7 +656,7 @@ export const MEAT_CARD = bulkItem(
   "Meat",
   "MEAT",
   "Food",
-  "/art/plates/plate-meat-v1.png",
+  "/art/plates/plate-meat-v1.webp",
 );
 
 export const POWER_CELL_CARD = bulkItem(
@@ -664,7 +664,7 @@ export const POWER_CELL_CARD = bulkItem(
   "Power Cell",
   "POWER CELL",
   "Power",
-  "/art/plates/plate-power-cell-v1.png",
+  "/art/plates/plate-power-cell-v1.webp",
 );
 
 export const BULK_ITEM_CARDS: ItemCard[] = [
@@ -791,7 +791,7 @@ function ammoCard(
     level,
     packSize: count,
     remaining: count,
-    plateSrc: `/art/plates/plate-${slug}-v1.png`,
+    plateSrc: `/art/plates/plate-${slug}-v1.webp`,
   };
 }
 

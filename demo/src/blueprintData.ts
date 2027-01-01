@@ -214,7 +214,7 @@ export const SMELTER_BLUEPRINT: BlueprintCard = authoredBlueprint({
     { itemId: "item.bulk.wood", count: 5, name: "Wood", icon: "wood" },
   ],
   output: { kind: "location", locationId: "location.building.smelter" },
-  plateSrc: "/art/plates/plate-smelter-krea-style-v1.png",
+  plateSrc: "/art/plates/plate-smelter-krea-style-v1.webp",
 });
 
 /** Opens new land on the side of the camp where the card lies. */

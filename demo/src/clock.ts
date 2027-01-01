@@ -12,6 +12,12 @@ export type ColonyClockRead = {
 
 export type ClockSpeed = 1 | 2 | 4;
 
+/**
+ * The longest step one frame can take. A hidden tab gets no frames, so without
+ * this the first one back would play all the hours the player was away.
+ */
+export const MAX_FRAME_MS = 250;
+
 export type SimClock = {
   tick: (nowMs: number) => number;
   setPaused: (paused: boolean) => void;
@@ -49,10 +55,11 @@ export function colonyClockFromElapsed(elapsedMs: number): ColonyClockRead {
   };
 }
 
-export function createSimClock(): SimClock {
+/** `startMs` is the colony time already played, for a run that is opened again. */
+export function createSimClock(startMs = 0): SimClock {
   let paused = false;
   let speed: ClockSpeed = 1;
-  let elapsed = 0;
+  let elapsed = startMs;
   let lastNow: number | null = null;
 
   return {
@@ -61,7 +68,7 @@ export function createSimClock(): SimClock {
         lastNow = nowMs;
         return 0;
       }
-      const dt = Math.max(0, nowMs - lastNow);
+      const dt = Math.min(MAX_FRAME_MS, Math.max(0, nowMs - lastNow));
       lastNow = nowMs;
       if (paused) return 0;
       const scaled = dt * speed;

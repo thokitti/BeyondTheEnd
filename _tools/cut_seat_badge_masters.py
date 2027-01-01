@@ -9,7 +9,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 ARROW_SRC = ROOT / "art" / "review" / "seat-badge-ideas-v5" / "seat-badge-ideas-v5-raw.png"
 ICON_SRC = ROOT / "art" / "review" / "seat-badge-masters-v1" / "seat-badge-masters-v1-edit-raw.png"
-DST = ROOT / "demo" / "public" / "art" / "icons"
+DST = ROOT / "demo" / "art-src" / "icons"
 REVIEW = ROOT / "art" / "review" / "seat-badge-masters-v1" / "cut"
 MASTER = 1024
 PAD = 96

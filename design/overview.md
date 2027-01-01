@@ -39,6 +39,7 @@ Hub for the game design spec. **This folder is canon for design.**
 | [character_builder.md](character_builder.md) | Making your own character at the start: questions during the intro, the item they carried, portrait, name |
 | [faces.md](faces.md) | The cast: every face and enemy picture, with the tags the game searches |
 | [production.md](production.md) | Goods, resource card inventory, quality, chains, finished Locations, later-parked ideas |
+| [farming.md](farming.md) | Crops, seeds, animals, Mill, Bakery, and what food is worth. Not built yet |
 | [logistics.md](logistics.md) | Stack cap 3→6, 4 worker / 8 resource seats, storage, carts |
 | [blueprints.md](blueprints.md) | Scarcity, blueprints, engineering, unlocks, catalog |
 | [terrain.md](terrain.md) | The land under the cards: calm start, ground worn by work, day and night |

@@ -1,4 +1,4 @@
-"""Chroma-cut resource icons into demo/public/art/icons/ — hard transparent bg."""
+"""Chroma-cut resource icons into demo/art-src/icons/ — hard transparent bg."""
 from __future__ import annotations
 
 from collections import deque
@@ -8,7 +8,7 @@ from PIL import Image, ImageFilter
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "art" / "review" / "icons" / "set-10"
-DST = ROOT / "demo" / "public" / "art" / "icons"
+DST = ROOT / "demo" / "art-src" / "icons"
 DST.mkdir(parents=True, exist_ok=True)
 
 NAMES = ("food", "metal", "fabric", "cells", "item")

@@ -1,3 +1,6 @@
+import { beginFace, resetFaceTransform } from "./faceCanvas";
+import { ensureCardFonts } from "./cardFonts";
+import { loadImage } from "../images";
 import { FRAME_FACE } from "../cardFrame";
 import { CARD_FONTS } from "../locationData";
 import {
@@ -26,48 +29,18 @@ import {
   wrapCardContent,
 } from "./paintCardTitle";
 import { paintXpWellLevel } from "./paintCardLevel";
-import {
-  FACE_PAINT_SCALE,
-  bleedTransparentRgb,
-  ensureCardFonts,
-} from "./paintLocationFace";
 
 const FACE_W = FRAME_FACE.width;
 const FACE_H = FRAME_FACE.height;
 const cq = (n: number) => (FACE_W * n) / 100;
 const FONT_BODY = `"${CARD_FONTS.body}", sans-serif`;
 
-const imageCache = new Map<string, HTMLImageElement>();
-
-function loadImage(src: string): Promise<HTMLImageElement> {
-  const hit = imageCache.get(src);
-  if (hit?.complete && hit.naturalWidth > 0) return Promise.resolve(hit);
-  return new Promise((resolve, reject) => {
-    const img = new Image();
-    img.decoding = "async";
-    img.onload = () => {
-      imageCache.set(src, img);
-      resolve(img);
-    };
-    img.onerror = () => reject(new Error(`Failed to load ${src}`));
-    img.src = src;
-    imageCache.set(src, img);
-  });
-}
-
 /** Paint an Item face: paper, plate in the window, quality frame, name, rules readout. */
 export async function paintItemFace(
   item: ItemCard,
   canvas?: HTMLCanvasElement,
 ): Promise<HTMLCanvasElement> {
-  const c = canvas ?? document.createElement("canvas");
-  c.width = FACE_W * FACE_PAINT_SCALE;
-  c.height = FACE_H * FACE_PAINT_SCALE;
-  const ctx = c.getContext("2d");
-  if (!ctx) throw new Error("2D canvas context unavailable");
-  ctx.setTransform(FACE_PAINT_SCALE, 0, 0, FACE_PAINT_SCALE, 0, 0);
-  ctx.imageSmoothingEnabled = true;
-  ctx.imageSmoothingQuality = "high";
+  const { canvas: c, ctx } = beginFace(canvas);
 
   const layout = itemLayout(item);
   const [, frame, paper, plate] = await Promise.all([
@@ -77,7 +50,7 @@ export async function paintItemFace(
     loadImage(item.plateSrc),
   ]);
 
-  ctx.setTransform(FACE_PAINT_SCALE, 0, 0, FACE_PAINT_SCALE, 0, 0);
+  resetFaceTransform(ctx);
   ctx.clearRect(0, 0, FACE_W, FACE_H);
   ctx.drawImage(paper, 0, 0, FACE_W, FACE_H);
 
@@ -149,7 +122,6 @@ export async function paintItemFace(
   }
 
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  bleedTransparentRgb(ctx, c.width, c.height, 4);
   return c;
 }
 

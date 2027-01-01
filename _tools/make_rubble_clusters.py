@@ -8,8 +8,8 @@ import numpy as np
 from PIL import Image, ImageFilter
 
 ROOT = Path(__file__).resolve().parents[1]
-PLATE = ROOT / "demo" / "public" / "art" / "mat" / "apron" / "apron-plate-v1.png"
-DST = ROOT / "demo" / "public" / "art" / "mat" / "apron"
+PLATE = ROOT / "demo" / "art-src" / "mat" / "apron" / "apron-plate-v1.png"
+DST = ROOT / "demo" / "art-src" / "mat" / "apron"
 PIECES = DST / "pieces"
 CATALOG = DST / "pieces.json"
 REVIEW = ROOT / "art" / "review" / "apron-layers-v8" / "pieces"

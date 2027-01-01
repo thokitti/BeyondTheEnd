@@ -1,4 +1,14 @@
 import {
+  FACE_SCALE_FULL,
+  FACE_SCALE_MAT,
+  beginFace,
+  faceScaleOf,
+  newFaceCanvas,
+  type FaceScale,
+} from "./faceCanvas";
+import { ensureCardFonts } from "./cardFonts";
+import { loadImage } from "../images";
+import {
   whitepaperCornerSrcs,
   whitepaperPaperSrc,
 } from "../cardLibrary";
@@ -18,11 +28,6 @@ import {
 import { CARD_FONTS, CARD_INK } from "../locationData";
 import { BLUEPRINT_LEVEL_INK, paintBlueprintLevel } from "./paintCardLevel";
 import { fitCardTitleSize, paintCardTitle } from "./paintCardTitle";
-import {
-  FACE_PAINT_SCALE,
-  bleedTransparentRgb,
-  ensureCardFonts,
-} from "./paintLocationFace";
 import { FRAME_FACE } from "../cardFrame";
 
 const FACE_W = FRAME_FACE.width;
@@ -35,24 +40,6 @@ const PLATE_FADE = 18;
 export type BlueprintFacePaintOpts = {
   goodsHave?: Readonly<Record<string, number>>;
 };
-
-const imageCache = new Map<string, HTMLImageElement>();
-
-function loadImage(src: string): Promise<HTMLImageElement> {
-  const hit = imageCache.get(src);
-  if (hit?.complete && hit.naturalWidth > 0) return Promise.resolve(hit);
-  return new Promise((resolve, reject) => {
-    const img = new Image();
-    img.decoding = "async";
-    img.onload = () => {
-      imageCache.set(src, img);
-      resolve(img);
-    };
-    img.onerror = () => reject(new Error(`Failed to load ${src}`));
-    img.src = src;
-    imageCache.set(src, img);
-  });
-}
 
 function wrapText(
   ctx: CanvasRenderingContext2D,
@@ -88,12 +75,13 @@ function paintPlateCover(
   const sx = (plate.naturalWidth - sw) / 2;
   const sy = (plate.naturalHeight - sh) / 2;
   const fade = Math.min(PLATE_FADE, aw / 4, ah / 4);
+  const paintScale = faceScaleOf(ctx);
   const plateCanvas = document.createElement("canvas");
-  plateCanvas.width = Math.max(1, Math.round(aw * FACE_PAINT_SCALE));
-  plateCanvas.height = Math.max(1, Math.round(ah * FACE_PAINT_SCALE));
+  plateCanvas.width = Math.max(1, Math.round(aw * paintScale));
+  plateCanvas.height = Math.max(1, Math.round(ah * paintScale));
   const plateCtx = plateCanvas.getContext("2d");
   if (!plateCtx) throw new Error("2D canvas context unavailable");
-  plateCtx.setTransform(FACE_PAINT_SCALE, 0, 0, FACE_PAINT_SCALE, 0, 0);
+  plateCtx.setTransform(paintScale, 0, 0, paintScale, 0, 0);
   plateCtx.imageSmoothingEnabled = true;
   plateCtx.imageSmoothingQuality = "high";
   plateCtx.drawImage(plate, sx, sy, sw, sh, 0, 0, aw, ah);
@@ -212,7 +200,7 @@ function paintGoodsRow(
   }
 }
 
-const BASE_CACHE_MAX = 2;
+const BASE_CACHE_MAX = 4;
 /** Finished sheets without the goods row, newest last. */
 const baseCache = new Map<string, HTMLCanvasElement>();
 
@@ -225,8 +213,9 @@ export async function paintBlueprintFace(
   canvas?: HTMLCanvasElement,
   opts?: BlueprintFacePaintOpts,
 ): Promise<HTMLCanvasElement> {
-  const key = JSON.stringify(card);
-  const base = baseCache.get(key) ?? (await paintBlueprintBase(card));
+  const { canvas: c, ctx } = beginFace(canvas);
+  const key = `${c.width}:${JSON.stringify(card)}`;
+  const base = baseCache.get(key) ?? (await paintBlueprintBase(card, c.width === FACE_W ? FACE_SCALE_MAT : FACE_SCALE_FULL));
   baseCache.delete(key);
   baseCache.set(key, base);
   for (const old of baseCache.keys()) {
@@ -242,16 +231,8 @@ export async function paintBlueprintFace(
     ),
   );
 
-  const c = canvas ?? document.createElement("canvas");
-  c.width = base.width;
-  c.height = base.height;
-  const ctx = c.getContext("2d");
-  if (!ctx) throw new Error("2D canvas context unavailable");
-  ctx.drawImage(base, 0, 0);
+  ctx.drawImage(base, 0, 0, FACE_W, FACE_H);
   if (card.goods.length > 0) {
-    ctx.setTransform(FACE_PAINT_SCALE, 0, 0, FACE_PAINT_SCALE, 0, 0);
-    ctx.imageSmoothingEnabled = true;
-    ctx.imageSmoothingQuality = "high";
     paintGoodsRow(ctx, card, icons, opts?.goodsHave ?? {});
     ctx.setTransform(1, 0, 0, 1, 0, 0);
   }
@@ -260,15 +241,9 @@ export async function paintBlueprintFace(
 
 async function paintBlueprintBase(
   card: BlueprintCard,
+  scale: FaceScale,
 ): Promise<HTMLCanvasElement> {
-  const c = document.createElement("canvas");
-  c.width = FACE_W * FACE_PAINT_SCALE;
-  c.height = FACE_H * FACE_PAINT_SCALE;
-  const ctx = c.getContext("2d");
-  if (!ctx) throw new Error("2D canvas context unavailable");
-  ctx.setTransform(FACE_PAINT_SCALE, 0, 0, FACE_PAINT_SCALE, 0, 0);
-  ctx.imageSmoothingEnabled = true;
-  ctx.imageSmoothingQuality = "high";
+  const { canvas: c, ctx } = beginFace(newFaceCanvas(scale));
 
   const cornerSrcs = whitepaperCornerSrcs(card.quality);
   const [, paper, plate, ...corners] = await Promise.all([
@@ -316,6 +291,5 @@ async function paintBlueprintBase(
   paintCenteredLines(ctx, blueprintUsesText(card), BLUEPRINT_USES_BOX, cq(4.4));
 
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  bleedTransparentRgb(ctx, c.width, c.height, 4);
   return c;
 }
