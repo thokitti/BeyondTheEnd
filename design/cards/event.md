@@ -34,7 +34,7 @@ Frame: shared mat master, Event rust-red body, name on top; reads as a temporary
 
 - **Id:** `event.raiders`
 - **Role:** Damages / wounds board pieces; sabotages production by pulling people into the fight and cutting staffing as wounds land.
-- **Status:** The raid itself is playable from a debug button — [combat.md](../combat.md). The event card that starts one is still a stub.
+- **Status:** The raid itself is playable from the debug menu — [combat.md](../combat.md). The event card that starts one is still a stub.
 
 ---
 

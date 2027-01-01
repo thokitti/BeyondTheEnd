@@ -1,6 +1,6 @@
-/** Board blueprint finishes: staff, spend, keep-effort, mint, discard. */
+/** Finishing blueprints and quests on the board: staff, spend, keep-effort, mint, discard. */
 
-import type { BlueprintCard } from "./blueprintData";
+import type { BlueprintCard, BlueprintOutput } from "./blueprintData";
 import {
   cellKey,
   neighborCell,
@@ -25,6 +25,11 @@ const RESOURCE_DELTAS: ReadonlyArray<readonly [number, number]> = [
   [-1, 1],
   [-1, -1],
 ];
+
+/** What a job needs to know about its card. Blueprints fit as they are; quests make one. */
+export type WorkPlan = Pick<BlueprintCard, "effortCostMs" | "goods" | "usesLeft"> & {
+  output: BlueprintOutput | { kind: "quest" };
+};
 
 export type EngineeringGoodFill = {
   itemId: string;
@@ -51,7 +56,7 @@ export type EngineeringWorld = {
   workerSpeed?: (instanceId: number) => number;
   /** Called for every person who put work in this tick. */
   onWork?: (instanceId: number, dtMs: number) => void;
-  blueprintFor: (instanceId: number) => BlueprintCard | null;
+  blueprintFor: (instanceId: number) => WorkPlan | null;
   characterLevel: (instanceId: number) => number;
   itemLevel: (instanceId: number) => number;
   locationBusyWorkers: () => number[];
@@ -64,6 +69,8 @@ export type EngineeringWorld = {
   ) => boolean;
   raiseStackCap: (amount: number) => void;
   clearLand: (nearX: number, nearZ: number) => boolean;
+  /** The card stays on the mat until the player opens it. */
+  finishQuest: (instanceId: number) => void;
 };
 
 type PeopleShare = {
@@ -101,7 +108,7 @@ export type EngineeringSim = {
 export function createEngineeringSim(world: EngineeringWorld): EngineeringSim {
   const jobs = new Map<number, EngineeringJob>();
 
-  function jobFor(id: number, plan: BlueprintCard): EngineeringJob {
+  function jobFor(id: number, plan: WorkPlan): EngineeringJob {
     const existing = jobs.get(id);
     if (existing) return existing;
     const created: EngineeringJob = {
@@ -183,11 +190,11 @@ export function createEngineeringSim(world: EngineeringWorld): EngineeringSim {
     return job.fed.get(itemId) ?? 0;
   }
 
-  function goodsFed(job: EngineeringJob, plan: BlueprintCard): boolean {
+  function goodsFed(job: EngineeringJob, plan: WorkPlan): boolean {
     return plan.goods.every((good) => fedCount(job, good.itemId) >= good.count);
   }
 
-  function missingGoodsLines(job: EngineeringJob, plan: BlueprintCard): string[] {
+  function missingGoodsLines(job: EngineeringJob, plan: WorkPlan): string[] {
     const lines: string[] = [];
     for (const good of plan.goods) {
       const have = fedCount(job, good.itemId);
@@ -201,7 +208,7 @@ export function createEngineeringSim(world: EngineeringWorld): EngineeringSim {
 
   function nextNeighborGood(
     paper: BoardPiece,
-    plan: BlueprintCard,
+    plan: WorkPlan,
     job: EngineeringJob,
     pieces: BoardPiece[],
   ): EngineeringFeed | null {
@@ -268,7 +275,7 @@ export function createEngineeringSim(world: EngineeringWorld): EngineeringSim {
     return clampLevel(peopleLevel * 0.5 + materialLevel * 0.5);
   }
 
-  function resetJob(job: EngineeringJob, plan: BlueprintCard): void {
+  function resetJob(job: EngineeringJob, plan: WorkPlan): void {
     job.effortDoneMs = 0;
     job.effortCostMs = plan.effortCostMs;
     job.started = false;
@@ -280,9 +287,14 @@ export function createEngineeringSim(world: EngineeringWorld): EngineeringSim {
 
   function finishJob(
     paper: BoardPiece,
-    plan: BlueprintCard,
+    plan: WorkPlan,
     job: EngineeringJob,
   ): boolean {
+    if (plan.output.kind === "quest") {
+      world.finishQuest(paper.instanceId);
+      jobs.delete(paper.instanceId);
+      return true;
+    }
     const level = outputLevel(job);
     if (plan.output.kind === "location") {
       const spawned = world.spawnLocation(

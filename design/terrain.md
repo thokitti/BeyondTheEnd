@@ -2,7 +2,7 @@
 
 The ground is a **real place seen from above**, not a playing mat or a strategy table. Cards lie on it. It starts calm and bare, and **the land earns its richness through play**.
 
-**Status:** second try, live in the demo for every start. Code: [`demo/src/liveTerrain.ts`](../demo/src/liveTerrain.ts). The earlier concrete mat is still behind the **Ground** debug button.
+**Status:** second try, live in the demo for every start. Code: [`demo/src/liveTerrain.ts`](../demo/src/liveTerrain.ts). The earlier concrete mat is still behind **Ground** in the [debug menu](gui.md#debug-menu).
 
 ---
 
@@ -26,9 +26,21 @@ One rectangle of **11 × 7 spaces** (77), all free. One kind of ground, never tw
 | Rural, Suburbs | Trampled dirt with an uneven edge |
 | City | Worn concrete with a broken lip |
 
-Beyond the edge the grass lies in shade by day and fades into the dark at night. A few plants move at the edges: two corners, and one small clump on each side. The other two corners stay bare, so it never reads as a frame.
+Beyond the edge the grass lies in shade by day and fades into the dark at night. Plants grow at the edges and scattered out in the grass. Two corners stay bare, so it never reads as a frame.
+
+## Life
+
+Small things, always quieter than the cards and always under them.
+
+- **Gusts** roll over the land one after another. Plants lean, tips more than roots, and the grass turns its paler side up.
+- **Dust** runs low over bare ground, only inside a gust. Thin enough to miss.
+- **Dry leaves**, seven at most, lie still and skip along now and then.
+- **Fireflies** glow slowly over the grass at night.
+
 
 ## New land
+
+Ground that people build, such as a wood floor, has its own rules — [ground.md](ground.md).
 
 Land grows by engineering a **Clear Land** blueprint — [blueprints.md](blueprints.md#31-clear-land).
 
@@ -88,10 +100,12 @@ Buildings where **people work** wear the ground around them. Places people only 
 - Light follows the colony clock — [clock.md](clock.md#colony-clock). A new game always starts on a **bright, sunny morning** at **09:00**. Dusk comes around Hour 11 and full night from about Hour 13 to Hour 21.
 - Night is blue and dim, never black. Cards lose at most 16 % brightness. A card in hand keeps full light.
 - Cards, plants and loose pieces cast sun shadows that turn and stretch through the day. Cloud shadows are faint.
-- Pause stops the clock, the light and the wear. Wind and smoke keep moving.
+- **Pause stills everything**: clock, light, wear, wind, dust, leaves, smoke, clouds, fireflies, and fights in progress. The wind dies down in a moment instead of stopping dead. Cards and the camera still move.
 - Night has **no gameplay effect** yet.
 
 ## Debug
+
+Both are in the [debug menu](gui.md#debug-menu).
 
 - **Ground:** live terrain, or the layers of the earlier mat.
 - **Light:** clock, fast (a whole day in a minute, and the ground wears as fast), or hold morning, day, evening or night.

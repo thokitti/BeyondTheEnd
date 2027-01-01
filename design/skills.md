@@ -41,6 +41,7 @@ What a character's skills do, how a person grows, and how skill meets item level
 | **D24** | **A building's level limits the materials it can handle** *(working)*. A level 10 Smelter takes materials up to level 10. It does not count toward the item's level (D15). | Same idea as the gear limit, and a reason to build better ones. |
 | **D25** | **Leadership makes neighbors learn faster** *(working)*. It helps everyone standing next to that person, and it grows from the work those neighbors do. Anyone can have it, not only the character with the Leader tag. | Makes placement matter, trains replacements, and raises learning instead of speed. |
 | **D26** | **A traveling character stays on the mat, locked in place and faded.** They cannot be moved or given another job until the trip is done. | The player sees who is away, and the trip has a real cost. |
+| **D27** | **Working at several buildings trains every skill used, but the character level only once.** Each building gives full XP to its skill and that skill's group. The level gets XP from one building only. | A person in a good spot becomes skilled, and does not race ahead in level, gear, and strength. |
 
 <a id="growth"></a>
 
@@ -121,7 +122,7 @@ The first growth version is built. All numbers to tune sit in one place: `GROWTH
 | **Leadership** | Neighbors on the 4 orthogonal cells learn +1% faster per point. Only the best leader counts (D25) |
 | **Health** | When Brawns or Health goes up, max HP rises at once |
 | **Display** | The front ring fills with XP. The back has a bar behind every skill and group name that fills from left to right. While a skill is growing, a soft sheen drifts along its bar and its group's bar. A short label pops up on each level up |
-| **Testing** | The **XP** debug button switches between 1×, 10×, and 100×. It does not change work speed |
+| **Testing** | **XP** in the [debug menu](gui.md#debug-menu) switches between 1×, 10×, and 100×. It does not change work speed |
 
 **Rules chosen while building**
 
@@ -282,7 +283,7 @@ Open: whether bulk goods should match the location exactly, so that stacks stay 
 
 ### Q20. How is XP shared?
 
-**Lean:** each person earns XP for their own effort. A slow or hungry worker earns less, because they did less.
+**Lean:** each person earns XP for their own effort. A slow or hungry worker earns less, because they did less. Work at several buildings at once follows D27. Open: which building counts for the level when they give different XP. Lean: the one that gives the most.
 
 ### Q21. What is the XP curve?
 
@@ -398,7 +399,7 @@ No longer parked. Damage, health, armor, hit chance, and the forecast were settl
 
 ## Parked: main drive / quest engine
 
-Not thought through yet. It needs its own discussion and probably its own document. The rules in this file leave it these jobs:
+Discussed in [player_drive.md](player_drive.md). The rules in this file leave it these jobs:
 
 - Decide when the player finds the next map, and what level it is (D17, D20).
 - Make sure the camp is never left without a source of basic goods when a location runs dry (D19).

@@ -58,6 +58,7 @@ Bulk goods exist as stackable cards and storage contents — [logistics.md](logi
   2.1 Smelter  
 3. Land  
   3.1 Clear Land  
+  3.2 Wood Floor  
 4. Recipes / Items  
   *(none listed yet)*  
 5. Enhancements / buffs  
@@ -254,6 +255,10 @@ Finish the plan → the camp gets more ground. No card is made — [terrain.md](
 - **Level (working):** **1**. The level does not change the amount of land.
 
 A paper that is lifted or moved keeps the goods and work already put into it. This holds for every blueprint.
+
+### 3.2 Wood Floor *(design, not in the demo)*
+
+Makes a floor of 3×3 spaces under the cards. Everything about it is in [ground.md](ground.md).
 
 ---
 

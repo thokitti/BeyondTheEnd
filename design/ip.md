@@ -39,7 +39,7 @@ Working fiction, still open on names and exact fate:
 
 The intro may keep the ship in rumor (“ark projects” on card 1.9). Game 1 does **not** open by announcing the frigate as destiny.
 
-Ship name, yard, whether it ever left port, and whether the first colony starts beside it or only hears of it: **open**.
+Ship name, yard, whether it ever left port, and whether the first colony starts beside it or only hears of it: **open**. Working lean: it lies in a hidden dock behind the steel door in the old woman’s mountain — [quest_road.md](quest_road.md#the-ship).
 
 ---
 
@@ -66,7 +66,7 @@ This title is the camp chapter:
 - scarce named people, then a larger tribe
 - shore encampment, adjacency, survival, growth
 - engineering and unlocks that keep a long run alive
-- several finishes of equal weight
+- four open endings, and a hidden one with the ship
 
 Working late-game tribe size: **about 20–40 people**. Early play stays small and personal. The frigate’s ~100 berths are capacity in the fiction, not a roster target.
 
@@ -78,22 +78,19 @@ Engineering in this IP is **recovery and finishing**: scarce blueprints, sealed 
 
 ## Endings
 
-Game 1 has **multiple endings**. None is the advertised true ending.
+Game 1 has **five endings**: four open ones and one hidden. The full design is in [quest_road.md](quest_road.md#endings).
 
-Working goal shapes, names still flexible:
-
-| Shape | Intent |
+| Ending | Intent |
 |-------|--------|
-| **Force** | Destroy or break rival neighbors |
-| **Diplomatic** | Alliance / accord with the neighbors that matter |
-| **Tech** | Complete a major restoration or engineering project |
-| **Exploration** | Reach and finish a far find |
-| **Endure / rebuild** | Make the colony last; survival and a working camp |
-| **Departure** | The tribe leaves on the boat |
+| **Dominate** | Rule the others, and fight for it forever |
+| **Rebuild together** | Unite the neighbor camps, for as long as it holds |
+| **The machine** | Let an old AI solve it, until it decides for itself |
+| **The quiet life** | Live well with little, while the world outside keeps dying |
+| **The ship** | We cannot save the world from here. The tribe finds the frigate and sails for new land |
 
-Departure is **one** finish among the others. Same weight in fiction, UI, and cost. No “true ending” language.
+**The ship is the true ending, and the game never says so.** The four others feel good but not complete. Every run is touched by the ship in small ways that reward attention.
 
-The departure path may carry **one or two quiet easter eggs** (a cut-off log, a chart mark, a last look at open water). Those reward attention. They do not point the player at a sequel.
+Exploration is no longer an ending. It is how the ship is found.
 
 Neighbors may be **lightly randomized** per run: a small set, mixed attitudes, standing that can move. Exact count and types stay open. Force and Diplomatic both need persistent neighbors later; they are not MVP.
 
@@ -104,7 +101,7 @@ First-scenario win/lose (survive **N**, landmark, leader down, Food collapse) st
 ## What stays locked
 
 - Do **not** rewrite the ten intro cards to foreground the ship.
-- Do **not** make the boat ending stand out as the main quest.
+- Do **not** make the boat ending stand out as the main quest, and never announce it as the true ending.
 - Game 2 and game 3 stay IP notes until this card game’s loop is real.
 - Deeper faction bible, myth kits, and full world map stay later.
 
@@ -123,6 +120,7 @@ First-scenario win/lose (survive **N**, landmark, leader down, Food collapse) st
 ## Related
 
 - Intro (unchanged): [cards/story.md](cards/story.md)
+- Story, factions, endings: [quest_road.md](quest_road.md)
 - Win / lose and loop: [gameplay.md](gameplay.md)
 - Neighbors, late roster: [production.md](production.md)
 - Stacks, storage, carts: [logistics.md](logistics.md)

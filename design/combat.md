@@ -134,7 +134,7 @@ The first land is 11 × 7 fields, so most guns cover most of it. Reach starts to
 - **Enemy shooters mostly fight on** when someone is beside them. Before each strike there is a 12% chance that they step back instead, if there is room. That gives a free strike, and then the gun works again.
 - **In a fight, a gun reloads when it is empty.** Afterwards it is topped up.
 
-Hovering the ranged icon draws the circle and lights the fields that person can hit, also on enemies. Fields behind a building are fainter, and fields behind own people stay dark. Carrying someone with a gun shows the same.
+Hovering the melee icon lights the 8 fields around that person and draws a circle through them. Hovering the ranged icon draws the circle and lights the fields that person can hit, also on enemies. Fields behind a building are fainter, and fields behind own people stay dark. Carrying someone with a gun shows the same.
 
 The result: a gun wins the approach, not the brawl. A rifle gets about 5 shots at an enemy walking in. People who stand side by side win together. People who stand apart are taken one by one.
 
@@ -225,7 +225,7 @@ No new pictures were needed for the alpha, so nothing was spent on Sogni.
 
 ## What the alpha includes
 
-Everything above, started from the **Combat** button in the debug row:
+Everything above, started from **Combat** in the [debug menu](gui.md#debug-menu):
 
 - **Arm my camp:** up to three people with gear, plus food and wood to steal.
 - **Five raids:** one fighter, a thief, a shooter, a party of three, and a heavy three levels above the camp.
@@ -250,7 +250,7 @@ Everything above, started from the **Combat** button in the debug row:
 | Enemy shooters can hit people who have no gun from afar | Nobody walks to them, so the player must send someone or move out of reach |
 | A full ring of 8 buildings stops melee enemies completely | Too safe. Enemies need a way to break through |
 | Raids can enter outside the view | The message names the side, but the camera does not move |
-| Food lying on the mat does not rot with time yet | The ash is only seen from the debug button and when food is eaten |
+| Food lying on the mat does not rot with time yet | The ash is only seen from the debug menu and when food is eaten |
 | The demo is not saved | A raid cannot be continued later |
 
 ---
@@ -265,7 +265,7 @@ Everything above, started from the **Combat** button in the debug row:
 | `src/enemyData.ts` | Enemy cards, gear, raids |
 | `src/combatFx.ts` | Lunges, shots, numbers, lines on the ground |
 | `src/crumbleFx.ts` | Turning to ash |
-| `src/raidPanel.ts` | The debug panel and the message |
+| `src/raidPanel.ts` | The Combat part of the debug menu and the message |
 | `src/board.ts` | Connects the rules to the cards |
 | `tests/combat.test.ts` | The automated tests |
 

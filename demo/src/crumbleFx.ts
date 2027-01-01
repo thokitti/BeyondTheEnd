@@ -6,7 +6,7 @@
 
 import * as THREE from "three";
 
-export type CrumbleKind = "person" | "enemy" | "food" | "place" | "item";
+export type CrumbleKind = "person" | "enemy" | "food" | "place" | "item" | "quest";
 
 type Look = {
   ms: number;
@@ -27,6 +27,8 @@ const LOOKS: Record<CrumbleKind, Look> = {
   enemy: { ms: 1900, tint: new THREE.Color(0x55504c), tintAmount: 0.8, ember: new THREE.Color(0xff6a24), emberAmount: 0.9, flake: 1, lift: 0.9, drift: 2.4, nameHolds: 0 },
   food: { ms: 2400, tint: new THREE.Color(0x4c4a20), tintAmount: 0.9, ember: new THREE.Color(0x7b8a34), emberAmount: 0.25, flake: 0.8, lift: 0.35, drift: 1.1, nameHolds: 0 },
   place: { ms: 3600, tint: new THREE.Color(0x7c7468), tintAmount: 0.75, ember: new THREE.Color(0xc9a878), emberAmount: 0.3, flake: 1.9, lift: 0.5, drift: 1.5, nameHolds: 0.15 },
+  // Nothing is lost here, so it goes up in light instead of ash.
+  quest: { ms: 1700, tint: new THREE.Color(0xffd588), tintAmount: 0.7, ember: new THREE.Color(0xffb84a), emberAmount: 1.3, flake: 0.75, lift: 1.9, drift: 0.35, nameHolds: 0 },
   item: { ms: 1500, tint: new THREE.Color(0x6f6a62), tintAmount: 0.8, ember: new THREE.Color(0xffa24a), emberAmount: 0.6, flake: 0.8, lift: 0.7, drift: 1.8, nameHolds: 0 },
 };
 

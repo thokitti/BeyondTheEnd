@@ -1,8 +1,10 @@
-import { mountDebugSpawn, type DebugSpawnHandles } from "./debugSpawn";
-import {
-  mountDebugStats,
-  type DebugStatsSnapshot,
-} from "./debugStats";
+/** Debug menu: right-click on the mat. Everything for testing lives here, so the screen holds only the game. */
+
+import { mountDebugSpawn } from "./debugSpawn";
+import { mountDebugStats, type DebugStatsSnapshot } from "./debugStats";
+
+/** Empty space kept between the menu and the window edge. */
+const EDGE_PAD_PX = 8;
 
 export type DebugHudHandles = {
   unmount: () => void;
@@ -14,7 +16,9 @@ export type DebugHudHandles = {
   setClockSpeed: (speed: number) => void;
   setContribFx: (style: string) => void;
   setXpRate: (rate: number) => void;
+  setQuest: (label: string) => void;
   tick: (now: number) => void;
+  openAt: (clientX: number, clientY: number) => void;
   isOpen: () => boolean;
   close: () => void;
 };
@@ -23,12 +27,15 @@ export function mountDebugHud(options: {
   host: HTMLElement;
   onSpawn: (cardId: string) => void;
   onDropSpawn?: (cardId: string, clientX: number, clientY: number) => void;
+  /** Contents of the Combat submenu. */
+  combatPanel: HTMLElement;
   onCycleGround: () => void;
   onCycleTime: () => void;
   onCycleStackCap: () => void;
   onCycleClockSpeed: () => void;
   onCycleContribFx: () => void;
   onCycleXpRate: () => void;
+  onQuest: () => void;
   xpRate: number;
   contribFx: string;
   getStats: () => DebugStatsSnapshot;
@@ -38,226 +45,229 @@ export function mountDebugHud(options: {
   clockSpeed: number;
 }): DebugHudHandles {
   const root = document.createElement("div");
-  root.id = "debug-hud";
+  root.id = "debug-menu";
+  root.hidden = true;
+  root.setAttribute("role", "dialog");
+  root.setAttribute("aria-label", "Debug menu");
+  const list = document.createElement("div");
+  list.className = "debug-menu-list";
+  list.innerHTML = `<div class="debug-menu-head">Debug</div>`;
+  root.appendChild(list);
 
-  const groundBtn = document.createElement("button");
-  groundBtn.type = "button";
-  groundBtn.id = "btn-ground-cycle";
-  groundBtn.title = "Debug: live terrain, or the layers of the earlier mat";
-  groundBtn.innerHTML = `
-    Ground: <span id="debug-ground-kind">live</span>
-    <span class="debug-spawn-tag">Debug</span>
-  `;
-  const groundKindEl = groundBtn.querySelector<HTMLElement>("#debug-ground-kind");
-  if (!groundKindEl) {
-    throw new Error("debug ground markup incomplete");
-  }
-
-  const timeBtn = document.createElement("button");
-  timeBtn.type = "button";
-  timeBtn.id = "btn-time-mode";
-  timeBtn.title =
-    "Debug: light from the clock, a whole day in a minute (the ground wears as fast), or hold morning, day, evening or night";
-  timeBtn.innerHTML = `
-    Light: <span id="debug-time-mode">clock</span>
-    <span class="debug-spawn-tag">Debug</span>
-  `;
-  const timeModeEl = timeBtn.querySelector<HTMLElement>("#debug-time-mode");
-  if (!timeModeEl) {
-    throw new Error("debug light markup incomplete");
-  }
-
-  const stackBtn = document.createElement("button");
-  stackBtn.type = "button";
-  stackBtn.id = "btn-stack-cap";
-  stackBtn.title = "Debug: cycle stack cap 3–6. Play starts at 3.";
-  stackBtn.innerHTML = `
-    Stack cap: <span id="debug-stack-cap">${options.stackCap}</span>
-    <span class="debug-spawn-tag">Debug</span>
-  `;
-  const stackCapEl = stackBtn.querySelector<HTMLElement>("#debug-stack-cap");
-  if (!stackCapEl) {
-    throw new Error("debug stack markup incomplete");
-  }
-
-  const speedBtn = document.createElement("button");
-  speedBtn.type = "button";
-  speedBtn.id = "btn-clock-speed";
-  speedBtn.title = "Debug: cycle clock speed 1x, 2x, 4x";
-  speedBtn.innerHTML = `
-    Speed: <span id="debug-clock-speed">${options.clockSpeed}x</span>
-    <span class="debug-spawn-tag">Debug</span>
-  `;
-  const clockSpeedEl = speedBtn.querySelector<HTMLElement>("#debug-clock-speed");
-  if (!clockSpeedEl) {
-    throw new Error("debug clock speed markup incomplete");
-  }
-
-  const contribBtn = document.createElement("button");
-  contribBtn.type = "button";
-  contribBtn.id = "btn-contrib-fx";
-  contribBtn.title = "Debug: cycle contribution animation styles";
-  contribBtn.innerHTML = `
-    Contrib: <span id="debug-contrib-fx">${options.contribFx}</span>
-    <span class="debug-spawn-tag">Debug</span>
-  `;
-  const contribFxEl = contribBtn.querySelector<HTMLElement>("#debug-contrib-fx");
-  if (!contribFxEl) {
-    throw new Error("debug contrib markup incomplete");
-  }
-
-  const xpBtn = document.createElement("button");
-  xpBtn.type = "button";
-  xpBtn.id = "btn-xp-rate";
-  xpBtn.title = "Debug: cycle XP rate 1x, 10x, 100x. Work speed stays the same.";
-  xpBtn.innerHTML = `
-    XP: <span id="debug-xp-rate">${options.xpRate}x</span>
-    <span class="debug-spawn-tag">Debug</span>
-  `;
-  const xpRateEl = xpBtn.querySelector<HTMLElement>("#debug-xp-rate");
-  if (!xpRateEl) {
-    throw new Error("debug xp rate markup incomplete");
-  }
-
-  const statsBtn = document.createElement("button");
-  statsBtn.type = "button";
-  statsBtn.id = "btn-debug-stats";
-  statsBtn.title = "Debug: toggle live stats";
-  statsBtn.innerHTML = `
-    Stats
-    <span class="debug-spawn-tag">Debug</span>
-  `;
-
-  const zoom = document.createElement("div");
-  zoom.id = "debug-zoom";
-  zoom.innerHTML = `
-    <span class="debug-zoom-key">Zoom</span>
-    <span class="debug-zoom-value" id="debug-zoom-value">100%</span>
-    <span class="debug-zoom-height" id="debug-zoom-height">h 15.0</span>
-    <span class="debug-zoom-sample" id="debug-zoom-sample">mip</span>
-    <span class="debug-spawn-tag">Debug</span>
-  `;
-  const valueEl = zoom.querySelector<HTMLElement>("#debug-zoom-value");
-  const heightEl = zoom.querySelector<HTMLElement>("#debug-zoom-height");
-  const sampleEl = zoom.querySelector<HTMLElement>("#debug-zoom-sample");
-  if (!valueEl || !heightEl || !sampleEl) {
-    throw new Error("debug zoom markup incomplete");
-  }
-
-  const setZoom = (camHeight: number) => {
-    const pct = Math.round((options.defaultHeight / camHeight) * 100);
-    valueEl.textContent = `${pct}%`;
-    heightEl.textContent = `h ${camHeight.toFixed(1)}`;
-    zoom.title = `Camera height ${camHeight.toFixed(1)} · farthest zoom-out is 54%`;
+  const row = (id: string, label: string, title: string, run: () => void) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.id = id;
+    button.className = "debug-menu-row";
+    button.title = title;
+    const name = document.createElement("span");
+    name.textContent = label;
+    const value = document.createElement("span");
+    value.className = "debug-menu-value";
+    button.append(name, value);
+    button.addEventListener("click", run);
+    list.appendChild(button);
+    return { button, name, value };
+  };
+  const divider = () => {
+    const line = document.createElement("div");
+    line.className = "debug-menu-divider";
+    list.appendChild(line);
   };
 
-  const setSample = (sharp: boolean) => {
-    sampleEl.textContent = sharp ? "full" : "mip";
-    sampleEl.title = sharp
-      ? "Full-resolution card sampling"
-      : "Mipmapped card sampling";
+  const submenus: { button: HTMLButtonElement; panel: HTMLElement }[] = [];
+
+  const placePanel = (panel: HTMLElement, button: HTMLElement) => {
+    const menu = list.getBoundingClientRect();
+    const size = panel.getBoundingClientRect();
+    const right = menu.right + 4;
+    const fitsRight = right + size.width <= window.innerWidth - EDGE_PAD_PX;
+    const left = fitsRight ? right : Math.max(EDGE_PAD_PX, menu.left - size.width - 4);
+    const top = Math.max(
+      EDGE_PAD_PX,
+      Math.min(
+        button.getBoundingClientRect().top,
+        window.innerHeight - size.height - EDGE_PAD_PX,
+      ),
+    );
+    panel.style.left = `${left}px`;
+    panel.style.top = `${top}px`;
   };
 
-  const setGroundKind = (kind: string) => {
-    groundKindEl.textContent = kind;
+  const showSubmenu = (shown: HTMLElement | null) => {
+    for (const { button, panel } of submenus) {
+      const open = panel === shown;
+      panel.hidden = !open;
+      button.classList.toggle("is-open", open);
+      button.setAttribute("aria-expanded", String(open));
+      if (open) placePanel(panel, button);
+    }
   };
 
-  const setTimeMode = (mode: string) => {
-    timeModeEl.textContent = mode;
+  const submenu = (
+    id: string,
+    label: string,
+    title: string,
+    panel: HTMLElement,
+    onOpen?: () => void,
+  ) => {
+    const { button, value } = row(id, label, title, () => {
+      const opening = panel.hidden;
+      showSubmenu(opening ? panel : null);
+      if (opening) onOpen?.();
+    });
+    value.textContent = "▸";
+    button.setAttribute("aria-expanded", "false");
+    panel.hidden = true;
+    root.appendChild(panel);
+    submenus.push({ button, panel });
   };
 
-  const setStackCap = (cap: number) => {
-    stackCapEl.textContent = String(cap);
+  const close = () => {
+    if (root.hidden) return;
+    showSubmenu(null);
+    if (document.activeElement instanceof HTMLElement && root.contains(document.activeElement)) {
+      document.activeElement.blur();
+    }
+    root.hidden = true;
   };
 
-  const setClockSpeed = (speed: number) => {
-    clockSpeedEl.textContent = `${speed}x`;
-  };
-
-  const setXpRate = (rate: number) => {
-    xpRateEl.textContent = `${rate}x`;
-  };
-
-  const setContribFx = (style: string) => {
-    contribFxEl.textContent = style;
-  };
-
-  groundBtn.addEventListener("click", (event) => {
-    event.preventDefault();
-    options.onCycleGround();
-  });
-
-  timeBtn.addEventListener("click", (event) => {
-    event.preventDefault();
-    options.onCycleTime();
-  });
-
-  stackBtn.addEventListener("click", (event) => {
-    event.preventDefault();
-    options.onCycleStackCap();
-  });
-
-  speedBtn.addEventListener("click", (event) => {
-    event.preventDefault();
-    options.onCycleClockSpeed();
-  });
-
-  xpBtn.addEventListener("click", (event) => {
-    event.preventDefault();
-    options.onCycleXpRate();
-  });
-
-  contribBtn.addEventListener("click", (event) => {
-    event.preventDefault();
-    options.onCycleContribFx();
-  });
-
-  options.host.appendChild(root);
-  const spawn: DebugSpawnHandles = mountDebugSpawn({
-    host: root,
+  const spawn = mountDebugSpawn({
     onSpawn: options.onSpawn,
     onDrop: options.onDropSpawn,
   });
-  root.appendChild(groundBtn);
-  root.appendChild(timeBtn);
-  root.appendChild(stackBtn);
-  root.appendChild(speedBtn);
-  root.appendChild(xpBtn);
-  root.appendChild(contribBtn);
-  root.appendChild(statsBtn);
-  root.appendChild(zoom);
+  submenu("btn-spawn-card", "Spawn card", "Place any card", spawn.panel, spawn.focusSearch);
+  submenu("btn-raid", "Combat", "Try out combat", options.combatPanel);
+  const quest = row(
+    "btn-quest",
+    "Add quest",
+    "Place the first quest. Choose again to finish it without the work.",
+    () => {
+      close();
+      options.onQuest();
+    },
+  );
+  divider();
+  const time = row(
+    "btn-time-mode",
+    "Light",
+    "Light from the clock, a whole day in a minute (the ground wears as fast), or hold morning, day, evening or night",
+    options.onCycleTime,
+  );
+  const speed = row("btn-clock-speed", "Speed", "Clock speed 1x, 2x, 4x", options.onCycleClockSpeed);
+  const xp = row(
+    "btn-xp-rate",
+    "XP",
+    "XP rate 1x, 10x, 100x. Work speed stays the same.",
+    options.onCycleXpRate,
+  );
+  const stack = row("btn-stack-cap", "Stack cap", "Stack cap 3–6. Play starts at 3.", options.onCycleStackCap);
+  const ground = row(
+    "btn-ground-cycle",
+    "Ground",
+    "Live terrain, or the layers of the earlier mat",
+    options.onCycleGround,
+  );
+  const contrib = row(
+    "btn-contrib-fx",
+    "Contribution",
+    "Contribution animation styles",
+    options.onCycleContribFx,
+  );
+  divider();
   const stats = mountDebugStats({ host: options.host });
-  const syncStatsBtn = () => {
-    statsBtn.classList.toggle("is-on", stats.isOpen());
-    statsBtn.setAttribute("aria-pressed", stats.isOpen() ? "true" : "false");
+  const syncStats = () => {
+    statsRow.value.textContent = stats.isOpen() ? "on" : "off";
+    statsRow.button.setAttribute("aria-pressed", String(stats.isOpen()));
   };
-  statsBtn.addEventListener("click", (event) => {
-    event.preventDefault();
+  const statsRow = row("btn-debug-stats", "Stats", "Show live stats", () => {
     stats.setOpen(!stats.isOpen());
-    syncStatsBtn();
+    syncStats();
   });
-  syncStatsBtn();
+  const zoom = document.createElement("div");
+  zoom.id = "debug-zoom";
+  const zoomValue = document.createElement("span");
+  const zoomSample = document.createElement("span");
+  zoom.append("Zoom ", zoomValue, zoomSample);
+  list.appendChild(zoom);
+
+  const setZoom = (camHeight: number) => {
+    const pct = Math.round((options.defaultHeight / camHeight) * 100);
+    zoomValue.textContent = `${pct}% · h ${camHeight.toFixed(1)}`;
+  };
+  const setSample = (sharp: boolean) => {
+    zoomSample.textContent = sharp ? " · full" : " · mip";
+    zoomSample.title = sharp ? "Full-resolution card sampling" : "Mipmapped card sampling";
+  };
+
+  time.value.textContent = "clock";
+  ground.value.textContent = "live";
+  stack.value.textContent = String(options.stackCap);
+  speed.value.textContent = `${options.clockSpeed}x`;
+  xp.value.textContent = `${options.xpRate}x`;
+  contrib.value.textContent = options.contribFx;
+  syncStats();
   setZoom(options.camHeight);
   setSample(false);
 
+  const stop = (event: Event) => event.stopPropagation();
+  root.addEventListener("pointerdown", stop);
+  root.addEventListener("wheel", stop, { passive: true });
+  // The right-click that opens the menu ends on top of it.
+  root.addEventListener("contextmenu", (event) => event.preventDefault());
+
+  const onOutsidePress = (event: PointerEvent) => {
+    if (event.target instanceof Node && root.contains(event.target)) return;
+    close();
+  };
+  window.addEventListener("pointerdown", onOutsidePress, true);
+  window.addEventListener("resize", close);
+  options.host.appendChild(root);
+
   return {
     unmount: () => {
+      window.removeEventListener("pointerdown", onOutsidePress, true);
+      window.removeEventListener("resize", close);
       spawn.unmount();
       stats.unmount();
       root.remove();
     },
     setZoom,
     setSample,
-    setGroundKind,
-    setTimeMode,
-    setStackCap,
-    setClockSpeed,
-    setContribFx,
-    setXpRate,
+    setGroundKind: (kind) => {
+      ground.value.textContent = kind;
+    },
+    setTimeMode: (mode) => {
+      time.value.textContent = mode;
+    },
+    setStackCap: (cap) => {
+      stack.value.textContent = String(cap);
+    },
+    setClockSpeed: (next) => {
+      speed.value.textContent = `${next}x`;
+    },
+    setContribFx: (style) => {
+      contrib.value.textContent = style;
+    },
+    setXpRate: (rate) => {
+      xp.value.textContent = `${rate}x`;
+    },
+    setQuest: (label) => {
+      if (quest.name.textContent !== label) quest.name.textContent = label;
+    },
     tick: (now) => {
       stats.tick(now, options.getStats);
     },
-    isOpen: () => spawn.isOpen(),
-    close: () => spawn.close(),
+    openAt: (clientX, clientY) => {
+      root.hidden = false;
+      showSubmenu(null);
+      const size = list.getBoundingClientRect();
+      const left = Math.min(clientX + 2, window.innerWidth - size.width - EDGE_PAD_PX);
+      const top = Math.min(clientY + 2, window.innerHeight - size.height - EDGE_PAD_PX);
+      list.style.left = `${Math.max(EDGE_PAD_PX, left)}px`;
+      list.style.top = `${Math.max(EDGE_PAD_PX, top)}px`;
+    },
+    isOpen: () => !root.hidden,
+    close,
   };
 }

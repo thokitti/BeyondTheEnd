@@ -22,6 +22,7 @@ import {
 import { locationBackField, locationBackFrameSrc, locationBackPaperSrc } from "../locationFrame";
 import { itemBackField, itemBackFrameSrc, itemBackPaperSrc } from "../itemFrame";
 import { paintCardTitle } from "./paintCardTitle";
+import { paintQuestBack } from "./paintQuestFace";
 import {
   FACE_PAINT_SCALE,
   bleedTransparentRgb,
@@ -50,14 +51,17 @@ function loadImage(src: string): Promise<HTMLImageElement> {
   });
 }
 
-function catalogIronManType(entry: CatalogCard) {
+/** Quests paint their own back. */
+type FramedCard = Exclude<CatalogCard, { kind: "quest" }>;
+
+function catalogIronManType(entry: FramedCard) {
   if (entry.kind === "template") return ironManTypeFromSeries(entry.template.seriesId);
   if (entry.kind === "item") return "item" as const;
   if (entry.kind === "location") return "location" as const;
   return null;
 }
 
-function catalogBackFrameSrc(entry: CatalogCard): string {
+function catalogBackFrameSrc(entry: FramedCard): string {
   if (entry.kind === "location") return locationBackFrameSrc(entry.location);
   if (entry.kind === "item") return itemBackFrameSrc(entry.item);
   const ironType = catalogIronManType(entry);
@@ -69,14 +73,14 @@ function catalogBackFrameSrc(entry: CatalogCard): string {
   return frameSrc("character", entry.character.quality);
 }
 
-function catalogBackLayout(entry: CatalogCard) {
+function catalogBackLayout(entry: FramedCard) {
   if (entry.kind === "template") {
     return layoutForSeries(seriesById(entry.template.seriesId), entry.template.quality);
   }
   return FRAME_LAYOUT;
 }
 
-function catalogBackUsesPaper(entry: CatalogCard): boolean {
+function catalogBackUsesPaper(entry: FramedCard): boolean {
   if (entry.kind === "blueprint") return true;
   return entry.kind !== "template" || entry.template.compose === "standard";
 }
@@ -110,7 +114,7 @@ function fillArtParchment(
   ctx.restore();
 }
 
-function catalogBackLightInk(entry: CatalogCard): boolean {
+function catalogBackLightInk(entry: FramedCard): boolean {
   if (entry.kind !== "template") return false;
   return (
     entry.template.seriesId === "blueprint.cyanotype" ||
@@ -125,6 +129,7 @@ export async function paintCardBack(
   label: string,
   canvas?: HTMLCanvasElement,
 ): Promise<HTMLCanvasElement> {
+  if (entry.kind === "quest") return paintQuestBack(entry.quest);
   const c = canvas ?? document.createElement("canvas");
   c.width = FACE_W * FACE_PAINT_SCALE;
   c.height = FACE_H * FACE_PAINT_SCALE;

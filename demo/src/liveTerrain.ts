@@ -107,6 +107,8 @@ export type TerrainLocation = {
 
 export type TerrainFrame = {
   now: number;
+  /** Everything that lives on the land stands still. */
+  paused: boolean;
   /** Colony time in hours since the game started. Stands still while paused. */
   hours: number;
   viewX: number;
@@ -202,6 +204,10 @@ const COMMON = /* glsl */ `
   }
   float landAt(vec2 p) {
     return insideOf(uLand, p);
+  }
+  /** Gusts rolling over the land, one after another. 0 calm, 1 in the middle of one. */
+  float gustAt(vec2 p) {
+    return smoothstep(0.48, 0.8, vnoise(p * vec2(0.13, 0.19) - vec2(uTime * 0.3, -uTime * 0.09)));
   }
   /** Faint cloud shadows, drifting with the wind. */
   float cloudAt(vec2 p) {
@@ -336,7 +342,10 @@ const GROUND_FRAGMENT = /* glsl */ `
     }
 
     // Beyond the edge: grass in the dark. Dirt ends unevenly, concrete ends in a broken lip.
-    vec3 wild = painted(tMeadow, p + vec2(sin(uTime * 0.9 + p.x), cos(uTime * 0.7 + p.y)) * 0.008, 11.0);
+    float gust = gustAt(p);
+    vec3 wild = painted(tMeadow, p + vec2(sin(uTime * 0.9 + p.x), cos(uTime * 0.7 + p.y)) * 0.008 + vec2(sin(uTime * 2.6 + p.x * 2.0 + n * 6.0), 0.0) * 0.012 * gust, 11.0);
+    // The grass turns its paler side up where a gust runs through it.
+    wild *= 1.0 + 0.22 * gust * smoothstep(0.3, 0.75, vnoise(p * vec2(1.3, 2.4) - vec2(uTime * 2.2, -uTime * 0.6)));
     wild = mix(vec3(dot(wild, vec3(0.3, 0.6, 0.1))), wild, mix(0.6, 0.85, uDay)) * mix(0.42, 0.62, uDay);
     float ragged = inside + (n - 0.5) * mix(0.95, 0.16, uConcrete) + (vnoise(p * mix(6.0, 13.0, uConcrete)) - 0.5) * mix(0.3, 0.05, uConcrete);
     float ours = smoothstep(mix(-0.12, -0.015, uConcrete), mix(0.16, 0.015, uConcrete), ragged);
@@ -366,6 +375,17 @@ const GROUND_FRAGMENT = /* glsl */ `
       }
       float worn = trail + (n - 0.5) * 0.55 + (vnoise(p * 6.0) - 0.5) * 0.3;
       color = mix(color, trodden, smoothstep(-0.03, 0.06, worn) * mix(1.0, 0.55, ours));
+    }
+
+    // Thin dust running low over bare ground when a gust passes.
+    if (gust > 0.0) {
+      vec2 run = vec2(dot(p, vec2(0.96, -0.28)) - uTime * 2.1, dot(p, vec2(0.28, 0.96)));
+      run.y += sin(run.x * 0.6) * 0.25;
+      float streak = smoothstep(0.35, 0.95, vnoise(run * vec2(0.35, 1.3)) * 0.55 + vnoise(run * vec2(1.1, 5.0) + 3.0) * 0.45);
+      // Broken up into grains, so it reads as dust and not as light.
+      streak *= 0.35 + 0.65 * smoothstep(0.35, 0.8, vnoise(run * vec2(7.0, 26.0)) * 0.6 + vnoise(run * vec2(19.0, 48.0)) * 0.4);
+      float bare = max(ours * mix(1.0, 0.6, uConcrete), smoothstep(-0.1, 0.2, trail));
+      color = mix(color, vec3(0.34, 0.27, 0.19), streak * gust * bare * 0.2);
     }
 
     vec3 lit = color * lightAt(p);
@@ -416,11 +436,13 @@ const SPRITE_VERTEX = /* glsl */ `
     float s = sin(iLook.y);
     vec2 r = vec2(c * q.x - s * q.y, s * q.x + c * q.y);
     float seed = iPos.x * 1.7 + iPos.z * 2.3;
-    float gust = 0.35 + vnoise(iPos.xz * 0.32 - vec2(uTime * 0.55, uTime * 0.2));
+    float gust = gustAt(iPos.xz);
     vec2 wind = vec2(
       sin(uTime * 1.05 + seed) + 0.45 * sin(uTime * 2.3 + seed * 1.9 + position.x * 3.0),
       0.5 * cos(uTime * 0.9 + seed * 1.3 + position.y * 3.0)
-    ) * iLook.z * gust;
+    ) * (0.5 + gust);
+    // Gusts lean it over. The tips move most, the root hardly.
+    wind = (wind + vec2(1.5, -0.45) * gust) * iLook.z * mix(0.2, 1.7, position.y + 0.5);
     vec3 world = vec3(iPos.x + r.x + wind.x, iPos.y, iPos.z + r.y + wind.y);
     if (uShadowPass > 0.5) {
       world.xz += uSun.xy * (iPos.y + 0.03);
@@ -472,6 +494,35 @@ const CARD_SHADOW_FRAGMENT = /* glsl */ `
     #include <colorspace_fragment>
   }
 `;
+
+/** Fireflies over the grass, only at night. */
+const FLY_VERTEX = /* glsl */ `
+  attribute vec3 iFly; // x, z, seed
+  varying vec2 vLocal;
+  varying float vGlow;
+  ${COMMON}
+  void main() {
+    vLocal = position.xy * 2.0;
+    float t = uTime * 0.35 + iFly.z * 40.0;
+    vec2 at = iFly.xy + vec2(sin(t) + 0.5 * sin(t * 2.3 + iFly.z), cos(t * 0.8) + 0.4 * sin(t * 1.9)) * 0.55;
+    // Long dark pauses between slow glows, each in its own time.
+    float beat = max(0.0, sin(uTime * (0.55 + iFly.z * 0.3) + iFly.z * 90.0));
+    vGlow = pow(beat, 4.0) * (1.0 - smoothstep(0.0, 0.25, uDay));
+    vec3 world = vec3(at.x + position.x * 0.3, 0.3, at.y - position.y * 0.3);
+    gl_Position = projectionMatrix * viewMatrix * vec4(world, 1.0);
+  }
+`;
+const FLY_FRAGMENT = /* glsl */ `
+  varying vec2 vLocal;
+  varying float vGlow;
+  void main() {
+    float d = length(vLocal);
+    float glow = smoothstep(0.2, 0.05, d) + 0.22 * pow(max(0.0, 1.0 - d), 2.0);
+    gl_FragColor = vec4(vec3(0.75, 0.9, 0.3) * glow * vGlow * 0.8, 1.0);
+    #include <colorspace_fragment>
+  }
+`;
+const FLIES = 18;
 
 const SMOKE_VERTEX = /* glsl */ `
   attribute vec4 iPuff; // x, z, phase, strength
@@ -535,14 +586,14 @@ type EdgePlant = {
   shown: number;
 };
 
-/** A few plants coming in at the edges. Two corners stay bare, so it never reads as a frame. */
+/** Plants at the edges and out in the grass. Two corners stay bare, so it never reads as a frame. */
 function edgePlants(): EdgePlant[] {
   const rnd = seededRandom(23);
   const range = (a: number, b: number): number => a + rnd() * (b - a);
   const found: EdgePlant[] = [];
   let sides: readonly LandSide[] = [];
   const add = (cell: number, x: number, z: number, size: number, sway: number): void => {
-    const thing = { cell, x, z, size, sway, height: sway > 0 ? 0.07 : 0.03, turn: range(0, 6.28), bright: range(0.48, 0.64) };
+    const thing = { cell, x, z, size, sway, height: sway > 0 ? 0.07 : 0.03, turn: range(0, 6.28), bright: range(0.42, 0.58) };
     found.push({ thing, sides, shown: 1 });
   };
   const clump = (at: readonly LandSide[], x: number, z: number, plants: readonly number[], spread: number, stones: number): void => {
@@ -553,15 +604,36 @@ function edgePlants(): EdgePlant[] {
     plants.forEach((cell, i) => {
       const turn = i * 2.4 + range(-0.4, 0.4);
       const far = spread * Math.sqrt(i / plants.length);
-      add(cell, x + Math.cos(turn) * far, z + Math.sin(turn) * far, range(0.5, 0.95) * (1 - i * 0.06), 0.03);
+      add(cell, x + Math.cos(turn) * far, z + Math.sin(turn) * far, range(0.5, 0.95) * (1 - i * 0.06), 0.045);
     });
   };
   clump(["left", "far"], -HALF_W + 0.1, -HALF_D + 0.2, [1, 3, 0, 5, 7], 0.9, 1);
   clump(["left"], -HALF_W - 0.1, 1.9, [8, 3, 7], 0.55, 1);
   clump(["right"], HALF_W + 0.05, -2.6, [0, 7], 0.4, 0);
   clump(["right", "near"], HALF_W - 0.2, HALF_D - 0.1, [5, 1, 8, 4], 0.85, 1);
+  // Scattered further out, loosely in groups, so the wild around the camp moves too.
+  for (let i = 0; i < WILD_GROUPS; i++) {
+    const side = (["left", "right", "far", "near"] as const)[i % 4]!;
+    const out = 0.9 + rnd() ** 1.3 * 5;
+    const upright = side === "left" || side === "right";
+    const along = range(-1, 1) * (upright ? HALF_D : HALF_W);
+    const x = upright ? (HALF_W + out) * (side === "left" ? -1 : 1) : along;
+    const z = upright ? along : (HALF_D + out) * (side === "far" ? -1 : 1);
+    sides = [side];
+    const count = 1 + Math.floor(rnd() * 3);
+    for (let k = 0; k < count; k++) {
+      add(Math.floor(rnd() * ATLAS.plants.length), x + range(-0.6, 0.6) * k, z + range(-0.6, 0.6) * k, range(0.45, 0.9), 0.055);
+    }
+  }
   return found;
 }
+const WILD_GROUPS = 32;
+
+/** Dry leaves that the wind carries over the ground, under the cards. */
+type Leaf = { thing: Thing; seed: number; shown: number };
+const LEAVES = 7;
+/** Cell of the dry leaf in paths.webp. */
+const LEAF_CELL = 12;
 
 type Piece = { dx: number; dz: number; born: number };
 
@@ -839,6 +911,24 @@ export async function createLiveTerrain(startId?: string): Promise<LiveTerrain> 
   addMesh(dropped.geo, droppedShadowMat, 0.1);
   addMesh(dropped.geo, droppedMat, 0.2);
 
+  const leafBatch = spriteBatch(LEAVES);
+  addMesh(leafBatch.geo, droppedShadowMat, 0.25);
+  addMesh(leafBatch.geo, droppedMat, 0.27);
+  const leaves: Leaf[] = Array.from({ length: LEAVES }, (_, i) => ({
+    seed: i * 2.39,
+    shown: 0,
+    thing: {
+      cell: LEAF_CELL,
+      x: (Math.random() * 2 - 1) * HALF_W,
+      z: (Math.random() * 2 - 1) * HALF_D,
+      height: 0.03,
+      size: 0.15 + Math.random() * 0.08,
+      turn: Math.random() * 6.28,
+      sway: 0,
+      bright: 0.5,
+    },
+  }));
+
   const plantList = edgePlants();
   const plants = spriteBatch(plantList.length);
   plantList.forEach((plant, i) => plants.put(i, plant.thing));
@@ -881,6 +971,32 @@ export async function createLiveTerrain(startId?: string): Promise<LiveTerrain> 
   });
   addMesh(puffGeo, smokeMat, 8);
 
+  const flyGeo = new THREE.InstancedBufferGeometry();
+  flyGeo.index = puffBase.index;
+  flyGeo.setAttribute("position", puffBase.getAttribute("position"));
+  const flySpots = new THREE.InstancedBufferAttribute(new Float32Array(FLIES * 3), 3);
+  flyGeo.setAttribute("iFly", flySpots);
+  flyGeo.instanceCount = FLIES;
+  const flyMat = new THREE.ShaderMaterial({
+    vertexShader: FLY_VERTEX,
+    fragmentShader: FLY_FRAGMENT,
+    uniforms: shared,
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+    side: THREE.DoubleSide,
+  });
+  addMesh(flyGeo, flyMat, 8.5);
+  /** They keep to the plants, also when those have moved out with the edge. */
+  function placeFlies(): void {
+    for (let i = 0; i < FLIES; i++) {
+      const { x, z } = plantList[(i * 5 + 3) % plantList.length]!.thing;
+      flySpots.setXYZ(i, x, z, (i * 0.618) % 1);
+    }
+    flySpots.needsUpdate = true;
+  }
+  placeFlies();
+
   // The ground must not take clicks from the cards or the table.
   group.traverse((obj) => {
     obj.raycast = () => {};
@@ -894,6 +1010,8 @@ export async function createLiveTerrain(startId?: string): Promise<LiveTerrain> 
   let lastHours: number | null = null;
   let shownHour = START_HOUR;
   let cardLight = 1;
+  /** How alive the land is: 1 normally, 0 while paused. */
+  let calm = 1;
 
   function markFor(id: string, x: number, z: number): Mark | null {
     const wear = WEAR_BY_LOCATION[id];
@@ -945,7 +1063,7 @@ export async function createLiveTerrain(startId?: string): Promise<LiveTerrain> 
   /** Paths stay with their place, also when the camp grows past it. */
   const trails = new Map<string, Trail & { things: { thing: Thing; along: number }[] }>();
 
-  function treadTrails(locations: readonly TerrainLocation[], dt: number): void {
+  function treadTrails(locations: readonly TerrainLocation[], dt: number, life: number): void {
     const used = new Set<string>();
     for (const spot of locations) {
       if (!spot.trail) continue;
@@ -965,7 +1083,7 @@ export async function createLiveTerrain(startId?: string): Promise<LiveTerrain> 
     for (const [key, trail] of trails) {
       const inUse = used.has(key);
       if (inUse) trail.trodden = Math.min(1, trail.trodden + dt / TRAIL_IN_S);
-      trail.overgrown = THREE.MathUtils.clamp(trail.overgrown + (inUse ? -dt / TRAIL_IN_S : dt / TRAIL_OUT_S), 0, 1);
+      trail.overgrown = THREE.MathUtils.clamp(trail.overgrown + (inUse ? -dt / TRAIL_IN_S : life / TRAIL_OUT_S), 0, 1);
       overgrown.value[trail.slot] = trail.overgrown;
       // Squared, so the steps nearest the camp come first and slowest.
       trailUniforms[trail.slot]!.set(trail.x, trail.z, trail.heading, trail.trodden ** 2);
@@ -992,6 +1110,29 @@ export async function createLiveTerrain(startId?: string): Promise<LiveTerrain> 
     dropped.show.needsUpdate = true;
   }
 
+  /** Leaves lie still for a while, then skip along with the next breath of wind. */
+  function blowLeaves(time: number, dt: number): void {
+    const edge = shared.uLand.value;
+    leaves.forEach((leaf, i) => {
+      const { thing, seed } = leaf;
+      const push = Math.max(0, Math.sin(time * 0.37 + seed) + 0.35 * Math.sin(time * 1.3 + seed * 3) - 0.35);
+      const speed = push * 1.7;
+      thing.x += speed * dt;
+      thing.z += (-0.28 + 0.5 * Math.sin(time * 0.9 + seed * 2)) * speed * dt;
+      thing.turn += speed * dt * (1.5 + Math.sin(seed * 5));
+      thing.height = 0.03 + 0.1 * push * Math.abs(Math.sin(time * 3.1 + seed));
+      const inside = Math.min(thing.x - edge.x, edge.z - thing.x, thing.z - edge.y, edge.w - thing.z) > -0.6;
+      leaf.shown = THREE.MathUtils.clamp(leaf.shown + (inside ? dt : -dt) * 0.8, 0, 1);
+      if (!inside && leaf.shown <= 0) {
+        thing.x = edge.x - 0.5 + Math.random() * 3;
+        thing.z = edge.y + Math.random() * (edge.w - edge.y);
+      }
+      leafBatch.put(i, thing);
+      leafBatch.show.setX(i, leaf.shown);
+    });
+    leafBatch.show.needsUpdate = true;
+  }
+
   function onTrail(thing: Thing): boolean {
     for (const { x, z, heading, overgrown: closed } of trails.values()) {
       if (closed > 0.5) continue;
@@ -999,7 +1140,7 @@ export async function createLiveTerrain(startId?: string): Promise<LiveTerrain> 
       const dz = thing.z - z;
       const along = dx * Math.cos(heading) + dz * Math.sin(heading);
       const across = dz * Math.cos(heading) - dx * Math.sin(heading);
-      if (along > 0 && Math.abs(across) < 0.95) return true;
+      if (along > 0 && Math.abs(across - pathBend(along, x, z)) < 0.85) return true;
     }
     return false;
   }
@@ -1048,6 +1189,7 @@ export async function createLiveTerrain(startId?: string): Promise<LiveTerrain> 
       plant.shown = 0;
       plants.put(i, plant.thing);
     });
+    placeFlies();
   }
 
   function canPlaceAt(x: number, z: number): boolean {
@@ -1060,7 +1202,11 @@ export async function createLiveTerrain(startId?: string): Promise<LiveTerrain> 
     const dt = lastNow === 0 ? 0 : Math.min(0.1, Math.max(0, (frame.now - lastNow) / 1000));
     lastNow = frame.now;
     // Wraps so the shader keeps its precision in long sessions.
-    shared.uTime.value = (shared.uTime.value + dt) % 7200;
+    // A pause lets the wind die down in a moment. Then nothing stirs.
+    calm += ((frame.paused ? 0 : 1) - calm) * Math.min(1, dt * 7);
+    if (frame.paused && calm < 0.02) calm = 0;
+    const life = dt * calm;
+    shared.uTime.value = (shared.uTime.value + life) % 7200;
     const time = shared.uTime.value;
     ground.position.set(frame.viewX, 0, frame.viewZ);
 
@@ -1100,8 +1246,9 @@ export async function createLiveTerrain(startId?: string): Promise<LiveTerrain> 
 
     edgeShow.value += ((frame.holdingEdgeCard ? 1 : 0) - edgeShow.value) * Math.min(1, dt * 9);
 
-    wearGround(frame.locations, passed, dt);
-    treadTrails(frame.locations, dt);
+    wearGround(frame.locations, passed, life);
+    treadTrails(frame.locations, dt, life);
+    blowLeaves(time, life);
     moveEdges(frame.clearing, dt);
 
     const cardCount = Math.min(frame.cards.length, MAX_CARD_SHADOWS);
@@ -1139,8 +1286,8 @@ export async function createLiveTerrain(startId?: string): Promise<LiveTerrain> 
     cardLight: () => cardLight,
     dispose: () => {
       for (const texture of textures) texture.dispose();
-      for (const mat of [groundMat, shadowMat, spriteMat, cardShadowMat, smokeMat, droppedShadowMat, droppedMat]) mat.dispose();
-      for (const geo of [ground.geometry, loose.geo, dropped.geo, plants.geo, cardShadowGeo, puffGeo]) geo.dispose();
+      for (const mat of [groundMat, shadowMat, spriteMat, cardShadowMat, smokeMat, droppedShadowMat, droppedMat, flyMat]) mat.dispose();
+      for (const geo of [ground.geometry, loose.geo, dropped.geo, leafBatch.geo, flyGeo, plants.geo, cardShadowGeo, puffGeo]) geo.dispose();
     },
   };
 }

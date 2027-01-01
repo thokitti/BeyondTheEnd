@@ -16,7 +16,7 @@ Play stays **realtime**. The mat keeps running while you place, open cards, and 
 | **HUD play / pause** | Same toggle |
 
 - Play and pause are the only clock speeds. The run uses one running speed.
-- **Pause** stops the clock. Work cycles, explore timers, hunger drain, eating, reload, rot, healing apply time, recovery, carts, combat timers, engineering, and world pressure all hold.
+- **Pause** stops the clock. Work cycles, explore timers, hunger drain, eating, reload, rot, healing apply time, recovery, carts, combat timers, engineering, and world pressure all hold. Wind, smoke and everything else that moves on the land stands still too — [terrain.md](terrain.md#light-and-weather). The button turns gold and says **Play**.
 - **Resume** continues from the same remaining times.
 - The mat stays playable while paused. You can read cards, open a character, and move cards.
 - **Menu** leaves the run. Pause holds the run.

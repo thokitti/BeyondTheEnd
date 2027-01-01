@@ -256,6 +256,7 @@ export function characterStatTip(
       break;
     case "melee":
       lines = weaponLines(melee && isMeleeWeapon(melee) ? melee : null, "melee");
+      lines.push("Reach: the 8 fields around them.");
       break;
     case "ranged":
       lines = weaponLines(gun, "ranged");
@@ -337,7 +338,7 @@ export function blueprintGoodTip(good: BlueprintGoods, have: number): CardIconTi
       left > 0
         ? `${good.count} needed − ${have} used = ${left} left`
         : `All ${good.count} are in.`,
-      "Matching cards on the 8 seats around this blueprint are used as they are placed.",
+      "Matching cards on the 8 seats around this card are used as they are placed.",
     ].join("\n"),
   };
 }

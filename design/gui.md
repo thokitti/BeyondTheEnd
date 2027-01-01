@@ -40,6 +40,16 @@ Tech demo reference: [`demo/`](../demo/) — 3D mat, pick/drop, flip FX (not fin
 **Board seats:** show **4** worker seats and **8** resource seats on producing Locations. Stacks of **1–6** must be countable. Open storage like an open character. Open **Field** and **Pasture** to see up to **9** nested crop or animal cards — [cards/location.md](cards/location.md#nested).
 **Open:** Schematics tray separate from hand; neighbor standing UI.
 
+### Debug menu
+
+Testing tools are not part of the game's interface, so none of them sit on the screen. In the demo, **right-click the mat** to open them. Holding the right button and dragging still moves the view.
+
+- **Spawn card, Combat, Add quest.** A card chosen by click lands in the free space nearest the right-click. It can also be dragged to a space.
+- **Light, Speed, XP, Stack cap, Ground, Contribution.** Each click steps to the next value, and the menu stays open.
+- **Stats** is off until chosen, then stays on screen.
+- A click outside the menu or **Esc** closes it.
+- Right-click on a card that has a level opens that card's own debug panel instead.
+
 ---
 
 ## Menus

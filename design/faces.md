@@ -124,6 +124,8 @@ When someone is a good mechanic, the game looks for an unused face that fits **r
 
 ## Enemies (24)
 
+The story has three factions — [quest_road.md](quest_road.md#factions). Raiders are the **Loud Boys**, tech is **Meridian Solutions**, and nomads and mystics together are the **Ashborn Covenant**. The tags keep their old names.
+
 ### Raiders
 
 | Picture | Rank | Attack | Look |

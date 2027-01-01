@@ -37,6 +37,7 @@ import {
   type StarterLocation,
 } from "./locationData";
 import { TEMPLATE_CARDS, type TemplateCard } from "./templateData";
+import { QUEST_CARDS, type QuestCard } from "./questData";
 import { PLAYER_CHARACTER_ID, playerCard } from "./playerCharacter";
 
 export type CardLevelRange = {
@@ -69,6 +70,13 @@ export type CatalogCard =
       group: string;
       kind: "blueprint";
       blueprint: BlueprintCard;
+    }
+  | {
+      id: string;
+      name: string;
+      group: string;
+      kind: "quest";
+      quest: QuestCard;
     }
   | {
       id: string;
@@ -131,6 +139,15 @@ export const CATALOG_CARDS: CatalogCard[] = [
       blueprint,
     }),
   ),
+  ...QUEST_CARDS.map(
+    (quest): CatalogCard => ({
+      id: quest.id,
+      name: quest.name,
+      group: "Quests",
+      kind: "quest",
+      quest,
+    }),
+  ),
   ...TEMPLATE_CARDS.map(
     (template): CatalogCard => ({
       id: template.id,
@@ -178,6 +195,8 @@ export function catalogQuality(entry: CatalogCard): CardQuality {
   if (entry.kind === "item") return entry.item.quality;
   if (entry.kind === "blueprint") return entry.blueprint.quality;
   if (entry.kind === "character") return entry.character.quality;
+  // Quests have no frame and no quality. Plain has the thinnest edge.
+  if (entry.kind === "quest") return "plain";
   return entry.template.quality;
 }
 
@@ -185,6 +204,7 @@ export function catalogCardLabel(entry: CatalogCard): string {
   if (entry.kind === "location") return entry.location.cardLabel;
   if (entry.kind === "item") return entry.item.cardLabel;
   if (entry.kind === "blueprint") return entry.blueprint.cardLabel;
+  if (entry.kind === "quest") return entry.quest.cardLabel;
   if (entry.kind === "character") return entry.character.cardLabel;
   return entry.template.cardLabel;
 }
@@ -193,6 +213,7 @@ export function catalogBackLabel(entry: CatalogCard): string {
   if (entry.kind === "location") return "LOCATION";
   if (entry.kind === "item") return "ITEM";
   if (entry.kind === "blueprint") return "BLUEPRINT";
+  if (entry.kind === "quest") return "QUEST";
   if (entry.kind === "character") return entry.character.cardLabel;
   return entry.template.cardLabel;
 }
@@ -232,6 +253,7 @@ export function cloneCatalogCard(entry: CatalogCard): CatalogCard {
       ),
     };
   }
+  if (entry.kind === "quest") return { ...entry, quest: { ...entry.quest } };
   return { ...entry, template: { ...entry.template } };
 }
 

@@ -13,7 +13,7 @@ Survivor-leader after an asteroid collapse. Grow an outpost through card placeme
 
 **Introduction:** ten narrative [story cards](cards/story.md) (2034 Discovery → ~2063 New Dawn) before the board — not part of adjacency play. Keep that sequence as written.
 
-**Long game (direction, not MVP):** keep building, expanding, optimizing; engineering and unlocks; tribe toward **~20–40**. Multiple peer endings — [ip.md](ip.md). The boat / departure finish is one of those, not the featured path.
+**Long game (direction, not MVP):** keep building, expanding, optimizing; engineering and unlocks; tribe toward **~20–40**. Four open endings and a hidden one — [quest_road.md](quest_road.md).
 
 ---
 
@@ -203,7 +203,7 @@ Characters are **sibling cards on the board** — never retinue inside the leade
 - **Lose:** **leader** character downed, or Food at 0 for a **grace duration** (exact time open).
 - **Win:** survive a duration **T** and/or complete a landmark (e.g. Workshop online) — exact T open.
 
-First playable stays on this short rule. Later runs can last much longer: engineering, unlocks, neighbors, and several peer endings. Detail: [ip.md](ip.md). Workshop online is a chapter beat, not the whole IP finish.
+First playable stays on this short rule. Later runs can last much longer: engineering, unlocks, neighbors, and several endings. Detail: [quest_road.md](quest_road.md). Workshop online is a chapter beat, not the whole IP finish.
 
 ---
 
@@ -223,7 +223,7 @@ First playable stays on this short rule. Later runs can last much longer: engine
 - Quality formula tables.
 - Endgame population **~20–40** / expeditions — see [production.md](production.md#later-parked--do-not-block-mvp) and [ip.md](ip.md).
 - Farming framework: [cards/location.md](cards/location.md#nested).
-- Long-game ending projects (force, diplomatic, tech, exploration, endure, departure) — after the first loop plays.
+- Long-game endings — [quest_road.md](quest_road.md), after the first loop plays.
 - Engineer as timed labor; starter known plans vs pure finds.
 
 ---
@@ -236,4 +236,5 @@ First playable stays on this short rule. Later runs can last much longer: engine
 - Clock, pause, colony time, timed-job overlay: [clock.md](clock.md)
 - UI for stocks and feedback: [gui.md](gui.md)
 - Card types: [overview.md](overview.md#card-types-mvp)
-- IP, trilogy, peer endings: [ip.md](ip.md)
+- Story, factions, endings: [quest_road.md](quest_road.md)
+- IP, trilogy: [ip.md](ip.md)

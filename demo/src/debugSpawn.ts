@@ -12,12 +12,14 @@ import {
 } from "./itemData";
 import { EXTERNAL_LOCATIONS, PRODUCTION_LOCATIONS } from "./locationData";
 import { BLUEPRINT_CARDS } from "./blueprintData";
+import { QUEST_CARDS } from "./questData";
 import { QUALITY_STEPS } from "./cardFrame";
 
 export type DebugSpawnHandles = {
+  /** Contents of the Spawn card submenu. */
+  panel: HTMLElement;
+  focusSearch: () => void;
   unmount: () => void;
-  isOpen: () => boolean;
-  close: () => void;
 };
 
 type SpawnNode = {
@@ -76,6 +78,11 @@ const SPAWN_TREE: SpawnNode[] = [
     ),
   ),
   branch("cards", "Cards", [
+    branch(
+      "cards.quests",
+      "Quests",
+      QUEST_CARDS.map((card) => leaf(cardById(card.id))),
+    ),
     branch(
       "cards.characters",
       "Characters",
@@ -168,39 +175,31 @@ function visibleChildren(node: SpawnNode, query: string): SpawnNode[] {
 }
 
 export function mountDebugSpawn(options: {
-  host: HTMLElement;
   onSpawn: (cardId: string) => void;
   onDrop?: (cardId: string, clientX: number, clientY: number) => void;
 }): DebugSpawnHandles {
-  const root = document.createElement("div");
-  root.id = "debug-spawn";
-  root.innerHTML = `
-    <button type="button" id="btn-spawn-card" title="Debug: spawn any established card">
-      Spawn card
-      <span class="debug-spawn-tag">Debug</span>
-    </button>
-    <div class="debug-spawn-panel" id="debug-spawn-panel" hidden>
-      <label class="debug-spawn-search-label">
-        <span class="debug-spawn-heading">Search cards</span>
-        <input
-          type="search"
-          id="debug-spawn-search"
-          class="debug-spawn-search"
-          placeholder="Name, id, or group"
-          autocomplete="off"
-        />
-      </label>
-      <div class="debug-spawn-tree" id="debug-spawn-tree" role="tree"></div>
-      <p class="debug-spawn-empty" id="debug-spawn-empty" hidden>No cards match</p>
-    </div>
+  const panel = document.createElement("div");
+  panel.id = "debug-spawn-panel";
+  panel.className = "debug-spawn-panel";
+  panel.innerHTML = `
+    <label class="debug-spawn-search-label">
+      <span class="debug-spawn-heading">Click to place, or drag to the mat</span>
+      <input
+        type="search"
+        id="debug-spawn-search"
+        class="debug-spawn-search"
+        placeholder="Name, id, or group"
+        autocomplete="off"
+      />
+    </label>
+    <div class="debug-spawn-tree" id="debug-spawn-tree" role="tree"></div>
+    <p class="debug-spawn-empty" id="debug-spawn-empty" hidden>No cards match</p>
   `;
 
-  const btn = root.querySelector<HTMLButtonElement>("#btn-spawn-card");
-  const panel = root.querySelector<HTMLElement>("#debug-spawn-panel");
-  const treeEl = root.querySelector<HTMLElement>("#debug-spawn-tree");
-  const search = root.querySelector<HTMLInputElement>("#debug-spawn-search");
-  const empty = root.querySelector<HTMLElement>("#debug-spawn-empty");
-  if (!btn || !panel || !treeEl || !search || !empty) {
+  const treeEl = panel.querySelector<HTMLElement>("#debug-spawn-tree");
+  const search = panel.querySelector<HTMLInputElement>("#debug-spawn-search");
+  const empty = panel.querySelector<HTMLElement>("#debug-spawn-empty");
+  if (!treeEl || !search || !empty) {
     throw new Error("debug spawn markup incomplete");
   }
 
@@ -349,28 +348,6 @@ export function mountDebugSpawn(options: {
     treeEl.hidden = visibleCount === 0;
   };
 
-  const setOpen = (open: boolean) => {
-    panel.hidden = !open;
-    btn.setAttribute("aria-expanded", open ? "true" : "false");
-    btn.classList.toggle("is-open", open);
-    if (open) {
-      renderTree();
-      search.focus();
-      return;
-    }
-    if (
-      document.activeElement instanceof HTMLElement &&
-      panel.contains(document.activeElement)
-    ) {
-      document.activeElement.blur();
-    }
-  };
-
-  btn.addEventListener("click", (e) => {
-    e.stopPropagation();
-    setOpen(panel.hidden);
-  });
-
   search.addEventListener("input", () => {
     renderTree();
   });
@@ -378,27 +355,17 @@ export function mountDebugSpawn(options: {
     if (e.key !== "Escape") e.stopPropagation();
   });
 
-  const stopBoardPointer = (e: Event) => {
-    e.stopPropagation();
-  };
-  root.addEventListener("pointerdown", stopBoardPointer);
-  root.addEventListener("wheel", stopBoardPointer, { passive: true });
-  root.addEventListener("keydown", (e) => {
-    if (e.key !== "Escape") e.stopPropagation();
-  });
-
-  options.host.appendChild(root);
   renderTree();
 
   return {
+    panel,
+    focusSearch: () => search.focus(),
     unmount: () => {
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("pointerup", endDrag);
       window.removeEventListener("pointercancel", onPointerCancel);
       clearGhost();
-      root.remove();
+      panel.remove();
     },
-    isOpen: () => !panel.hidden,
-    close: () => setOpen(false),
   };
 }

@@ -1,8 +1,10 @@
-/** Debug panel for the combat trial, and the message line for raids. */
+/** Combat submenu of the debug menu, and the message line for raids. */
 
 import { RAID_PLANS, type RaidPlan } from "./enemyData";
 
 export type RaidPanel = {
+  /** Contents of the Combat submenu. */
+  panel: HTMLElement;
   say: (text: string, tone?: "alarm" | "calm") => void;
   unmount: () => void;
 };
@@ -11,23 +13,13 @@ const SAY_MS = 4500;
 
 export function mountRaidPanel(options: {
   host: HTMLElement;
-  /** The debug row the button joins. */
-  row: HTMLElement | null;
   onRaid: (plan: RaidPlan) => void;
   onArm: () => void;
   onRot: () => void;
   onClear: () => void;
 }): RaidPanel {
-  const root = document.createElement("div");
-  root.id = "debug-raid";
-  const button = document.createElement("button");
-  button.type = "button";
-  button.id = "btn-raid";
-  button.title = "Debug: try out combat";
-  button.innerHTML = `Combat <span class="debug-spawn-tag">Debug</span>`;
   const panel = document.createElement("div");
   panel.className = "debug-spawn-panel";
-  panel.hidden = true;
 
   const heading = (text: string) => {
     const el = document.createElement("span");
@@ -61,17 +53,6 @@ export function mountRaidPanel(options: {
   entry("Rot the food", "See food on the mat crumble", options.onRot, "rot");
   entry("Remove all enemies", "", options.onClear, "clear");
 
-  button.addEventListener("click", () => {
-    panel.hidden = !panel.hidden;
-    button.setAttribute("aria-expanded", String(!panel.hidden));
-    button.classList.toggle("is-open", !panel.hidden);
-  });
-  for (const type of ["pointerdown", "wheel"] as const) {
-    root.addEventListener(type, (event) => event.stopPropagation(), { passive: true });
-  }
-  root.append(button, panel);
-  options.row?.insertBefore(root, options.row.children[1] ?? null);
-
   const banner = document.createElement("div");
   banner.id = "raid-banner";
   banner.setAttribute("role", "status");
@@ -80,6 +61,7 @@ export function mountRaidPanel(options: {
   let timer = 0;
 
   return {
+    panel,
     say: (text, tone = "alarm") => {
       window.clearTimeout(timer);
       banner.textContent = text;
@@ -91,7 +73,7 @@ export function mountRaidPanel(options: {
     },
     unmount: () => {
       window.clearTimeout(timer);
-      root.remove();
+      panel.remove();
       banner.remove();
     },
   };

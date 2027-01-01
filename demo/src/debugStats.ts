@@ -100,7 +100,7 @@ export function mountDebugStats(options: {
     throw new Error("debug stats markup incomplete");
   }
 
-  let open = true;
+  let open = false;
   let lastTickMs = 0;
   let windowStartMs = 0;
   let windowFrames = 0;
@@ -137,7 +137,7 @@ export function mountDebugStats(options: {
   };
 
   options.host.appendChild(root);
-  setOpen(true);
+  setOpen(false);
 
   return {
     unmount: () => {

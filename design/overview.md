@@ -27,6 +27,11 @@ Hub for the game design spec. **This folder is canon for design.**
 |-----|----------------|
 | [overview.md](overview.md) | This hub — pillars, index, cross-cutting status |
 | [gameplay.md](gameplay.md) | Loop, board, combat, production, win/lose |
+| [player_drive.md](player_drive.md) | What keeps the player going: quest cards, blueprints and locations as free growth. Discussion, with ten open questions |
+| [quest_road.md](quest_road.md) | From the first night to an ending: milestones, routes, choices, chapters, factions, endings. Spoils the secret ending |
+| [quest_map.md](quest_map.md) | Diagrams of every quest and how they connect, and the quest list. Spoils the secret ending |
+| [review.md](../review.md) | What is ready for a person to test, and the answers that are needed |
+| [todo.md](../todo.md) | Things to fix or build |
 | [combat.md](combat.md) | Fights on the mat, the Power curve, guns and reach, enemies and raids, going down, turning to ash, tests, review list |
 | [clock.md](clock.md) | Realtime clock, Space pause, colony day/hour, timed-job overlay |
 | [hunger.md](hunger.md) | Personal hunger, edible items, food value, degradation, Rations, character-face hunger icon |
@@ -37,9 +42,10 @@ Hub for the game design spec. **This folder is canon for design.**
 | [logistics.md](logistics.md) | Stack cap 3→6, 4 worker / 8 resource seats, storage, carts |
 | [blueprints.md](blueprints.md) | Scarcity, blueprints, engineering, unlocks, catalog |
 | [terrain.md](terrain.md) | The land under the cards: calm start, ground worn by work, day and night |
+| [ground.md](ground.md) | Ground that people build: the wood floor, placing it, bonuses for cards on it. Not built yet |
 | [gui.md](gui.md) | Menus, HUD, stockpile UI, presentation |
 | [frames.md](frames.md) | Play-card frame creation: one-card workflow, size and resolution targets, face space budget, art/rules split, quality climb, type color, XP housing, static plaque, backside, production cutouts |
-| [ip.md](ip.md) | Shared IP, frigate, trilogy, long-game endings — intro cards stay as written |
+| [ip.md](ip.md) | Shared IP, frigate, trilogy, and a short list of the endings — intro cards stay as written |
 | [cards/character.md](cards/character.md) | Characters (named people; Leader is a tag) |
 | [cards/location.md](cards/location.md) | Location inventories by type: External, Production, Nested farm cards, Logistics, Defense |
 | [cards/item.md](cards/item.md) | Item inventories by type: melee, ranged, Food, healing, ammunition, bulk. Weapon levels, Power curve, combat rounding, flavor, condition, rarity, drops |
@@ -72,7 +78,7 @@ Shared mat chrome: **name on top**, so a stack still reads. Mat types share one 
 
 **Intro:** ten story cards (Discovery → New Dawn) live in [cards/story.md](cards/story.md). Leave that sequence as written.
 
-**IP / long game:** shared fiction, frigate, trilogy, and peer endings — [ip.md](ip.md). First playable still uses the short win/lose in [gameplay.md](gameplay.md).
+**IP / long game:** shared fiction, frigate, and trilogy — [ip.md](ip.md). Story, factions, and endings — [quest_road.md](quest_road.md). First playable still uses the short win/lose in [gameplay.md](gameplay.md).
 
 Deferred (not MVP systems): deep faction kits, broad named-item catalogs, rarity, procedural legendaries, in-run story-set fusion. Named weapons live in [cards/item.md](cards/item.md#inventory).
 

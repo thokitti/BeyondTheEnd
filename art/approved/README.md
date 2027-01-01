@@ -105,6 +105,7 @@ Runtime copies (+ keyed frame / cut icons) live under `demo/public/art/` and are
 | `portrait-{id}-wide-v*.png` | Wide portrait masters, 1344×720. Tags are in [`design/faces.md`](../../design/faces.md). |
 | `enemy-{group}-{name}-v1.png` | Enemy portrait masters. |
 | `intro-q*.png` | Pictures for the story questions. |
+| `quest-{quest}-{page}-v1.png` | Story pages of a quest. The first one is also the front of the card. |
 | `plate-brothers-club`, `-fathers-wrench`, `-first-aid-tin`, `-hiking-pack` | The items a player can bring. |
 
 Only the version in use belongs here. Replaced versions go back to `art/work/`.

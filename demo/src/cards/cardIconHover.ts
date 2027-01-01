@@ -26,6 +26,7 @@ import {
   type CardIconTip,
 } from "./cardIconTips";
 import type { OpenMarkBox } from "./openMark";
+import { questGoodSpots } from "./paintQuestFace";
 import { blueprintGoodsLayout } from "./paintBlueprintFace";
 import {
   CHARACTER_OPEN_ICON,
@@ -205,6 +206,17 @@ export function catalogIconTipUv(
   if (entry.kind === "location") zones = locationIconZones(entry.location);
   if (entry.kind === "blueprint") {
     zones = blueprintIconZones(entry.blueprint, state.goodsHave);
+  }
+  if (entry.kind === "quest" && !entry.quest.done) {
+    zones = questGoodSpots(entry.quest).map(({ good, cx, cy, size }) => ({
+      box: {
+        left: cx - size / 2,
+        top: cy - size / 2,
+        right: cx + size / 2,
+        bottom: cy + size / 2 + 40,
+      },
+      ...blueprintGoodTip(good, state.goodsHave?.[good.itemId] ?? 0),
+    }));
   }
   return iconTipAt(zones, u * FRAME_FACE.width, (1 - v) * FRAME_FACE.height);
 }

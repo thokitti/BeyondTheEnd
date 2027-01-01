@@ -29,7 +29,7 @@ Short working summary. **Expanded design lives in [`design/`](design/)** — sta
 - Story surfaces through cards (intro sequence + unlocks tied to play). The ten intro cards stay as written.
 - This card game is chapter one of a shared IP — [design/ip.md](design/ip.md). Later titles are out of scope here.
 - Long game: keep building, expanding, optimizing; engineering and unlocks; tribe toward ~20–40. Scavenge world: cards stay scarce.
-- Multiple endings as **peer** goal shapes (force, diplomatic, tech, exploration, endure/rebuild, and departure on the boat). The boat finish does not stand out; one or two quiet easter eggs are enough. Details later.
+- Four open endings (dominate, rebuild together, the machine, the quiet life) and a hidden one with the ship, which the game never announces — [design/quest_road.md](design/quest_road.md).
 - Lose when the colony cannot continue (leader downed, critical resources collapsed, or an agreed fail state for a scenario). First-scenario rules stay in §10.
 
 ---

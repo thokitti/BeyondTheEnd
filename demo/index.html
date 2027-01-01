@@ -847,226 +847,76 @@
         min-width: 7.4rem;
         text-align: center;
       }
-      #time-cradle {
-        --cradle-period: 1.15s;
-        position: relative;
-        display: flex;
-        align-items: flex-start;
-        justify-content: center;
-        gap: 1px;
-        width: 58px;
-        height: 34px;
-        padding: 4px 6px 0;
-        border: 1px solid rgba(255, 255, 255, 0.28);
-        background: rgba(255, 255, 255, 0.08);
+      /* Paused: the world stands still and this button is the way back. */
+      #clock-hud.is-paused #btn-pause {
+        border-color: #d9b36a;
+        color: #f2d9a0;
+      }
+      .time-still * {
+        animation-play-state: paused !important;
+      }
+      /* Debug menu: right-click on the mat. */
+      #debug-menu {
+        user-select: none;
+      }
+      #debug-menu[hidden] {
+        display: none !important;
+      }
+      .debug-menu-list,
+      #debug-menu .debug-spawn-panel {
+        position: fixed;
+        z-index: 20;
         box-sizing: border-box;
-      }
-      #time-cradle.is-paused {
-        opacity: 0.72;
-      }
-      .cradle-bar {
-        position: absolute;
-        top: 4px;
-        left: 7px;
-        right: 7px;
-        height: 2px;
-        background: rgba(255, 255, 255, 0.72);
-      }
-      .cradle-unit {
-        position: relative;
-        width: 8px;
-        height: 26px;
-        transform-origin: 50% 0;
-      }
-      .cradle-string {
-        display: block;
-        width: 1px;
-        height: 16px;
-        margin: 0 auto;
-        background: rgba(255, 255, 255, 0.55);
-      }
-      .cradle-orb {
-        display: block;
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.55) 62%, rgba(255, 255, 255, 0.28));
-        box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35);
-      }
-      .cradle-unit-left {
-        animation: cradle-left var(--cradle-period) ease-in-out infinite;
-      }
-      .cradle-unit-right {
-        animation: cradle-right var(--cradle-period) ease-in-out infinite;
-      }
-      #time-cradle.is-paused .cradle-unit-left,
-      #time-cradle.is-paused .cradle-unit-right {
-        animation-play-state: paused;
-      }
-      @keyframes cradle-left {
-        0%,
-        50%,
-        100% {
-          transform: rotate(0deg);
-        }
-        25% {
-          transform: rotate(-38deg);
-        }
-      }
-      @keyframes cradle-right {
-        0%,
-        50%,
-        100% {
-          transform: rotate(0deg);
-        }
-        75% {
-          transform: rotate(38deg);
-        }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .cradle-unit-left,
-        .cradle-unit-right {
-          animation: none;
-        }
-        #time-cradle.is-running .cradle-orb {
-          box-shadow: 0 0 6px rgba(255, 255, 255, 0.55);
-        }
-      }
-      #debug-hud {
-        position: absolute;
-        top: 12px;
-        left: 12px;
-        z-index: 3;
-        display: flex;
-        flex-wrap: wrap;
-        align-items: flex-start;
-        gap: 8px;
-        width: fit-content;
-        max-width: calc(100vw - 380px);
-        pointer-events: none;
-        user-select: none;
-      }
-      #debug-spawn,
-      #btn-ground-cycle,
-      #btn-time-mode,
-      #btn-stack-cap,
-      #btn-clock-speed,
-      #btn-xp-rate,
-      #btn-contrib-fx,
-      #debug-raid,
-      #btn-debug-stats {
-        pointer-events: auto;
-      }
-      #debug-spawn {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 8px;
-        max-width: min(320px, calc(100vw - 24px));
-      }
-      #debug-zoom {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.4rem;
         border: 1px solid var(--border);
-        background: rgba(30, 36, 32, 0.92);
+        background: rgba(20, 24, 22, 0.96);
         color: var(--text);
-        padding: 0.45rem 0.75rem;
-        font-size: 0.85rem;
-        pointer-events: none;
-        user-select: none;
-        white-space: nowrap;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
       }
-      .debug-zoom-key {
+      .debug-menu-list {
+        width: 224px;
+        padding: 0.35rem 0;
+      }
+      .debug-menu-head,
+      #debug-zoom {
+        padding: 0.2rem 0.75rem 0.35rem;
         color: var(--muted);
-      }
-      .debug-zoom-value {
-        font-variant-numeric: tabular-nums;
-        min-width: 3.2ch;
-      }
-      .debug-zoom-height {
-        color: var(--muted);
-        font-variant-numeric: tabular-nums;
-        font-size: 0.75rem;
-      }
-      .debug-zoom-sample {
-        color: var(--accent);
         font-size: 0.72rem;
-        letter-spacing: 0.04em;
+        font-variant-numeric: tabular-nums;
+      }
+      .debug-menu-head {
+        letter-spacing: 0.08em;
         text-transform: uppercase;
       }
-      #debug-raid {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 8px;
-        max-width: 300px;
-      }
-      #btn-raid,
-      #btn-spawn-card,
-      #btn-ground-cycle,
-      #btn-time-mode,
-      #btn-stack-cap,
-      #btn-clock-speed,
-      #btn-xp-rate,
-      #btn-contrib-fx,
-      #btn-debug-stats {
+      .debug-menu-row {
         appearance: none;
-        border: 1px solid var(--border);
-        background: rgba(30, 36, 32, 0.92);
+        display: flex;
+        justify-content: space-between;
+        gap: 0.75rem;
+        width: 100%;
+        border: 0;
+        background: transparent;
         color: var(--text);
-        padding: 0.45rem 0.75rem;
+        padding: 0.34rem 0.75rem;
+        font: inherit;
         font-size: 0.85rem;
+        text-align: left;
         cursor: pointer;
-        display: inline-flex;
-        align-items: center;
-        gap: 0.45rem;
-        white-space: nowrap;
       }
-      #btn-raid:hover,
-      #btn-raid:focus-visible,
-      #btn-raid.is-open,
-      #btn-spawn-card:hover,
-      #btn-spawn-card:focus-visible,
-      #btn-spawn-card.is-open,
-      #btn-ground-cycle:hover,
-      #btn-time-mode:hover,
-      #btn-ground-cycle:focus-visible,
-      #btn-time-mode:focus-visible,
-      #btn-stack-cap:hover,
-      #btn-stack-cap:focus-visible,
-      #btn-clock-speed:hover,
-      #btn-clock-speed:focus-visible,
-      #btn-xp-rate:hover,
-      #btn-xp-rate:focus-visible,
-      #btn-contrib-fx:hover,
-      #btn-contrib-fx:focus-visible,
-      #btn-debug-stats:hover,
-      #btn-debug-stats:focus-visible,
-      #btn-debug-stats.is-on,
-      #btn-sharp-sample:hover,
-      #btn-sharp-sample:focus-visible,
-      #btn-sharp-sample.is-on,
-      #btn-bold-text:hover,
-      #btn-bold-text:focus-visible,
-      #btn-bold-text.is-on {
-        border-color: var(--accent-dim);
+      .debug-menu-row:hover,
+      .debug-menu-row:focus-visible,
+      .debug-menu-row.is-open {
+        background: rgba(196, 165, 116, 0.16);
         color: var(--accent);
         outline: none;
       }
-      #btn-sharp-sample,
-      #btn-bold-text {
-        appearance: none;
-        border: 1px solid var(--border);
-        background: rgba(30, 36, 32, 0.92);
-        color: var(--text);
-        padding: 0.45rem 0.75rem;
-        font-size: 0.85rem;
-        cursor: pointer;
-        display: inline-flex;
-        align-items: center;
-        gap: 0.45rem;
+      .debug-menu-value {
+        color: var(--muted);
         white-space: nowrap;
+      }
+      .debug-menu-divider {
+        height: 1px;
+        margin: 0.35rem 0;
+        background: var(--border);
       }
       .debug-spawn-tag {
         font-size: 0.62rem;
@@ -1516,6 +1366,36 @@
         border-color: var(--accent-dim);
         color: var(--accent);
         outline: none;
+      }
+
+      /* Quest story: the page is the other side of the card on the board */
+      .quest-cutscene {
+        z-index: 70;
+      }
+      .quest-cutscene.is-warming {
+        opacity: 0.002;
+        background: transparent;
+        pointer-events: none;
+      }
+      .quest-cutscene .intro-card[hidden],
+      .quest-gain[hidden] {
+        display: none;
+      }
+      .quest-cutscene .intro-card-text {
+        font-size: clamp(0.9rem, 1.9vh, 1.16rem);
+      }
+      /* What the page gives the camp */
+      .quest-gain {
+        flex: 0 0 auto;
+        margin: 0.35rem 1.25rem 0.8rem;
+        padding: 0.5rem 1rem;
+        border: 1px solid rgba(122, 82, 28, 0.45);
+        border-radius: 6px;
+        background: rgba(196, 150, 72, 0.24);
+        color: #4a3010;
+        font-size: 1.05rem;
+        font-weight: 700;
+        text-align: center;
       }
 
       .intro-card.is-question {
@@ -2952,33 +2832,10 @@
       </div>
 
       <div id="game">
-        <p id="hint">Scroll to zoom · Right-drag empty mat to pan · Mouse at window edge pans · Drag empty mat to select · Hold Shift and click to add cards · Drag a selection to move the group · Drop snaps to a cell · Drop on a stack to pile · Double-click a stack to cycle cards · Click a card to flip · Hold a card to lift, then drag · Click the kit mark by a character name to open · Hover a production card to see worker seats and resource direction · Click the seat mark on a production card to set in and out fields · Drag a kit item out to the mat · Hold Alt and hover a card to inspect · Esc / Menu</p>
+        <p id="hint">Scroll to zoom · Right-drag empty mat to pan · Right-click the mat for the debug menu · Mouse at window edge pans · Drag empty mat to select · Hold Shift and click to add cards · Drag a selection to move the group · Drop snaps to a cell · Drop on a stack to pile · Double-click a stack to cycle cards · Click a card to flip · Hold a card to lift, then drag · Click the kit mark by a character name to open · Hover a production card to see worker seats and resource direction · Click the seat mark on a production card to set in and out fields · Drag a kit item out to the mat · Hold Alt and hover a card to inspect · Esc / Menu</p>
       </div>
       <div id="clock-hud" hidden>
         <button type="button" id="btn-pause">Pause</button>
-        <div id="time-cradle" class="is-running" title="Time is running" aria-hidden="true">
-          <span class="cradle-bar"></span>
-          <span class="cradle-unit cradle-unit-left">
-            <span class="cradle-string"></span>
-            <span class="cradle-orb"></span>
-          </span>
-          <span class="cradle-unit">
-            <span class="cradle-string"></span>
-            <span class="cradle-orb"></span>
-          </span>
-          <span class="cradle-unit">
-            <span class="cradle-string"></span>
-            <span class="cradle-orb"></span>
-          </span>
-          <span class="cradle-unit">
-            <span class="cradle-string"></span>
-            <span class="cradle-orb"></span>
-          </span>
-          <span class="cradle-unit cradle-unit-right">
-            <span class="cradle-string"></span>
-            <span class="cradle-orb"></span>
-          </span>
-        </div>
         <span id="colony-clock">Day 1 Hour 1</span>
       </div>
       <button type="button" id="btn-menu">Menu</button>

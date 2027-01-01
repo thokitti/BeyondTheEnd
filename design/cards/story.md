@@ -188,5 +188,5 @@ Collectible “fuse three story cards” arcs stay **out of scope** for v1.
 
 ### Related
 
-- Intro cards stay as written. Deeper IP (frigate, trilogy, peer endings): [../ip.md](../ip.md)
+- Intro cards stay as written. Deeper IP (frigate, trilogy): [../ip.md](../ip.md). Story and endings: [../quest_road.md](../quest_road.md)
 - [event.md](event.md) · [gui.md](../gui.md) · [gameplay.md](../gameplay.md) · [../blueprints.md](../blueprints.md) · [../ip.md](../ip.md)
