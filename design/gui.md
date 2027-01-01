@@ -8,7 +8,7 @@ Presentation and interface — not board rules (those are [gameplay.md](gameplay
 
 ## Feel
 
-- **Tabletop / felt mat** first; HUD supports, doesn’t dominate.
+- **Cards on living ground** first; HUD supports, doesn’t dominate. The ground is a real place seen from above — [terrain.md](terrain.md).
 - Avoid busy RTS chrome.
 - **Name on top.** Shared mat frame; type currently reads from painted body color; short rules text readable at card size. Every play card shows one **quality**: Crude, Plain, Good, Superior, or Pristine.
 - Art direction (later): post-apocalyptic, readable; AI art OK as intent only.
@@ -123,7 +123,7 @@ Frame chrome is the source of truth. Character / Item / Event / Location / Bluep
 
 - **Name on top** — the band a stack still shows.
 - One blank master for every mat type. Type currently reads from **painted body color** on that shared frame. Per-type silhouette differences can come later.
-- Working type colors: Character by side (enemy red, friend blue, neutral bone — [frames.md](frames.md#character-sides)), Location brown, Item yellow, Event rust red, Blueprint blue. Bulk-goods color stays open.
+- Working type colors: Character by side (enemy red, friend blue, neutral bone — [frames.md](frames.md#character-sides)), Location by use (external green, building amber — [frames.md](frames.md#location-frames)), Item by use (armory violet, food turquoise, bulk dark metal, the rest yellow — [frames.md](frames.md#item-frames)), Event rust red, Blueprint blue.
 - **Quality** uses the same five steps on every play card. Wear, corner metal, and paper carry the mark so it still reads when cards are stacked. Paper is a separate layer under the punched frame:
   - Crude — taped / scavenged, no corner caps
   - Plain — steel corners

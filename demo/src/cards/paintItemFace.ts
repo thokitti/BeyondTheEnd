@@ -16,12 +16,7 @@ import {
   paintAmmoRuns,
   weaponAmmoRuns,
 } from "./ammoEmptyInk";
-import {
-  seriesStaticFrameSrc,
-  seriesStaticLayout,
-  seriesStaticPaperSrc,
-  seriesStaticWell,
-} from "../seriesFrame";
+import { itemFrameSrc, itemLayout, itemPaperSrc, itemWell } from "../itemFrame";
 import { cardContentBlockTop, itemContentTopInset } from "./cardTextStyle";
 import {
   cardContentSize,
@@ -74,11 +69,11 @@ export async function paintItemFace(
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = "high";
 
-  const layout = seriesStaticLayout("item", item.quality);
+  const layout = itemLayout(item);
   const [, frame, paper, plate] = await Promise.all([
     ensureCardFonts(),
-    loadImage(seriesStaticFrameSrc("item", item.quality)),
-    loadImage(seriesStaticPaperSrc("item", item.quality)),
+    loadImage(itemFrameSrc(item)),
+    loadImage(itemPaperSrc(item)),
     loadImage(item.plateSrc),
   ]);
 
@@ -117,7 +112,7 @@ export async function paintItemFace(
     nameMax,
     nameSize,
   );
-  paintXpWellLevel(ctx, item.level, seriesStaticWell("item", item.quality));
+  paintXpWellLevel(ctx, item.level, itemWell(item));
 
   if (isWeaponItem(item)) {
     await paintWeaponRules(ctx, item, layout.rules);

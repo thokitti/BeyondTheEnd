@@ -2,6 +2,10 @@
 
 Tracked in git. Promote keepers here from `art/work/` after review.
 
+## Terrain
+
+`terrain/` holds the painted grounds, sawdust, ash, plants and loose pieces for the living terrain. The `path-*` paintings are the paths out of the camp and the things lying beside them. Trees, car, boulder, pond, campfire, `earth1`, `meadow2` and `slab` are from the first try. They are not in the game now and are kept for land that opens later. Build with `node _tools/build_terrain_art.mjs`. Rules: [design/terrain.md](../../design/terrain.md).
+
 ## Frames
 
 Working mat set: one shared quality master, type by painted body color, quality by wear, corner metal, and paper. Papers are separate layers under punched frames. Review copies stay under `art/review/templates/`. Demo faces resolve frames and papers from [`demo/src/cardFrame.ts`](../../demo/src/cardFrame.ts) and load `demo/public/art/frame/type-{type}-{quality}-keyed.png` plus `paper-{quality}-keyed.png`. Dark-iron type chrome below is the previous try.
@@ -95,6 +99,9 @@ Runtime copies (+ keyed frame / cut icons) live under `demo/public/art/` and are
 | File | Notes |
 |------|--------|
 | `character-sides/*.webp`, `cuts.json` | Paintings behind the Enemy, Friend, and Neutral frames. Built by `_tools/build_character_sides.mjs`. |
+| `location-frames/*.webp`, `cuts.json` | Paintings behind the four Location looks. Built by `_tools/build_card_frames.mjs location`. |
+| `item-frames/*.webp`, `cuts.json` | Paintings behind the Armory, Food, and Bulk goods looks. Built by `_tools/build_card_frames.mjs item`. |
+| `job-icons/*.png` | Black-on-white icons for the job ring. Cut by `_tools/cut_job_icons.py`. |
 | `portrait-{id}-wide-v*.png` | Wide portrait masters, 1344×720. Tags are in [`design/faces.md`](../../design/faces.md). |
 | `enemy-{group}-{name}-v1.png` | Enemy portrait masters. |
 | `intro-q*.png` | Pictures for the story questions. |

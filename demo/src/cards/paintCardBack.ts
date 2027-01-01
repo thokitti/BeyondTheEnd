@@ -19,6 +19,8 @@ import {
   seriesBackFrameSrc,
   seriesBackPaperSrc,
 } from "../seriesFrame";
+import { locationBackField, locationBackFrameSrc, locationBackPaperSrc } from "../locationFrame";
+import { itemBackField, itemBackFrameSrc, itemBackPaperSrc } from "../itemFrame";
 import { paintCardTitle } from "./paintCardTitle";
 import {
   FACE_PAINT_SCALE,
@@ -56,15 +58,13 @@ function catalogIronManType(entry: CatalogCard) {
 }
 
 function catalogBackFrameSrc(entry: CatalogCard): string {
+  if (entry.kind === "location") return locationBackFrameSrc(entry.location);
+  if (entry.kind === "item") return itemBackFrameSrc(entry.item);
   const ironType = catalogIronManType(entry);
   if (ironType) return seriesBackFrameSrc(ironType, catalogQuality(entry));
   if (entry.kind === "template") return entry.template.frameSrc;
-  if (entry.kind === "item") return frameSrc("item", entry.item.quality);
   if (entry.kind === "blueprint") {
     return whitepaperPaperSrc();
-  }
-  if (entry.kind === "location") {
-    return frameSrc("location", entry.location.quality);
   }
   return frameSrc("character", entry.character.quality);
 }
@@ -142,6 +142,10 @@ export async function paintCardBack(
     ? loadImage(
         blueprintBack
           ? whitepaperPaperSrc()
+          : entry.kind === "location"
+            ? locationBackPaperSrc(entry.location)
+          : entry.kind === "item"
+            ? itemBackPaperSrc(entry.item)
           : ironType
             ? seriesBackPaperSrc(ironType, quality)
             : entry.kind === "template"
@@ -175,7 +179,12 @@ export async function paintCardBack(
       cq(7.4),
     );
   } else if (ironType && paper) {
-    const field = seriesBackField(ironType, quality);
+    const field =
+      entry.kind === "location"
+        ? locationBackField(entry.location)
+        : entry.kind === "item"
+        ? itemBackField(entry.item)
+        : seriesBackField(ironType, quality);
     ctx.drawImage(paper, 0, 0, FACE_W, FACE_H);
     ctx.drawImage(frame, 0, 0, FACE_W, FACE_H);
     paintCardTitle(

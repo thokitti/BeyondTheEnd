@@ -32,6 +32,7 @@ import { QUALITY_STEPS } from "./cardFrame";
 import {
   AMMO_CARDS,
   BACKPACK_CARDS,
+  ALL_ITEM_CARDS,
   BULK_ITEM_CARDS,
   HELMET_CARDS,
   MELEE_WEAPON_CARDS,
@@ -44,6 +45,8 @@ import {
   PRODUCTION_LOCATIONS,
   type StarterLocation,
 } from "./locationData";
+import { ITEM_FRAMES, itemFrameId, type ItemFrameId } from "./itemFrame";
+import { LOCATION_FRAMES, type LocationFrameId } from "./locationFrame";
 import { templatesForSeries, type TemplateCard } from "./templateData";
 import { addFaceSection } from "./faceGallery";
 import { hideCardTooltip } from "./cards/tooltip";
@@ -89,6 +92,16 @@ function applyGalleryXpFill(progress: number): void {
   }
 }
 
+function locationFrameTitle(id: LocationFrameId): string {
+  const frame = LOCATION_FRAMES.find((entry) => entry.id === id)!;
+  return `${frame.use === "external" ? "External" : "Building"} — ${frame.label}`;
+}
+
+function itemFrameTitle(id: ItemFrameId): string {
+  const frame = ITEM_FRAMES.find((entry) => entry.id === id)!;
+  return `${frame.use} — ${frame.label}`;
+}
+
 const TREE: TreeNode[] = [
   {
     id: "faces",
@@ -115,6 +128,14 @@ const TREE: TreeNode[] = [
       ...CHARACTER_SIDES.map((side) => ({
         id: `templates.side.${side.id}`,
         label: `Character — ${side.label}`,
+      })),
+      ...LOCATION_FRAMES.map((frame) => ({
+        id: `templates.location-frame.${frame.id}`,
+        label: locationFrameTitle(frame.id),
+      })),
+      ...ITEM_FRAMES.map((frame) => ({
+        id: `templates.item-frame.${frame.id}`,
+        label: itemFrameTitle(frame.id),
       })),
       ...TEMPLATE_SERIES.map((series) => ({
         id: `templates.${series.id}`,
@@ -459,6 +480,70 @@ function addIronManTypeLanes(
   );
 }
 
+/** Every tier of one Location frame, on a real card that wears it. */
+function addLocationFrameLanes(stage: HTMLElement, id: LocationFrameId): void {
+  const base = ALL_LOCATIONS.find((loc) => loc.frame === id);
+  if (!base) return;
+  const title = locationFrameTitle(id);
+  const cards = QUALITY_STEPS.map((step, i) => ({ ...base, quality: step.id, level: 12 * (i + 1) }));
+  stage.appendChild(
+    makeLane(`${title} — front`, (row) => {
+      for (const loc of cards) {
+        row.appendChild(makeSlot(assembleLocationCard(loc), `location.frame.${id}.${loc.quality}`));
+      }
+    }),
+  );
+  stage.appendChild(
+    makeLane(`${title} — back`, (row) => {
+      for (const location of cards) {
+        const cardId = `location.frame.${id}.${location.quality}.back`;
+        row.appendChild(
+          makeCanvasSlot(
+            () =>
+              paintCardBack(
+                { id: cardId, name: location.name, group: title, kind: "location", location },
+                location.cardLabel,
+              ),
+            cardId,
+          ),
+        );
+      }
+    }),
+  );
+}
+
+/** Every tier of one Item frame, on real cards that wear it. */
+function addItemFrameLanes(stage: HTMLElement, id: ItemFrameId): void {
+  const wearers = ALL_ITEM_CARDS.filter((item) => itemFrameId(item) === id);
+  if (wearers.length === 0) return;
+  const title = itemFrameTitle(id);
+  const cards = QUALITY_STEPS.map((step, i) => ({
+    ...wearers[i % wearers.length]!,
+    quality: step.id,
+    level: 12 * (i + 1),
+  }));
+  stage.appendChild(
+    makeLane(`${title} — front`, (row) => {
+      for (const item of cards) {
+        row.appendChild(makeSlot(assembleItemCard(item), `item.frame.${id}.${item.quality}`));
+      }
+    }),
+  );
+  stage.appendChild(
+    makeLane(`${title} — back`, (row) => {
+      for (const item of cards) {
+        const cardId = `item.frame.${id}.${item.quality}.back`;
+        row.appendChild(
+          makeCanvasSlot(
+            () => paintCardBack({ id: cardId, name: item.name, group: title, kind: "item", item }, "ITEM"),
+            cardId,
+          ),
+        );
+      }
+    }),
+  );
+}
+
 function addLocationLane(
   stage: HTMLElement,
   title: string,
@@ -499,6 +584,16 @@ function populateStage(stage: HTMLElement, selected: string): void {
       const id = `templates.side.${side.id}`;
       if (selected.startsWith("templates.") && selected !== id) continue;
       addSideLanes(stage, side.id, `Character — ${side.label}`);
+    }
+    for (const frame of LOCATION_FRAMES) {
+      const id = `templates.location-frame.${frame.id}`;
+      if (selected.startsWith("templates.") && selected !== id) continue;
+      addLocationFrameLanes(stage, frame.id);
+    }
+    for (const frame of ITEM_FRAMES) {
+      const id = `templates.item-frame.${frame.id}`;
+      if (selected.startsWith("templates.") && selected !== id) continue;
+      addItemFrameLanes(stage, frame.id);
     }
     for (const series of TEMPLATE_SERIES) {
       if (

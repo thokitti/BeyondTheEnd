@@ -31,7 +31,7 @@ Hunger is an increasing number. **0** is fed. **100** is starving.
 | **0–24** | Fed / safe | No hunger penalty |
 | **25** | Eat line | No penalty yet. The character eats at the next chance |
 | **26–99** | Hungry | Work-speed penalty starts. Each point above **25** is **1** percentage point of penalty |
-| **100** | Starving | **75%** penalty. Hunger holds at 100. The character loses **5 HP** each colony hour |
+| **100** | Starving | **75%** penalty. Hunger holds at 100. The character loses **10%** of full Health each colony hour |
 
 Penalty examples:
 
@@ -53,7 +53,7 @@ Penalties **stack**. A wounded staffing cut and a hunger work-speed cut both app
 
 When a hunger penalty lands on a combat fraction, that fraction **rounds up** — [cards/item.md](cards/item.md#combat-rounding).
 
-At hunger **100**, hunger no longer rises. The hourly **5 HP** loss continues while hunger stays at 100. **0 HP** kills the character. Pause holds that HP loss with the rest of the clock.
+At hunger **100**, hunger no longer rises. The hourly loss of **10%** of max HP continues while hunger stays at 100. **0 HP** kills the character. Pause holds that HP loss with the rest of the clock.
 
 ---
 
@@ -72,7 +72,7 @@ A character who starts a colony day at hunger **0** reaches **24** by the end of
 
 A Food meal has food value **20**. Eating at hunger **25** drops that person to hunger **5**.
 
-Demo HP for scale: a level 1 character with no extra points in Health has **50 HP**. After hunger reaches **100**, **−5 HP** per hour kills them in **10** colony hours if nothing restores HP.
+Demo HP for scale: a level 1 character with no extra points in Health has **50 HP**. After hunger reaches **100**, **10%** of max HP per hour (**−5 HP** here) kills them in **10** colony hours if nothing restores HP.
 
 ---
 

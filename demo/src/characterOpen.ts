@@ -15,7 +15,6 @@ import {
 } from "./cardFrame";
 import { bindHotZone } from "./cards/tooltip";
 import {
-  seriesStaticWell,
   seriesWellBox,
 } from "./seriesFrame";
 
@@ -34,7 +33,8 @@ export const CHARACTER_KIT_SLOTS = [
 export type CharacterKitSlotId = (typeof CHARACTER_KIT_SLOTS)[number]["id"];
 
 export type CharacterOpenFaceText = {
-  qualityId?: import("./cardFrame").CardQuality;
+  /** Where the level number sits on this item's frame. */
+  well: { cx: number; cy: number };
   tipTitle?: string;
   tipDetail?: string;
   iconZones?: readonly import("./cards/cardIconHover").CardIconZone[];
@@ -800,8 +800,7 @@ export function showCharacterOpen(
         if (slot.faceText) {
           const type = document.createElement("div");
           type.className = "character-open-slot-type";
-          const itemQuality = slot.faceText.qualityId ?? "plain";
-          const levelBox = frameBoxCss(seriesWellBox(seriesStaticWell("item", itemQuality)));
+          const levelBox = frameBoxCss(seriesWellBox(slot.faceText.well));
           const level = document.createElement("span");
           level.className = "character-open-slot-type-level";
           level.style.left = levelBox.left;

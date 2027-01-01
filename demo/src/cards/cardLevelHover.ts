@@ -22,7 +22,8 @@ import {
 import { itemCompareStats } from "../itemCompare";
 import type { ItemCard } from "../itemData";
 import type { StarterLocation } from "../locationData";
-import { seriesStaticWell } from "../seriesFrame";
+import { locationWell } from "../locationFrame";
+import { itemWell } from "../itemFrame";
 import { CRUDE_XP_WELL } from "./paintCardLevel";
 
 export type CardLevelTip = {
@@ -160,7 +161,7 @@ export function catalogLevelTooltip(
 }
 
 export function itemLevelHitFace(x: number, y: number, item: ItemCard): boolean {
-  const well = seriesStaticWell("item", item.quality);
+  const well = itemWell(item);
   return hitCircle(x, y, well.cx, well.cy, WELL_HIT_R);
 }
 
@@ -169,7 +170,7 @@ export function locationLevelHitFace(
   y: number,
   loc: StarterLocation,
 ): boolean {
-  const well = seriesStaticWell("location", loc.quality);
+  const well = locationWell(loc);
   return hitCircle(x, y, well.cx, well.cy, WELL_HIT_R);
 }
 

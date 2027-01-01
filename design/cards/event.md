@@ -34,7 +34,7 @@ Frame: shared mat master, Event rust-red body, name on top; reads as a temporary
 
 - **Id:** `event.raiders`
 - **Role:** Damages / wounds board pieces; sabotages production by pulling people into the fight and cutting staffing as wounds land.
-- **Status:** Stub.
+- **Status:** The raid itself is playable from a debug button — [combat.md](../combat.md). The event card that starts one is still a stub.
 
 ---
 
@@ -65,7 +65,7 @@ Frame: shared mat master, Event rust-red body, name on top; reads as a temporary
 ### Open
 
 - Hand vs world deck for event draws.
-- Enemy as character/hostile tag vs separate type.
+- What triggers a raid, and how often. Enemies are character cards on the enemy side — [combat.md](../combat.md#enemies).
 - Wanderer vs neighbor: when is standing remembered?
 
 ### Related

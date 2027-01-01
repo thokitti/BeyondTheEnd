@@ -56,9 +56,11 @@ Bulk goods exist as stackable cards and storage contents — [logistics.md](logi
   1.1 Stack Size  
 2. Locations  
   2.1 Smelter  
-3. Recipes / Items  
+3. Land  
+  3.1 Clear Land  
+4. Recipes / Items  
   *(none listed yet)*  
-4. Enhancements / buffs  
+5. Enhancements / buffs  
   *(none listed yet)*  
 
 A blueprint can be almost anything the old world left behind:
@@ -66,6 +68,7 @@ A blueprint can be almost anything the old world left behind:
 | Example | After people finish it |
 |---------|------------------------|
 | Smelter / Workshop / Field / Pasture plan | A **Location** card on the mat |
+| Clear Land | New land at the edge of the camp — [3. Land](#3-land) |
 | Stack Size | Increases the ability to stack cards by **1** card. Three copies raise the start cap from **3** to **6** — [1. Colony rules](#1-colony-rules) |
 | Item recipe | An **Item** card |
 | Energy enhancement | A buff, Generator mode, or Power upgrade |
@@ -234,7 +237,27 @@ This plan and `location.building.smelter` share the player name Smelter. They st
 
 ---
 
-## 3. Recipes / Items
+## 3. Land
+
+Finish the plan → the camp gets more ground. No card is made — [terrain.md](terrain.md#new-land).
+
+### 3.1 Clear Land
+
+- **Id:** `blueprint.clear-land`
+- **Role:** The only way to make the camp bigger.
+- **Face text:** Clears new land at the edge nearest to this card.
+- **Goods (working):** **Wood ×5**, fed the same way as the Smelter plan.
+- **Effort (working):** **5 person-minutes**.
+- **Work (working):** board plan. Engineers stand adjacent to the paper.
+- **Engineer result:** two new columns or one new row at the nearest edge. **Where the card lies decides the side.**
+- **Quality (working):** Crude. **1 use**.
+- **Level (working):** **1**. The level does not change the amount of land.
+
+A paper that is lifted or moved keeps the goods and work already put into it. This holds for every blueprint.
+
+---
+
+## 4. Recipes / Items
 
 *(No blueprint cards listed yet.)*
 
@@ -242,7 +265,7 @@ A rare Item find is a one-time prize. A matching blueprint lets the colony make 
 
 ---
 
-## 4. Enhancements / buffs
+## 5. Enhancements / buffs
 
 *(No blueprint cards listed yet.)*
 

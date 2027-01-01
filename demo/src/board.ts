@@ -16,6 +16,7 @@ import {
   FRAME_LAYOUT,
   FRAME_VISUAL_INSET,
   type CardTypeId,
+  type FrameBox,
 } from "./cardFrame";
 import { hideCardZoom, showCardZoomCanvas } from "./cardZoom";
 import {
@@ -27,6 +28,7 @@ import {
 import {
   blueprintGoodIconSpot,
   catalogIconTipUv,
+  characterStatAtUv,
   itemIconZones,
 } from "./cards/cardIconHover";
 import { blueprintGoodIconSrc } from "./blueprintData";
@@ -47,6 +49,7 @@ import {
 import { createGrowthFx, type GrowthFx } from "./growthFx";
 import { createGrowSheen, type GrowSheen } from "./growSheen";
 import { HIKING_PACK_ID, HIKING_PACK_RATIONS } from "./itemData";
+import { itemWell } from "./itemFrame";
 import { PLAYER_CHARACTER_ID, playerCard, playerItemId } from "./playerCharacter";
 import { resetCardTextStyle } from "./cards/cardTextStyle";
 import { paintBlueprintFace } from "./cards/paintBlueprintFace";
@@ -59,6 +62,7 @@ import {
   paintCharacterFace,
   repaintCharacterBars,
   repaintCharacterXp,
+  type FaceAttackButton,
 } from "./cards/paintCharacterFace";
 import {
   CHARACTER_KIT_SLOTS,
@@ -97,6 +101,9 @@ import {
   ammoPackFitsWeapon,
   ammoRemaining,
   isAmmoItem,
+  isMeleeWeapon,
+  isRangedWeapon,
+  itemArmorValue,
   spendAmmoRounds,
   type ItemCard,
 } from "./itemData";
@@ -130,8 +137,8 @@ import {
   workSpeedFactor,
   type CharacterVitals,
 } from "./hunger";
-import { characterMaxHealth } from "./characterFace";
-import { travelingBackpackBonuses } from "./itemLevel";
+import { characterMaxHealth, type CharacterFaceStatKey } from "./characterFace";
+import { BASE_WEAPON_TIME, rawLevelBaseline, travelingBackpackBonuses } from "./itemLevel";
 import {
   armorStaticLayout,
   armorXpLayout,
@@ -157,13 +164,16 @@ import {
   paintJobOverlay,
   type JobOverlay,
 } from "./jobOverlay";
-import { locationHasRecipe, locationJobLabel, type StarterLocation } from "./locationData";
+import type { JobIcon } from "./jobIcons";
+import { locationHasRecipe, locationJob, locationNeedsCampEdge, type StarterLocation } from "./locationData";
 import {
+  cellKey,
   createProductionSim,
   locationCanOutput,
   locationInputItemIds,
   type BoardPiece,
   type ProductionSim,
+  type Trip,
 } from "./production";
 import {
   createEngineeringSim,
@@ -175,7 +185,7 @@ import {
   createContribFx,
   type ContribLink,
 } from "./contribFx";
-import { seriesStaticLayout } from "./seriesFrame";
+import { locationLayout } from "./locationFrame";
 import { loadSettings } from "./save";
 import {
   createPlayMat,
@@ -183,6 +193,27 @@ import {
   PLAY_MAT_CELL_Z,
   type PlayMatHandles,
 } from "./playMat";
+import { createLiveTerrain, START_LAND, type LiveTerrain } from "./liveTerrain";
+import {
+  COMBAT,
+  FISTS,
+  AROUND,
+  SIDES,
+  createCombatSim,
+  forecast,
+  steps,
+  type CombatSim,
+  type EnemyRole,
+  gunRadius,
+  inGunCircle,
+  type Fighter,
+  type Targets,
+  type Weapon,
+} from "./combat";
+import { createCombatFx, type CombatFx, type Intent } from "./combatFx";
+import { createCrumbleFx, type CrumbleFx, type CrumbleKind } from "./crumbleFx";
+import { enemyFaceOf, enemyKit, type RaidPlan } from "./enemyData";
+import { mountRaidPanel, type RaidPanel } from "./raidPanel";
 
 const TABLE_Y = 0;
 const CARD_THICKNESS = 0.04;
@@ -269,6 +300,8 @@ const CYCLE_LOWER_MS = 140;
 const CYCLE_SETTLE_LERP = 0.34;
 const DROP_EMPTY = 0xffe2a0;
 const DROP_STACK_OK = 0x9fd4ff;
+/** An outside place held over the camp edge, where it belongs. */
+const DROP_AT_EDGE = 0x7dff8a;
 const DROP_STACK_BLOCKED = 0xff6d62;
 const FACE_STACK_OK = 0xd7f0ff;
 const FACE_STACK_BLOCKED = 0xffc4be;
@@ -350,12 +383,16 @@ type BoardHandles = {
   goodsPulseFx: GoodsPulseFx;
   growthFx: GrowthFx;
   seatFlowFx: ReturnType<typeof createSeatFlowFx>;
+  combatFx: CombatFx;
+  crumbleFx: CrumbleFx;
+  raidPanel: RaidPanel;
   onDebugLevelPointerDown: (e: PointerEvent) => void;
   cancelPendingStackFlip: () => void;
   settleKitMove: () => void;
   cancelPressHold: () => void;
   btnPause: HTMLButtonElement | null;
   toggleClockPause: () => void;
+  disposeTrips: () => void;
   clockHud: HTMLElement | null;
 };
 
@@ -420,13 +457,18 @@ export function startBoard(
   const CAM_HEIGHT_MIN = 6;
   const CAM_TILT = 1.8 / 15; // z-offset / default height
   const CAM_HEIGHT_DEFAULT = 15;
-  /** Farthest zoom-out, as a percent of the old 100% view. */
-  const ZOOM_OUT_MIN = 1.16;
-  const CAM_HEIGHT_MAX = CAM_HEIGHT_DEFAULT / ZOOM_OUT_MIN;
+  /** Most wilderness to show beyond the camp, in world units and as a share of half the view. */
+  const WILD_MARGIN = 5;
+  const WILD_SHARE = 0.45;
+  /** Wilderness around the camp when zoomed all the way out. */
+  const WILD_ZOOMED_OUT = 3;
   /** Mipmaps from this zoom and farther out. Closer views sample the full face. */
   const MIPMAP_ZOOM_MAX = 1.7;
-  let camHeight = CAM_HEIGHT_MAX;
-  const lookTarget = new THREE.Vector3(0, 0, 0);
+  /** A new board opens close enough to read the cards. */
+  let camHeight = CAM_HEIGHT_DEFAULT / 1.16;
+  /** The first place lies at the left edge of the camp, with its path in view. */
+  const startX = options.startingLocation ? -START_LAND.left * GRID_CELL_X : 0;
+  const lookTarget = new THREE.Vector3(startX * 0.5, 0, 0);
 
   const camera = new THREE.PerspectiveCamera(
     42,
@@ -435,7 +477,35 @@ export function startBoard(
     200,
   );
 
+  /** Half the ground in view, per unit of camera height. */
+  const VIEW_HALF_Z = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+  /** Edges of the camp as x0, z0, x1, z1. The view may not leave it, and grows with it. */
+  const campEdges = new THREE.Vector4(
+    -(START_LAND.left + 0.5) * PLAY_MAT_CELL_X,
+    -(START_LAND.far + 0.5) * PLAY_MAT_CELL_Z,
+    (START_LAND.right + 0.5) * PLAY_MAT_CELL_X,
+    (START_LAND.near + 0.5) * PLAY_MAT_CELL_Z,
+  );
+
+  /** Zoomed all the way out, the whole camp just fits. */
+  function camHeightMax(): number {
+    const halfX = (campEdges.z - campEdges.x) / 2 + WILD_ZOOMED_OUT;
+    const halfZ = (campEdges.w - campEdges.y) / 2 + WILD_ZOOMED_OUT;
+    return Math.max(halfZ, halfX / camera.aspect) / VIEW_HALF_Z;
+  }
+
+  /** Nearest allowed middle of the view along one axis. A camp smaller than the view sits in the middle. */
+  function keepOverCamp(at: number, low: number, high: number, halfView: number): number {
+    const inset = halfView - Math.min(WILD_MARGIN, halfView * WILD_SHARE);
+    if (low + inset >= high - inset) return (low + high) / 2;
+    return THREE.MathUtils.clamp(at, low + inset, high - inset);
+  }
+
   function syncCamera(): void {
+    camHeight = Math.min(camHeight, camHeightMax());
+    const halfZ = camHeight * VIEW_HALF_Z;
+    lookTarget.x = keepOverCamp(lookTarget.x, campEdges.x, campEdges.z, halfZ * camera.aspect);
+    lookTarget.z = keepOverCamp(lookTarget.z, campEdges.y, campEdges.w, halfZ);
     const zOff = camHeight * CAM_TILT;
     camera.position.set(lookTarget.x, camHeight, lookTarget.z + zOff);
     camera.lookAt(lookTarget);
@@ -492,7 +562,10 @@ export function startBoard(
   groundFallback.position.y = TABLE_Y;
   scene.add(groundFallback);
 
+  let terrain: LiveTerrain | null = null;
+  /** The earlier concrete mat. Loaded only when the Ground button asks for it. */
   let playMat: PlayMatHandles | null = null;
+  let playMatLoading = false;
   let openingDropActive = Boolean(options.openingDrop);
   let matSettled = false;
   let faceSettled = !options.startingLocation;
@@ -515,14 +588,14 @@ export function startBoard(
     settleOpeningReady();
   }, OPENING_MAT_TIMEOUT_MS);
 
-  void createPlayMat(options.startingLocation?.id)
-    .then((mat) => {
+  void createLiveTerrain(options.startingLocation?.id)
+    .then((land) => {
       if (generation !== boardGeneration) {
-        mat.dispose();
+        land.dispose();
         return;
       }
-      playMat = mat;
-      scene.add(mat.group);
+      terrain = land;
+      scene.add(land.group);
       groundFallback.visible = false;
       matSettled = true;
       window.clearTimeout(matTimeout);
@@ -536,7 +609,150 @@ export function startBoard(
     });
 
   function cellAllowsDrop(x: number, z: number): boolean {
-    return playMat ? playMat.canPlaceAt(x, z) : true;
+    if (playMat?.group.visible) return playMat.canPlaceAt(x, z);
+    return terrain ? terrain.canPlaceAt(x, z) : true;
+  }
+
+  function needsCampEdge(card: TableCard): boolean {
+    const entry = catalogEntry(card);
+    return entry?.kind === "location" && locationNeedsCampEdge(entry.location);
+  }
+
+  /** In the outermost row of spaces. The earlier mat has no paths, so there every space will do. */
+  function atCampEdge(x: number, z: number): boolean {
+    if (!terrain?.group.visible) return true;
+    return (
+      cellAllowsDrop(x, z) &&
+      (!cellAllowsDrop(x - GRID_CELL_X, z) ||
+        !cellAllowsDrop(x + GRID_CELL_X, z) ||
+        !cellAllowsDrop(x, z - GRID_CELL_Z) ||
+        !cellAllowsDrop(x, z + GRID_CELL_Z))
+    );
+  }
+
+  /** The space where each outside place got its path. It keeps working there when the camp grows past it. */
+  const pathSpots = new Map<number, string>();
+
+  function locationReachable(card: TableCard): boolean {
+    if (!needsCampEdge(card)) return true;
+    const spot = cellKey(card.stackX, card.stackZ);
+    if (pathSpots.get(card.instanceId) === spot) return true;
+    if (!atCampEdge(card.stackX, card.stackZ)) return false;
+    if (terrain?.group.visible) pathSpots.set(card.instanceId, spot);
+    return true;
+  }
+
+  function showTerrain(live: boolean): void {
+    if (terrain) terrain.group.visible = live;
+    if (playMat) playMat.group.visible = !live;
+  }
+
+  /** Debug: live terrain, then the layers of the earlier mat, then live again. */
+  function cycleGround(): void {
+    if (!playMat) {
+      if (playMatLoading || !terrain) return;
+      playMatLoading = true;
+      debugHud.setGroundKind("loading");
+      void createPlayMat(options.startingLocation?.id)
+        .then((mat) => {
+          if (generation !== boardGeneration) {
+            mat.dispose();
+            return;
+          }
+          playMat = mat;
+          scene.add(mat.group);
+          showTerrain(false);
+          debugHud.setGroundKind(`old mat, ${mat.groundKind}`);
+        })
+        .catch((error: unknown) => {
+          console.error(error);
+          debugHud.setGroundKind("live");
+        })
+        .finally(() => {
+          playMatLoading = false;
+        });
+      return;
+    }
+    if (!playMat.group.visible) {
+      showTerrain(false);
+      debugHud.setGroundKind(`old mat, ${playMat.groundKind}`);
+      return;
+    }
+    const next = playMat.cycleGround();
+    if (next !== "full") {
+      debugHud.setGroundKind(`old mat, ${next}`);
+      return;
+    }
+    showTerrain(true);
+    debugHud.setGroundKind("live");
+  }
+
+  /** More land means more to see. A view that was all the way out stays all the way out. */
+  function followCampEdges(edges: Readonly<THREE.Vector4>): void {
+    if (campEdges.equals(edges)) return;
+    const allOut = camHeight >= camHeightMax() - 0.01;
+    campEdges.copy(edges);
+    if (allOut) {
+      camHeight = camHeightMax();
+      debugHud.setZoom(camHeight);
+      syncCardTextureFilters();
+    }
+    syncCamera();
+    syncMatUnderView();
+  }
+
+  function tickTerrain(now: number): void {
+    if (!terrain?.group.visible) return;
+    followCampEdges(terrain.edges());
+    const working = new Set<number>();
+    for (const job of production.jobs()) {
+      if (job.visible && !job.blocked) working.add(job.locationInstanceId);
+    }
+    const locations = [];
+    const grounded = [];
+    const stacks = new Set<number>();
+    for (const card of cards) {
+      if (openingDropActive || heldCards.includes(card) || !card.group.visible) continue;
+      // One shadow per stack, or the shadows would add up.
+      if (!stacks.has(card.stackId) && !feedingCardIds.has(card.instanceId)) {
+        stacks.add(card.stackId);
+        grounded.push({ x: card.stackX, z: card.stackZ });
+      }
+      if (card.catalog?.kind !== "location") continue;
+      locations.push({
+        id: card.catalog.location.id,
+        x: card.stackX,
+        z: card.stackZ,
+        working: working.has(card.instanceId),
+        trail: needsCampEdge(card) && locationReachable(card),
+      });
+    }
+    const clearing: { x: number; z: number; progress: number }[] = [];
+    const clearsLand = (card: TableCard | undefined): card is TableCard => {
+      const entry = card ? catalogEntry(card) : undefined;
+      return entry?.kind === "blueprint" && entry.blueprint.output.kind === "land";
+    };
+    const lead = heldCards[0];
+    if (clearsLand(lead)) {
+      clearing.push({ x: lead.group.position.x, z: lead.group.position.z, progress: 0 });
+    }
+    for (const job of engineering.jobs()) {
+      const paper = cards.find((card) => card.instanceId === job.blueprintInstanceId);
+      if (clearsLand(paper)) {
+        clearing.push({ x: paper.stackX, z: paper.stackZ, progress: job.progress });
+      }
+    }
+    terrain.tick({
+      now,
+      hours: simClock.elapsedMs() / COLONY_HOUR_MS,
+      viewX: lookTarget.x,
+      viewZ: lookTarget.z,
+      holding: heldCards.length > 0,
+      holdingEdgeCard: heldCards.some(needsCampEdge),
+      locations,
+      cards: grounded,
+      clearing,
+    });
   }
 
   function syncMatUnderView(): void {
@@ -1233,6 +1449,9 @@ export function startBoard(
     return Math.abs(ax - bx) < 1e-4 && Math.abs(az - bz) < 1e-4;
   }
 
+  /** Where a card goes as soon as its trip is over. The space is reserved until then. */
+  const plannedMoves = new Map<number, { x: number; z: number }>();
+
   function stackIdOnCell(
     x: number,
     z: number,
@@ -1521,7 +1740,7 @@ export function startBoard(
     const lead = slice[0];
     if (!lead) return false;
     const cell = gridCellAt(lead.group.position.x, lead.group.position.z);
-    if (!cellAllowsDrop(cell.x, cell.z)) return true;
+    if (!cellAllowsDrop(cell.x, cell.z) || reservedFor(cell.x, cell.z, lead.stackId)) return true;
     const occupied = stackIdOnCell(cell.x, cell.z, lead.stackId);
     return occupied !== null && !canJoinStacks(slice, occupied);
   }
@@ -1574,7 +1793,9 @@ export function startBoard(
         destZ,
         joinId: joinOk ? occupied : null,
         allowed:
-          cellAllowsDrop(destX, destZ) && (occupied === null || joinOk),
+          cellAllowsDrop(destX, destZ) &&
+          !reservedFor(destX, destZ, ignore) &&
+          (occupied === null || joinOk),
       });
     }
     return moves;
@@ -1593,6 +1814,7 @@ export function startBoard(
         member.stackZ = move.destZ;
       }
       layoutStack(move.stackId);
+      for (const member of move.cards) combat.placed(member.instanceId);
     }
   }
 
@@ -1898,6 +2120,7 @@ export function startBoard(
       kitItems: kitItemsFor(card),
       kitAmmoPacks: kitAmmoPacksFor(card),
       vitals: faceVitalsFor(card),
+      attack: attackButtonFor(card),
     }).then((painted) => {
       if (generation !== boardGeneration) return;
       if (card.frontPaintSerial !== serial) return;
@@ -2023,7 +2246,7 @@ export function startBoard(
         const entry = catalogEntry(item);
         if (!entry || entry.kind !== "item") return null;
         return {
-          qualityId: entry.item.quality,
+          well: itemWell(entry.item),
           tipTitle: itemLevelTooltip(entry.item).title,
           tipDetail: itemLevelTooltip(entry.item).detail,
           iconZones: itemIconZones(entry.item),
@@ -2052,6 +2275,7 @@ export function startBoard(
       closeProductionSeats();
     }
     productionSeatModes.delete(card.instanceId);
+    pathSpots.delete(card.instanceId);
     stashCardFromBoard(card);
     disposeJobOverlay(card.jobOverlay);
     if (cardsInStack(stackId).length > 0) layoutStack(stackId);
@@ -2086,7 +2310,7 @@ export function startBoard(
     showProductionOpen(
       location.instanceId,
       entry.location.cardLabel,
-      entry.location.quality,
+      entry.location,
       seatModesFor(location),
       kitFaceCanvas(location),
     );
@@ -2104,7 +2328,7 @@ export function startBoard(
     showProductionOpen(
       location.instanceId,
       entry.location.cardLabel,
-      entry.location.quality,
+      entry.location,
       seatModesFor(location),
       kitFaceCanvas(location),
     );
@@ -2162,6 +2386,7 @@ export function startBoard(
     if (!card) return null;
     const entry = catalogEntry(card);
     if (entry?.kind === "character") {
+      if (isEnemy(card)) return null;
       return characterOpenIconHit(hit.uv.x, hit.uv.y) ? card : null;
     }
     if (entry?.kind === "location") {
@@ -2818,12 +3043,14 @@ export function startBoard(
     if (!lead || catalogEntry(lead)?.kind !== "item") return null;
     if (slice.some((card) => catalogEntry(card)?.kind !== "item")) return null;
     const hit = hitCard(true, slice);
-    if (hit && catalogEntry(hit)?.kind === "character") return hit;
+    if (hit && catalogEntry(hit)?.kind === "character") {
+      return isEnemy(hit) ? null : hit;
+    }
     const cell = gridCellAt(lead.group.position.x, lead.group.position.z);
     const occupied = stackIdOnCell(cell.x, cell.z, lead.stackId);
     if (occupied === null) return null;
     const occupant = cardsInStack(occupied)[0];
-    if (occupant && catalogEntry(occupant)?.kind === "character") {
+    if (occupant && catalogEntry(occupant)?.kind === "character" && !isEnemy(occupant)) {
       return occupant;
     }
     return null;
@@ -3110,13 +3337,30 @@ export function startBoard(
     return kinds.every((kind) => kind === kinds[0]);
   }
 
+  /** The card this space is kept for, when it is not one of the given stacks. */
+  function reservedFor(
+    x: number,
+    z: number,
+    ignoreStackId: number | ReadonlySet<number> | null,
+  ): TableCard | null {
+    for (const [id, spot] of plannedMoves) {
+      if (!sameCell(spot.x, spot.z, x, z)) continue;
+      const card = cardById(id);
+      if (!card || card.stackId === ignoreStackId) continue;
+      if (ignoreStackId instanceof Set && ignoreStackId.has(card.stackId)) continue;
+      return card;
+    }
+    return null;
+  }
+
   function nearestEmptyCell(
     origin: { x: number; z: number },
     ignoreStackId: number | null,
   ): { x: number; z: number } {
     if (
       cellAllowsDrop(origin.x, origin.z) &&
-      stackIdOnCell(origin.x, origin.z, ignoreStackId) === null
+      stackIdOnCell(origin.x, origin.z, ignoreStackId) === null &&
+      !reservedFor(origin.x, origin.z, ignoreStackId)
     ) {
       return origin;
     }
@@ -3128,7 +3372,8 @@ export function startBoard(
           const z = origin.z + dz * GRID_CELL_Z;
           if (
             cellAllowsDrop(x, z) &&
-            stackIdOnCell(x, z, ignoreStackId) === null
+            stackIdOnCell(x, z, ignoreStackId) === null &&
+            !reservedFor(x, z, ignoreStackId)
           ) {
             return { x, z };
           }
@@ -3166,8 +3411,10 @@ export function startBoard(
     x: number,
     z: number,
     color: number,
+    opacity = 0.92,
   ): void {
     const mark = ensureCellMark(index);
+    mark.mat.opacity = opacity;
     mark.mesh.position.x = x;
     mark.mesh.position.z = z;
     mark.mesh.visible = true;
@@ -3209,6 +3456,11 @@ export function startBoard(
       return;
     }
     setCharacterOpenDropTarget(null, null);
+    if (slice.some(onTrip)) {
+      const tip = tripTip(lead);
+      levelBlockTipOpen = true;
+      showCardTooltipAt(lastClientX, lastClientY, tip.title, tip.detail);
+    } else if (showAttackPreview(slice)) return;
     const dropCharacter = characterUnderHeldDrop(slice);
     if (dropCharacter && slice[0]) {
       snapJoinByStack.clear();
@@ -3260,15 +3512,19 @@ export function startBoard(
       0,
       cell.x,
       cell.z,
-      !cellAllowsDrop(cell.x, cell.z)
+      !cellAllowsDrop(cell.x, cell.z) || reservedFor(cell.x, cell.z, lead.stackId)
         ? DROP_STACK_BLOCKED
         : occupied === null
-          ? DROP_EMPTY
+          ? needsCampEdge(lead) && atCampEdge(cell.x, cell.z)
+            ? DROP_AT_EDGE
+            : DROP_EMPTY
           : joinAllowed
             ? DROP_STACK_OK
             : DROP_STACK_BLOCKED,
     );
-    for (let i = 1; i < cellMarks.length; i++) {
+    const shooter = occupied === null ? heldPerson(slice) : null;
+    const used = shooter ? showReach(shooter, cell, 1) : 1;
+    for (let i = used; i < cellMarks.length; i++) {
       cellMarks[i].mesh.visible = false;
     }
   }
@@ -3280,6 +3536,7 @@ export function startBoard(
     bottom.stackX = cell.x;
     bottom.stackZ = cell.z;
     layoutStack(bottom.stackId);
+    for (const card of slice) combat.placed(card.instanceId);
   }
 
   function findSnapStackId(slice: TableCard[]): number | null {
@@ -3377,7 +3634,24 @@ export function startBoard(
     return { card, u: hit.uv.x, v: hit.uv.y };
   }
 
+  /** The ring the tooltip is describing now. */
+  let ringTip: { cardId: number; title: string; detail: string } | null = null;
+
+  /** The reserved space the tooltip is about. */
+  let reservedTipId: number | null = null;
+
+  function reservedAtPointer(): TableCard | null {
+    if (plannedMoves.size === 0) return null;
+    setPointerFromClient(lastClientX, lastClientY);
+    if (!projectOntoTable()) return null;
+    const cell = gridCellAt(hitPoint.x, hitPoint.z);
+    return reservedFor(cell.x, cell.z, null);
+  }
+
   function syncBoardCardTooltip(): void {
+    ringTip = null;
+    reservedTipId = null;
+    statHover = null;
     if (
       heldCards.length > 0 ||
       dragging ||
@@ -3393,6 +3667,18 @@ export function startBoard(
     }
     if (pointerOverBoardUi(lastClientX, lastClientY)) {
       hideCardTooltip();
+      return;
+    }
+    const kept = hoveredCard ? null : reservedAtPointer();
+    if (kept) {
+      reservedTipId = kept.instanceId;
+      const entry = catalogEntry(kept);
+      showCardTooltipAt(
+        lastClientX,
+        lastClientY,
+        `Reserved: ${entry ? catalogCardLabel(entry) : "a card"}`,
+        "The card moves here when the timer runs out. Until then nothing else can be placed here.\nDrop the card on its old space to cancel.",
+      );
       return;
     }
     if (hoveredCard && cardShowsBack(hoveredCard)) {
@@ -3419,46 +3705,6 @@ export function startBoard(
     }
     const face = hitFrontFace();
     const entry = face ? catalogEntry(face.card) : undefined;
-    if (face && face.card === hoveredCard && entry?.kind === "location") {
-      const view = production
-        .jobs()
-        .find((job) => job.locationInstanceId === face.card.instanceId);
-      if (
-        view?.visible &&
-        view.blocked &&
-        jobOverlayHitUv(
-          seriesStaticLayout("location", entry.location.quality).art,
-          face.u,
-          face.v,
-        )
-      ) {
-        showCardTooltipAt(
-          lastClientX,
-          lastClientY,
-          view.blockTitle,
-          view.blockDetail,
-        );
-        return;
-      }
-    }
-    if (face && face.card === hoveredCard && entry?.kind === "blueprint") {
-      const view = engineering
-        .jobs()
-        .find((job) => job.blueprintInstanceId === face.card.instanceId);
-      if (
-        view?.visible &&
-        view.blocked &&
-        jobOverlayHitUv(PAPER_FACE_LAYOUT.art, face.u, face.v)
-      ) {
-        showCardTooltipAt(
-          lastClientX,
-          lastClientY,
-          view.blockTitle,
-          view.blockDetail,
-        );
-        return;
-      }
-    }
     if (!face || face.card !== hoveredCard || !entry) {
       hideCardTooltip();
       return;
@@ -3478,8 +3724,28 @@ export function startBoard(
               ? blueprintGoodsHave(face.card.instanceId)
               : undefined,
         });
+    if (isCharacter) {
+      const key = characterStatAtUv(entry.character, face.u, face.v, { kit, ammoPacks, vitals });
+      if (key) statHover = { card: face.card, key };
+      if (tip && key && targetsByPerson.get(face.card.instanceId)?.kind === key) {
+        renderer.domElement.style.cursor = "pointer";
+        showCardTooltipAt(
+          lastClientX,
+          lastClientY,
+          tip.title,
+          `Click, then choose an enemy to attack.\n${tip.detail.split("\n", 1)[0]}`,
+        );
+        return;
+      }
+    }
     if (!tip) {
-      hideCardTooltip();
+      const ring = jobRings.get(face.card.instanceId);
+      if (!ring || !jobOverlayHitUv(ring.art, face.u, face.v)) {
+        hideCardTooltip();
+        return;
+      }
+      ringTip = { cardId: face.card.instanceId, title: ring.title, detail: ring.detail };
+      showCardTooltipAt(lastClientX, lastClientY, ring.title, ring.detail);
       return;
     }
     showCardTooltipAt(lastClientX, lastClientY, tip.title, tip.detail);
@@ -3750,7 +4016,7 @@ export function startBoard(
     frontBg: loc ? loc.faceBg : "#d4b896",
     frontFg: loc ? loc.faceFg : "#3a2a1a",
     backLabel: loc ? "LOCATION" : "BACK",
-    x: 0,
+    x: startX,
     z: 0,
   });
   if (loc) {
@@ -3772,7 +4038,7 @@ export function startBoard(
       frontBg: "#2a2420",
       frontFg: "#e8d4b0",
       backLabel: "CHARACTER",
-      x: GRID_CELL_X,
+      x: startX + GRID_CELL_X,
       z: 0,
     });
     const itemId = playerItemId();
@@ -3792,10 +4058,10 @@ export function startBoard(
     const halfW = cardWidth * 0.5;
     const halfH = cardHeight * 0.5;
     const corners = [
-      new THREE.Vector3(-halfW, CARD_REST_Y, -halfH),
-      new THREE.Vector3(halfW, CARD_REST_Y, -halfH),
-      new THREE.Vector3(-halfW, CARD_REST_Y, halfH),
-      new THREE.Vector3(halfW, CARD_REST_Y, halfH),
+      new THREE.Vector3(startX - halfW, CARD_REST_Y, -halfH),
+      new THREE.Vector3(startX + halfW, CARD_REST_Y, -halfH),
+      new THREE.Vector3(startX - halfW, CARD_REST_Y, halfH),
+      new THREE.Vector3(startX + halfW, CARD_REST_Y, halfH),
     ];
     let minX = Infinity;
     let minY = Infinity;
@@ -3905,6 +4171,7 @@ export function startBoard(
   let hoveredCard: TableCard | null = null;
   let hoveredOpenIcon: TableCard | null = null;
   let pressedOpenIcon = false;
+  let pressedAttackIcon = false;
   let panning = false;
   let marqueePending = false;
   let marqueeBoxing = false;
@@ -3931,6 +4198,24 @@ export function startBoard(
   function beginPressLift(): void {
     if (heldCards.length > 0 || pressedCards.length === 0) return;
     cancelPressHold();
+    const lead = pressedCards[0]!;
+    const fixed = (card: TableCard) => isEnemy(card) || combat.rooted(card.instanceId);
+    if (fixed(lead)) {
+      clearPress();
+      grabbedCard = null;
+      return;
+    }
+    if (groupMove) {
+      // Someone in a fight never leaves with a group.
+      if (combat.locked(lead.instanceId) || onTrip(lead)) {
+        groupMove = false;
+        pressedCards = [lead];
+      } else {
+        pressedCards = pressedCards.filter(
+          (card) => !fixed(card) && !onTrip(card) && !combat.locked(card.instanceId),
+        );
+      }
+    }
     heldCards = pressedCards;
     bringToTop(heldCards);
     renderer.domElement.style.cursor = "grabbing";
@@ -4312,6 +4597,9 @@ export function startBoard(
     cancelPendingStackFlip();
 
     const hit = hitCard(true);
+    if (hit && isEnemy(hit) && !isActionHeld("multiSelect") && tryAttackPress(hit)) return;
+    pressedAttackIcon = Boolean(hit && attackButtonAtPointer() === hit);
+    if (!pressedAttackIcon) stopAiming();
     // A click that only lands on a card mid-flip should not start a marquee.
     if (!hit && hitCard()?.flipActive) return;
 
@@ -4538,6 +4826,8 @@ export function startBoard(
     const movingGroup = groupMove;
     const openFromIcon = pressedOpenIcon;
     pressedOpenIcon = false;
+    const attackFromIcon = pressedAttackIcon;
+    pressedAttackIcon = false;
     clearPress();
     heldCards = [];
     dragging = false;
@@ -4586,6 +4876,14 @@ export function startBoard(
         renderer.domElement.style.cursor = "grab";
         return;
       }
+      if (!movingGroup && tryTripDrop(slice)) {
+        renderer.domElement.style.cursor = "grab";
+        return;
+      }
+      if (!movingGroup && tryCombatDrop(slice)) {
+        renderer.domElement.style.cursor = "grab";
+        return;
+      }
       kitDragFrom = null;
       hideHeldCardOverlay();
       refreshCharacterOpen();
@@ -4624,6 +4922,13 @@ export function startBoard(
     hideDropTarget();
     hidePickupMarker();
     layoutStack(lead.stackId, true);
+    if (attackFromIcon) {
+      aiming =
+        aiming === lead.instanceId || !targetsByPerson.has(lead.instanceId)
+          ? null
+          : lead.instanceId;
+      return;
+    }
     if (openFromIcon && catalogEntry(lead)?.kind === "character") {
       openCharacterKit(lead);
       return;
@@ -4789,6 +5094,8 @@ export function startBoard(
               ? 0xfff4dc
               : 0xffffff,
       );
+      // A card in hand keeps full light. The rest dim a little at night.
+      if (!held && terrain?.group.visible) faceTint.multiplyScalar(terrain.cardLight());
       card.frontMat.color.lerp(faceTint, 0.15);
       card.backMat.color.lerp(faceTint, 0.15);
 
@@ -4876,6 +5183,11 @@ export function startBoard(
       x: pos.x,
       z: pos.z,
     });
+    if (entry.kind === "character" && entry.character.side === "enemy") {
+      bindCatalogCard(card, entry.id);
+      armEnemy(card);
+      return { card, painted: paintCatalogOntoCard(card) };
+    }
     const painted = paintCatalogOntoCard(card, entry.id);
     return { card, painted };
   }
@@ -4902,7 +5214,7 @@ export function startBoard(
     for (const [dx, dz] of neighborDeltas) {
       const x = nearX + dx * GRID_CELL_X;
       const z = nearZ + dz * GRID_CELL_Z;
-      if (cellAllowsDrop(x, z) && stackIdOnCell(x, z, null) === null) {
+      if (cellAllowsDrop(x, z) && stackIdOnCell(x, z, null) === null && !reservedFor(x, z, null)) {
         pos = { x, z };
         break;
       }
@@ -4989,6 +5301,17 @@ export function startBoard(
         const live = catalogEntry(card);
         if (!live) return;
         card.catalog = withCatalogLevel(live, nextLevel);
+        if (card.catalog.kind === "character") {
+          const vitals = vitalsFor(card);
+          const maxHealth = characterMaxHealth(card.catalog.character);
+          const share = (nextHealth ?? vitals.health) / vitals.maxHealth;
+          if (nextHealth != null) nextHealth = Math.round(share * maxHealth);
+          characterVitals.set(card.instanceId, {
+            ...vitals,
+            maxHealth,
+            health: Math.max(vitals.health > 0 ? 1 : 0, Math.round(share * maxHealth)),
+          });
+        }
         if (live.kind === "character" && (nextHealth != null || nextHunger != null)) {
           const vitals = vitalsFor(card);
           const health =
@@ -5039,8 +5362,10 @@ export function startBoard(
     },
     onDropSpawn: dropSpawnedCard,
     onCycleGround: () => {
-      if (!playMat) return;
-      debugHud.setGroundKind(playMat.cycleGround());
+      cycleGround();
+    },
+    onCycleTime: () => {
+      if (terrain) debugHud.setTimeMode(terrain.cycleTime());
     },
     onCycleStackCap: () => {
       stackCap = stackCap >= STACK_CAP_MAX ? STACK_CAP_START : stackCap + 1;
@@ -5086,6 +5411,16 @@ export function startBoard(
     onClose: closeCharacterKit,
     onSlotPointerDown: onKitSlotPointerDown,
   });
+  const combatFx = createCombatFx(scene, container);
+  const crumbleFx = createCrumbleFx(scene, cardWidth, cardHeight);
+  const raidPanel = mountRaidPanel({
+    host: container,
+    row: container.querySelector<HTMLElement>("#debug-hud"),
+    onRaid: (plan) => startRaid(plan),
+    onArm: () => armCamp(),
+    onRot: () => rotFood(),
+    onClear: () => clearEnemies(),
+  });
   bindProductionOpen({
     onClose: closeProductionSeats,
     onToggleSeat: toggleProductionSeat,
@@ -5094,6 +5429,7 @@ export function startBoard(
   function onResize(): void {
     camera.aspect = window.innerWidth / window.innerHeight;
     camera.updateProjectionMatrix();
+    syncCamera();
     renderer.setSize(window.innerWidth, window.innerHeight);
     syncCardTextureFilters();
   }
@@ -5123,6 +5459,10 @@ export function startBoard(
         debugHud.close();
         return;
       }
+      if (aiming !== null) {
+        stopAiming();
+        return;
+      }
       if (isCharacterOpen()) {
         closeCharacterKit();
         return;
@@ -5142,9 +5482,10 @@ export function startBoard(
     camHeight = THREE.MathUtils.clamp(
       camHeight * factor,
       CAM_HEIGHT_MIN,
-      CAM_HEIGHT_MAX,
+      camHeightMax(),
     );
     syncCamera();
+    syncMatUnderView();
     debugHud.setZoom(camHeight);
     syncCardTextureFilters();
   }
@@ -5223,11 +5564,185 @@ export function startBoard(
   btnPause?.addEventListener("click", toggleClockPause);
   syncClockHud();
 
+  // ---- Trips: people out at a place beyond the camp ----
+
+  /** Everyone out now, and the place they went to. */
+  const awayTrips = new Map<number, Trip>();
+  const tripPlaces = new Set<number>();
+
+  function isAway(card: TableCard): boolean {
+    return awayTrips.has(card.instanceId);
+  }
+
+  /** People who are out, and the place they are at. Neither moves before the trip is over. */
+  function onTrip(card: TableCard): boolean {
+    return isAway(card) || tripPlaces.has(card.instanceId);
+  }
+
+  function syncTrips(): void {
+    // Read first: a lifted place only counts as standing there while it is listed as on a trip.
+    const trips = production.trips();
+    awayTrips.clear();
+    tripPlaces.clear();
+    for (const trip of trips) {
+      tripPlaces.add(trip.locationInstanceId);
+      for (const id of trip.crew) awayTrips.set(id, trip);
+    }
+    for (const [id, spot] of plannedMoves) {
+      const card = cardById(id);
+      if (!card) {
+        plannedMoves.delete(id);
+        continue;
+      }
+      if (onTrip(card) || isHeld(card) || isSnapping(card) || card.flipActive) continue;
+      plannedMoves.delete(id);
+      const to = nearestEmptyCell(spot, card.stackId);
+      const { x, z } = card.group.position;
+      card.stackX = to.x;
+      card.stackZ = to.z;
+      layoutStack(card.stackId, true);
+      combat.placed(id);
+      combatFx.slide(id, x, z, performance.now());
+    }
+  }
+
+  function tripTip(card: TableCard): { title: string; detail: string } {
+    return isAway(card)
+      ? { title: "Away", detail: "Drop to reserve a space. They move there when they are back. Drop on the old space to cancel." }
+      : { title: "People are out here", detail: "Drop to reserve a space. The card moves there when they are back. Drop on the old space to cancel." };
+  }
+
+  /** A card on a trip goes back where it was, and remembers where to go later. */
+  function tryTripDrop(slice: TableCard[]): boolean {
+    const lead = slice[0];
+    if (!lead || !slice.some(onTrip)) return false;
+    hideLevelBlockTip();
+    kitDragFrom = null;
+    hideHeldCardOverlay();
+    const origin = heldItemOrigin(lead);
+    const cell = gridCellAt(lead.group.position.x, lead.group.position.z);
+    if (sameCell(cell.x, cell.z, origin.x, origin.z)) plannedMoves.delete(lead.instanceId);
+    else if (slice.length === 1 && cellAllowsDrop(cell.x, cell.z)) {
+      const to = nearestEmptyCell(cell, lead.stackId);
+      // The space and everything nearer is taken: nothing changes.
+      if (!sameCell(to.x, to.z, origin.x, origin.z)) plannedMoves.set(lead.instanceId, to);
+    }
+    startSnapBack(slice);
+    return true;
+  }
+
+  type ReservedSlot = {
+    group: THREE.Group;
+    ghost: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>;
+    edge: THREE.MeshBasicMaterial;
+    ring: JobOverlay;
+  };
+  const reservedSlots = new Map<number, ReservedSlot>();
+  const RESERVED_BLUE = 0x8fd0ff;
+
+  function createReservedSlot(card: TableCard): ReservedSlot {
+    const group = new THREE.Group();
+    const edge = new THREE.MeshBasicMaterial({
+      map: cellHighlightTex,
+      color: RESERVED_BLUE,
+      transparent: true,
+      depthWrite: false,
+    });
+    const frame = new THREE.Mesh(cellHighlightGeo, edge);
+    frame.position.y = 0.012;
+    frame.renderOrder = 2;
+    const ghost = new THREE.Mesh(
+      card.frontMesh.geometry,
+      new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.4, depthWrite: false }),
+    );
+    ghost.position.y = 0.015;
+    ghost.renderOrder = 3;
+    const ring = createJobOverlay();
+    // On the ground: cards carried over the space hide it.
+    ring.material.depthTest = true;
+    ring.mesh.renderOrder = 4;
+    ring.mesh.visible = true;
+    for (const mesh of [frame, ghost]) {
+      mesh.rotation.x = -Math.PI / 2;
+      mesh.raycast = () => {};
+    }
+    group.add(frame, ghost, ring.mesh);
+    scene.add(group);
+    return { group, ghost, edge, ring };
+  }
+
+  function removeReservedSlot(id: number): void {
+    const slot = reservedSlots.get(id);
+    if (!slot) return;
+    reservedSlots.delete(id);
+    scene.remove(slot.group);
+    slot.edge.dispose();
+    slot.ghost.material.dispose();
+    disposeJobOverlay(slot.ring);
+  }
+
+  /** A faint copy of the card, with the time until it gets there. */
+  function syncReservedSlots(): void {
+    for (const id of [...reservedSlots.keys()]) {
+      if (!plannedMoves.has(id)) removeReservedSlot(id);
+    }
+    for (const [id, spot] of plannedMoves) {
+      const card = cardById(id);
+      const entry = card ? catalogEntry(card) : undefined;
+      if (!card || !entry) continue;
+      const slot = reservedSlots.get(id) ?? createReservedSlot(card);
+      reservedSlots.set(id, slot);
+      slot.group.position.set(spot.x, 0, spot.z);
+      if (slot.ghost.material.map !== card.frontMat.map) {
+        slot.ghost.material.map = card.frontMat.map;
+        slot.ghost.material.needsUpdate = true;
+      }
+      const trip =
+        awayTrips.get(id) ?? production.trips().find((entry) => entry.locationInstanceId === id);
+      const art = entry.kind === "location" ? locationLayout(entry.location).art : characterOverlayArt(card);
+      slot.ring.mesh.visible = Boolean(trip && art);
+      if (!trip || !art) continue;
+      layoutJobOverlay(slot.ring, slot.ghost, art, cardWidth, cardHeight);
+      paintJobOverlay(slot.ring, trip.progress, trip.remainingMs, "away");
+    }
+    if (reservedTipId !== null && !plannedMoves.has(reservedTipId)) syncBoardCardTooltip();
+  }
+
+  const AWAY_SHADE = new THREE.Color(0.36, 0.42, 0.5);
+
+  function shadeAwayCards(): void {
+    for (const card of cards) {
+      if (!isAway(card) || isHeld(card)) continue;
+      card.frontMat.color.lerp(AWAY_SHADE, 0.55);
+      card.backMat.color.lerp(AWAY_SHADE, 0.55);
+    }
+  }
+
+  function plannedMoveLines(): Intent[] {
+    return [...plannedMoves].flatMap(([id, to]): Intent[] => {
+      const card = cardById(id);
+      if (!card || isHeld(card) || isSnapping(card)) return [];
+      // Up to the edge of the reserved space, so the timer on it stays readable.
+      const dx = to.x - card.stackX;
+      const dz = to.z - card.stackZ;
+      const inside = Math.min(
+        cardWidth / 2 / Math.max(Math.abs(dx), 0.001),
+        cardHeight / 2 / Math.max(Math.abs(dz), 0.001),
+      );
+      if (inside >= 0.5) return [];
+      const end = 1 - inside;
+      return [{ id, goal: "move", fromX: card.stackX, fromZ: card.stackZ, toX: card.stackX + dx * end, toZ: card.stackZ + dz * end }];
+    });
+  }
+
   function pieceKind(card: TableCard): BoardPiece["kind"] {
     const entry = catalogEntry(card);
     if (!entry) return "other";
     if (entry.kind === "location") return "location";
-    if (entry.kind === "character") return "character";
+    if (entry.kind === "character") {
+      // Enemies, and people in a fight, take up a seat without working it.
+      return isEnemy(card) || combat.engaged(card.instanceId) ? "other" : "character";
+    }
     if (entry.kind === "item") return "item";
     return "other";
   }
@@ -5235,16 +5750,18 @@ export function startBoard(
   function productionPieces(): BoardPiece[] {
     return cards.map((card) => {
       const entry = catalogEntry(card);
+      // A lifted card that is out on a trip still counts where it was: the lift only plans a move.
+      const origin = onTrip(card) ? originForCard(card) : undefined;
       return {
         instanceId: card.instanceId,
         kind: pieceKind(card),
         catalogId: card.catalogId,
         location: entry?.kind === "location" ? entry.location : null,
-        x: card.stackX,
-        z: card.stackZ,
+        x: origin?.stackX ?? card.stackX,
+        z: origin?.stackZ ?? card.stackZ,
         stackId: card.stackId,
         stackIndex: card.stackIndex,
-        held: isHeld(card) || feedingCardIds.has(card.instanceId),
+        held: !onTrip(card) && (isHeld(card) || feedingCardIds.has(card.instanceId)),
       };
     });
   }
@@ -5308,7 +5825,7 @@ export function startBoard(
     const person = skillId ? characterOnBoard(instanceId) : null;
     const skill =
       person && skillId ? skillSpeedFactor(person.character, skillId) : 1;
-    return hungerSpeed(instanceId) * skill;
+    return hungerSpeed(instanceId) * woundFactor(instanceId) * skill;
   }
 
   const GROWTH_FLUSH_MS = 250;
@@ -5356,7 +5873,7 @@ export function startBoard(
         card.stackZ + dz * GRID_CELL_Z,
       ).at(-1);
       const entry = top ? catalogEntry(top) : undefined;
-      if (!top || entry?.kind !== "character") continue;
+      if (!top || entry?.kind !== "character" || pieceKind(top) !== "character") continue;
       const score = skillScore(entry.character, "leadership");
       if (score > bestScore) {
         best = top;
@@ -5391,7 +5908,8 @@ export function startBoard(
       characterVitals.set(card.instanceId, {
         ...vitals,
         maxHealth: vitals.maxHealth + healthGain,
-        health: vitals.health + healthGain,
+        // Learning something does not get anyone back on their feet.
+        health: vitals.health > 0 ? vitals.health + healthGain : 0,
       });
     }
 
@@ -5465,6 +5983,12 @@ export function startBoard(
       if (card) removeBoardCard(card);
     },
     workerReady: productionWorkerReady,
+    reserved: (x, z) => reservedFor(x, z, null) !== null,
+    canSetOff: (instanceId) => !combatOn || !combat.threatened(instanceId),
+    locationReachable: (instanceId) => {
+      const card = cards.find((entry) => entry.instanceId === instanceId);
+      return !card || locationReachable(card);
+    },
     workerSpeed: (instanceId, location) =>
       personWorkSpeed(instanceId, locationWorkSkill(location.id)),
     onWork: (instanceId, location, dtMs) =>
@@ -5514,6 +6038,11 @@ export function startBoard(
     },
     spawnLocation: (locationId, level, nearX, nearZ) =>
       spawnFinishedLocation(locationId, level, nearX, nearZ),
+    clearLand: (nearX, nearZ) => {
+      if (!terrain) return false;
+      terrain.growLand(nearX, nearZ);
+      return true;
+    },
     raiseStackCap: (amount) => {
       stackCap = Math.min(STACK_CAP_MAX, stackCap + Math.max(0, amount));
       debugHud.setStackCap(stackCap);
@@ -5667,8 +6196,10 @@ export function startBoard(
       const index = ammo.indexOf(card);
       if (index >= 0) ammo.splice(index, 1);
     }
-    if (cards.includes(card)) removeBoardCard(card);
-    else {
+    if (cards.includes(card)) {
+      crumbleCard(card, "item");
+      removeBoardCard(card);
+    } else {
       disposeJobOverlay(card.jobOverlay);
     }
     if (character) {
@@ -5747,6 +6278,13 @@ export function startBoard(
 
   function tickReloads(dtMs: number): void {
     for (const character of [...boardCharacters()]) {
+      // No hands free with an enemy beside them.
+      if (
+        combat.isDown(character.instanceId) ||
+        (combatOn && combat.locked(character.instanceId))
+      ) {
+        continue;
+      }
       const vitals = vitalsFor(character);
       let job = characterReloads.get(character.instanceId) ?? createCharacterReload();
       if (job.remainingMs > 0) {
@@ -5762,7 +6300,13 @@ export function startBoard(
         }
         continue;
       }
-      if (vitals.eatRemainingMs <= 0) {
+      // In a fight the gun is emptied first. Topping up after every shot would
+      // leave the reload running all through it.
+      const fightingOn =
+        combatOn &&
+        combat.engaged(character.instanceId) &&
+        (kitItemFromCard(kitRangedCardFor(character))?.loaded ?? 0) > 0;
+      if (vitals.eatRemainingMs <= 0 && !fightingOn) {
         startReload(character);
       }
     }
@@ -5790,7 +6334,10 @@ export function startBoard(
       if (index >= 0) rations.splice(index, 1);
     }
     foodFaceLabel.delete(card.instanceId);
-    if (cards.includes(card)) removeBoardCard(card);
+    if (cards.includes(card)) {
+      crumbleCard(card, "food");
+      removeBoardCard(card);
+    }
     else {
       disposeJobOverlay(card.jobOverlay);
     }
@@ -5803,6 +6350,12 @@ export function startBoard(
   }
 
   function killCharacter(character: TableCard): void {
+    if (isEnemy(character)) {
+      defeatEnemy(character);
+      return;
+    }
+    combat.forget(character.instanceId);
+    restBank.delete(character.instanceId);
     if (isCharacterOpen() && openCharacterIdValue() === character.instanceId) {
       closeCharacterKit();
     }
@@ -5826,7 +6379,990 @@ export function startBoard(
     pendingWork.delete(character.instanceId);
     growthBackKey.delete(character.instanceId);
     kitLoadouts.delete(character.instanceId);
+    crumbleCard(character, "person");
+    const entry = catalogEntry(character);
+    if (entry?.kind === "character") raidPanel.say(`${entry.character.name} is dead`);
     removeBoardCard(character);
+  }
+
+  // ---- Combat: the board's side of combat.ts ----
+
+  const enemyRoles = new Map<number, EnemyRole>();
+  const stolenBy = new Map<number, TableCard>();
+  const restBank = new Map<number, number>();
+  const posedCards = new Set<TableCard>();
+  let combatOn = false;
+
+  function isEnemy(card: TableCard): boolean {
+    const entry = catalogEntry(card);
+    return entry?.kind === "character" && entry.character.side === "enemy";
+  }
+
+  const columnOf = (x: number) => Math.round(x / GRID_CELL_X);
+  const rowOf = (z: number) => Math.round(z / GRID_CELL_Z);
+
+  function cardById(instanceId: number): TableCard | undefined {
+    return cards.find((card) => card.instanceId === instanceId);
+  }
+
+  function weaponFrom(item: ItemCard): Weapon {
+    const power = rawLevelBaseline(item.level, item.modifier ?? 0);
+    const time = item.time ?? BASE_WEAPON_TIME;
+    return {
+      name: item.name,
+      power,
+      hit: (power * time) / BASE_WEAPON_TIME,
+      timeMs: time * 1000,
+      reach: item.reach ?? 1,
+    };
+  }
+
+  function fighterFor(card: TableCard): Fighter | null {
+    const entry = catalogEntry(card);
+    if (entry?.kind !== "character") return null;
+    const vitals = vitalsFor(card);
+    const kit = kitItemsFor(card);
+    const melee = kit.find((item) => item && isMeleeWeapon(item));
+    const gun = kit.find((item) => item && isRangedWeapon(item));
+    const loaded = gun?.loaded ?? 0;
+    const usable =
+      gun && (loaded > 0 || matchingAmmoReserve(gun, reloadAmmoPacksFor(card, gun)) > 0);
+    return {
+      id: card.instanceId,
+      side: isEnemy(card) ? "enemy" : "friend",
+      cx: columnOf(card.stackX),
+      cz: rowOf(card.stackZ),
+      health: vitals.health,
+      maxHealth: vitals.maxHealth,
+      armor: kit.reduce((sum, item) => sum + (item ? itemArmorValue(item) : 0), 0),
+      meleeScore: skillScore(entry.character, "melee"),
+      shootScore: skillScore(entry.character, "shooting"),
+      moveScore: skillScore(entry.character, "movement"),
+      melee: melee ? weaponFrom(melee) : FISTS,
+      gun: usable ? weaponFrom(gun) : null,
+      loaded,
+      speed: workSpeedFactor(vitals.hunger),
+      held: isHeld(card) || isSnapping(card),
+      role: enemyRoles.get(card.instanceId),
+      medicine: skillSpeedFactor(entry.character, "medicine"),
+    };
+  }
+
+  const allFighters = (): Fighter[] =>
+    boardCharacters()
+      .filter((card) => !isAway(card))
+      .map(fighterFor)
+      .filter((fighter): fighter is Fighter => fighter !== null);
+
+  function popOver(
+    card: TableCard,
+    text: string,
+    tone: Parameters<CombatFx["pop"]>[3],
+  ): void {
+    const box = cardScreenAabb(card);
+    combatFx.pop((box.minX + box.maxX) / 2, box.minY + (box.maxY - box.minY) * 0.3, text, tone);
+  }
+
+  function crumbleCard(card: TableCard, kind: CrumbleKind): void {
+    const face = visibleFaceCanvas(card);
+    if (!face || !card.group.visible) return;
+    const at = card.group.position;
+    crumbleFx.crumble({
+      face,
+      x: at.x,
+      y: at.y,
+      z: at.z,
+      kind,
+      light: terrain?.group.visible ? terrain.cardLight() : 1,
+      now: performance.now(),
+    });
+  }
+
+  const combat: CombatSim = createCombatSim({
+    fighters: allFighters,
+    cell: (cx, cz) => {
+      const x = cx * GRID_CELL_X;
+      const z = cz * GRID_CELL_Z;
+      if (!cellAllowsDrop(x, z)) return "out";
+      const stackId = stackIdOnCell(x, z, null);
+      if (stackId === null) return "free";
+      const bottom = cardsInStack(stackId)[0];
+      const kind = bottom ? catalogEntry(bottom)?.kind : undefined;
+      if (kind === "character") return "person";
+      return kind === "location" ? "building" : "goods";
+    },
+    goods: () => {
+      const tops = new Map<number, TableCard>();
+      for (const card of cards) {
+        if (catalogEntry(card)?.kind !== "item") continue;
+        if (isHeld(card) || feedingCardIds.has(card.instanceId)) continue;
+        const top = tops.get(card.stackId);
+        if (!top || card.stackIndex > top.stackIndex) tops.set(card.stackId, card);
+      }
+      return [...tops.values()].map((card) => ({
+        id: card.instanceId,
+        cx: columnOf(card.stackX),
+        cz: rowOf(card.stackZ),
+      }));
+    },
+    awaited: () =>
+      boardCharacters()
+        .filter((card) => isAway(card) && !isEnemy(card))
+        .map((card) => ({ cx: columnOf(card.stackX), cz: rowOf(card.stackZ) })),
+    move: (id, cx, cz) => {
+      const card = cardById(id);
+      if (!card) return;
+      const { x, z } = card.group.position;
+      card.stackX = cx * GRID_CELL_X;
+      card.stackZ = cz * GRID_CELL_Z;
+      layoutStack(card.stackId, true);
+      combatFx.slide(id, x, z, performance.now());
+    },
+    spendShot: (id) => {
+      const card = cardById(id);
+      const gunCard = card ? kitRangedCardFor(card) : null;
+      const gun = kitItemFromCard(gunCard);
+      if (!card || !gunCard || !gun) return;
+      setItemOnCard(gunCard, { ...gun, loaded: Math.max(0, (gun.loaded ?? 0) - 1) });
+      cancelReload(card);
+      paintItemCard(gunCard);
+      paintCharacterFront(card);
+    },
+    hurt: (id, damage) => {
+      const card = cardById(id);
+      if (!card) return 0;
+      const vitals = vitalsFor(card);
+      const health = Math.max(0, vitals.health - damage);
+      characterVitals.set(id, { ...vitals, health });
+      paintCharacterFront(card);
+      if (!isEnemy(card)) {
+        // Taking a beating teaches Health: two minutes of work for a full pool.
+        noteWork(id, "health", (damage / vitals.maxHealth) * 120_000);
+      }
+      return health;
+    },
+    die: (id) => {
+      const card = cardById(id);
+      if (card) killCharacter(card);
+    },
+    steal: (thiefId, goodsId) => {
+      const thief = cardById(thiefId);
+      const goods = cardById(goodsId);
+      if (!thief || !goods) return;
+      const entry = catalogEntry(goods);
+      popOver(thief, "Stolen!", "hurt");
+      if (entry) raidPanel.say(`A thief took ${entry.name}. Stop them before they leave!`);
+      stashCardFromBoard(goods);
+      stolenBy.set(thiefId, goods);
+    },
+    escape: (id) => {
+      const card = cardById(id);
+      if (!card) return;
+      const face = visibleFaceCanvas(card);
+      const away = outwardFrom(columnOf(card.stackX), rowOf(card.stackZ));
+      if (face) {
+        crumbleFx.leave({
+          face,
+          x: card.group.position.x,
+          y: card.group.position.y,
+          z: card.group.position.z,
+          dx: away[0] * GRID_CELL_X,
+          dz: away[1] * GRID_CELL_Z,
+          now: performance.now(),
+        });
+      }
+      const loot = stolenBy.get(id);
+      if (loot) {
+        stolenBy.delete(id);
+        const entry = catalogEntry(loot);
+        if (entry) raidPanel.say(`The thief got away with ${entry.name}`);
+        disposeTableCard(loot);
+      }
+      removeEnemy(card);
+    },
+    rescued: (id, rescuerId) => {
+      const card = cardById(id);
+      const rescuer = cardById(rescuerId);
+      if (!card) return;
+      const medkit = [card, rescuer].some(
+        (person) => person && (kitSlotsFor(person)[kitSlotIndex("medkit")] ?? []).length > 0,
+      );
+      const vitals = vitalsFor(card);
+      const health = Math.ceil(
+        vitals.maxHealth * (medkit ? COMBAT.rescueHealthMedkit : COMBAT.rescueHealth),
+      );
+      characterVitals.set(id, { ...vitals, health });
+      noteWork(rescuerId, "medicine", COMBAT.rescueMs);
+      paintCharacterFront(card);
+      popOver(card, `+${health}`, "heal");
+    },
+    onSwing: (strike, impactMs) => {
+      const attacker = cardById(strike.attackerId);
+      const target = cardById(strike.targetId);
+      if (!attacker || !target) return;
+      const now = performance.now();
+      const ms = impactMs / simClock.speed();
+      const dx = target.stackX - attacker.stackX;
+      const dz = target.stackZ - attacker.stackZ;
+      if (!isEnemy(attacker)) {
+        noteWork(
+          attacker.instanceId,
+          strike.kind === "melee" ? "melee" : "shooting",
+          strike.weapon.timeMs,
+        );
+      }
+      if (strike.kind === "melee") {
+        const weight = Math.min(1, strike.weapon.timeMs / 8000);
+        combatFx.lunge(attacker.instanceId, dx, dz, ms, weight, now);
+        return;
+      }
+      const length = Math.hypot(dx, dz) || 1;
+      combatFx.recoil(attacker.instanceId, dx / length, dz / length, now);
+      const y = CARD_REST_Y + 0.12;
+      combatFx.shot(
+        new THREE.Vector3(
+          attacker.stackX + (dx / length) * 0.8,
+          y,
+          attacker.stackZ + (dz / length) * 0.8,
+        ),
+        new THREE.Vector3(target.stackX, y, target.stackZ),
+        ms,
+        now,
+      );
+    },
+    onStrike: (result) => {
+      const attacker = cardById(result.attackerId);
+      const target = cardById(result.targetId);
+      if (!attacker || !target) return;
+      if (!result.hit) {
+        popOver(target, result.cover ? "Miss (cover)" : "Miss", "miss");
+        return;
+      }
+      const now = performance.now();
+      const dx = target.stackX - attacker.stackX;
+      const dz = target.stackZ - attacker.stackZ;
+      const length = Math.hypot(dx, dz) || 1;
+      const heavy = Math.min(1, result.weapon.timeMs / 8000) + (result.crit ? 0.5 : 0);
+      combatFx.jolt(target.instanceId, dx / length, dz / length, 0.16 + heavy * 0.24, now);
+      combatFx.spark(
+        new THREE.Vector3(
+          target.stackX - (dx / length) * 0.5,
+          CARD_REST_Y + 0.15,
+          target.stackZ - (dz / length) * 0.6,
+        ),
+        result.crit ? 0xffb040 : 0xffe0b0,
+        0.8 + heavy * 0.8,
+        now,
+      );
+      popOver(
+        target,
+        `−${result.damage}${result.crit ? "!" : ""}`,
+        isEnemy(target) ? (result.crit ? "crit" : "dealt") : "hurt",
+      );
+    },
+    onDown: (id) => {
+      const card = cardById(id);
+      const entry = card ? catalogEntry(card) : undefined;
+      if (!card || entry?.kind !== "character") return;
+      cancelReload(card);
+      raidPanel.say(`${entry.character.name} is down. Put someone beside them within a minute!`);
+    },
+  });
+
+  function tickCombat(dtMs: number): void {
+    const enemies = cards.some(isEnemy);
+    if (!enemies && combatOn) {
+      raidPanel.say("The raid is over", "calm");
+    }
+    combatOn = enemies;
+    if (!enemies && !cards.some((card) => combat.engaged(card.instanceId))) return;
+    combat.tick(dtMs);
+  }
+
+  /** Rest: people who are not in a fight slowly get their health back. */
+  function tickRest(dtMs: number): void {
+    for (const card of boardCharacters()) {
+      const id = card.instanceId;
+      const vitals = vitalsFor(card);
+      if (isEnemy(card) || vitals.health >= vitals.maxHealth) continue;
+      if (combat.engaged(id) || vitals.hunger >= HUNGER_MAX) continue;
+      const bank =
+        (restBank.get(id) ?? 0) +
+        (vitals.maxHealth * COMBAT.restPerHour * dtMs) / COLONY_HOUR_MS;
+      const whole = Math.floor(bank);
+      restBank.set(id, bank - whole);
+      if (whole <= 0) continue;
+      characterVitals.set(id, {
+        ...vitals,
+        health: Math.min(vitals.maxHealth, vitals.health + whole),
+      });
+    }
+  }
+
+  function woundFactor(instanceId: number): number {
+    const vitals = characterVitals.get(instanceId);
+    return vitals && vitals.health <= vitals.maxHealth * COMBAT.woundedAt
+      ? COMBAT.woundedWork
+      : 1;
+  }
+
+  const FLASH_RED = new THREE.Color(1, 0.16, 0.1);
+  const DOWN_SHADE = new THREE.Color(0.34, 0.3, 0.32);
+  const POSE_QUAT = new THREE.Quaternion();
+
+  /** Runs after every other mover, so a fight never changes where a card belongs. */
+  function applyCombatPoses(now: number): void {
+    for (const card of cards) {
+      if (catalogEntry(card)?.kind !== "character") continue;
+      const id = card.instanceId;
+      const pose = combatFx.poseOf(id, card.stackX, card.stackZ, now);
+      const down = combat.isDown(id);
+      const moved = posedCards.has(card);
+      if ((!pose && !down && !moved) || isHeld(card) || isSnapping(card)) continue;
+      if (pose?.flash) {
+        card.frontMat.color.lerp(FLASH_RED, pose.flash * 0.7);
+        card.backMat.color.lerp(FLASH_RED, pose.flash * 0.7);
+      }
+      if (down) card.frontMat.color.lerp(DOWN_SHADE, 0.3);
+      card.group.position.x = card.stackX + (pose?.x ?? 0);
+      card.group.position.z = card.stackZ + (pose?.z ?? 0);
+      if (!card.flipActive) {
+        if (pose) card.group.position.y = card.restY + pose.y;
+        applyCardRestPose(card);
+        const yaw = (pose?.yaw ?? 0) + (down ? 0.2 : 0);
+        card.group.quaternion.premultiply(POSE_QUAT.setFromAxisAngle(CARD_AXIS_Y, yaw));
+      }
+      if (pose || down) {
+        if (!moved) setCardRenderOrder(card, 40);
+        posedCards.add(card);
+      } else {
+        posedCards.delete(card);
+        setCardRenderOrder(card, 10 + card.stackIndex);
+      }
+    }
+  }
+
+  function enemyIntents(): Intent[] {
+    return cards.filter(isEnemy).flatMap((card): Intent[] => {
+      const aim = combat.goalOf(card.instanceId);
+      if (!aim?.cell || aim.goal === "wait") return [];
+      const at = { cx: columnOf(card.stackX), cz: rowOf(card.stackZ) };
+      if (steps(at, aim.cell) < 2) return [];
+      return [
+        {
+          id: card.instanceId,
+          goal: aim.goal,
+          fromX: card.group.position.x,
+          fromZ: card.group.position.z,
+          toX: aim.cell.cx * GRID_CELL_X,
+          toZ: aim.cell.cz * GRID_CELL_Z,
+        },
+      ];
+    });
+  }
+
+  // ---- Combat: what the player can do with a held person ----
+
+  function heldPerson(slice: TableCard[]): TableCard | null {
+    const lead = slice[0];
+    if (slice.length !== 1 || !lead) return null;
+    return catalogEntry(lead)?.kind === "character" && !isEnemy(lead) ? lead : null;
+  }
+
+  function enemyUnderHeld(slice: TableCard[]): TableCard | null {
+    const lead = heldPerson(slice);
+    if (!lead) return null;
+    const hit = hitCard(true, slice);
+    if (hit && isEnemy(hit)) return hit;
+    const cell = gridCellAt(lead.group.position.x, lead.group.position.z);
+    return (
+      cards.find(
+        (card) => isEnemy(card) && sameCell(card.stackX, card.stackZ, cell.x, cell.z),
+      ) ?? null
+    );
+  }
+
+  /** Forecast while a person is held over an enemy, or a warning before pulling out. */
+  function showAttackPreview(slice: TableCard[]): boolean {
+    const person = heldPerson(slice);
+    if (!person || !combatOn) return false;
+    const enemy = enemyUnderHeld(slice);
+    if (!enemy) {
+      if (combat.locked(person.instanceId)) {
+        levelBlockTipOpen = true;
+        showCardTooltipAt(
+          lastClientX,
+          lastClientY,
+          "Pull out",
+          `Takes ${COMBAT.pullOutMs / 1000} seconds and gives the enemy a free strike.`,
+        );
+      }
+      return false;
+    }
+    const me = fighterFor(person);
+    const them = fighterFor(enemy);
+    if (!me || !them) return false;
+    const view = forecast(me, them);
+    snapJoinByStack.clear();
+    showCellMark(0, enemy.stackX, enemy.stackZ, DROP_STACK_BLOCKED);
+    for (let i = 1; i < cellMarks.length; i++) cellMarks[i]!.mesh.visible = false;
+    levelBlockTipOpen = true;
+    const lines = [
+      `Up close, one against one:`,
+      `You need about ${Math.round(view.winSeconds)} s. They need about ${Math.round(view.loseSeconds)} s.`,
+    ];
+    if (me.gun) lines.push(`${me.gun.name} reaches ${me.gun.reach} fields.`);
+    showCardTooltipAt(lastClientX, lastClientY, `Attack: ${view.word}`, lines.join("\n"));
+    return true;
+  }
+
+  /** Lights the cells a shooter could hit from here. Returns the next free mark. */
+  function showReach(
+    person: TableCard,
+    cell: { x: number; z: number },
+    firstMark: number,
+  ): number {
+    const fighter = fighterFor(person);
+    const gun = kitItemsFor(person).find((item) => item && isRangedWeapon(item));
+    if (!fighter || !gun) return firstMark;
+    combat.sync();
+    const from = { ...fighter, cx: columnOf(cell.x), cz: rowOf(cell.z) };
+    const reach = gun.reach ?? 1;
+    const color = isEnemy(person) ? 0xff5a48 : 0xff9a5c;
+    let used = firstMark;
+    for (let dz = -reach; dz <= reach; dz += 1) {
+      for (let dx = -reach; dx <= reach; dx += 1) {
+        const to = { cx: from.cx + dx, cz: from.cz + dz };
+        if (!inGunCircle(from, to, reach)) continue;
+        const x = to.cx * GRID_CELL_X;
+        const z = to.cz * GRID_CELL_Z;
+        if (!cellAllowsDrop(x, z)) continue;
+        const { clear, cover } = combat.canShoot(from, to);
+        if (!clear) continue;
+        showCellMark(used, x, z, color, cover ? 0.12 : 0.3);
+        used += 1;
+      }
+    }
+    return used;
+  }
+
+  /** Where this person should stand to fight that enemy: in reach for guns, else beside. */
+  function attackSpot(fighter: Fighter, enemy: Fighter): { x: number; z: number } | null {
+    const origin = { cx: fighter.cx, cz: fighter.cz };
+    const open = (cx: number, cz: number) => {
+      const x = cx * GRID_CELL_X;
+      const z = cz * GRID_CELL_Z;
+      return (
+        cellAllowsDrop(x, z) &&
+        !reservedFor(x, z, null) &&
+        (stackIdOnCell(x, z, null) === null || (cx === origin.cx && cz === origin.cz))
+      );
+    };
+    const spots: { cx: number; cz: number }[] = [];
+    const others = allFighters().filter((other) => other.side === "enemy" && other.health > 0);
+    combat.sync();
+    if (fighter.gun) {
+      const { reach } = fighter.gun;
+      for (let dz = -reach; dz <= reach; dz += 1) {
+        for (let dx = -reach; dx <= reach; dx += 1) {
+          const at = { cx: enemy.cx + dx, cz: enemy.cz + dz };
+          if (!inGunCircle(at, enemy, reach) || !open(at.cx, at.cz)) continue;
+          // Right beside another enemy the gun would be useless.
+          if (others.some((other) => steps(at, other) === 1)) continue;
+          if (combat.canShoot({ ...fighter, ...at }, enemy).clear) spots.push(at);
+        }
+      }
+    }
+    if (spots.length === 0) {
+      for (const [dx, dz] of AROUND) {
+        if (open(enemy.cx + dx, enemy.cz + dz)) {
+          spots.push({ cx: enemy.cx + dx, cz: enemy.cz + dz });
+        }
+      }
+    }
+    spots.sort((a, b) => steps(a, origin) - steps(b, origin));
+    const best = spots[0];
+    return best ? { x: best.cx * GRID_CELL_X, z: best.cz * GRID_CELL_Z } : null;
+  }
+
+  /** Attack orders and pulling out. False means: an ordinary move. */
+  function tryCombatDrop(slice: TableCard[]): boolean {
+    const person = heldPerson(slice);
+    if (!person) return false;
+    const fighter = fighterFor(person);
+    const origin = heldItemOrigin(person);
+    if (!fighter) return false;
+    fighter.cx = columnOf(origin.x);
+    fighter.cz = rowOf(origin.z);
+    const enemyCard = enemyUnderHeld(slice);
+    const enemy = enemyCard ? fighterFor(enemyCard) : null;
+    const locked = combat.locked(person.instanceId);
+    if (!enemy && !locked) return false;
+
+    hideLevelBlockTip();
+    kitDragFrom = null;
+    hideHeldCardOverlay();
+    const cell = gridCellAt(person.group.position.x, person.group.position.z);
+    const spot = enemy ? attackSpot(fighter, enemy) : null;
+    const stays =
+      enemy !== null &&
+      (steps(fighter, enemy) === 1 ||
+        spot === null ||
+        (columnOf(spot.x) === fighter.cx && rowOf(spot.z) === fighter.cz));
+
+    if (locked || stays) {
+      startSnapBack(slice);
+      if (locked && !stays) {
+        const goal =
+          spot ??
+          (sameCell(cell.x, cell.z, origin.x, origin.z) || !cellAllowsDrop(cell.x, cell.z)
+            ? null
+            : nearestEmptyCell(cell, person.stackId));
+        if (goal) combat.pullOut(person.instanceId, columnOf(goal.x), rowOf(goal.z));
+      }
+    } else if (spot) {
+      person.group.position.x = spot.x;
+      person.group.position.z = spot.z;
+      placeSliceAsOwnStack(slice);
+      hidePickupMarker();
+    }
+    if (enemy) combat.order(person.instanceId, enemy.id);
+    return true;
+  }
+
+  // ---- Combat: choosing a target ----
+
+  /** Who each of our people could hit right now. Read a few times a second. */
+  let targetsByPerson = new Map<number, Targets>();
+  let targetsReadAt = -Infinity;
+  const TARGETS_EVERY_MS = 150;
+  /** The player pressed an attack icon and has not chosen an enemy yet. */
+  let aiming: number | null = null;
+  /** The stat icon under the pointer. */
+  let statHover: { card: TableCard; key: CharacterFaceStatKey } | null = null;
+  let reachMarks = 0;
+
+  function attackButtonFor(card: TableCard): FaceAttackButton | null {
+    const targets = targetsByPerson.get(card.instanceId);
+    if (!targets) return null;
+    const hover = statHover?.card === card && statHover.key === targets.kind;
+    return { kind: targets.kind, lit: hover || aiming === card.instanceId };
+  }
+
+  const shownButtons = new Map<number, string>();
+
+  function syncAttackButtons(): void {
+    for (const card of cards) {
+      const id = card.instanceId;
+      const button = attackButtonFor(card);
+      const key = button ? `${button.kind}:${button.lit}` : "";
+      if ((shownButtons.get(id) ?? "") === key) continue;
+      if (key) shownButtons.set(id, key);
+      else shownButtons.delete(id);
+      paintCharacterFront(card);
+    }
+  }
+
+  function statAtPointer(): { card: TableCard; key: CharacterFaceStatKey } | null {
+    const face = hitFrontFace();
+    const entry = face ? catalogEntry(face.card) : undefined;
+    if (!face || entry?.kind !== "character") return null;
+    const key = characterStatAtUv(entry.character, face.u, face.v, {
+      kit: kitItemsFor(face.card),
+      ammoPacks: kitAmmoPacksFor(face.card),
+      vitals: faceVitalsFor(face.card),
+    });
+    return key ? { card: face.card, key } : null;
+  }
+
+  /** The person whose attack button is under the pointer. */
+  function attackButtonAtPointer(): TableCard | null {
+    if (targetsByPerson.size === 0) return null;
+    const stat = statAtPointer();
+    return stat && targetsByPerson.get(stat.card.instanceId)?.kind === stat.key
+      ? stat.card
+      : null;
+  }
+
+  function stopAiming(): void {
+    aiming = null;
+  }
+
+  /** Enemies to light up: who the aiming or hovered person could hit. */
+  function litTargets(): { ids: number[]; chosen: number | null } {
+    const id =
+      aiming ??
+      (statHover && targetsByPerson.get(statHover.card.instanceId)?.kind === statHover.key
+        ? statHover.card.instanceId
+        : null);
+    if (id === null) return { ids: [], chosen: null };
+    return { ids: targetsByPerson.get(id)?.ids ?? [], chosen: combat.focusOf(id) };
+  }
+
+  /**
+   * A press on an enemy gives the order, for the person who is aiming or for
+   * everyone selected. True means the press is used up.
+   */
+  function tryAttackPress(enemy: TableCard): boolean {
+    const people =
+      aiming !== null
+        ? [aiming]
+        : selectedCards().flatMap((card) =>
+            catalogEntry(card)?.kind === "character" && !isEnemy(card) ? [card.instanceId] : [],
+          );
+    if (people.length === 0) return false;
+    const able = people.filter((id) => targetsByPerson.get(id)?.ids.includes(enemy.instanceId));
+    if (able.length === 0) {
+      popOver(enemy, "Out of reach", "miss");
+      return true;
+    }
+    for (const id of able) combat.order(id, enemy.instanceId);
+    popOver(enemy, able.length > 1 ? `Target of ${able.length}` : "Target", "crit");
+    stopAiming();
+    return true;
+  }
+
+  const reachRing = new THREE.Mesh(
+    new THREE.BufferGeometry(),
+    new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.85, depthWrite: false }),
+  );
+  reachRing.rotation.x = -Math.PI / 2;
+  reachRing.position.y = 0.014;
+  reachRing.renderOrder = 3;
+  reachRing.visible = false;
+  reachRing.raycast = () => {};
+  scene.add(reachRing);
+  let reachRingSize = 0;
+
+  /** The edge of the circle a gun covers, from where the person stands or is about to. */
+  function syncReachRing(hovered: TableCard | null): void {
+    const carried = dragging ? heldPerson(heldCards) : null;
+    const person = carried ?? hovered;
+    const gun = person && kitItemsFor(person).find((item) => item && isRangedWeapon(item));
+    const at = carried
+      ? gridCellAt(carried.group.position.x, carried.group.position.z)
+      : person && { x: person.stackX, z: person.stackZ };
+    reachRing.visible = Boolean(gun && at && cellAllowsDrop(at.x, at.z));
+    if (!person || !gun || !at) return;
+    const radius = gunRadius(gun.reach ?? 1) * GRID_CELL_X;
+    if (radius !== reachRingSize) {
+      reachRingSize = radius;
+      reachRing.geometry.dispose();
+      reachRing.geometry = new THREE.RingGeometry(radius - 0.05, radius + 0.05, 128);
+    }
+    reachRing.position.x = at.x;
+    reachRing.position.z = at.z;
+    reachRing.material.color.setHex(isEnemy(person) ? 0xff5a48 : 0xff9a5c);
+  }
+
+  /** The person whose reach is asked for: ranged icon hovered, or aiming a gun. */
+  function reachPerson(): TableCard | null {
+    if (statHover?.key === "ranged") return statHover.card;
+    const aimer = aiming === null ? undefined : cardById(aiming);
+    return aimer && targetsByPerson.get(aimer.instanceId)?.kind === "ranged" ? aimer : null;
+  }
+
+  /** Buttons, reach, and the enemies that can be chosen. Runs every frame. */
+  function syncTargeting(now: number): void {
+    const quiet =
+      openingDropActive || heldCards.length > 0 || snapBack !== null || kitMove !== null || panning;
+    if (now - targetsReadAt >= TARGETS_EVERY_MS) {
+      targetsReadAt = now;
+      targetsByPerson = new Map();
+      if (cards.some(isEnemy)) {
+        combat.sync();
+        for (const card of boardCharacters()) {
+          const targets = isEnemy(card) ? null : combat.targetsOf(card.instanceId);
+          if (targets) targetsByPerson.set(card.instanceId, targets);
+        }
+      }
+      if (aiming !== null && !targetsByPerson.has(aiming)) stopAiming();
+      const hovered = quiet || hoveredCard !== statHover?.card ? null : statHover;
+      if (statHover !== hovered) statHover = hovered;
+      if (!quiet) {
+        const shooter = reachPerson();
+        const used = shooter
+          ? showReach(shooter, { x: shooter.stackX, z: shooter.stackZ }, 0)
+          : 0;
+        for (let i = used; i < reachMarks; i += 1) cellMarks[i]!.mesh.visible = false;
+        reachMarks = used;
+      }
+    }
+    if (quiet && reachMarks > 0) {
+      // A dragged card shows its own marks.
+      if (!dragging) for (let i = 0; i < reachMarks; i += 1) cellMarks[i]!.mesh.visible = false;
+      reachMarks = 0;
+    }
+    syncReachRing(quiet ? null : reachPerson());
+    syncAttackButtons();
+    const { ids, chosen } = quiet ? { ids: [], chosen: null } : litTargets();
+    if (aiming !== null && hoveredCard && ids.includes(hoveredCard.instanceId)) {
+      renderer.domElement.style.cursor = "crosshair";
+    }
+    for (const id of ids) {
+      const card = cardById(id);
+      if (!card) continue;
+      const beat = 0.5 + Math.sin(now / 170) * 0.5;
+      const strength = id === chosen ? 0.75 : 0.2 + beat * 0.35;
+      card.frontMat.color.lerp(TARGET_RED, strength);
+      card.backMat.color.lerp(TARGET_RED, strength);
+    }
+  }
+
+  const TARGET_RED = new THREE.Color(1, 0.3, 0.16);
+
+  // ---- Combat: enemies coming and going ----
+
+  function disposeTableCard(card: TableCard): void {
+    disposeJobOverlay(card.jobOverlay);
+    for (const mat of [card.frontMat, card.backMat, card.contactShadeMat]) {
+      mat.map?.dispose();
+      mat.dispose();
+    }
+    card.aimRingMat.dispose();
+  }
+
+  /** Put an item at a level straight into a person's kit. Guns come loaded. */
+  function giveKit(character: TableCard, itemId: string, level: number): void {
+    const item = createTableCard({
+      frontLabel: "",
+      frontBg: "#2a2420",
+      frontFg: "#e8d4b0",
+      backLabel: "ITEM",
+      x: character.stackX,
+      z: character.stackZ,
+    });
+    const entry = bindCatalogCard(item, itemId);
+    const slotId = entry ? kitSlotIdForItem(item) : null;
+    stashCardFromBoard(item);
+    if (!entry || !slotId) {
+      console.error(`Cannot equip ${itemId}`);
+      disposeTableCard(item);
+      return;
+    }
+    const range = catalogLevelRange(entry);
+    const atLevel = withCatalogLevel(
+      entry,
+      THREE.MathUtils.clamp(level, range?.min ?? level, range?.max ?? level),
+    );
+    if (atLevel.kind === "item" && isRangedWeapon(atLevel.item)) {
+      atLevel.item = { ...atLevel.item, loaded: atLevel.item.capacity ?? 0 };
+    }
+    item.catalog = atLevel;
+    kitSlotsFor(character)[kitSlotIndex(slotId)] = [item];
+    void paintCatalogOntoCard(item);
+  }
+
+  function armEnemy(card: TableCard, role: EnemyRole = "hunter"): void {
+    const entry = catalogEntry(card);
+    if (entry?.kind !== "character") return;
+    const face = enemyFaceOf(entry.character);
+    if (!face) return;
+    enemyRoles.set(card.instanceId, role);
+    for (const itemId of enemyKit(face, entry.character.level)) {
+      giveKit(card, itemId, entry.character.level);
+    }
+  }
+
+  function removeEnemy(card: TableCard): void {
+    const id = card.instanceId;
+    for (const slot of kitSlotsFor(card)) for (const item of slot) disposeTableCard(item);
+    for (const map of [
+      kitLoadouts,
+      characterVitals,
+      characterReloads,
+      characterFaceKey,
+      enemyRoles,
+    ] as Map<number, unknown>[]) {
+      map.delete(id);
+    }
+    posedCards.delete(card);
+    combat.forget(id);
+    removeBoardCard(card);
+    disposeTableCard(card);
+  }
+
+  const DROP_CHANCE = 0.6;
+
+  function defeatEnemy(card: TableCard): void {
+    crumbleCard(card, "enemy");
+    const { stackX: x, stackZ: z, instanceId } = card;
+    const slots = kitSlotsFor(card).filter((slot) => slot.length > 0);
+    const stolen = stolenBy.get(instanceId);
+    stolenBy.delete(instanceId);
+    let loot: TableCard | undefined;
+    if (!stolen && slots.length > 0 && Math.random() < DROP_CHANCE) {
+      loot = slots[Math.floor(Math.random() * slots.length)]!.pop();
+    }
+    removeEnemy(card);
+    const drop = stolen ?? loot;
+    if (drop) placeCardOnMat(drop, x, z);
+  }
+
+  function clearEnemies(): void {
+    for (const card of cards.filter(isEnemy)) defeatEnemy(card);
+  }
+
+  /** The way off the land from an edge cell. */
+  function outwardFrom(cx: number, cz: number): readonly [number, number] {
+    return (
+      SIDES.find(
+        ([dx, dz]) => !cellAllowsDrop((cx + dx) * GRID_CELL_X, (cz + dz) * GRID_CELL_Z),
+      ) ?? [1, 0]
+    );
+  }
+
+  const campLevel = (): number => {
+    const levels = boardCharacters().flatMap((card) => {
+      const entry = catalogEntry(card);
+      return entry?.kind === "character" && !isEnemy(card) ? [entry.character.level] : [];
+    });
+    return levels.length > 0
+      ? Math.round(levels.reduce((sum, level) => sum + level, 0) / levels.length)
+      : 1;
+  };
+
+  function startRaid(plan: RaidPlan): void {
+    const people = boardCharacters().filter((card) => !isEnemy(card));
+    const edge: { cx: number; cz: number }[] = [];
+    const SCAN = 30;
+    for (let cz = -SCAN; cz <= SCAN; cz += 1) {
+      for (let cx = -SCAN; cx <= SCAN; cx += 1) {
+        const x = cx * GRID_CELL_X;
+        const z = cz * GRID_CELL_Z;
+        if (!cellAllowsDrop(x, z) || stackIdOnCell(x, z, null) !== null || reservedFor(x, z, null)) continue;
+        const border = SIDES.some(
+          ([dx, dz]) => !cellAllowsDrop(x + dx * GRID_CELL_X, z + dz * GRID_CELL_Z),
+        );
+        if (border) edge.push({ cx, cz });
+      }
+    }
+    if (edge.length === 0) {
+      raidPanel.say("No room for a raid: every edge space is taken", "calm");
+      return;
+    }
+    const gap = (cell: { cx: number; cz: number }) =>
+      Math.min(
+        99,
+        ...people.map((card) =>
+          steps(cell, { cx: columnOf(card.stackX), cz: rowOf(card.stackZ) }),
+        ),
+      );
+    const far = edge.filter((cell) => gap(cell) >= 4);
+    const pool = far.length > 0 ? far : edge;
+    const entryCell = pool[Math.floor(Math.random() * pool.length)]!;
+    const cells = [...edge].sort((a, b) => steps(a, entryCell) - steps(b, entryCell));
+    const level = campLevel();
+    const now = performance.now();
+    plan.members.forEach((member, index) => {
+      const cell = cells[index];
+      const entry = catalogCardById(`character.enemy.${member.faceId}`);
+      if (!cell || entry?.kind !== "character") return;
+      const x = cell.cx * GRID_CELL_X;
+      const z = cell.cz * GRID_CELL_Z;
+      const card = createTableCard({
+        frontLabel: entry.character.cardLabel,
+        frontBg: "#3a1a16",
+        frontFg: "#ffd9d2",
+        backLabel: entry.character.cardLabel,
+        x,
+        z,
+      });
+      const bound = bindCatalogCard(card, entry.id)!;
+      card.catalog = withCatalogLevel(
+        bound,
+        THREE.MathUtils.clamp(level + member.levelOffset, 1, 60),
+      );
+      armEnemy(card, member.role);
+      void paintCatalogOntoCard(card);
+      const [dx, dz] = outwardFrom(cell.cx, cell.cz);
+      combatFx.slide(
+        card.instanceId,
+        x + dx * GRID_CELL_X * 1.3,
+        z + dz * GRID_CELL_Z * 1.3,
+        now,
+        1100,
+      );
+    });
+    const [dx, dz] = outwardFrom(entryCell.cx, entryCell.cz);
+    const side = dx > 0 ? "right" : dx < 0 ? "left" : dz > 0 ? "near side" : "far side";
+    raidPanel.say(`Raid from the ${side}: ${plan.label}`);
+  }
+
+  /** Trial only: three people with gear, and something worth stealing. */
+  function armCamp(): void {
+    const people = () => boardCharacters().filter((card) => !isEnemy(card));
+    for (const id of ["character.jonah", "character.rhee"]) {
+      if (people().length >= 3) break;
+      if (people().some((card) => card.catalogId === id)) continue;
+      spawnCatalogCard(id);
+    }
+    people().forEach((card, index) => {
+      const entry = catalogEntry(card);
+      if (entry?.kind !== "character") return;
+      const gear =
+        index === 1
+          ? ["item.weapon.broadsword", "item.weapon.reaper-x9", "item.ammo.556", "item.helmet.field-helmet"]
+          : ["item.weapon.hand-axe", "item.helmet.field-helmet"];
+      const slots = kitSlotsFor(card);
+      const taken = new Set(
+        CHARACTER_KIT_SLOTS.filter((_, slot) => slots[slot]!.length > 0).map((slot) => slot.id),
+      );
+      for (const itemId of gear) {
+        const item = catalogCardById(itemId);
+        const slot = item?.kind === "item" ? item.item.slotLabel.split("·")[0]!.trim().toLowerCase() : "";
+        if (!taken.has(slot as CharacterKitSlotId)) giveKit(card, itemId, entry.character.level);
+      }
+      paintCharacterFront(card);
+    });
+    refreshCharacterOpen();
+    if (!cards.some((card) => catalogEntry(card)?.kind === "item")) {
+      spawnCatalogCard("item.bulk.food");
+      spawnCatalogCard("item.bulk.wood");
+    }
+  }
+
+  function rotFood(): void {
+    const food = cards.filter((card) => {
+      const item = kitItemFromCard(card);
+      return item && isEdibleItem(item) && !reservedMealFood.has(card.instanceId);
+    });
+    if (food.length === 0) {
+      raidPanel.say("No food on the mat. Spawn some first", "calm");
+      return;
+    }
+    for (const card of food) destroyFoodCard(card);
+  }
+
+  if (import.meta.env.DEV) {
+    // For browser tests: what stands where, in screen pixels.
+    Object.assign(window, {
+      bteCombat: () =>
+        cards.map((card) => {
+          const box = cardScreenAabb(card);
+          const vitals = characterVitals.get(card.instanceId);
+          return {
+            id: card.instanceId,
+            catalogId: card.catalogId,
+            enemy: isEnemy(card),
+            cx: columnOf(card.stackX),
+            cz: rowOf(card.stackZ),
+            x: (box.minX + box.maxX) / 2,
+            y: (box.minY + box.maxY) / 2,
+            health: vitals?.health,
+            maxHealth: vitals?.maxHealth,
+            down: combat.isDown(card.instanceId),
+            engaged: combat.engaged(card.instanceId),
+            kind: pieceKind(card),
+            ring: jobRings.get(card.instanceId)?.title,
+            button: attackButtonFor(card),
+            focus: combat.focusOf(card.instanceId),
+            away: isAway(card),
+            planned: plannedMoves.get(card.instanceId) ?? null,
+            goal: combat.goalOf(card.instanceId),
+          };
+        }),
+    });
   }
 
   function startMeal(character: TableCard): void {
@@ -5873,6 +7409,7 @@ export function startBoard(
     hungerHoursApplied = hours;
 
     for (const character of [...boardCharacters()]) {
+      if (isEnemy(character) || combat.isDown(character.instanceId)) continue;
       let vitals = vitalsFor(character);
       const rations = kitRationsFor(character);
       for (const food of [...rations]) {
@@ -5921,6 +7458,7 @@ export function startBoard(
 
       if (
         vitals.eatRemainingMs <= 0 &&
+        !combat.engaged(character.instanceId) &&
         !reloadInProgress(characterReloads.get(character.instanceId))
       ) {
         startMeal(character);
@@ -5961,13 +7499,14 @@ export function startBoard(
       const job = jobs.get(location.instanceId);
       if (!job?.visible || isHeld(location)) continue;
       if (catalogEntry(location)?.kind !== "location") continue;
+      if (!locationReachable(location)) continue;
       const workers: TableCard[] = [];
       for (const [dx, dz] of WORKER_SEATS) {
         const top = cellCardsAt(
           location.stackX + dx * GRID_CELL_X,
           location.stackZ + dz * GRID_CELL_Z,
         ).at(-1);
-        if (top && catalogEntry(top)?.kind === "character") workers.push(top);
+        if (top && pieceKind(top) === "character") workers.push(top);
       }
       for (const worker of workers) {
         links.push({ fromId: worker.instanceId, toId: location.instanceId });
@@ -5986,7 +7525,7 @@ export function startBoard(
           paper.stackX + dx * GRID_CELL_X,
           paper.stackZ + dz * GRID_CELL_Z,
         ).at(-1);
-        if (top && catalogEntry(top)?.kind === "character") {
+        if (top && pieceKind(top) === "character") {
           links.push({ fromId: top.instanceId, toId: paper.instanceId });
         }
       }
@@ -6096,7 +7635,7 @@ export function startBoard(
       working:
         (dx === 0 || dz === 0) &&
         top !== undefined &&
-        catalogEntry(top)?.kind === "character" &&
+        pieceKind(top) === "character" &&
         rules.workerReady(top.instanceId),
       feeding:
         seatAllowsInput(rules.modeAt(dx, dz)) &&
@@ -6156,7 +7695,7 @@ export function startBoard(
         }));
     }
     const cell = gridCellAt(lead.group.position.x, lead.group.position.z);
-    if (!cellAllowsDrop(cell.x, cell.z)) return [];
+    if (!cellAllowsDrop(cell.x, cell.z) || reservedFor(cell.x, cell.z, lead.stackId)) return [];
     const occupied = stackIdOnCell(cell.x, cell.z, lead.stackId);
     if (occupied !== null && !canJoinStacks(heldCards, occupied)) return [];
     return [{ cards: heldCards, x: cell.x, z: cell.z, joins: occupied !== null }];
@@ -6266,108 +7805,146 @@ export function startBoard(
     });
   }
 
+  type JobRing = {
+    art: FrameBox;
+    icon: JobIcon;
+    progress: number;
+    remainingMs: number;
+    blocked: boolean;
+    /** Tooltip: what the card is doing. */
+    title: string;
+    detail: string;
+  };
+
+  const jobRings = new Map<number, JobRing>();
+
+  function characterJobRing(card: TableCard): JobRing | null {
+    const art = characterOverlayArt(card);
+    if (!art) return null;
+    const trip = awayTrips.get(card.instanceId);
+    if (trip) {
+      const place = cardById(trip.locationInstanceId);
+      const entry = place ? catalogEntry(place) : undefined;
+      return {
+        art,
+        icon: "away",
+        progress: trip.progress,
+        remainingMs: trip.remainingMs,
+        blocked: false,
+        title: entry?.kind === "location" ? `Away: ${locationJob(entry.location).label}` : "Away",
+        detail: [
+          "Back when the ring is full. Until then they cannot fight or be attacked.",
+          plannedMoves.has(card.instanceId)
+            ? "Then they move to the space you chose."
+            : "Drag them to choose where they go afterwards.",
+        ].join("\n"),
+      };
+    }
+    const reload = characterReloads.get(card.instanceId);
+    const reloading = reloadInProgress(reload);
+    const fight = combat.view(card.instanceId);
+    const striking = fight?.job === "melee" || fight?.job === "ranged";
+    // An empty gun: the reload is what they wait for.
+    if (fight && !(reloading && striking && fight.remainingMs <= 0)) {
+      return {
+        art,
+        icon: fight.job,
+        progress: fight.progress,
+        remainingMs: fight.remainingMs,
+        blocked: fight.alarm,
+        title: fight.label,
+        detail: fight.detail,
+      };
+    }
+    const vitals = characterVitals.get(card.instanceId);
+    if (vitals && vitals.eatRemainingMs > 0) {
+      return {
+        art,
+        icon: "eat",
+        progress: vitals.eatTotalMs > 0 ? 1 - vitals.eatRemainingMs / vitals.eatTotalMs : 1,
+        remainingMs: vitals.eatRemainingMs,
+        blocked: false,
+        title: "Eating",
+        detail: "The meal lowers hunger when the ring is full.",
+      };
+    }
+    if (!reload || !reloading) return null;
+    return {
+      art,
+      icon: "reload",
+      progress: reload.totalMs > 0 ? 1 - reload.remainingMs / reload.totalMs : 1,
+      remainingMs: reload.remainingMs,
+      blocked: false,
+      title: "Reloading",
+      detail: "The gun is loaded when the ring is full.",
+    };
+  }
+
   function syncJobOverlays(): void {
-    const views = new Map(
+    const siteJobs = new Map(
       production.jobs().map((job) => [job.locationInstanceId, job]),
     );
     const engineerJobs = new Map(
       engineering.jobs().map((job) => [job.blueprintInstanceId, job]),
     );
-    for (const card of cards) {
-      const view = views.get(card.instanceId);
+    const jobRingFor = (card: TableCard): JobRing | null => {
+      if (openingDropActive || cardShowsBack(card)) return null;
       const entry = catalogEntry(card);
-      const vitals =
-        entry?.kind === "character" ? characterVitals.get(card.instanceId) : undefined;
-      const eating = Boolean(vitals && vitals.eatRemainingMs > 0);
-      const reloadJob =
-        entry?.kind === "character"
-          ? characterReloads.get(card.instanceId)
-          : undefined;
-      const reloading = reloadInProgress(reloadJob);
-      const showLocation =
-        Boolean(view?.visible) &&
-        entry?.kind === "location" &&
-        !cardShowsBack(card) &&
-        !openingDropActive;
-      const showEat =
-        eating && entry?.kind === "character" && !cardShowsBack(card) && !openingDropActive;
-      const showReload =
-        reloading &&
-        !eating &&
-        entry?.kind === "character" &&
-        !cardShowsBack(card) &&
-        !openingDropActive;
-      const engineerView = engineerJobs.get(card.instanceId);
-      const showEngineer =
-        Boolean(engineerView?.visible) &&
-        entry?.kind === "blueprint" &&
-        !cardShowsBack(card) &&
-        !openingDropActive;
-      const show = showLocation || showEat || showReload || showEngineer;
-      card.jobOverlay.mesh.visible = show;
-      if (!show) continue;
-      if (showEat && vitals) {
-        const art = characterOverlayArt(card);
-        if (!art) continue;
-        layoutJobOverlay(card.jobOverlay, art, cardWidth, cardHeight);
-        const progress =
-          vitals.eatTotalMs > 0
-            ? 1 - vitals.eatRemainingMs / vitals.eatTotalMs
-            : 1;
-        paintJobOverlay(
-          card.jobOverlay,
-          progress,
-          vitals.eatRemainingMs,
-          "Eating",
-        );
-        continue;
+      if (entry?.kind === "character") return characterJobRing(card);
+      if (entry?.kind === "location") {
+        const view = siteJobs.get(card.instanceId);
+        if (!view?.visible) return null;
+        const job = locationJob(entry.location);
+        return {
+          art: locationLayout(entry.location).art,
+          icon: job.icon,
+          progress: view.progress,
+          remainingMs: view.remainingMs,
+          blocked: view.blocked,
+          title: view.blocked ? view.blockTitle : job.label,
+          detail: view.blocked
+            ? view.blockDetail
+            : "The goods land when the ring is full.",
+        };
       }
-      if (showReload && reloadJob) {
-        const art = characterOverlayArt(card);
-        if (!art) continue;
-        layoutJobOverlay(card.jobOverlay, art, cardWidth, cardHeight);
-        const progress =
-          reloadJob.totalMs > 0
-            ? 1 - reloadJob.remainingMs / reloadJob.totalMs
-            : 1;
-        paintJobOverlay(
-          card.jobOverlay,
-          progress,
-          reloadJob.remainingMs,
-          "Reloading",
-        );
-        continue;
+      if (entry?.kind === "blueprint") {
+        const view = engineerJobs.get(card.instanceId);
+        if (!view?.visible) return null;
+        return {
+          art: PAPER_FACE_LAYOUT.art,
+          icon: "engineer",
+          progress: view.progress,
+          remainingMs: view.remainingMs,
+          blocked: view.blocked,
+          title: view.blocked ? view.blockTitle : "Engineering",
+          detail: view.blocked
+            ? view.blockDetail
+            : "The plan is finished when the ring is full.",
+        };
       }
-      if (showEngineer && engineerView) {
-        layoutJobOverlay(
-          card.jobOverlay,
-          PAPER_FACE_LAYOUT.art,
-          cardWidth,
-          cardHeight,
-        );
-        paintJobOverlay(
-          card.jobOverlay,
-          engineerView.progress,
-          engineerView.remainingMs,
-          "Engineering",
-          engineerView.blocked ? "blocked" : "run",
-        );
-        continue;
-      }
-      if (!view || entry?.kind !== "location") continue;
-      layoutJobOverlay(
-        card.jobOverlay,
-        seriesStaticLayout("location", entry.location.quality).art,
-        cardWidth,
-        cardHeight,
-      );
+      return null;
+    };
+    jobRings.clear();
+    for (const card of cards) {
+      const ring = jobRingFor(card);
+      card.jobOverlay.mesh.visible = ring !== null;
+      if (!ring) continue;
+      jobRings.set(card.instanceId, ring);
+      layoutJobOverlay(card.jobOverlay, card.frontMesh, ring.art, cardWidth, cardHeight);
       paintJobOverlay(
         card.jobOverlay,
-        view.progress,
-        view.remainingMs,
-        locationJobLabel(entry.location),
-        view.blocked ? "blocked" : "run",
+        ring.progress,
+        ring.remainingMs,
+        ring.icon,
+        ring.blocked ? "blocked" : "run",
       );
+    }
+    // The job can change or end while the pointer rests on its ring.
+    if (ringTip) {
+      const ring = jobRings.get(ringTip.cardId);
+      if (ring?.title !== ringTip.title || ring.detail !== ringTip.detail) {
+        syncBoardCardTooltip();
+      }
     }
   }
 
@@ -6391,6 +7968,7 @@ export function startBoard(
     goodsPulseFx.pulse(
       {
         group: paper.group,
+        front: paper.frontMesh,
         iconSrc: blueprintGoodIconSrc(good),
         x: (feed.iconSpot.cx / FRAME_FACE.width - 0.5) * cardWidth,
         z: (feed.iconSpot.cy / FRAME_FACE.height - 0.5) * cardHeight,
@@ -6500,12 +8078,19 @@ export function startBoard(
       updateCardLift();
       syncHeldCardOverlay();
       updateHoldFx(now);
+      applyCombatPoses(now);
+      syncTargeting(now);
+      shadeAwayCards();
+      combatFx.tick(now);
+      crumbleFx.tick(now);
       syncCardShadow();
       syncContactShades();
       syncCardZoom();
       const dt = simClock.tick(now);
       if (!openingDropActive) {
         if (!simClock.isPaused()) {
+          tickCombat(dt);
+          tickRest(dt);
           production.tick(dt);
           engineering.tick(dt);
           tickGrowth(now);
@@ -6515,7 +8100,10 @@ export function startBoard(
           production.tick(0);
           engineering.tick(0);
         }
+        syncTrips();
+        syncReservedSlots();
         syncJobOverlays();
+        combatFx.syncIntents([...enemyIntents(), ...plannedMoveLines()], now);
         syncBlueprintFaces();
         syncContribFx(now);
         syncSeatFlowFx(now);
@@ -6526,6 +8114,7 @@ export function startBoard(
         syncSeatFlowFx(now);
       }
       for (const card of cards) card.growSheen.tick(now);
+      tickTerrain(now);
       renderer.render(scene, camera);
       debugHud.tick(now);
     } catch (error) {
@@ -6560,12 +8149,20 @@ export function startBoard(
     goodsPulseFx,
     growthFx,
     seatFlowFx,
+    combatFx,
+    crumbleFx,
+    raidPanel,
     onDebugLevelPointerDown,
     cancelPendingStackFlip,
     cancelPressHold,
     settleKitMove,
     btnPause,
     toggleClockPause,
+    disposeTrips: () => {
+      for (const id of [...reservedSlots.keys()]) removeReservedSlot(id);
+      reachRing.geometry.dispose();
+      reachRing.material.dispose();
+    },
     clockHud,
   };
 }
@@ -6588,6 +8185,10 @@ export function stopBoard(): void {
   active.goodsPulseFx.dispose();
   active.growthFx.unmount();
   active.seatFlowFx.unmount();
+  active.combatFx.dispose();
+  active.disposeTrips();
+  active.crumbleFx.dispose();
+  active.raidPanel.unmount();
   active.renderer.domElement.removeEventListener(
     "pointerdown",
     active.onPointerDown,

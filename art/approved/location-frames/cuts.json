@@ -1,0 +1,22 @@
+{
+  "contours-crude": {"zone":82,"top":66,"divider":[867,922],"rim":[967,153,67],"slot":[966,154,49],"inset":14,"fold":40},
+  "contours-plain": {"zone":68,"top":70,"divider":[812,853],"rim":[1002,165,68],"slot":[999,162,55],"fold":40},
+  "contours-good": {"zone":74,"top":78,"divider":[801,842],"rim":[977,174,73],"slot":[976,170,61],"fold":40},
+  "contours-superior": {"zone":87,"top":62,"divider":[804,864],"rim":[979,148,63],"slot":[978,147,52],"fold":40},
+  "contours-pristine": {"zone":105,"divider":[840,906],"rim":[908,237,96],"slot":[908,234,65],"inset":8,"pad":135},
+  "anomaly-crude": {"zone":107,"top":63,"divider":[817,894],"rim":[976,152,60],"slot":[976,151,52],"inset":8,"fold":40},
+  "anomaly-plain": {"zone":106,"top":62,"divider":[776,856],"rim":[950,165,62],"slot":[949,161,40],"fold":40},
+  "anomaly-good": {"zone":80,"top":72,"divider":[850,908],"rim":[991,145,81],"slot":[988,141,52],"fold":40},
+  "anomaly-superior": {"zone":79,"top":65,"divider":[834,886],"rim":[988,150,62],"slot":[988,149,49],"fold":40,"filter":"brightness(.82)"},
+  "anomaly-pristine": {"zone":95,"divider":[841,901],"rim":[964,160,59],"slot":[965,159,49],"filter":"brightness(1.45) saturate(1.3) contrast(1.1)"},
+  "reactor-crude": {"zone":91,"top":66,"divider":[883,933],"rim":[958,171,74],"slot":[958,171,59],"inset":8,"fold":40},
+  "reactor-plain": {"zone":95,"top":72,"divider":[763,817],"rim":[1007,137,65],"slot":[1004,136,49],"fold":40},
+  "reactor-good": {"zone":82,"top":66,"divider":[790,861],"rim":[976,163,50],"slot":[976,163,41],"fold":40},
+  "reactor-superior": {"zone":75,"top":60,"divider":[779,823],"rim":[930,161,77],"slot":[930,160,48],"fold":40,"filter":"brightness(.88)"},
+  "reactor-pristine": {"zone":129,"top":58,"divider":[825,905],"rim":[965,171,69],"slot":[963,173,50],"fold":36,"filter":"brightness(1.45) saturate(1.15)"},
+  "blastdoor-crude": {"zone":82,"top":66,"divider":[908,979],"rim":[1002,150,67],"slot":[1002,150,51],"inset":12,"fold":40},
+  "blastdoor-plain": {"zone":79,"top":45,"divider":[798,848],"rim":[979,152,65],"slot":[979,150,54],"fold":40},
+  "blastdoor-good": {"zone":74,"top":72,"divider":[760,823],"rim":[965,154,63],"slot":[967,156,38],"fold":40},
+  "blastdoor-superior": {"zone":66,"top":66,"divider":[787,828],"rim":[987,169,72],"slot":[987,168,58],"fold":40},
+  "blastdoor-pristine": {"zone":113,"top":58,"divider":[740,812],"rim":[975,170,65],"slot":[975,173,47]}
+}

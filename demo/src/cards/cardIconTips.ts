@@ -3,7 +3,7 @@
 import type { BlueprintGoods } from "../blueprintData";
 import type { CharacterCard } from "../characterData";
 import {
-  HEALTH_BASE,
+  HEALTH_HITS,
   HEALTH_PER_POINT,
   characterAmmoReserve,
   characterArmorTotal,
@@ -14,12 +14,13 @@ import {
   type CharacterFaceVitals,
 } from "../characterFace";
 import { CHARACTER_KIT_SLOTS } from "../characterOpen";
+import { COMBAT } from "../combat";
 import { WORK_CYCLE_MS, formatJobTime } from "../clock";
 import {
   HUNGER_EAT_AT,
   HUNGER_MAX,
   HUNGER_PENALTY_AFTER,
-  STARVE_HP_PER_HOUR,
+  starveLoss,
   workSpeedFactor,
 } from "../hunger";
 import {
@@ -37,7 +38,10 @@ import {
 import {
   BODY_ARMOR_SHARE,
   HELMET_ARMOR_SHARE,
-  levelBaseline,
+  BASE_WEAPON_TIME,
+  POWER_BASE,
+  POWER_GROWTH,
+  POWER_PER_MODIFIER,
   rawLevelBaseline,
 } from "../itemLevel";
 import {
@@ -65,36 +69,42 @@ function result(raw: number, rounded: number): string {
     : `= ${shown}, rounds up to ${rounded}`;
 }
 
+function powerFormula(level: number): string {
+  return level <= 1
+    ? `${POWER_BASE}`
+    : `${POWER_BASE} × ${POWER_GROWTH}^${level - 1}`;
+}
+
 function levelFormula(item: ItemCard): string {
   const modifier = item.modifier ?? 0;
-  const base = `(${item.level} + 1) × 10`;
-  const inner =
-    modifier === 0
-      ? base
-      : `(${base} ${modifier > 0 ? "+" : "−"} ${Math.abs(modifier)})`;
-  return `${inner} × ${item.level} / 2`;
+  const base = powerFormula(item.level);
+  return modifier === 0
+    ? base
+    : `${base} × ${num(1 + modifier * POWER_PER_MODIFIER)}`;
 }
 
 function modifierLines(item: ItemCard): string[] {
   const modifier = item.modifier ?? 0;
   if (modifier === 0) return [];
-  return [`Item modifier: ${modifier > 0 ? "+" : "−"}${Math.abs(modifier)}`];
+  return [
+    `Item modifier: ${modifier > 0 ? "+" : "−"}${Math.abs(modifier * POWER_PER_MODIFIER * 100)}%`,
+  ];
 }
 
 function damageLines(item: ItemCard): string[] {
   const modifier = item.modifier ?? 0;
-  const dps = levelBaseline(item.level, modifier);
+  const power = rawLevelBaseline(item.level, modifier);
   const time = item.time ?? 1;
   return [
     ...modifierLines(item),
-    `DPS from level ${item.level}: ${levelFormula(item)} ${result(rawLevelBaseline(item.level, modifier), dps)}`,
-    `Damage per hit: ${dps} DPS × ${formatWeaponSeconds(time)} ${result(dps * time, weaponDamage(item))}`,
+    `Power at level ${item.level}: ${levelFormula(item)} = ${num(power)}`,
+    `Damage per hit: ${num(power)} × ${num(time)}s / ${BASE_WEAPON_TIME}s ${result((power * time) / BASE_WEAPON_TIME, weaponDamage(item))}`,
   ];
 }
 
 function timeLine(item: ItemCard): string {
   const time = item.time ?? 1;
-  return `One hit every ${formatWeaponSeconds(time)}: 1 / ${num(time)} = ${num(1 / time)} per second`;
+  return `One strike every ${formatWeaponSeconds(time)}. Slower weapons hit harder.`;
 }
 
 function loadedLine(item: ItemCard): string {
@@ -114,7 +124,10 @@ export function weaponStatTip(item: ItemCard, stat: WeaponFaceStat): CardIconTip
   const title = `${stat.label} ${stat.value}`;
   const lines: string[] = [];
   if (stat.key === "damage") lines.push(...damageLines(item));
-  if (stat.key === "time") lines.push(timeLine(item));
+  if (stat.key === "time") {
+    lines.push(timeLine(item));
+    if (item.reach != null) lines.push(`Reach: ${item.reach} fields`);
+  }
   if (stat.key === "ammo") {
     lines.push(loadedLine(item), `Uses ${item.ammoType ?? "TBD"}.`);
   }
@@ -128,11 +141,17 @@ function healthLines(
   maxHealth: number,
 ): string[] {
   const lines = [
-    `Max: ${HEALTH_BASE} + (Brawns ${card.groups.brawns} + Health ${card.skills.health}) × ${HEALTH_PER_POINT} = ${formatCharacterHealth(characterMaxHealth(card))}`,
+    `Level ${card.level}: ${HEALTH_HITS} × ${powerFormula(card.level)} = ${num(HEALTH_HITS * rawLevelBaseline(card.level))}`,
+    `Brawns ${card.groups.brawns} + Health ${card.skills.health}: +${num((card.groups.brawns + card.skills.health) * HEALTH_PER_POINT * 100)}%`,
+    ...(card.toughness ? [`Toughness: × ${num(card.toughness)}`] : []),
+    `Max: ${formatCharacterHealth(characterMaxHealth(card))}`,
   ];
   if (health < maxHealth) {
     lines.push(
       `Now: ${formatCharacterHealth(health)} / ${formatCharacterHealth(maxHealth)} = ${Math.round((health / maxHealth) * 100)}%`,
+      health <= maxHealth * COMBAT.woundedAt
+        ? `Wounded: works at ${COMBAT.woundedWork * 100}% speed`
+        : `Rest heals ${COMBAT.restPerHour * 100}% each colony hour`,
     );
   }
   return lines;
@@ -142,7 +161,9 @@ function armorLines(kit: readonly (ItemCard | null)[]): string[] {
   const worn = kit.filter(
     (item): item is ItemCard => item !== null && itemArmorValue(item) > 0,
   );
-  if (worn.length === 0) return ["No helmet or body armor equipped."];
+  if (worn.length === 0) {
+    return ["No helmet or body armor equipped.", "Every hit does full damage."];
+  }
   const lines = worn.flatMap((item) => {
     const share = item.id.startsWith("item.helmet.")
       ? HELMET_ARMOR_SHARE
@@ -162,7 +183,11 @@ function armorLines(kit: readonly (ItemCard | null)[]): string[] {
   return lines;
 }
 
-function hungerLines(hunger: number, rationsFoodValue: number): string[] {
+function hungerLines(
+  hunger: number,
+  rationsFoodValue: number,
+  maxHealth: number,
+): string[] {
   const lines = [
     `Hunger: ${Math.round(hunger)} of ${HUNGER_MAX}, +1 each colony hour`,
     `Food in Rations: ${Math.round(rationsFoodValue)}`,
@@ -175,7 +200,7 @@ function hungerLines(hunger: number, rationsFoodValue: number): string[] {
       : `Work speed: 100%. Drops 1% per point above ${HUNGER_PENALTY_AFTER}.`,
   );
   if (hunger >= HUNGER_MAX) {
-    lines.push(`Starving: −${STARVE_HP_PER_HOUR} health each colony hour`);
+    lines.push(`Starving: −${starveLoss(maxHealth)} health each colony hour`);
   }
   return lines;
 }
@@ -223,13 +248,20 @@ export function characterStatTip(
       lines = armorLines(kit);
       break;
     case "hunger":
-      lines = hungerLines(vitals?.hunger ?? 0, vitals?.rationsFoodValue ?? 0);
+      lines = hungerLines(
+        vitals?.hunger ?? 0,
+        vitals?.rationsFoodValue ?? 0,
+        vitals?.maxHealth ?? characterMaxHealth(card),
+      );
       break;
     case "melee":
       lines = weaponLines(melee && isMeleeWeapon(melee) ? melee : null, "melee");
       break;
     case "ranged":
       lines = weaponLines(gun, "ranged");
+      if (gun?.reach != null) {
+        lines.push(`Reach: ${gun.reach} fields. No shooting with an enemy right beside them.`);
+      }
       break;
     case "ammo": {
       const slotPack = kitItem(kit, "ammo");

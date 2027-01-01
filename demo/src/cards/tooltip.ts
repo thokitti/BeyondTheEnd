@@ -73,7 +73,11 @@ export function showCardTooltipAt(
 }
 
 export function hideCardTooltip(delayMs = 80): void {
-  if (hideTimer != null) window.clearTimeout(hideTimer);
+  if (hideTimer != null) {
+    // Edge pan asks every frame. Restarting the wait would never let it end.
+    if (delayMs > 0) return;
+    window.clearTimeout(hideTimer);
+  }
   hideTimer = window.setTimeout(() => {
     if (tipEl) tipEl.hidden = true;
     hideTimer = null;

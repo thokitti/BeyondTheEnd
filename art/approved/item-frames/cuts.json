@@ -1,0 +1,17 @@
+{
+  "plasma-crude": {"zone":75,"top":60,"divider":[808,886],"rim":[974,169,68],"slot":[974,169,57],"inset":10,"fold":40},
+  "plasma-plain": {"zone":90,"top":72,"divider":[782,870],"rim":[979,153,55],"slot":[979,153,41],"fold":40,"solid":true},
+  "plasma-good": {"zone":62,"top":62,"divider":[797,872],"rim":[985,158,66],"slot":[982,156,46],"fold":40},
+  "plasma-superior": {"zone":62,"top":58,"divider":[828,922],"rim":[965,161,76],"slot":[966,162,63],"fold":40,"solid":true,"mirror":true},
+  "plasma-pristine": {"zone":90,"top":60,"divider":[779,839],"rim":[977,140,74],"slot":[977,140,55],"fold":40},
+  "cryo-crude": {"zone":88,"top":68,"divider":[850,945],"rim":[972,168,76],"slot":[972,168,60],"inset":14,"fold":40},
+  "cryo-plain": {"zone":92,"top":75,"divider":[822,893],"rim":[975,150,60],"slot":[975,150,48],"fold":40,"solid":true,"mirror":true},
+  "cryo-good": {"zone":90,"top":78,"divider":[863,952],"rim":[993,155,68],"slot":[993,155,58],"fold":40,"solid":true},
+  "cryo-superior": {"zone":65,"top":62,"divider":[832,908],"rim":[988,139,59],"slot":[988,139,47],"fold":40,"solid":true,"mirror":true},
+  "cryo-pristine": {"zone":100,"top":85,"divider":[906,955],"rim":[939,217,88],"slot":[939,217,69],"fold":40,"solid":true},
+  "ingot-crude": {"zone":80,"top":65,"divider":[818,905],"rim":[973,174,64],"slot":[972,175,48],"inset":14,"fold":40},
+  "ingot-plain": {"zone":90,"top":62,"divider":[783,830],"rim":[968,175,69],"slot":[968,175,59],"fold":40,"solid":true},
+  "ingot-good": {"zone":68,"top":55,"divider":[757,788],"rim":[961,148,68],"slot":[961,147,50],"fold":40,"solid":true,"mirror":true},
+  "ingot-superior": {"zone":68,"top":62,"divider":[778,848],"rim":[1001,131,61],"slot":[999,132,48],"fold":40,"solid":true,"mirror":true},
+  "ingot-pristine": {"zone":82,"top":49,"divider":[790,834],"rim":[978,164,82],"slot":[979,164,55],"fold":40,"solid":true,"mirror":true}
+}

@@ -11,6 +11,8 @@ const ICON_SHARE = 0.5;
 export type GoodsPulse = {
   /** Card group the icon belongs to. The pulse moves with it. */
   group: THREE.Group;
+  /** The front face. A flipped card can be turned half around under it. */
+  front: THREE.Object3D;
   iconSrc: string;
   /** Icon center and size in card-local world units. */
   x: number;
@@ -73,7 +75,7 @@ export function createGoodsPulseFx(): GoodsPulseFx {
   }
 
   return {
-    pulse: ({ group, iconSrc, x, z, size }, now) => {
+    pulse: ({ group, front, iconSrc, x, z, size }, now) => {
       live = live.filter((entry) => {
         if (entry.group !== group || entry.iconSrc !== iconSrc) return true;
         remove(entry);
@@ -91,8 +93,9 @@ export function createGoodsPulseFx(): GoodsPulseFx {
         }),
       );
       mesh.name = "goods-pulse";
-      mesh.rotation.x = -Math.PI / 2;
-      mesh.position.set(x, 0.04, z);
+      // Face space: x right, y up the card, z out of it.
+      mesh.quaternion.copy(front.quaternion);
+      mesh.position.set(x, -z, 0.04).applyQuaternion(front.quaternion);
       mesh.renderOrder = 3400;
       mesh.raycast = () => {};
       group.add(mesh);

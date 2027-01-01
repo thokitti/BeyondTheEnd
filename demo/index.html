@@ -622,6 +622,7 @@
         z-index: 0;
       }
       .production-open-head {
+        margin-inline: calc(24px * var(--kit-scale));
         position: relative;
         z-index: 1;
         display: flex;
@@ -745,6 +746,7 @@
         opacity: 1;
       }
       .production-open-hint {
+        padding-inline: calc(24px * var(--kit-scale));
         position: relative;
         z-index: 1;
         margin: calc(10px * var(--kit-scale)) 0 0;
@@ -763,7 +765,7 @@
         display: grid;
         grid-template-columns: repeat(3, 1fr);
         grid-template-rows: repeat(3, 1fr);
-        padding: 18%;
+        padding: 1.875%; /* percent of the card width: 18% of the mark */
         box-sizing: border-box;
       }
       .loc-card-open-mark span {
@@ -946,10 +948,12 @@
       }
       #debug-spawn,
       #btn-ground-cycle,
+      #btn-time-mode,
       #btn-stack-cap,
       #btn-clock-speed,
       #btn-xp-rate,
       #btn-contrib-fx,
+      #debug-raid,
       #btn-debug-stats {
         pointer-events: auto;
       }
@@ -991,8 +995,17 @@
         letter-spacing: 0.04em;
         text-transform: uppercase;
       }
+      #debug-raid {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        max-width: 300px;
+      }
+      #btn-raid,
       #btn-spawn-card,
       #btn-ground-cycle,
+      #btn-time-mode,
       #btn-stack-cap,
       #btn-clock-speed,
       #btn-xp-rate,
@@ -1010,11 +1023,16 @@
         gap: 0.45rem;
         white-space: nowrap;
       }
+      #btn-raid:hover,
+      #btn-raid:focus-visible,
+      #btn-raid.is-open,
       #btn-spawn-card:hover,
       #btn-spawn-card:focus-visible,
       #btn-spawn-card.is-open,
       #btn-ground-cycle:hover,
+      #btn-time-mode:hover,
       #btn-ground-cycle:focus-visible,
+      #btn-time-mode:focus-visible,
       #btn-stack-cap:hover,
       #btn-stack-cap:focus-visible,
       #btn-clock-speed:hover,
@@ -2089,7 +2107,7 @@
       }
       .loc-card-level-well .loc-card-level {
         background: none;
-        padding: 0;
+        padding: 0.8cqw 0 0;
         font-size: 10.42cqw;
       }
       .loc-card-level-well .loc-card-level.loc-card-level-wide {
@@ -2342,6 +2360,50 @@
         outline-offset: 1px;
       }
 
+      .combat-pop {
+        position: fixed;
+        z-index: 6;
+        font-size: 1.5rem;
+        font-weight: 800;
+        line-height: 1;
+        white-space: nowrap;
+        pointer-events: none;
+        color: #fff3d6;
+        text-shadow: 0 0 4px #000, 0 2px 3px #000, 0 0 1px #000;
+        animation: combat-pop 1.3s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+      }
+      .combat-pop.is-hurt { color: #ff6a58; }
+      .combat-pop.is-dealt { color: #ffd76a; }
+      .combat-pop.is-crit { color: #ffb02e; font-size: 2.1rem; }
+      .combat-pop.is-miss { color: #c9d0d2; font-size: 1.1rem; font-weight: 600; }
+      .combat-pop.is-heal { color: #86e38a; }
+      @keyframes combat-pop {
+        0% { opacity: 0; transform: translate(-50%, -20%) scale(0.5); }
+        14% { opacity: 1; transform: translate(-50%, -70%) scale(1.18); }
+        26% { transform: translate(-50%, -80%) scale(1); }
+        70% { opacity: 1; }
+        100% { opacity: 0; transform: translate(-50%, -210%) scale(0.95); }
+      }
+      #raid-banner {
+        position: absolute;
+        top: 84px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 5;
+        padding: 0.55rem 1.2rem;
+        border: 1px solid #c8402f;
+        background: rgba(40, 12, 10, 0.92);
+        color: #ffd9d2;
+        font-size: 1.05rem;
+        font-weight: 600;
+        pointer-events: none;
+      }
+      #raid-banner[hidden] { display: none; }
+      #raid-banner.is-calm {
+        border-color: var(--border);
+        background: rgba(30, 36, 32, 0.92);
+        color: var(--text);
+      }
       .growth-pop {
         position: fixed;
         z-index: 6;

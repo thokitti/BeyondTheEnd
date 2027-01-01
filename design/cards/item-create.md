@@ -36,8 +36,8 @@ If Unlimited cannot run, stop and ask before Sparks. No GPT Image, Seedream, See
 
 Do not generate frames. Runtime assembly only.
 
-- Face **768×1024** (3:4). Item body **yellow**.
-- Layers: `paper-{quality}-keyed.png` → plate → `type-item-{quality}-keyed.png` → name + rules.
+- Face **768×1024** (3:4). Weapons, ammo, food, and bulk goods get their painted frame by themselves (`demo/src/itemFrame.ts`). Other Items stay **yellow** — [frames.md](../frames.md#item-frames).
+- Layers: paper → plate → frame → name + rules.
 - Catalog: `demo/src/cardFrame.ts`. Quality: Crude, Plain, Good, Superior, Pristine.
 - Rules band: `<slot or group>`. Helmet / armor also show the resolved armor for that level. Ammo faces show **Remaining** `remaining/Count`. Quality stays on the frame, paper, and level tooltip. Combat numbers are whole numbers; fractions round up — [item.md](item.md#combat-rounding).
 - Level: every Item. Metal level marker in the top-right corner, overlaying the frame and brushing the card edges. Demo cards use the first available level, or level 1 when the card runs from 1. Frame quality follows that level.

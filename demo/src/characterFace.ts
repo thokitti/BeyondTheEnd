@@ -15,7 +15,7 @@ import {
   weaponDamage,
   weaponLoaded,
 } from "./itemData";
-import { formatCombatNumber } from "./itemLevel";
+import { formatCombatNumber, rawLevelBaseline, roundCombat } from "./itemLevel";
 
 export const CHARACTER_STAT_ICON_SRC = {
   health: "/art/icons/character-health.png?v=1",
@@ -45,14 +45,17 @@ export type CharacterFaceVitals = {
   rationsFoodValue: number;
 };
 
-/** Working HP pool: a base everyone has, plus a little per point. */
-export const HEALTH_BASE = 40;
-export const HEALTH_PER_POINT = 5;
+/** Working HP pool: five plain hits of the person's own level, plus a little per point. */
+export const HEALTH_HITS = 5;
+/** Each point of Brawns + Health adds 0.5%. */
+export const HEALTH_PER_POINT = 0.005;
 
 export function characterMaxHealth(card: CharacterCard): number {
-  return (
-    HEALTH_BASE +
-    (card.groups.brawns + card.skills.health) * HEALTH_PER_POINT
+  return roundCombat(
+    rawLevelBaseline(card.level) *
+      HEALTH_HITS *
+      (1 + (card.groups.brawns + card.skills.health) * HEALTH_PER_POINT) *
+      (card.toughness ?? 1),
   );
 }
 

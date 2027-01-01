@@ -6,7 +6,8 @@ import type { ItemCard } from "./itemData";
 export const HUNGER_MAX = 100;
 export const HUNGER_EAT_AT = 25;
 export const HUNGER_PENALTY_AFTER = 25;
-export const STARVE_HP_PER_HOUR = 5;
+/** Starving costs this share of full health each colony hour. */
+export const STARVE_SHARE_PER_HOUR = 0.1;
 export const EAT_MS = 15_000;
 export const RATIONS_STACK_CAP = 3;
 export const FOOD_VALUE = 20;
@@ -76,6 +77,10 @@ export function degradeFoodItem(item: ItemCard, dtMs: number): ItemCard {
   };
 }
 
+export function starveLoss(maxHealth: number): number {
+  return Math.max(1, Math.round(maxHealth * STARVE_SHARE_PER_HOUR));
+}
+
 export function applyHungerHours(
   vitals: CharacterVitals,
   hours: number,
@@ -85,7 +90,7 @@ export function applyHungerHours(
     if (next.hunger < HUNGER_MAX) {
       next.hunger = Math.min(HUNGER_MAX, next.hunger + 1);
     } else {
-      next.health = Math.max(0, next.health - STARVE_HP_PER_HOUR);
+      next.health = Math.max(0, next.health - starveLoss(next.maxHealth));
     }
   }
   return next;

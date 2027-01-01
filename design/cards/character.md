@@ -21,7 +21,7 @@ Frame: by side and tier ([frames.md](../frames.md#character-sides)); our own peo
 
 Each character has a **level**. The face shows the metal level marker in the top-right corner, overlaying the frame and brushing the card edges. The metal housing wraps a cyan XP ring. The ring fills clockwise from the top as XP moves toward the next level. XP comes from work, and the curve is a working one — [skills.md](../skills.md). The four spawnable test characters pick frame quality from their authored levels. The kit-open mark is a larger 3×3 dot grid on the top-right of the portrait window. Each dot is one kit slot in the same order as the open plane: white when that slot is empty, blue halo when it is filled.
 
-The lower parchment is two rows of weapon-style stats: icon above, number below. Top row: **Health** and **Armor**. Bottom row: **Melee damage**, **Ranged damage**, and **Ranged ammo** while a ranged weapon is equipped. Health is `40 + (Brawns + Health) × 5`. Armor is the sum of armor on every equipped item. Melee and ranged damage come from the equipped weapon in that slot, or 0 when the slot is empty. Ranged ammo shows the gun’s loaded shots as `loaded/capacity`, then the remaining rounds of packs that gun can fire, in parentheses. Packs of another caliber do not count. An empty loaded count or empty pack reserve paints that **0** in red.
+The lower parchment is two rows of weapon-style stats: icon above, number below. Top row: **Health** and **Armor**. Bottom row: **Melee damage**, **Ranged damage**, and **Ranged ammo** while a ranged weapon is equipped. Health is `5 × Power`, +0.5% for each point of Brawns and Health — [combat.md](../combat.md#power). Armor is the sum of armor on every equipped item. Melee and ranged damage come from the equipped weapon in that slot, or 0 when the slot is empty. Ranged ammo shows the gun’s loaded shots as `loaded/capacity`, then the remaining rounds of packs that gun can fire, in parentheses. Packs of another caliber do not count. An empty loaded count or empty pack reserve paints that **0** in red.
 
 ---
 
@@ -110,17 +110,17 @@ Outside the named parameters.
 
 ### 3.1 HP
 
-- Current / max pool. Wounded / downed thresholds drive staffing and lose checks.
-- Max HP is `40 + (Brawns + Health) × 5`, so everyone has a solid base and points add a little. The closed face prints that pool as **Health**.
+- Current / max pool. At half or less a person works at half speed. At 0 they are down and can be rescued for 60 seconds — [combat.md](../combat.md#down).
+- Max HP is `5 × Power`, +0.5% for each point of Brawns and Health — [combat.md](../combat.md#power). It grows with level, like weapon damage. The closed face prints that pool as **Health**.
 - Not a “build” param like Melee; it changes in play.
 - Optional later: max HP nudged by traits or gear — not required for MVP.
-- Healing cards restore HP by **heal value** after **apply time** — [item.md](item.md#11-healing). Rest recovery stays the current wounded rule until a later call joins the two.
+- Healing cards restore HP by **heal value** after **apply time** — [item.md](item.md#11-healing). Rest gives back 20% of max HP each colony hour.
 
 ### 3.2 Damage
 
 - How hard an attack hits — **resolved in combat**, not a fixed character param.
 - **Primary driver: equipped [Item](item.md)** in the matching weapon slot. Unarmed / improvised = weak baseline. Weapon level and damage live on the card — [item.md](item.md#melee).
-- Conflict params **modify** effectiveness (ranged weapon × **Ranged**; melee weapon × **Melee**). Defence + wear reduce incoming damage — they are not the damage stat.
+- **Melee** and **Shooting** decide how often a hit lands, against the target’s **Movement**. Armor takes off a share of each hit — [combat.md](../combat.md#a-hit).
 - Quality formulas sit on the shared ladder — [production.md](../production.md#quality-formulas).
 
 ### 3.3 Hunger
@@ -152,7 +152,7 @@ Personal medical slot and kit type. A medkit card fits here. Working heal / stab
 
 ### 4.2 Helmet
 
-Head slot and kit type, separate from Armor. A helmet card fits here. Head protection and fight / explore identity. Defence split TBD.
+Head slot and kit type, separate from Armor. A helmet card fits here. Head protection and fight / explore identity. It carries 35% of a full set’s armor.
 
 ### 4.3 Rations
 
@@ -164,7 +164,7 @@ One work tool. Soft-links to work skills when staffing matching Locations. Engin
 
 ### 4.5 Armor
 
-Body protection. Feeds **Defence** and survival flavor. Helmet stays its own slot.
+Body protection, 65% of a full set’s armor. No card yet. Helmet stays its own slot.
 
 ### 4.6 Backpack
 
@@ -174,7 +174,7 @@ One pack. **Traveling Backpack** adds rations, medkits, and scavenge take. **Wor
 
 Adjacent / close fight. Named melee cards fit this slot — [item.md](item.md#melee).
 
-Combat picks the weapon slot from **range/context** when the character is ordered to strike — no dual-wield menu. Missing the needed weapon → weak improvised or cannot attack that way (tune later).
+Combat picks the weapon slot from **range/context** — no dual-wield menu. Without a melee weapon they use bare hands.
 
 ### 4.8 Ranged
 
@@ -192,7 +192,6 @@ Holds ammunition packs for the equipped ranged weapon. The slot stacks up to **3
 
 - Skill, growth, and level questions: [skills.md](../skills.md).
 - How many characters at start; new arrivals → **hand then place** (working lean) — [gameplay.md](../gameplay.md#hand--staging-working).
-- Exact damage formula (Item value × param × quality); ranged reach in fields (lean: multiple fields, not automatically the whole mat).
 - Hunger drain rate.
 - Whether a meal spends personal Rations, colony Food, or both.
 - What a low or empty hunger bar does to staffing, HP, and the Food-0 lose.

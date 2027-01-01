@@ -1,5 +1,7 @@
 /** Location cards — mirrors design/cards/location.md */
 
+import type { JobIcon } from "./jobIcons";
+import type { LocationFrameId } from "./locationFrame";
 import { qualityForLevel, type CardQuality } from "./cardFrame";
 
 export {
@@ -81,6 +83,8 @@ export type StarterLocation = {
   chances: ChanceOutput[];
   faceBg: string;
   faceFg: string;
+  /** Which painted frame the card wears. Without it the card keeps Iron Man brown. */
+  frame?: LocationFrameId;
   /** Play-card quality. Live faces pick this from level. */
   quality: CardQuality;
   /** Every Location card has a level. Demo faces use 1 unless a later card says otherwise. */
@@ -143,6 +147,7 @@ export const CARD_INK = {
 export const STARTER_LOCATIONS: StarterLocation[] = [
   {
     id: "location.external.rural",
+    frame: "contours",
     name: "Rural",
     cardLabel: "RURAL",
     theme: "Visit the countryside to see what you find.",
@@ -181,6 +186,7 @@ export const STARTER_LOCATIONS: StarterLocation[] = [
   },
   {
     id: "location.external.suburbs",
+    frame: "anomaly",
     name: "Suburbs",
     cardLabel: "SUBURBS",
     theme: "Visit the suburbs to see what you find.",
@@ -232,6 +238,7 @@ export const STARTER_LOCATIONS: StarterLocation[] = [
   },
   {
     id: "location.external.city",
+    frame: "anomaly",
     name: "City",
     cardLabel: "CITY",
     theme: "Visit the city to see what you find.",
@@ -287,6 +294,7 @@ export const STARTER_LOCATIONS: StarterLocation[] = [
 /** External harvest site — claimed or encountered, not a starter pick. */
 export const FOREST_LOCATION: StarterLocation = {
   id: "location.external.forest",
+  frame: "contours",
   name: "Forest",
   cardLabel: "FOREST",
   theme: "Mainly chop lumber. Occasional scavenge.",
@@ -327,6 +335,7 @@ export const FOREST_LOCATION: StarterLocation = {
 /** External harvest site — claimed or encountered, not a starter pick. */
 export const MINE_LOCATION: StarterLocation = {
   id: "location.external.mine",
+  frame: "contours",
   name: "Mine",
   cardLabel: "MINE",
   theme: "Mainly mining. Occasional scavenge.",
@@ -368,6 +377,7 @@ export const EXTERNAL_LOCATIONS: StarterLocation[] = [
 export const PRODUCTION_LOCATIONS: StarterLocation[] = [
   {
     id: "location.building.smelter",
+    frame: "reactor",
     name: "Smelter",
     cardLabel: "SMELTER",
     theme: "Camp fire and scrap.",
@@ -398,6 +408,7 @@ export const PRODUCTION_LOCATIONS: StarterLocation[] = [
   },
   {
     id: "location.building.sawmill",
+    frame: "blastdoor",
     name: "Sawmill",
     cardLabel: "SAWMILL",
     theme: "Open shed, sawdust, stacked logs.",
@@ -429,6 +440,7 @@ export const PRODUCTION_LOCATIONS: StarterLocation[] = [
   {
     // No recipe of its own: an advanced blueprint placed inside will set the job.
     id: "location.building.workbench",
+    frame: "blastdoor",
     name: "Workbench",
     cardLabel: "WORKBENCH",
     theme: "Turns advanced blueprints into real things.",
@@ -461,27 +473,32 @@ export function locationLosesEffortWhenIdle(loc: StarterLocation): boolean {
 }
 
 /** False for buildings such as the Workbench that run no work cycle by themselves. */
+/** Places outside the camp. They only work from the edge, where a path leads out to them. */
+export function locationNeedsCampEdge(loc: StarterLocation): boolean {
+  return loc.id.startsWith("location.external.");
+}
+
 export function locationHasRecipe(loc: StarterLocation): boolean {
   return loc.always.length > 0 || loc.chances.length > 0;
 }
 
 /** Live overlay caption for a staffed Location work cycle. */
-export function locationJobLabel(loc: StarterLocation): string {
+export function locationJob(loc: StarterLocation): { label: string; icon: JobIcon } {
   switch (loc.id) {
     case "location.external.rural":
     case "location.external.suburbs":
     case "location.external.city":
-      return "Scavenging";
+      return { label: "Scavenging", icon: "scavenge" };
     case "location.external.forest":
-      return "Chopping lumber";
+      return { label: "Chopping lumber", icon: "chop" };
     case "location.external.mine":
-      return "Mining";
+      return { label: "Mining", icon: "mine" };
     case "location.building.smelter":
-      return "Smelting";
+      return { label: "Smelting", icon: "smelt" };
     case "location.building.sawmill":
-      return "Cutting wood";
+      return { label: "Cutting wood", icon: "saw" };
     default:
-      return "Working";
+      return { label: "Working", icon: "work" };
   }
 }
 

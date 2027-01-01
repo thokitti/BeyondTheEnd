@@ -1,6 +1,6 @@
 /** Open production building: compact seat 3×3 over reserved card slots. */
 
-import { FRAME_FACE, type CardQuality } from "./cardFrame";
+import { FRAME_FACE } from "./cardFrame";
 import {
   PRODUCTION_SEAT_FIELDS,
   RESOURCE_SEAT_MODE_LABEL,
@@ -10,10 +10,11 @@ import {
   type ResourceSeatMode,
 } from "./productionSeats";
 import {
-  seriesBackField,
-  seriesBackFrameSrc,
-  seriesBackPaperSrc,
-} from "./seriesFrame";
+  locationBackField,
+  locationBackFrameSrc,
+  locationBackPaperSrc,
+  type LocationFrameKey,
+} from "./locationFrame";
 
 export type ProductionOpenHandles = {
   onClose: () => void;
@@ -38,7 +39,7 @@ let bayEl: HTMLElement | null = null;
 let frameCanvas: HTMLCanvasElement | null = null;
 let handles: ProductionOpenHandles | null = null;
 let openLocationId: number | null = null;
-let openQuality: CardQuality = "crude";
+let openFrame: LocationFrameKey = { quality: "crude" };
 let openModes: ResourceSeatMode[] = defaultProductionSeatModes();
 let openBuildingFace: HTMLCanvasElement | null = null;
 let panelLeft: number | null = null;
@@ -71,7 +72,7 @@ function loadImage(src: string): Promise<HTMLImageElement> {
 }
 
 function chromeRail(): KitRail {
-  const field = seriesBackField("location", openQuality);
+  const field = locationBackField(openFrame);
   return {
     left: field.left,
     right: FRAME_FACE.width - field.right,
@@ -250,8 +251,8 @@ async function paintChrome(): Promise<void> {
 
   try {
     const [frame, paper] = await Promise.all([
-      loadImage(seriesBackFrameSrc("location", openQuality)),
-      loadImage(seriesBackPaperSrc("location", openQuality)),
+      loadImage(locationBackFrameSrc(openFrame)),
+      loadImage(locationBackPaperSrc(openFrame)),
     ]);
     if (token !== paintToken) return;
     ctx.drawImage(paper, 0, 0, FRAME_FACE.width, FRAME_FACE.height, 0, 0, width, height);
@@ -447,14 +448,14 @@ export function hideProductionOpen(): void {
 export function showProductionOpen(
   locationInstanceId: number,
   name: string,
-  quality: CardQuality,
+  frame: LocationFrameKey,
   modes: readonly ResourceSeatMode[],
   buildingFace: HTMLCanvasElement | null,
 ): void {
   const overlay = ensureRoot();
   const switched = openLocationId !== locationInstanceId;
   openLocationId = locationInstanceId;
-  openQuality = quality;
+  openFrame = { quality: frame.quality, frame: frame.frame };
   openModes = [...modes];
   openBuildingFace = buildingFace;
   if (switched) {

@@ -1,23 +1,39 @@
-/** Shared item level curve. Weapons use DPS; helmet and body armor use a share of that baseline. */
+/**
+ * Shared level curve: Power. Damage, health, and armor all follow it, so an
+ * even fight lasts about as long at every level — design/combat.md.
+ */
 
-export const HELMET_ARMOR_SHARE = 0.15;
-export const BODY_ARMOR_SHARE = 0.3;
+/** Power at level 1. */
+export const POWER_BASE = 10;
+/** Each level adds 6% to the one before. */
+export const POWER_GROWTH = 1.06;
+/** One modifier point on an item is worth 2% Power. */
+export const POWER_PER_MODIFIER = 0.02;
+/** A weapon with this Time hits for exactly its Power. Slower hits harder. */
+export const BASE_WEAPON_TIME = 4;
+/** Helmet and body armor together equal the Power of their level. */
+export const HELMET_ARMOR_SHARE = 0.35;
+export const BODY_ARMOR_SHARE = 0.65;
 
 /** Combat results are whole numbers. Any fraction rounds up. */
 export function roundCombat(value: number): number {
-  return Math.ceil(value);
+  return Math.ceil(value - 1e-9);
 }
 
 export function rawLevelBaseline(level: number, modifier = 0): number {
-  return ((level + 1) * 10 + modifier) * (level / 2);
+  return (
+    POWER_BASE *
+    POWER_GROWTH ** (level - 1) *
+    (1 + modifier * POWER_PER_MODIFIER)
+  );
 }
 
 export function levelBaseline(level: number, modifier = 0): number {
   return roundCombat(rawLevelBaseline(level, modifier));
 }
 
-export function damageValue(dps: number, time: number): number {
-  return roundCombat(dps * time);
+export function damageValue(power: number, time: number): number {
+  return roundCombat((power * time) / BASE_WEAPON_TIME);
 }
 
 export function armorValue(

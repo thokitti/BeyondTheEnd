@@ -87,6 +87,14 @@ export type CharacterFacePaintOpts = {
   /** Ammo packs in the Ammo slot, bottom to top. */
   kitAmmoPacks?: readonly ItemCard[];
   vitals?: CharacterFaceVitals;
+  /** An enemy is in reach: this icon is a button now. */
+  attack?: FaceAttackButton | null;
+};
+
+export type FaceAttackButton = {
+  kind: "melee" | "ranged";
+  /** Under the pointer, or waiting for the player to choose a target. */
+  lit: boolean;
 };
 
 type FaceBox = { left: number; top: number; right: number; bottom: number };
@@ -654,11 +662,42 @@ export function characterRulesLayout(
   return { iconSize, iconGap, numSize, columns };
 }
 
+/** Raised red plate behind the icon that can be pressed. */
+function paintAttackButton(
+  ctx: CanvasRenderingContext2D,
+  cx: number,
+  cy: number,
+  iconSize: number,
+  lit: boolean,
+): void {
+  const size = iconSize * 1.14;
+  // A touch high, so the number below stays clear.
+  const box = [cx - size / 2, cy - size * 0.54, size, size, size * 0.2] as const;
+  ctx.save();
+  ctx.shadowColor = lit ? "rgba(255, 96, 40, 0.95)" : "rgba(60, 16, 8, 0.6)";
+  ctx.shadowBlur = size * (lit ? 0.3 : 0.12);
+  ctx.shadowOffsetY = lit ? 0 : size * 0.05;
+  const fill = ctx.createLinearGradient(0, box[1], 0, box[1] + size);
+  fill.addColorStop(0, lit ? "#ffb06a" : "#ef8a62");
+  fill.addColorStop(1, lit ? "#f2642e" : "#cf4a2c");
+  ctx.fillStyle = fill;
+  ctx.beginPath();
+  ctx.roundRect(...box);
+  ctx.fill();
+  ctx.restore();
+  ctx.strokeStyle = lit ? "#fff0d0" : "#6d1f12";
+  ctx.lineWidth = size * 0.06;
+  ctx.beginPath();
+  ctx.roundRect(...box);
+  ctx.stroke();
+}
+
 function paintFrontRules(
   ctx: CanvasRenderingContext2D,
   stats: CharacterFaceStat[],
   icons: Map<string, HTMLImageElement>,
   rulesBox: FaceBox,
+  attack?: FaceAttackButton | null,
 ): void {
   const { iconSize, iconGap, numSize, columns } = characterRulesLayout(
     ctx,
@@ -668,6 +707,7 @@ function paintFrontRules(
   for (const { stat, box } of columns) {
     const cx = (box.left + box.right) / 2;
     const icon = icons.get(stat.iconSrc);
+    if (attack?.kind === stat.key) paintAttackButton(ctx, cx, box.top + iconSize / 2, iconSize, attack.lit);
     if (icon) {
       const scale = Math.min(
         iconSize / icon.naturalWidth,
@@ -1074,11 +1114,14 @@ export async function paintCharacterFace(
   ctx.drawImage(frame, 0, 0, FACE_W, FACE_H);
   if (!crudeXp && !armorXp && !armorStatic) paintTypeMark(ctx, person);
   paintName(ctx, card.cardLabel, nameBox);
-  paintOpenMark(
-    ctx,
-    Boolean(opts?.openIconHover),
-    opts?.kitFilled ?? opts?.kitItems?.map((item) => item !== null),
-  );
+  // An enemy's kit cannot be opened, so the mark would promise too much.
+  if (card.side !== "enemy") {
+    paintOpenMark(
+      ctx,
+      Boolean(opts?.openIconHover),
+      opts?.kitFilled ?? opts?.kitItems?.map((item) => item !== null),
+    );
+  }
   const maxHealth = opts?.vitals?.maxHealth ?? characterMaxHealth(card);
   const health = opts?.vitals?.health ?? maxHealth;
   paintHealthBar(
@@ -1103,7 +1146,7 @@ export async function paintCharacterFace(
       levelArt,
     );
   }
-  paintFrontRules(ctx, stats, icons, rulesBox);
+  paintFrontRules(ctx, stats, icons, rulesBox, opts?.attack);
 
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   bleedTransparentRgb(ctx, c.width, c.height, 4);

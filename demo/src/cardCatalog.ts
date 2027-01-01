@@ -14,6 +14,7 @@ import {
   withCharacterLevel,
   type CharacterCard,
 } from "./characterData";
+import { ENEMY_CARDS, withEnemyLevel } from "./enemyData";
 import {
   ALL_ITEM_CARDS,
   KEEPSAKE_CARDS,
@@ -90,6 +91,15 @@ export const CATALOG_CARDS: CatalogCard[] = [
       id: character.id,
       name: character.name,
       group: "Characters",
+      kind: "character",
+      character,
+    }),
+  ),
+  ...ENEMY_CARDS.map(
+    (character): CatalogCard => ({
+      id: character.id,
+      name: character.name,
+      group: "Enemies",
       kind: "character",
       character,
     }),
@@ -280,7 +290,9 @@ export function withCatalogLevel(
     return { ...entry, blueprint: withBlueprintLevel(entry.blueprint, level) };
   }
   if (entry.kind === "character") {
-    return { ...entry, character: withCharacterLevel(entry.character, level) };
+    const atLevel =
+      entry.character.side === "enemy" ? withEnemyLevel : withCharacterLevel;
+    return { ...entry, character: atLevel(entry.character, level) };
   }
   return entry;
 }

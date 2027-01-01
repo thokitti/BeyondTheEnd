@@ -257,7 +257,10 @@ export function paintXpWellLevel(
   ctx.textBaseline = "alphabetic";
   ctx.letterSpacing = "0px";
   const metrics = ctx.measureText(text);
-  const x = cx + (metrics.actualBoundingBoxLeft - metrics.actualBoundingBoxRight) / 2;
+  // A lone 1 carries its weight in the stem, so exact centering looks too far right.
+  const optical = text === "1" ? fontSize * 0.07 : 0;
+  const x =
+    cx + (metrics.actualBoundingBoxLeft - metrics.actualBoundingBoxRight) / 2 - optical;
   const y =
     cy + (metrics.actualBoundingBoxAscent - metrics.actualBoundingBoxDescent) / 2;
   ctx.fillStyle = "rgba(18, 14, 10, 0.55)";

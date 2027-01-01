@@ -14,7 +14,7 @@ import {
   formatCombatNumber,
   formatTravelingBackpackSlot,
   formatWorkPackSlot,
-  levelBaseline,
+  rawLevelBaseline,
 } from "./itemLevel";
 import {
   FOOD_DEGRADE_MS,
@@ -44,6 +44,8 @@ export type ItemCard = {
   remaining?: number;
   /** Seconds between hits. Weapons only. */
   time?: number;
+  /** Steps a shot can travel. Ranged only. */
+  reach?: number;
   /** Ammo pack type the gun spends. Ranged only. */
   ammoType?: string;
   /** Shots the gun holds. Null means TBD. Ranged only. */
@@ -125,7 +127,7 @@ export function ammoPackFitsWeapon(pack: ItemCard, weapon: ItemCard | null): boo
 }
 
 export function weaponDamage(item: ItemCard): number {
-  return damageValue(levelBaseline(item.level, item.modifier ?? 0), item.time ?? 1);
+  return damageValue(rawLevelBaseline(item.level, item.modifier ?? 0), item.time ?? 1);
 }
 
 export function weaponLoaded(item: ItemCard): number | null {
@@ -138,7 +140,10 @@ export function formatWeaponSeconds(value: number): string {
 }
 
 export function weaponCaption(item: ItemCard): string {
-  if (isRangedWeapon(item)) return item.ammoType ?? "";
+  if (isRangedWeapon(item)) {
+    const reach = item.reach == null ? "" : ` · Reach ${item.reach}`;
+    return `${item.ammoType ?? ""}${reach}`;
+  }
   return item.slotLabel.split("·")[0]?.trim() || item.slotLabel;
 }
 
@@ -269,6 +274,7 @@ function weaponCard(
   level = 1,
   stats: {
     time: number;
+    reach?: number;
     ammoType?: string;
     capacity?: number | null;
     reload?: number | null;
@@ -283,6 +289,7 @@ function weaponCard(
     level,
     modifier: 0,
     time: stats.time,
+    reach: stats.reach,
     ammoType: stats.ammoType,
     capacity: stats.capacity,
     reload: stats.reload,
@@ -309,7 +316,7 @@ const MELEE_WEAPON_DEFS: {
     name: "Broadsword",
     cardLabel: "BROADSWORD",
     level: 1,
-    time: 0.5,
+    time: 2,
     range: { min: 1, max: 20 },
   },
   {
@@ -317,7 +324,7 @@ const MELEE_WEAPON_DEFS: {
     name: "Hand Axe",
     cardLabel: "HAND AXE",
     level: 1,
-    time: 1,
+    time: 4,
     range: { min: 1, max: 20 },
   },
   {
@@ -325,7 +332,7 @@ const MELEE_WEAPON_DEFS: {
     name: "Cudgel",
     cardLabel: "CUDGEL",
     level: 1,
-    time: 2,
+    time: 8,
     range: { min: 1, max: 20 },
   },
   {
@@ -333,7 +340,7 @@ const MELEE_WEAPON_DEFS: {
     name: "Ragnarok Warblade",
     cardLabel: "RAGNAROK WARBLADE",
     level: 20,
-    time: 0.5,
+    time: 2,
     range: { min: 20, max: 60 },
   },
   {
@@ -341,7 +348,7 @@ const MELEE_WEAPON_DEFS: {
     name: "Juggernaut Gauntlet",
     cardLabel: "JUGGERNAUT GAUNTLET",
     level: 20,
-    time: 0.75,
+    time: 3,
     range: { min: 20, max: 60 },
   },
   {
@@ -349,7 +356,7 @@ const MELEE_WEAPON_DEFS: {
     name: "Daggerfang Knife",
     cardLabel: "DAGGERFANG KNIFE",
     level: 10,
-    time: 0.25,
+    time: 1,
     range: { min: 10, max: 60 },
   },
 ];
@@ -378,6 +385,10 @@ const RANGED_WEAPON_DEFS: {
   slug: string;
   name: string;
   cardLabel: string;
+  /** Seconds between shots. */
+  time: number;
+  /** Radius of the circle a shot can reach, in fields. */
+  reach: number;
   ammoType: string;
   capacity: number | null;
   reload: number | null;
@@ -386,6 +397,8 @@ const RANGED_WEAPON_DEFS: {
     slug: "rusty-spinner",
     name: "Rusty Spinner",
     cardLabel: "RUSTY SPINNER",
+    time: 4,
+    reach: 5,
     ammoType: ".44 Magnum",
     capacity: 6,
     reload: 10,
@@ -394,6 +407,8 @@ const RANGED_WEAPON_DEFS: {
     slug: "six-bang-special",
     name: "Six-Bang Special",
     cardLabel: "SIX-BANG SPECIAL",
+    time: 4,
+    reach: 5,
     ammoType: ".44 Magnum",
     capacity: 6,
     reload: 5,
@@ -402,6 +417,8 @@ const RANGED_WEAPON_DEFS: {
     slug: "viper-mk-7",
     name: "Viper Mk-7",
     cardLabel: "VIPER MK-7",
+    time: 3,
+    reach: 5,
     ammoType: "9mm",
     capacity: 13,
     reload: 3,
@@ -410,6 +427,8 @@ const RANGED_WEAPON_DEFS: {
     slug: "cyclone-smg",
     name: "Cyclone SMG",
     cardLabel: "CYCLONE SMG",
+    time: 2,
+    reach: 6,
     ammoType: "9mm",
     capacity: 30,
     reload: 3,
@@ -418,6 +437,8 @@ const RANGED_WEAPON_DEFS: {
     slug: "havoc-12",
     name: "Havoc-12",
     cardLabel: "HAVOC-12",
+    time: 5,
+    reach: 4,
     ammoType: "Shotgun shells",
     capacity: 8,
     reload: 15,
@@ -426,6 +447,8 @@ const RANGED_WEAPON_DEFS: {
     slug: "thunderstrike-50",
     name: "Thunderstrike .50",
     cardLabel: "THUNDERSTRIKE .50",
+    time: 8,
+    reach: 10,
     ammoType: ".50 BMG",
     capacity: 1,
     reload: 5,
@@ -434,6 +457,8 @@ const RANGED_WEAPON_DEFS: {
     slug: "reaper-x9",
     name: "Reaper X9",
     cardLabel: "REAPER X9",
+    time: 4,
+    reach: 8,
     ammoType: "5.56",
     capacity: 20,
     reload: 3,
@@ -442,6 +467,8 @@ const RANGED_WEAPON_DEFS: {
     slug: "stormbreaker-lmg",
     name: "Stormbreaker LMG",
     cardLabel: "STORMBREAKER LMG",
+    time: 2,
+    reach: 7,
     ammoType: "7.62",
     capacity: 100,
     reload: 30,
@@ -450,62 +477,78 @@ const RANGED_WEAPON_DEFS: {
     slug: "titan-railgun",
     name: "Titan Railgun",
     cardLabel: "TITAN RAILGUN",
+    time: 8,
+    reach: 10,
     ammoType: "Energy cartridges",
-    capacity: null,
-    reload: null,
+    capacity: 10,
+    reload: 6,
   },
   {
     slug: "specter-gauss-rifle",
     name: "Specter Gauss Rifle",
     cardLabel: "SPECTER GAUSS RIFLE",
+    time: 4,
+    reach: 8,
     ammoType: "Energy cartridges",
-    capacity: null,
-    reload: null,
+    capacity: 10,
+    reload: 6,
   },
   {
     slug: "nova-plasma-rifle",
     name: "Nova Plasma Rifle",
     cardLabel: "NOVA PLASMA RIFLE",
+    time: 4,
+    reach: 8,
     ammoType: "Energy cartridges",
-    capacity: null,
-    reload: null,
+    capacity: 10,
+    reload: 6,
   },
   {
     slug: "ion-fang-pistol",
     name: "Ion Fang Pistol",
     cardLabel: "ION FANG PISTOL",
+    time: 3,
+    reach: 5,
     ammoType: "Energy cartridges",
-    capacity: null,
-    reload: null,
+    capacity: 10,
+    reload: 6,
   },
   {
     slug: "helix-beam-carbine",
     name: "Helix Beam Carbine",
     cardLabel: "HELIX BEAM CARBINE",
+    time: 2,
+    reach: 7,
     ammoType: "Energy cartridges",
-    capacity: null,
-    reload: null,
+    capacity: 10,
+    reload: 6,
   },
   {
     slug: "onyx-emp-launcher",
     name: "Onyx EMP Launcher",
     cardLabel: "ONYX EMP LAUNCHER",
+    time: 6,
+    reach: 5,
     ammoType: "Energy cartridges",
-    capacity: null,
-    reload: null,
+    capacity: 10,
+    reload: 6,
   },
   {
     slug: "eclipse-tactical-crossbow",
     name: "Eclipse Tactical Crossbow",
     cardLabel: "ECLIPSE TACTICAL CROSSBOW",
+    time: 8,
+    reach: 7,
     ammoType: "Bolts",
     capacity: 1,
-    reload: 15,
+    reload: 8,
   },
   {
     slug: "makeshift-bow",
     name: "Makeshift Bow",
     cardLabel: "MAKESHIFT BOW",
+    time: 5,
+    reach: 6,
     ammoType: "Arrows",
     capacity: 1,
     reload: 5,
@@ -514,6 +557,8 @@ const RANGED_WEAPON_DEFS: {
     slug: "nyx-compound-bow",
     name: "Nyx Compound Bow",
     cardLabel: "NYX COMPOUND BOW",
+    time: 5,
+    reach: 8,
     ammoType: "Arrows",
     capacity: 1,
     reload: 5,
@@ -529,7 +574,8 @@ export const RANGED_WEAPON_CARDS: ItemCard[] = RANGED_WEAPON_DEFS.map((weapon) =
     `/art/plates/plate-${weapon.slug}-v1.png`,
     1,
     {
-      time: 1,
+      time: weapon.time,
+      reach: weapon.reach,
       ammoType: weapon.ammoType,
       capacity: weapon.capacity,
       reload: weapon.reload,
@@ -775,7 +821,7 @@ export const KEEPSAKE_CARDS: ItemCard[] = [
       "Melee",
       "/art/plates/plate-brothers-club-v1.webp",
       1,
-      { time: 2 },
+      { time: 8 },
     ),
     modifier: 3,
   },

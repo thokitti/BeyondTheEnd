@@ -5,11 +5,11 @@ import {
   QUALITY_STEPS,
 } from "../cardFrame";
 import {
-  seriesStaticFrameSrc,
-  seriesStaticLayout,
-  seriesStaticPaperSrc,
-  seriesStaticWell,
-} from "../seriesFrame";
+  locationFrameSrc,
+  locationLayout,
+  locationPaperSrc,
+  locationWell,
+} from "../locationFrame";
 import {
   CARD_FONTS,
   CARD_INK,
@@ -84,7 +84,7 @@ export type LocationFacePaintOpts = {
 };
 
 export function locationOpenIconBox(loc: StarterLocation) {
-  return openMarkBox(seriesStaticLayout("location", loc.quality).art);
+  return openMarkBox(locationLayout(loc).art);
 }
 
 export function locationOpenIconHit(
@@ -107,10 +107,12 @@ export async function preloadLocationArt(
   const urls = new Set<string>([
     ...allFrameSrcs(),
     ...allPaperSrcs(),
-    ...QUALITY_STEPS.flatMap((step) => [
-      seriesStaticFrameSrc("location", step.id),
-      seriesStaticPaperSrc("location", step.id),
-    ]),
+    ...locations.flatMap((loc) =>
+      QUALITY_STEPS.flatMap((step) => {
+        const key = { quality: step.id, frame: loc.frame };
+        return [locationFrameSrc(key), locationPaperSrc(key)];
+      }),
+    ),
     ...locations.map((l) => plateSrc(l)),
     ...Object.values(ICON_META).map((m) => m.src),
   ]);
@@ -140,8 +142,8 @@ export async function paintLocationFace(
 
   const [, frame, paper, plate, ...iconImgs] = await Promise.all([
     ensureCardFonts(),
-    loadImage(seriesStaticFrameSrc("location", loc.quality)),
-    loadImage(seriesStaticPaperSrc("location", loc.quality)),
+    loadImage(locationFrameSrc(loc)),
+    loadImage(locationPaperSrc(loc)),
     loadImage(plateSrc(loc)),
     ...(Object.keys(ICON_META) as ResourceIconId[]).map((id) =>
       loadImage(ICON_META[id].src),
@@ -152,7 +154,7 @@ export async function paintLocationFace(
     iconIds.map((id, i) => [id, iconImgs[i]]),
   ) as Record<ResourceIconId, HTMLImageElement>;
 
-  const layout = seriesStaticLayout("location", loc.quality);
+  const layout = locationLayout(loc);
   ctx.clearRect(0, 0, FACE_W, FACE_H);
   ctx.drawImage(paper, 0, 0, FACE_W, FACE_H);
 
@@ -209,7 +211,7 @@ export async function paintLocationFace(
     layout.name.right - layout.name.left,
     nameSize,
   );
-  paintXpWellLevel(ctx, loc.level, seriesStaticWell("location", loc.quality));
+  paintXpWellLevel(ctx, loc.level, locationWell(loc));
 
   if (locationHasSeatConfig(loc.id)) {
     paintOpenMark(
@@ -314,7 +316,7 @@ function paintRules(
   ctx: CanvasRenderingContext2D,
   loc: StarterLocation,
   icons: Record<ResourceIconId, HTMLImageElement>,
-  layout: ReturnType<typeof seriesStaticLayout>,
+  layout: ReturnType<typeof locationLayout>,
 ): void {
   const themeSize = cardContentSize(FACE_W);
   const arrowSize = cq(6.5);

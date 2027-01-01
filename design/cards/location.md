@@ -19,7 +19,7 @@ Each Location has **4** worker seats and **8** resource seats. Each Location has
 
 Production buildings carry the same 3×3 open mark as a character, on the top-right of the art window. The closed mark stays white and static. Clicking that mark opens an inventory plane split in two. The upper band is a compact 3×3: the building sits in the middle, and the eight fields around it match the **8** resource seats. Each of those fields is a toggle shown with arrows or a none icon: **Both**, **In**, **Out**, or **None**. Default is Both. A click cycles Both, In, Out, None. In and Both seats can feed a cycle. Out and Both seats can take finished goods. None seats are ignored by that building’s consume and output. Worker seats stay on the **4** sides even when a field is none for resources. The lower band holds **3** reserved card slots for later blueprint and upgrade use. Those slots do not take cards yet. Hovering a closed production building on the mat lights the ground around it, one small warm glow centered on each goods mark. Idle marks share one pale color. Side and corner marks share one shape, turned to face their seat. Every seat’s marks sit equally close to the card edge. The person and goods mark of one side form a tight pair on a shared center line, centered on that side, and each corner mark hugs its corner. Pale marks in the gaps show the full setup: a chevron pointing away from the building for Out, one pointing at it for In, both for Both, and a faint flat bar with no glow for None. A small person marks the four worker seats. The light fades in, and neighboring cards cover the glow but not the marks. While a production building is held, its marks stay hidden, except where the aimed slot puts it next to a card that would contribute: a free worker on a side seat, or an item its recipe uses on an In or Both seat. That one icon then lights up green on the held card’s edge. The same icon lights on a production building on the mat when a held card is aimed at a seat where it would contribute, also when it would join a stack there. Blocked slots light nothing. Explore locations and blueprints show the same marks from their own rules: an explore location has a person on each side and Out on every seat, and a blueprint has a person on each side and In on every seat. A blueprint that needs no goods shows only the people. A blueprint material that is already filled no longer lights. On hover, icons in play are green: the person where someone on that seat can work there, and the In arrow where an item the card uses lies on that seat. On a Both seat only the inward arrow turns green. An Out arrow is red where finished goods cannot land now: a person or another card is in the way, the stack there is full, or the cell is off the mat. On a Both seat only the outward arrow turns red. The building’s own input on a Both seat does not count as in the way. The same light stays on while that building’s seat faceplate is open, and they follow each field toggle. Moving chevrons stay on live contribution.
 
-Frame: shared mat master, Location brown body, name on top, recipe / seat face — [overview.md](../overview.md#card-types-mvp), [gui.md](../gui.md#card-chrome-shared).
+Frame: by use and tier ([frames.md](../frames.md#location-frames)). External sites glow green, our own buildings glow amber. Name on top, recipe / seat face — [overview.md](../overview.md#card-types-mvp), [gui.md](../gui.md#card-chrome-shared).
 
 ---
 
@@ -170,6 +170,17 @@ Shared starter pattern: **Always** every successful work, plus independent chanc
 - Play cards use the shared quality scale — [production.md](../production.md#progression--quality).
 - **Exhaustion (open):** taper later so they do not replace buildings forever.
 - Soft skill: matching character skill may bump Always by +1 (tune later).
+
+<a id="camp-edge"></a>
+
+**Camp edge.** Every external lies outside the camp and only works from the **outermost row of spaces**, where a path leads out to it — [terrain.md](../terrain.md#paths-out).
+
+- It can lie further in, but does nothing there. It shows the red ring, and hover says **Too far from the edge**.
+- A place keeps working where it lies when the camp grows past it. Once moved, it must go to the edge again.
+- The starter Location begins at the left edge, with the first character beside it.
+- Buildings can stand anywhere.
+- **Each work cycle out there is a trip.** The workers and the Location card stay put until it ends. Dragging one of them reserves a space with a countdown — [combat.md](../combat.md#away).
+- Someone out at one place cannot help at another.
 
 <a id="work-time"></a>
 

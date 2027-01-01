@@ -1,6 +1,7 @@
 import { CATALOG_CARDS, type CatalogCard } from "./cardCatalog";
 import { TEMPLATE_SERIES } from "./cardLibrary";
 import { CHARACTER_CARDS } from "./characterData";
+import { ENEMY_CARDS } from "./enemyData";
 import {
   AMMO_CARDS,
   BACKPACK_CARDS,
@@ -79,6 +80,11 @@ const SPAWN_TREE: SpawnNode[] = [
       "cards.characters",
       "Characters",
       CHARACTER_CARDS.map((card) => leaf(cardById(card.id))),
+    ),
+    branch(
+      "cards.enemies",
+      "Enemies",
+      ENEMY_CARDS.map((card) => leaf(cardById(card.id))),
     ),
     branch("cards.locations", "Locations", [
       branch(

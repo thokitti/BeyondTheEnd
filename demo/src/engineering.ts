@@ -63,6 +63,7 @@ export type EngineeringWorld = {
     nearZ: number,
   ) => boolean;
   raiseStackCap: (amount: number) => void;
+  clearLand: (nearX: number, nearZ: number) => boolean;
 };
 
 type PeopleShare = {
@@ -291,6 +292,8 @@ export function createEngineeringSim(world: EngineeringWorld): EngineeringSim {
         paper.z,
       );
       if (!spawned) return false;
+    } else if (plan.output.kind === "land") {
+      if (!world.clearLand(paper.x, paper.z)) return false;
     } else {
       world.raiseStackCap(plan.output.amount);
     }
@@ -308,7 +311,12 @@ export function createEngineeringSim(world: EngineeringWorld): EngineeringSim {
   return {
     tick: (dtMs) => {
       const pieces = world.pieces();
-      const liveIds = new Set(papers(pieces).map((piece) => piece.instanceId));
+      // A lifted or stacked paper keeps what was already put into it.
+      const liveIds = new Set(
+        pieces
+          .filter((piece) => world.blueprintFor(piece.instanceId))
+          .map((piece) => piece.instanceId),
+      );
       for (const id of [...jobs.keys()]) {
         if (!liveIds.has(id)) jobs.delete(id);
       }

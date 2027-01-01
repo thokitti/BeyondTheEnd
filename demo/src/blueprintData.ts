@@ -9,7 +9,7 @@ import {
 import { PAPER_FACE_LAYOUT, whitepaperPaperSrc } from "./cardLibrary";
 import { WORK_CYCLE_MS } from "./clock";
 import { ICON_META, locationById, type ResourceIconId } from "./locationData";
-import { seriesStaticLayout } from "./seriesFrame";
+import { locationLayout } from "./locationFrame";
 
 export type BlueprintGoods = {
   itemId: string;
@@ -20,7 +20,9 @@ export type BlueprintGoods = {
 
 export type BlueprintOutput =
   | { kind: "stackCap"; amount: number }
-  | { kind: "location"; locationId: string };
+  | { kind: "location"; locationId: string }
+  /** New land on the side of the camp where the card lies. */
+  | { kind: "land" };
 
 export type BlueprintCard = {
   id: string;
@@ -109,7 +111,7 @@ function plateAspect(card: BlueprintCard): number {
   if (card.output.kind === "location") {
     const loc = locationById(card.output.locationId);
     if (loc) {
-      const art = seriesStaticLayout("location", loc.quality).art;
+      const art = locationLayout(loc).art;
       return (art.right - art.left) / (art.bottom - art.top);
     }
   }
@@ -215,10 +217,26 @@ export const SMELTER_BLUEPRINT: BlueprintCard = authoredBlueprint({
   plateSrc: "/art/plates/plate-smelter-krea-style-v1.png",
 });
 
+/** Opens new land on the side of the camp where the card lies. */
+export const CLEAR_LAND_BLUEPRINT: BlueprintCard = authoredBlueprint({
+  id: "blueprint.clear-land",
+  name: "Clear Land",
+  cardLabel: "CLEAR LAND",
+  rules: "Wood ×5.",
+  flavour: "Clears new land at the edge nearest to this card.",
+  effect: "land+1",
+  effortCostMs: BLUEPRINT_EFFORT_MS,
+  goods: [{ itemId: "item.bulk.wood", count: 5, name: "Wood", icon: "wood" }],
+  output: { kind: "land" },
+  plateSrc: "/art/plates/plate-clear-land-v1.webp",
+});
+
+export const LAND_BLUEPRINTS: BlueprintCard[] = [CLEAR_LAND_BLUEPRINT];
 export const STACK_BLUEPRINTS: BlueprintCard[] = [STACK_BLUEPRINT];
 export const LOCATION_BLUEPRINTS: BlueprintCard[] = [SMELTER_BLUEPRINT];
 
 export const BLUEPRINT_CARDS: BlueprintCard[] = [
   ...STACK_BLUEPRINTS,
   ...LOCATION_BLUEPRINTS,
+  ...LAND_BLUEPRINTS,
 ];

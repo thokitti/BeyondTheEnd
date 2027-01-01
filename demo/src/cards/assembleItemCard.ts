@@ -1,11 +1,6 @@
 import { FRAME_FACE, frameBoxCss } from "../cardFrame";
-import {
-  seriesStaticFrameSrc,
-  seriesStaticLayout,
-  seriesStaticPaperSrc,
-  seriesStaticWell,
-  seriesWellBox,
-} from "../seriesFrame";
+import { seriesWellBox } from "../seriesFrame";
+import { itemFrameSrc, itemLayout, itemPaperSrc, itemWell } from "../itemFrame";
 import {
   ammoPackSize,
   ammoRemaining,
@@ -28,8 +23,8 @@ export function assembleItemCard(item: ItemCard): HTMLElement {
   root.className = "loc-card";
   root.dataset.itemId = item.id;
 
-  const layout = seriesStaticLayout("item", item.quality);
-  const well = seriesStaticWell("item", item.quality);
+  const layout = itemLayout(item);
+  const well = itemWell(item);
   const artCss = frameBoxCss(layout.art);
   const nameCss = frameBoxCss(layout.name);
   const levelCss = frameBoxCss(seriesWellBox(well));
@@ -97,9 +92,9 @@ export function assembleItemCard(item: ItemCard): HTMLElement {
     height: rulesCss.height,
   });
 
-  paper.src = seriesStaticPaperSrc("item", item.quality);
+  paper.src = itemPaperSrc(item);
   plate.src = item.plateSrc;
-  frame.src = seriesStaticFrameSrc("item", item.quality);
+  frame.src = itemFrameSrc(item);
   nameEl.textContent = item.cardLabel;
   levelEl.hidden = false;
   levelEl.textContent = String(item.level);

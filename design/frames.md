@@ -120,12 +120,12 @@ Category color does not have to cover the whole frame. It must identify the card
 | Type | Color |
 |------|--------|
 | Character | By side: enemy red, friend blue, neutral bone |
-| Location | Brown |
-| Item | Yellow |
+| Location | External green, building amber on brown — [Location frames](#location-frames) |
+| Item | Armory violet, food turquoise, bulk dark metal — [Item frames](#item-frames). Other items yellow |
 | Event | Rust red |
 | Blueprint | Blue |
 
-The identifier can be a painted body, inner rail, inset, or strong accent. Character frames use the side color as that identifier, not an all-red or all-blue body.
+The identifier can be a painted body, inner rail, inset, or strong accent. Character frames use the side color as that identifier. Enemy is mostly red; Friend is not all blue.
 
 Keep type color separate from chroma key green `#00FF00`. Frame paint, rails, and lights stay muted or metallic. GPT may return transparent PNG windows, or chroma windows that are punched later.
 
@@ -135,11 +135,11 @@ Watch pairs that sit close in hue: Good copper against Location brown, and Prist
 
 ## Character sides
 
-A Character frame shows whose side the person is on. There are three templates, each with five tiers, front and back (31 December 2026). **Our own people use Friend** on the board, in the kit view, and in the character builder. Enemy faces use Enemy. Neutral is ready for travellers and traders. Locations, Items, Events, and Blueprints keep their own frames.
+A Character frame shows whose side the person is on. There are three templates, each with five tiers, front and back (31 December 2026). **Our own people use Friend** on the board, in the kit view, and in the character builder. Enemy faces use Enemy. Neutral is ready for travellers and traders. Locations have [their own painted frames](#location-frames). So do [weapons, food, and bulk goods](#item-frames). Other Items, Events, and Blueprints keep theirs.
 
 | Side | Colors | XP ring | Feel |
 |------|--------|---------|------|
-| Enemy | Black, gold, red | Red | Elite killer |
+| Enemy | Red, with black cord and bare metal | Red | Elite killer |
 | Friend | Steel white, navy, gold | Blue | Peacekeeper |
 | Neutral | Dark silver, black, pale gold | Warm white | Wanderer |
 
@@ -154,11 +154,11 @@ A Character frame shows whose side the person is on. There are three templates, 
 - **No static plaque.** Side frames only have the XP ring.
 - All tiers and sides share one layout, so windows and ring sit in the same place on every card.
 - The frame is what the person wears. Items keep the machine look.
-- The side color is an accent. Every frame has at least two other tones, so it never looks like a color filter.
+- The side color is an accent on Friend and Neutral. **Enemy is mostly red** (1 January 2027): on the board the black version was too hard to tell from your own people. Every frame still has at least two other tones, such as tape, steel, brass, silver, or gold, so it never looks like a color filter.
 - A braided cord wraps around the card at the divider. It carries the side color on every tier: a rag on Crude, a cord on Pristine.
 - The size budget above is a hard limit. Measure before showing: rails 36–38 px, picture about 90% of card width, outer shape 3:4.
 - Good does not use copper on side frames, because it sits too close to enemy red. Use dark aged brass.
-- Tried and dropped: an all-red body, an all-blue body, red-white-blue, and leather with a rag at Good tier.
+- Tried and dropped: an all-blue body, red-white-blue, and leather with a rag at Good tier.
 
 See them in the demo under Library → Templates → Character — Enemy, Friend, or Neutral. 
 
@@ -170,6 +170,7 @@ This is the recipe that worked. Use it for the next frame series before the olde
 2. **Paint from a clean canvas** at 1152×1536 with Flux 3 Klein. Name the materials, not only the tier. Do not paint on top of a flat layout guide: it comes out flat and loses the depth.
 3. **Trim in code.** Models draw rails at 70–90 px whatever the prompt says, and thicken them again when asked to clean up edges. Keep the outer part of the painting and cut the windows, lips, and ring groove in code.
 4. **Fold in the side color.** On Plain and Good the color sits on the inner band, which the trim removes. The build squeezes a wider band into the rail.
+   The Enemy paintings are black. The build lacquers them red and leaves the metal corners as painted (`LACQUER` and `HARDWARE` in the script).
 5. **Measure, then show.** A frame outside the size budget is not shown for approval.
 6. **Judge on real cards**, large and small, with enemy, friend, and neutral next to each other.
 
@@ -181,6 +182,90 @@ This is the recipe that worked. Use it for the next frame series before the olde
 | `demo/public/art/frame/character-side-*.png` | 30 frames, plus one shared paper, one shared ring groove, and three ring lights |
 
 All tiers share the Pristine paper for now, so paper does not show quality on these cards.
+
+---
+
+<a id="location-frames"></a>
+
+## Location frames
+
+A Location frame shows whether the place is **out there** or **ours**. There are four looks, each with five tiers, front and back (31 December 2026). Every Location card wears one of them.
+
+| Look | Use | Light | Cards today | Idea |
+|------|-----|-------|-------------|------|
+| Living contours | External | Green | Rural, Forest, Mine | Slate with map lines and moss. Nature nobody has mapped |
+| Anomaly | External | Green | Suburbs, City | Black stone with something growing through it. Places where people used to live |
+| Reactor | Building | Amber | Smelter | Pipes and heat. Buildings that burn, melt, or make power |
+| Blast door | Building | Amber | Sawmill, Workbench | Armored plates. Workshops, storage, defense |
+
+External is about **venturing into the unknown**. Buildings show how advanced **our settlement** has become.
+
+### What each tier means
+
+This scale holds for the whole game, not only for Locations.
+
+| Tier | Era | External | Building |
+|------|-----|----------|----------|
+| Crude | Post-apocalyptic scrap | Broken rock, dead roots, rust | Scrap plate, loose wires, rough welds |
+| Plain | Worn but holding | Rough stone, moss, steel clamps | Old pipes, scratched plates |
+| Good | Contemporary, present day | Cleanly cut stone, neat lines, no light | Modern machinery, painted steel, no light |
+| Superior | Near future | First faint green light | First amber light |
+| Pristine | High tech, future tech | Alive and glowing | Running energy |
+
+- **Pristine is future tech, not antique craftsmanship.** Carved wood, brass, lanterns, scrollwork, and leather all turned into a western. Rule them out in the prompt.
+- Light belongs to Superior and Pristine only.
+- Locations do not earn XP. They have a solid level badge, not a ring.
+- **Badge, slot, and number share one center.** Painted badges are never quite round or centered. `cuts.json` holds the outer rim and the hole of each one, and the build pulls both onto the same center. Check them enlarged before showing.
+- All looks and tiers share one layout, close to the character side frames. Rails are 39 px, the picture is 89% of the card width, and the outer shape is 3:4.
+- Tried and dropped: road sign, guardrail, timber, forge, lantern gate, map case, tool chest, and a white habitat.
+
+| File | What it is |
+|------|------------|
+| `art/approved/location-frames/` | The 20 chosen paintings, and where to cut each one (`cuts.json`) |
+| `_tools/build_card_frames.mjs location` | Paintings → runtime frames |
+| `_tools/measure_card_frames.mjs` | Checks rails, picture width, and 3:4 on all Location and Item frames |
+| `demo/src/paintedFrame.ts` | The layout that Location and Item frames share |
+| `demo/src/locationFrame.ts` | The looks. A card picks its look with `frame` in `locationData.ts` |
+| `demo/public/art/frame/location-*.png` | 40 frames and one back paper. Fronts use the character side paper |
+
+See them in the demo under Library → Templates → External or Building.
+
+---
+
+<a id="item-frames"></a>
+
+## Item frames
+
+An Item frame tells what the thing is **for** before the name is read. There are three looks, each with five tiers, front and back (31 December 2026).
+
+| Look | Use | Color | Cards today |
+|------|-----|-------|-------------|
+| Plasma | Armory | Violet | All weapons and ammo |
+| Cryo | Food | Turquoise | Food, Meat |
+| Ingot | Bulk goods | Dark metal, thin pale yellow | Wood, Plank, Iron ore, Iron bar, Fabric, Power Cell |
+
+| Tier | Plasma | Cryo | Ingot |
+|------|--------|------|-------|
+| Crude | Scrap metal, tape, wire, faded paint | Torn tin and chipped enamel | Rusty iron, broken concrete, wire |
+| Plain | Old military steel | Old refrigerator door | Rough cast iron |
+| Good | Modern rifle parts, no light | Modern cooler box, no light | Rolled steel, ochre line, no light |
+| Superior | Titanium, first violet light | Laboratory freezer, first light | Milled steel and carbon, small lights |
+| Pristine | Running plasma | Glowing ice glass with frost | Pressed blocks with light in the gaps |
+
+- **Bulk is quiet on purpose.** There will be many of these cards on the table, so they must not compete with people, places, and weapons. A bright yellow container was tried and dropped for that reason.
+- The item picks its own look from what it is. New weapons, ammo, food, and bulk goods get the right frame without extra data.
+- **Helmets, backpacks, tools, and medkits have no painted frame yet.** They keep the yellow one. The plan is a gear look, and a separate look for medical.
+- Tier meaning, layout, badge rule, and size limits are the same as for [Location frames](#location-frames).
+- Also tried: weapon case, coilgun, railgun, grow light, ration pack, galley, hover sled, warehouse.
+
+| File | What it is |
+|------|------------|
+| `art/approved/item-frames/` | The 15 chosen paintings, and where to cut each one (`cuts.json`) |
+| `_tools/build_card_frames.mjs item` | Paintings → runtime frames |
+| `demo/src/itemFrame.ts` | The looks, and which item wears which |
+| `demo/public/art/frame/item-*.png` | 30 frames. Papers are shared with Locations |
+
+See them in the demo under Library → Templates → Armory, Food, or Bulk goods.
 
 ---
 

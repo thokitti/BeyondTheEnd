@@ -93,7 +93,7 @@ The shared timed-job overlay stays — [clock.md](clock.md#timed-job-overlay).
 - The growing ring is the only view of effort. It fills with **effort done / effort cost**. It does not fill by clock time.
 - Fill speed follows contribution. Two people fill it faster. A slower person fills it slower.
 - Remaining time in the middle is the live conversion.
-- The caption still names the job: Mining, Scavenging, Engineering, and so on.
+- The icon in the ring still shows the job, and hover names it: Mining, Scavenging, Engineering, and so on.
 - Pause keeps the ring, the fill, and the digits.
 - Blocked production keeps the ring, turns it red, and holds **effort**. Digits stand still because contribution is not filling the pile. Hover names the missing input or the full output.
 - Idle hides the ring.

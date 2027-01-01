@@ -5,6 +5,7 @@ import { ALL_ITEM_CARDS } from "./itemData";
 import {
   locationHasRecipe,
   locationLosesEffortWhenIdle,
+  locationNeedsCampEdge,
   type ResourceIconId,
   type StarterLocation,
 } from "./locationData";
@@ -105,6 +106,12 @@ export type ProductionWorld = {
   ) => void;
   removePiece: (instanceId: number) => void;
   workerReady?: (instanceId: number) => boolean;
+  /** Kept free for a card that comes here later. Goods do not land on it. */
+  reserved?: (x: number, z: number) => boolean;
+  /** False keeps someone from leaving for a place outside the camp. */
+  canSetOff?: (instanceId: number) => boolean;
+  /** False while a place outside the camp lies too far in for anyone to walk out to it. */
+  locationReachable?: (instanceId: number) => boolean;
   /** Full speed of this person at this location: hunger, skill, and so on. */
   workerSpeed?: (instanceId: number, location: StarterLocation) => number;
   /** Called for every person who put work in this tick. */
@@ -118,13 +125,19 @@ type LocationJob = {
   started: boolean;
   locked: boolean;
   pending: string[];
+  /** Who is out on this trip. Empty for places inside the camp. */
+  crew: number[];
 };
+
+/** People who left the camp for an outside place, until the work cycle there is done. */
+export type Trip = { locationInstanceId: number; crew: number[]; remainingMs: number; progress: number };
 
 export type ProductionSim = {
   tick: (dtMs: number) => void;
   jobs: () => LocationJobView[];
   seats: () => SeatCell[];
   busyWorkers: () => number[];
+  trips: () => Trip[];
 };
 
 export function cellKey(x: number, z: number): string {
@@ -155,6 +168,7 @@ export function createProductionSim(world: ProductionWorld): ProductionSim {
       started: false,
       locked: false,
       pending: [],
+      crew: [],
     };
     jobs.set(id, created);
     return created;
@@ -197,12 +211,39 @@ export function createProductionSim(world: ProductionWorld): ProductionSim {
     return Math.max(0.25, world.workerSpeed(instanceId, location.location));
   }
 
+  function reachable(location: BoardPiece): boolean {
+    return world.locationReachable?.(location.instanceId) ?? true;
+  }
+
+  const isTrip = (location: BoardPiece) =>
+    location.location !== null && locationNeedsCampEdge(location.location);
+
+  /** Out at one place, they cannot lend a hand at another. */
+  function awayElsewhere(instanceId: number, location: BoardPiece): boolean {
+    for (const [id, job] of jobs) {
+      if (id !== location.instanceId && job.crew.includes(instanceId)) return true;
+    }
+    return false;
+  }
+
+  /** Those already out stay out. Others only leave the camp when it is safe to go. */
+  function canJoin(instanceId: number, location: BoardPiece): boolean {
+    if (!isTrip(location) || jobs.get(location.instanceId)?.crew.includes(instanceId)) return true;
+    return world.canSetOff?.(instanceId) ?? true;
+  }
+
   function staffWorkers(location: BoardPiece, pieces: BoardPiece[]): BoardPiece[] {
+    if (!reachable(location)) return [];
     const workers: BoardPiece[] = [];
     for (const [dx, dz] of WORKER_DELTAS) {
       const cell = neighborCell(location.x, location.z, dx, dz);
       const top = occupantAt(pieces, cell.x, cell.z).at(-1);
-      if (top?.kind === "character" && workerReady(top.instanceId)) {
+      if (
+        top?.kind === "character" &&
+        !awayElsewhere(top.instanceId, location) &&
+        canJoin(top.instanceId, location) &&
+        workerReady(top.instanceId)
+      ) {
         workers.push(top);
       }
     }
@@ -230,6 +271,7 @@ export function createProductionSim(world: ProductionWorld): ProductionSim {
     job.effortDoneMs = 0;
     job.effortCostMs = WORK_CYCLE_MS;
     job.started = false;
+    job.crew = [];
   }
 
   function seatModeOf(
@@ -257,8 +299,10 @@ export function createProductionSim(world: ProductionWorld): ProductionSim {
   }
 
   function outputSeats(location: BoardPiece): { x: number; z: number }[] {
-    return resourceNeighbors(location).filter((seat) =>
-      seatAllowsOutput(seatModeOf(location, seat.dx, seat.dz)),
+    return resourceNeighbors(location).filter(
+      (seat) =>
+        seatAllowsOutput(seatModeOf(location, seat.dx, seat.dz)) &&
+        !world.reserved?.(seat.x, seat.z),
     );
   }
 
@@ -320,6 +364,12 @@ export function createProductionSim(world: ProductionWorld): ProductionSim {
         title: "Production blocked",
         detail:
           "Output is full. The finished goods have nowhere to land. Free an output seat.",
+      };
+    }
+    if (!reachable(location)) {
+      return {
+        title: "Too far from the edge",
+        detail: "This place lies outside the camp. Move the card to the edge, where a path can lead out to it.",
       };
     }
     if (!staffed || job?.started) return null;
@@ -480,6 +530,7 @@ export function createProductionSim(world: ProductionWorld): ProductionSim {
         }
 
         if (!staffed) {
+          job.crew = [];
           if (
             job.started &&
             location.location &&
@@ -491,6 +542,8 @@ export function createProductionSim(world: ProductionWorld): ProductionSim {
         }
 
         if (!job.started) {
+          // Nobody sets off while the clock stands still.
+          if (isTrip(location) && dtMs <= 0) continue;
           const nowPieces = world.pieces();
           if (!hasInputs(location, nowPieces) || !hasOutputPath(location, nowPieces)) {
             continue;
@@ -501,6 +554,9 @@ export function createProductionSim(world: ProductionWorld): ProductionSim {
           job.effortCostMs = WORK_CYCLE_MS;
         }
 
+        if (isTrip(location)) {
+          job.crew = staffWorkers(location, world.pieces()).map((worker) => worker.instanceId);
+        }
         const contribution = contributionFor(location, world.pieces());
         if (dtMs > 0 && contribution > 0) {
           job.effortDoneMs += contribution * dtMs;
@@ -516,6 +572,7 @@ export function createProductionSim(world: ProductionWorld): ProductionSim {
         if (!deliver(location, pending)) {
           job.locked = true;
           job.pending = pending;
+          job.crew = [];
           job.effortDoneMs = job.effortCostMs;
           continue;
         }
@@ -568,6 +625,21 @@ export function createProductionSim(world: ProductionWorld): ProductionSim {
         }
       }
       return [...busy];
+    },
+    trips: () => {
+      const pieces = world.pieces();
+      return producers(pieces).flatMap((location): Trip[] => {
+        const job = jobs.get(location.instanceId);
+        if (!job || job.crew.length === 0) return [];
+        return [
+          {
+            locationInstanceId: location.instanceId,
+            crew: [...job.crew],
+            remainingMs: remainingMsFor(job, contributionFor(location, pieces)),
+            progress: Math.min(1, job.effortDoneMs / job.effortCostMs),
+          },
+        ];
+      });
     },
     seats: () => {
       const pieces = world.pieces();

@@ -4,11 +4,16 @@ import type { BlueprintCard } from "../blueprintData";
 import type { CatalogCard } from "../cardCatalog";
 import { FRAME_FACE } from "../cardFrame";
 import type { CharacterCard } from "../characterData";
-import { characterFaceStats, type CharacterFaceVitals } from "../characterFace";
+import {
+  characterFaceStats,
+  type CharacterFaceStatKey,
+  type CharacterFaceVitals,
+} from "../characterFace";
 import { isWeaponItem, type ItemCard } from "../itemData";
 import type { StarterLocation } from "../locationData";
 import { locationHasSeatConfig } from "../productionSeats";
-import { seriesStaticLayout } from "../seriesFrame";
+import { locationLayout } from "../locationFrame";
+import { itemLayout } from "../itemFrame";
 import {
   LOCATION_SEATS_TIP,
   blueprintGoodTip,
@@ -64,7 +69,7 @@ function markBox(mark: OpenMarkBox): FaceBox {
 
 export function itemIconZones(item: ItemCard): CardIconZone[] {
   if (!isWeaponItem(item)) return [];
-  const rules = seriesStaticLayout("item", item.quality).rules;
+  const rules = itemLayout(item).rules;
   return weaponRulesLayout(measuring(), item, rules).columns.map(
     ({ stat, box }) => ({ box, ...weaponStatTip(item, stat) }),
   );
@@ -94,10 +99,34 @@ export function characterIconZones(
   return zones;
 }
 
+/** Which stat icon on a character's front is under this spot. */
+export function characterStatAtUv(
+  card: CharacterCard,
+  u: number,
+  v: number,
+  { kit = [], ammoPacks = [], vitals }: CardIconState,
+): CharacterFaceStatKey | null {
+  const x = u * FRAME_FACE.width;
+  const y = (1 - v) * FRAME_FACE.height;
+  const stats = characterFaceStats(card, kit, ammoPacks, vitals);
+  const hit = characterRulesLayout(
+    measuring(),
+    stats,
+    characterFaceBoxes(card).rules,
+  ).columns.find(
+    ({ box }) =>
+      x >= box.left - HIT_PAD &&
+      x <= box.right + HIT_PAD &&
+      y >= box.top - HIT_PAD &&
+      y <= box.bottom + HIT_PAD,
+  );
+  return hit?.stat.key ?? null;
+}
+
 export function locationIconZones(loc: StarterLocation): CardIconZone[] {
   const { inputs, outs, chip } = locationChipLayout(
     loc,
-    seriesStaticLayout("location", loc.quality).io,
+    locationLayout(loc).io,
   );
   const chipBox = (x: number, y: number): FaceBox => ({
     left: x,

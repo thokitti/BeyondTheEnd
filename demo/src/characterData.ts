@@ -107,6 +107,8 @@ export type CharacterCard = {
   /** Enemy, friend, or neutral frame. Own people are friends. Without it the card keeps Iron Man green. */
   side?: CharacterSide;
   portraitSrc: string;
+  /** Health multiplier for enemy ranks. Own people leave it out. */
+  toughness?: number;
   /** Character level. Live faces pick frame quality from this level. */
   level: number;
   /** Fill of the XP ring toward the next level, 0–1. Curve: growth.ts. */

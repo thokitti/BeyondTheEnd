@@ -9,6 +9,7 @@ export type DebugHudHandles = {
   setZoom: (camHeight: number) => void;
   setSample: (sharp: boolean) => void;
   setGroundKind: (kind: string) => void;
+  setTimeMode: (mode: string) => void;
   setStackCap: (cap: number) => void;
   setClockSpeed: (speed: number) => void;
   setContribFx: (style: string) => void;
@@ -23,6 +24,7 @@ export function mountDebugHud(options: {
   onSpawn: (cardId: string) => void;
   onDropSpawn?: (cardId: string, clientX: number, clientY: number) => void;
   onCycleGround: () => void;
+  onCycleTime: () => void;
   onCycleStackCap: () => void;
   onCycleClockSpeed: () => void;
   onCycleContribFx: () => void;
@@ -41,14 +43,28 @@ export function mountDebugHud(options: {
   const groundBtn = document.createElement("button");
   groundBtn.type = "button";
   groundBtn.id = "btn-ground-cycle";
-  groundBtn.title = "Debug: cycle apron layers";
+  groundBtn.title = "Debug: live terrain, or the layers of the earlier mat";
   groundBtn.innerHTML = `
-    Ground: <span id="debug-ground-kind">full</span>
+    Ground: <span id="debug-ground-kind">live</span>
     <span class="debug-spawn-tag">Debug</span>
   `;
   const groundKindEl = groundBtn.querySelector<HTMLElement>("#debug-ground-kind");
   if (!groundKindEl) {
     throw new Error("debug ground markup incomplete");
+  }
+
+  const timeBtn = document.createElement("button");
+  timeBtn.type = "button";
+  timeBtn.id = "btn-time-mode";
+  timeBtn.title =
+    "Debug: light from the clock, a whole day in a minute (the ground wears as fast), or hold morning, day, evening or night";
+  timeBtn.innerHTML = `
+    Light: <span id="debug-time-mode">clock</span>
+    <span class="debug-spawn-tag">Debug</span>
+  `;
+  const timeModeEl = timeBtn.querySelector<HTMLElement>("#debug-time-mode");
+  if (!timeModeEl) {
+    throw new Error("debug light markup incomplete");
   }
 
   const stackBtn = document.createElement("button");
@@ -132,7 +148,7 @@ export function mountDebugHud(options: {
     const pct = Math.round((options.defaultHeight / camHeight) * 100);
     valueEl.textContent = `${pct}%`;
     heightEl.textContent = `h ${camHeight.toFixed(1)}`;
-    zoom.title = `Camera height ${camHeight.toFixed(1)} · farthest zoom-out is 116%`;
+    zoom.title = `Camera height ${camHeight.toFixed(1)} · farthest zoom-out is 54%`;
   };
 
   const setSample = (sharp: boolean) => {
@@ -144,6 +160,10 @@ export function mountDebugHud(options: {
 
   const setGroundKind = (kind: string) => {
     groundKindEl.textContent = kind;
+  };
+
+  const setTimeMode = (mode: string) => {
+    timeModeEl.textContent = mode;
   };
 
   const setStackCap = (cap: number) => {
@@ -165,6 +185,11 @@ export function mountDebugHud(options: {
   groundBtn.addEventListener("click", (event) => {
     event.preventDefault();
     options.onCycleGround();
+  });
+
+  timeBtn.addEventListener("click", (event) => {
+    event.preventDefault();
+    options.onCycleTime();
   });
 
   stackBtn.addEventListener("click", (event) => {
@@ -194,6 +219,7 @@ export function mountDebugHud(options: {
     onDrop: options.onDropSpawn,
   });
   root.appendChild(groundBtn);
+  root.appendChild(timeBtn);
   root.appendChild(stackBtn);
   root.appendChild(speedBtn);
   root.appendChild(xpBtn);
@@ -223,6 +249,7 @@ export function mountDebugHud(options: {
     setZoom,
     setSample,
     setGroundKind,
+    setTimeMode,
     setStackCap,
     setClockSpeed,
     setContribFx,

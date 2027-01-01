@@ -1,9 +1,5 @@
 import { FRAME_FACE, frameBoxCss } from "../cardFrame";
 import {
-  seriesStaticFrameSrc,
-  seriesStaticLayout,
-  seriesStaticPaperSrc,
-  seriesStaticWell,
   seriesWellBox,
 } from "../seriesFrame";
 import {
@@ -24,6 +20,12 @@ import { locationLevelTooltip } from "./cardLevelHover";
 import { bindHotZone } from "./tooltip";
 import { locationOpenIconBox } from "./paintLocationFace";
 import { locationHasSeatConfig } from "../productionSeats";
+import {
+  locationFrameSrc,
+  locationLayout,
+  locationPaperSrc,
+  locationWell,
+} from "../locationFrame";
 
 /**
  * Runtime DOM Location card: frame regions as separate content boxes
@@ -37,8 +39,8 @@ export function assembleLocationCard(loc: StarterLocation): HTMLElement {
   root.style.setProperty("--loc-bg", loc.faceBg);
   root.style.setProperty("--loc-fg", loc.faceFg);
 
-  const layout = seriesStaticLayout("location", loc.quality);
-  const well = seriesStaticWell("location", loc.quality);
+  const layout = locationLayout(loc);
+  const well = locationWell(loc);
   const artCss = frameBoxCss(layout.art);
   const nameCss = frameBoxCss(layout.name);
   const levelCss = frameBoxCss(seriesWellBox(well));
@@ -128,9 +130,9 @@ export function assembleLocationCard(loc: StarterLocation): HTMLElement {
     height: ioCss.height,
   });
 
-  paper.src = seriesStaticPaperSrc("location", loc.quality);
+  paper.src = locationPaperSrc(loc);
   plate.src = plateSrc(loc);
-  frame.src = seriesStaticFrameSrc("location", loc.quality);
+  frame.src = locationFrameSrc(loc);
   nameEl.textContent = loc.cardLabel;
   levelEl.hidden = false;
   levelEl.textContent = String(loc.level);

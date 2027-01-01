@@ -26,7 +26,7 @@ What a character's skills do, how a person grows, and how skill meets item level
 | **D9** | **Skilled people make and find higher-level items.** Crafting: people and goods set the level, and skill gives a chance of extra levels. Loot: the site sets a level range, and skill pushes the roll toward the top. Rarity adds the special finds. | This is the main way skill improves results. |
 | **D10** | **Doing things gives XP.** The same work feeds three tracks at once: the skill used, that skill's group, and the character level. See [Growth](#growth). | Where you place a person is also their training. |
 | **D11** | **Every track is independent.** Each has its own progress and its own next goal, and each new level costs more than the last. There are no points to hand out. | Works with a large camp, and people become what you use them for. |
-| **D12** | **Level unlocks item use.** A person can equip items of their own level or lower. This is a hard limit. | Damage rises steeply with level, so this keeps combat under control. The two numbers are easy to compare. |
+| **D12** | **Level unlocks item use.** A person can equip items of their own level or lower. This is a hard limit. | Damage rises with level, so this keeps combat under control. The two numbers are easy to compare. |
 | **D13** | **Each mechanic has its own plain rule for using the score.** No shared curve and no fading returns. | One mechanic can be tuned without shifting the others. |
 | **D14** | **A run lasts at least 20 hours, hopefully 100 or more.** The endgame camp has 20+ characters. | Sets the scale for XP and for how much the player has to manage. |
 | **D15** | **A built item's level is the average of the people and the materials**, half and half. The extra levels from skill (D9) come on top. | Good people need good materials, so better sites stay important. |
@@ -218,7 +218,7 @@ The level of ore and wood matters, because it is half of what gets built (D15). 
 
 ### Q13. How does skill decide a hit in combat?
 
-A hit chance, a crit chance, or both. **Lean:** a high base hit chance that Melee or Shooting raises and the target's Movement lowers, plus a small crit chance. Combat stays light on randomness.
+**In the alpha:** 80% between equals, moved by Melee or Shooting against the target’s Movement, and a 10% chance of a critical hit — [combat.md](combat.md#a-hit). Waiting for review.
 
 ## Loot and chests
 
@@ -346,32 +346,19 @@ The effect is decided in D25. Still open:
 
 ## Level
 
-Health, armor, hits, and dodging belong to the combat discussion: [Parked](#combat).
+Health, armor, hits, and dodging: [combat.md](combat.md).
 
 ### Q23. Does level also give health?
 
-Weapon DPS grows from 10 at level 1 to 18,300 at level 60. Health depends only on Brawns and Health.
-
-**Lean:** yes, on the same curve as weapon damage, with Brawns and Health adding a smaller bonus. A fight between equals then lasts about as long at any level.
+**In the alpha:** yes. Health follows the same curve as weapon damage, with a small bonus from Brawns and Health — [combat.md](combat.md#power). Waiting for review.
 
 ### Q32. How does armor work against fast weapons?
 
-Armor is subtracted from every hit, so full armor of the same level nearly stops fast weapons:
-
-| Weapon | Time | Damage that gets through |
-|--------|------|--------------------------|
-| Cudgel | 2.0 s | 78% |
-| Hand Axe | 1.0 s | 55% |
-| Broadsword | 0.5 s | 10% |
-| Daggerfang Knife | 0.25 s | 0% |
-
-**Lean:** scale armor by the weapon's Time, so every weapon loses the same 45%. This belongs to the combat discussion and must be settled before combat is built.
+**In the alpha:** armor takes off a share of each hit, so fast and slow weapons lose the same — [combat.md](combat.md#a-hit). Waiting for review.
 
 ### Q33. How does the player judge a fight?
 
-Level is the quick read. It can mislead, because a farmer can reach a high level without fighting.
-
-**Lean:** show a forecast when ordering an attack: Easy, Even, Risky, or Deadly. It uses level, gear, and skill together.
+**In the alpha:** holding a person over an enemy shows Easy, Even, Risky, or Deadly — [combat.md](combat.md#forecast). Waiting for review.
 
 ### Q27. What does the player see at level up?
 
@@ -401,17 +388,9 @@ Quality may turn out not to be needed. Until this is picked up:
 
 <a id="combat"></a>
 
-## Parked: combat formulas
+## Combat formulas
 
-The weapon damage curve was a quick first version and may change. Several other formulas have to follow it, so they should be settled together:
-
-- **The damage curve itself.** The first levels are very steep: level 1 to 2 triples DPS.
-- **Health** from level: Q23. Leaning yes, not final.
-- **Armor**, and fast weapons against it: Q32.
-- **Hits and dodging**, with Melee, Shooting, and Movement: Q13.
-- **The fight forecast:** Q33.
-
-The gear limit (D12) holds whatever the curve becomes.
+No longer parked. Damage, health, armor, hit chance, and the forecast were settled together for the combat alpha and are playable — [combat.md](combat.md). The gear limit (D12) still holds.
 
 ---
 

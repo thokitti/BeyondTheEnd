@@ -48,8 +48,8 @@ Survivor-leader after an asteroid collapse. Grow an outpost through card placeme
 | **Produce / craft / work** a known Location | Worker on a **4**-seat, free to work | Consume / output on **8** resource seats as the work cycle completes |
 | **Explore** an unknown Event or Location | Adjacent; stay until the timer finishes | Timed job; leaving **resets** the timer; that person does not produce while exploring |
 | **Engineer** a blueprint | Adjacent to the work (lean) | Occupies the person for a duration; farm can idle |
-| **Melee** | Adjacent to the target, order strike | Fight; person leaves work while fighting |
-| **Ranged** | Over **multiple fields**, order strike | Fight; exact reach open |
+| **Melee** | Adjacent to the target | Fight; person leaves work while fighting |
+| **Ranged** | Over **multiple fields**, 4–10 fields by weapon | Fight — [combat.md](combat.md#ranged) |
 
 Crafting and production are the same spatial act: stand next to the building, produce the result. Ranged is the combat exception to adjacency.
 
@@ -179,16 +179,20 @@ No Local relay hop for MVP. Full goods rules: [production.md](production.md). Se
 
 ## Combat
 
-- **Commit (player):** order a character to attack; choose target on the board. After a strike, that fighter waits a **cooldown** before the next hit. Cooldown length is open.
-- **Resolve (auto):** light randomness on Melee/Ranged/Defence + gear — no aiming minigame.
-- **Weapon used:** from loadout by range — adjacent/close → **melee slot**; farther, over multiple fields → **ranged slot** ([cards/character.md](cards/character.md#47-melee)). Ranged shots spend one matching round from an ammo **pack**. The gun holds up to its **Capacity** in loaded shots and starts empty. If a character has a ranged weapon and matching ammo, the character starts a reload when the character ring is free, over the gun’s **Reload** time. The reload ring sits on the character, so neighboring production can keep running — [cards/item.md](cards/item.md#ranged), [cards/item.md](cards/item.md#tables-ranged), [cards/item.md](cards/item.md#12-ammunition). Exact ranged reach still open; lean limited fields, not automatically the whole mat.
-- Defence passive when hit; wounds/downs apply **as they land** and immediately cut production.
-- Combat numbers are whole numbers. After the formula, any fraction rounds up — [cards/item.md](cards/item.md#combat-rounding).
-- Recovery (MVP): wounded recovers after a **short rest duration** if still on board and not downed. Exact time open.
-- Healing cards restore HP by **heal value** after **apply time**. They do not rot. Apply time runs on the realtime clock; pause stops it — [cards/item.md](cards/item.md#11-healing).
-- Whether defenders auto-engage adjacent hostiles, or wait for a player order, stays **open**. Lean: adjacent threat can pull a free guard into the fight so a raid is readable without click-spam.
+Full rules, numbers, and the review list: [combat.md](combat.md). Alpha, playable in the demo.
 
-**Params vs vitals:** fight uses Melee, Ranged, Defence. Work skills are under revision; **Engineering** is locked as a skill. **HP**, **damage**, and **hunger** sit outside that set — HP = wound pool; hunger = per-person bar; damage mainly from equipped weapon Item × matching param × quality factor — [cards/item.md](cards/item.md#melee), [production.md](production.md#quality-formulas), [cards/character.md](cards/character.md#33-hunger).
+- **A fight is a job** on the same mat and clock. A person who fights does not work.
+- **People fight by themselves, but only the player moves them.** They strike or shoot any enemy in reach from where they stand. Work pauses while they have a target.
+- **Work outside the camp is a trip.** People who are away cannot attack, be attacked, or be moved. A move waits until they are back, and its space is reserved — [combat.md](combat.md#away).
+- **The player steps in:** place people, choose a target, pull someone out, rescue someone who is down, or stop a thief.
+- **Weapon used:** melee with an enemy beside them, the gun at a distance. Diagonal counts as beside. Each gun reaches in a circle of 4–10 fields. Own people block the shot, and buildings give cover.
+- **Ammo:** each shot spends one loaded round. The gun holds up to its **Capacity** and starts empty. A reload starts when the character ring is free, and in a fight only when the gun is empty — [cards/item.md](cards/item.md#ranged).
+- **Strike timing** is the weapon’s Time. Hits vary a little, with no aiming.
+- **Damage, health, and armor** share one curve, Power, so an even fight lasts as long at any level — [combat.md](combat.md#power).
+- **Wounds** count at once: at half health or less, a person works at half speed. At 0 they are down and can be rescued for 60 seconds.
+- **Rest** gives back 20% of full health each colony hour. Healing cards restore Health by **heal value** after **apply time** — [cards/item.md](cards/item.md#11-healing).
+
+**Skills:** Melee and Shooting decide how often hits land, and Movement dodges. Damage comes from the weapon. Armor does the job Defence had.
 
 Characters are **sibling cards on the board** — never retinue inside the leader. Loadout: nine kit slots — Medkit, Helmet, Rations, Tool, Armor, Backpack, Melee, Ranged, Ammo. See [cards/character.md](cards/character.md), [cards/item.md](cards/item.md).
 
@@ -208,9 +212,7 @@ First playable stays on this short rule. Later runs can last much longer: engine
 - Survive duration **T** and win structure (survive vs landmark vs both).
 - Food-0 fail grace length (leaning long enough that one raid is not an instant game over).
 - Staffing cap 2 vs 3.
-- Wounded = 50% vs −1 staffing step.
-- Combat variance numbers; strike cooldown.
-- Auto-defend vs order-only fight.
+- Combat numbers and behavior — [combat.md](combat.md#review).
 - Clock later: Continue, day / night, skills and wounds, cart haul overlay — [clock.md](clock.md#later).
 - Production cycle length starts at **1 minute**; later per-card tune. Explore / labor / recovery durations stay open.
 - Hunger drain rate; whether a meal spends Rations, colony Food, or both; low / empty hunger effects.
@@ -222,7 +224,7 @@ First playable stays on this short rule. Later runs can last much longer: engine
 - Endgame population **~20–40** / expeditions — see [production.md](production.md#later-parked--do-not-block-mvp) and [ip.md](ip.md).
 - Farming framework: [cards/location.md](cards/location.md#nested).
 - Long-game ending projects (force, diplomatic, tech, exploration, endure, departure) — after the first loop plays.
-- Ranged reach in fields; engineer as timed labor; starter known plans vs pure finds.
+- Engineer as timed labor; starter known plans vs pure finds.
 
 ---
 
